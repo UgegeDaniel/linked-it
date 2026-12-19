@@ -3,8 +3,7 @@ import { existsSync } from 'node:fs';
 import cookie from '@fastify/cookie';
 import rateLimit from '@fastify/rate-limit';
 import fastifyStatic from '@fastify/static';
-import { users, type Db } from '@linkedit/db';
-import { eq } from 'drizzle-orm';
+import type { Store } from '@linkedit/store';
 import Fastify, { type FastifyError, type FastifyReply, type FastifyRequest } from 'fastify';
 import { OAuth2Client } from 'google-auth-library';
 import { z } from 'zod';
@@ -16,7 +15,7 @@ import { SESSION_COOKIE } from './session.js';
 const STATE_COOKIE = 'oauth_state';
 const SESSION_MAX_AGE = 60 * 60 * 24 * 30; // 30 days, in seconds
 
-export function buildApp(config: Config, db: Db) {
+export function buildApp(config: Config, store: Store) {
   const app = Fastify({ logger: config.NODE_ENV !== 'test' });
   const secure = config.NODE_ENV === 'production';
   const google = new OAuth2Client(config.GOOGLE_CLIENT_ID, config.GOOGLE_CLIENT_SECRET, config.GOOGLE_REDIRECT_URI);
@@ -35,7 +34,7 @@ export function buildApp(config: Config, db: Db) {
 
   async function requireUser(req: FastifyRequest, reply: FastifyReply) {
     const id = sessionUserId(req);
-    const user = id ? await db.query.users.findFirst({ where: eq(users.id, id) }) : undefined;
+    const user = id ? store.users.rows.find((u) => u.id === id) : undefined;
     if (!user) {
       reply.code(401).send({ error: 'Not signed in' });
       return null;
@@ -64,14 +63,30 @@ export function buildApp(config: Config, db: Db) {
     const p = ticket.getPayload();
     if (!p?.sub || !p.email || !p.email_verified) return reply.code(400).send({ error: 'Google account email not verified' });
 
-    const [user] = await db
-      .insert(users)
-      .values({ googleId: p.sub, email: p.email, name: p.name ?? p.email, pictureUrl: p.picture })
-      .onConflictDoUpdate({ target: users.googleId, set: { email: p.email, pictureUrl: p.picture } })
-      .returning();
+    let user = store.users.rows.find((u) => u.googleId === p.sub);
+    if (user) {
+      if (user.email !== p.email || user.pictureUrl !== (p.picture ?? null)) {
+        user.email = p.email;
+        user.pictureUrl = p.picture ?? null;
+        store.users.save(user);
+      }
+    } else {
+      user = {
+        id: store.newId(),
+        googleId: p.sub,
+        email: p.email,
+        name: p.name ?? p.email,
+        pictureUrl: p.picture ?? null,
+        role: 'learner',
+        ageBand: null,
+        onboardedAt: null,
+        createdAt: new Date(),
+      };
+      store.users.insert(user);
+    }
 
-    reply.setCookie(SESSION_COOKIE, user!.id, { ...cookieOpts, maxAge: SESSION_MAX_AGE });
-    return reply.redirect(user!.onboardedAt ? `${config.APP_URL}/` : `${config.APP_URL}/welcome`);
+    reply.setCookie(SESSION_COOKIE, user.id, { ...cookieOpts, maxAge: SESSION_MAX_AGE });
+    return reply.redirect(user.onboardedAt ? `${config.APP_URL}/` : `${config.APP_URL}/welcome`);
   });
 
   app.post('/auth/logout', async (_req, reply) => {
@@ -87,7 +102,7 @@ export function buildApp(config: Config, db: Db) {
     return { id, email, name, pictureUrl, role, ageBand, onboarded: onboardedAt !== null };
   });
 
-  registerLearnerRoutes(app, db, requireUser);
+  registerLearnerRoutes(app, store, requireUser);
 
   // --- Built web app (production image) ---
   if (config.WEB_DIST && existsSync(config.WEB_DIST)) {

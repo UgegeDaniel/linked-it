@@ -5,7 +5,11 @@ const schema = z.object({
   APP_URL: z.string().url().default('http://localhost:5173'),
   PORT: z.coerce.number().default(3000),
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
-  DATABASE_URL: z.string().min(1),
+  /** The Google Sheet that holds all app data (the id from its URL). */
+  SHEET_ID: z.string().min(1),
+  /** Service account key: a file path for local use, or the JSON itself (e.g. a hosting secret). One is needed. */
+  GOOGLE_SERVICE_ACCOUNT_FILE: z.string().optional(),
+  GOOGLE_SERVICE_ACCOUNT_JSON: z.string().optional(),
   SESSION_SECRET: z.string().min(32, 'SESSION_SECRET must be at least 32 characters'),
   GOOGLE_CLIENT_ID: z.string().min(1),
   GOOGLE_CLIENT_SECRET: z.string().min(1),
@@ -16,5 +20,9 @@ const schema = z.object({
 export type Config = z.infer<typeof schema>;
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
-  return schema.parse(env);
+  const config = schema.parse(env);
+  if (config.NODE_ENV !== 'test' && !config.GOOGLE_SERVICE_ACCOUNT_FILE && !config.GOOGLE_SERVICE_ACCOUNT_JSON) {
+    throw new Error('Set GOOGLE_SERVICE_ACCOUNT_FILE or GOOGLE_SERVICE_ACCOUNT_JSON so the server can open the sheet');
+  }
+  return config;
 }

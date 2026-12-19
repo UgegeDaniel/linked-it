@@ -1,6 +1,5 @@
 import { ageBand, localDateKey } from '@linkedit/core';
-import { quizzes, quizItems, subjects, users, userSettings, userSubjects, waitlist, type Db } from '@linkedit/db';
-import { and, asc, eq, inArray } from 'drizzle-orm';
+import type { Store, User } from '@linkedit/store';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import { z } from 'zod';
 import {
@@ -15,11 +14,9 @@ import {
   startQuiz,
   submitQuiz,
 } from './quiz-service.js';
-
-type User = typeof users.$inferSelect;
-type RequireUser = (req: FastifyRequest, reply: FastifyReply) => Promise<User | null>;
-
 import { SESSION_COOKIE } from './session.js';
+
+type RequireUser = (req: FastifyRequest, reply: FastifyReply) => Promise<User | null>;
 
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 const timeZone = z.string().refine((tz) => {
@@ -47,7 +44,7 @@ const setupBody = z.object({
 // The time zone is set once at sign-up; changing it could move quizzes onto other days.
 const settingsPatch = setupBody.omit({ timeZone: true }).partial().refine((b) => Object.keys(b).length > 0, 'Nothing to change');
 
-export function registerLearnerRoutes(app: FastifyInstance, db: Db, requireUser: RequireUser) {
+export function registerLearnerRoutes(app: FastifyInstance, store: Store, requireUser: RequireUser) {
   /** A signed-in adult who has finished set-up. */
   async function requireLearner(req: FastifyRequest, reply: FastifyReply) {
     const user = await requireUser(req, reply);
@@ -59,12 +56,17 @@ export function registerLearnerRoutes(app: FastifyInstance, db: Db, requireUser:
     return user;
   }
 
-  async function adultSubjectIds(ids: string[]) {
-    const rows = await db
-      .select({ id: subjects.id })
-      .from(subjects)
-      .where(and(inArray(subjects.id, ids), eq(subjects.audience, 'adult')));
-    return rows.map((r) => r.id);
+  /** Keeps only subjects that exist in the question bank. */
+  function knownSubjects(ids: string[]) {
+    return ids.filter((id) => store.subject(id));
+  }
+
+  /** Removes an account and everything it owns from the sheet. */
+  function deleteAccount(userId: string) {
+    store.answers.remove((a) => a.userId === userId);
+    store.quizzes.remove((q) => q.userId === userId);
+    store.settings.remove((s) => s.userId === userId);
+    store.users.remove((u) => u.id === userId);
   }
 
   // --- Sign-up: who and age (03), then subjects and quiz size (04) ---
@@ -81,12 +83,15 @@ export function registerLearnerRoutes(app: FastifyInstance, db: Db, requireUser:
     const band = ageBand(dob, today);
     if (band === 'under13') {
       // Under 13s cannot have an account: remove what Google gave us.
-      await db.delete(users).where(eq(users.id, user.id));
+      deleteAccount(user.id);
       reply.clearCookie(SESSION_COOKIE, { path: '/' });
       return reply.code(403).send({ error: 'too_young' });
     }
     // The date of birth itself is never stored.
-    if (band === 'adult' && !user.onboardedAt) await db.update(users).set({ ageBand: 'adult' }).where(eq(users.id, user.id));
+    if (band === 'adult' && !user.onboardedAt && user.ageBand !== 'adult') {
+      user.ageBand = 'adult';
+      store.users.save(user);
+    }
     return { route: band };
   });
 
@@ -95,8 +100,10 @@ export function registerLearnerRoutes(app: FastifyInstance, db: Db, requireUser:
     const user = await requireUser(req, reply);
     if (!user) return;
     if (user.onboardedAt) return reply.code(409).send({ error: 'already_onboarded' });
-    await db.insert(waitlist).values({ email: user.email }).onConflictDoNothing();
-    await db.delete(users).where(eq(users.id, user.id));
+    if (!store.waitlist.rows.some((w) => w.email === user.email)) {
+      store.waitlist.insert({ email: user.email, joinedOn: new Date().toISOString().slice(0, 10) });
+    }
+    deleteAccount(user.id);
     reply.clearCookie(SESSION_COOKIE, { path: '/' });
     return { ok: true };
   });
@@ -104,11 +111,7 @@ export function registerLearnerRoutes(app: FastifyInstance, db: Db, requireUser:
   app.get('/api/subjects', async (req, reply) => {
     const user = await requireUser(req, reply);
     if (!user) return;
-    return db
-      .select({ id: subjects.id, name: subjects.name, shortName: subjects.shortName, blurb: subjects.blurb })
-      .from(subjects)
-      .where(eq(subjects.audience, 'adult'))
-      .orderBy(asc(subjects.sortOrder));
+    return store.content.subjects.map(({ id, name, shortName, blurb }) => ({ id, name, shortName, blurb }));
   });
 
   app.post('/api/onboarding/setup', async (req, reply) => {
@@ -116,21 +119,24 @@ export function registerLearnerRoutes(app: FastifyInstance, db: Db, requireUser:
     if (!user) return;
     if (user.ageBand !== 'adult') return reply.code(403).send({ error: 'age_not_checked' });
     const body = setupBody.parse(req.body);
-    const ids = await adultSubjectIds(body.subjectIds);
+    const ids = knownSubjects(body.subjectIds);
     if (ids.length === 0) return reply.code(400).send({ error: 'unknown_subjects' });
 
-    await db.transaction(async (tx) => {
-      const values = {
-        questionsPerDay: body.questionsPerDay,
-        morningReminder: body.morningReminder,
-        eveningNudge: body.eveningNudge,
-        timeZone: body.timeZone,
-      };
-      await tx.insert(userSettings).values({ userId: user.id, ...values }).onConflictDoUpdate({ target: userSettings.userId, set: values });
-      await tx.delete(userSubjects).where(eq(userSubjects.userId, user.id));
-      await tx.insert(userSubjects).values(ids.map((subjectId) => ({ userId: user.id, subjectId })));
-      await tx.update(users).set({ onboardedAt: new Date() }).where(eq(users.id, user.id));
-    });
+    const values = {
+      userId: user.id,
+      subjectIds: ids,
+      questionsPerDay: body.questionsPerDay,
+      morningReminder: body.morningReminder,
+      eveningNudge: body.eveningNudge,
+      timeZone: body.timeZone,
+    };
+    const existing = store.settings.rows.find((s) => s.userId === user.id);
+    if (existing) {
+      Object.assign(existing, values);
+      store.settings.save(existing);
+    } else store.settings.insert(values);
+    user.onboardedAt = new Date();
+    store.users.save(user);
     return { ok: true };
   });
 
@@ -142,24 +148,24 @@ export function registerLearnerRoutes(app: FastifyInstance, db: Db, requireUser:
     const now = new Date();
     let quiz = null;
     try {
-      quiz = await getOrCreateDaily(db, user.id, now);
+      quiz = getOrCreateDaily(store, user.id, now);
     } catch (err) {
       if (!(err instanceof QuizError && err.code === 'no_questions')) throw err;
     }
-    const p = await progress(db, user.id, now);
+    const p = progress(store, user.id, now);
     return { quiz, streak: p.streak, focus: p.focus };
   });
 
   app.get('/api/quizzes/:id', async (req, reply) => {
     const user = await requireLearner(req, reply);
     if (!user) return;
-    return getQuiz(db, user.id, quizParams.parse(req.params).id, new Date());
+    return getQuiz(store, user.id, quizParams.parse(req.params).id, new Date());
   });
 
   app.post('/api/quizzes/:id/start', async (req, reply) => {
     const user = await requireLearner(req, reply);
     if (!user) return;
-    return startQuiz(db, user.id, quizParams.parse(req.params).id, new Date());
+    return startQuiz(store, user.id, quizParams.parse(req.params).id, new Date());
   });
 
   app.put('/api/quizzes/:id/answers/:position', async (req, reply) => {
@@ -167,7 +173,7 @@ export function registerLearnerRoutes(app: FastifyInstance, db: Db, requireUser:
     if (!user) return;
     const { id, position } = quizParams.extend({ position: z.coerce.number().int().min(1).max(200) }).parse(req.params);
     const { key } = z.object({ key: answerKey }).parse(req.body);
-    await saveAnswer(db, user.id, id, position, key, new Date());
+    saveAnswer(store, user.id, id, position, key, new Date());
     return { ok: true };
   });
 
@@ -178,20 +184,20 @@ export function registerLearnerRoutes(app: FastifyInstance, db: Db, requireUser:
     const { answers } = z
       .object({ answers: z.array(z.object({ position: z.number().int().min(1).max(200), key: answerKey })).max(200).default([]) })
       .parse(req.body ?? {});
-    await submitQuiz(db, user.id, id, answers, new Date());
+    submitQuiz(store, user.id, id, answers, new Date());
     return { ok: true };
   });
 
   app.get('/api/quizzes/:id/results', async (req, reply) => {
     const user = await requireLearner(req, reply);
     if (!user) return;
-    return quizResults(db, user.id, quizParams.parse(req.params).id, new Date());
+    return quizResults(store, user.id, quizParams.parse(req.params).id, new Date());
   });
 
   app.post('/api/quizzes/:id/practice', async (req, reply) => {
     const user = await requireLearner(req, reply);
     if (!user) return;
-    return createPractice(db, user.id, quizParams.parse(req.params).id, new Date());
+    return createPractice(store, user.id, quizParams.parse(req.params).id, new Date());
   });
 
   // --- Progress (09) and settings (13) ---
@@ -199,19 +205,19 @@ export function registerLearnerRoutes(app: FastifyInstance, db: Db, requireUser:
   app.get('/api/progress', async (req, reply) => {
     const user = await requireLearner(req, reply);
     if (!user) return;
-    return progress(db, user.id, new Date());
+    return progress(store, user.id, new Date());
   });
 
   app.get('/api/settings', async (req, reply) => {
     const user = await requireLearner(req, reply);
     if (!user) return;
-    const { settings, subjects: chosen } = await learnerSettings(db, user.id);
+    const { settings, subjects } = learnerSettings(store, user.id);
     return {
       questionsPerDay: settings?.questionsPerDay ?? 10,
       morningReminder: settings?.morningReminder ?? true,
       eveningNudge: settings?.eveningNudge ?? true,
       timeZone: settings?.timeZone ?? 'Africa/Lagos',
-      subjects: chosen,
+      subjects: subjects.map(({ id, name, shortName }) => ({ id, name, shortName })),
     };
   });
 
@@ -219,15 +225,12 @@ export function registerLearnerRoutes(app: FastifyInstance, db: Db, requireUser:
     const user = await requireLearner(req, reply);
     if (!user) return;
     const { subjectIds, ...rest } = settingsPatch.parse(req.body);
-    const ids = subjectIds ? await adultSubjectIds(subjectIds) : null;
+    const ids = subjectIds ? knownSubjects(subjectIds) : null;
     if (ids && ids.length === 0) return reply.code(400).send({ error: 'unknown_subjects' });
-    await db.transaction(async (tx) => {
-      if (Object.keys(rest).length) await tx.update(userSettings).set(rest).where(eq(userSettings.userId, user.id));
-      if (ids) {
-        await tx.delete(userSubjects).where(eq(userSubjects.userId, user.id));
-        await tx.insert(userSubjects).values(ids.map((subjectId) => ({ userId: user.id, subjectId })));
-      }
-    });
+    const settings = store.settings.rows.find((s) => s.userId === user.id);
+    if (!settings) return reply.code(409).send({ error: 'not_onboarded' });
+    Object.assign(settings, rest, ids ? { subjectIds: ids } : {});
+    store.settings.save(settings);
     return { ok: true };
   });
 
@@ -236,26 +239,21 @@ export function registerLearnerRoutes(app: FastifyInstance, db: Db, requireUser:
   app.get('/api/me/export', async (req, reply) => {
     const user = await requireUser(req, reply);
     if (!user) return;
-    const { settings, subjects: chosen } = await learnerSettings(db, user.id);
-    const myQuizzes = await db.select().from(quizzes).where(eq(quizzes.userId, user.id)).orderBy(asc(quizzes.createdAt));
-    const items = myQuizzes.length
-      ? await db.select().from(quizItems).where(inArray(quizItems.quizId, myQuizzes.map((q) => q.id)))
-      : [];
     const { googleId: _googleId, ...account } = user;
+    const myQuizzes = store.quizzes.rows.filter((q) => q.userId === user.id);
     reply.header('content-disposition', 'attachment; filename="linkedit-my-data.json"');
     return {
       exportedAt: new Date().toISOString(),
       account,
-      settings,
-      subjects: chosen,
-      quizzes: myQuizzes.map((q) => ({ ...q, answers: items.filter((i) => i.quizId === q.id) })),
+      settings: store.settings.rows.find((s) => s.userId === user.id) ?? null,
+      quizzes: myQuizzes.map((q) => ({ ...q, answers: store.answers.rows.filter((a) => a.quizId === q.id) })),
     };
   });
 
   app.delete('/api/me', async (req, reply) => {
     const user = await requireUser(req, reply);
     if (!user) return;
-    await db.delete(users).where(eq(users.id, user.id)); // settings, subjects and quizzes cascade
+    deleteAccount(user.id);
     reply.clearCookie(SESSION_COOKIE, { path: '/' });
     return { ok: true };
   });

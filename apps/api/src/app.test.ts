@@ -1,18 +1,17 @@
-import type { Db } from '@linkedit/db';
+import { MemorySheetClient, Store } from '@linkedit/store';
 import { describe, expect, it } from 'vitest';
 import { buildApp } from './app.js';
 import { loadConfig } from './config.js';
 
 const config = loadConfig({
   NODE_ENV: 'test',
-  DATABASE_URL: 'postgres://unused',
+  SHEET_ID: 'test-sheet',
   SESSION_SECRET: 'x'.repeat(32),
   GOOGLE_CLIENT_ID: 'test-client',
   GOOGLE_CLIENT_SECRET: 'test-secret',
   GOOGLE_REDIRECT_URI: 'http://localhost:3000/auth/google/callback',
 });
-// Routes below never reach the database. API tests against real Postgres come next.
-const app = buildApp(config, {} as Db);
+const app = buildApp(config, new Store(new MemorySheetClient()));
 
 describe('api', () => {
   it('reports health', async () => {

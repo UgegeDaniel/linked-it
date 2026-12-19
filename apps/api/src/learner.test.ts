@@ -1,0 +1,199 @@
+import { MemorySheetClient, Store } from '@linkedit/store';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { buildApp } from './app.js';
+import { loadConfig } from './config.js';
+
+// The whole learner journey, against an in-memory copy of the sheet.
+
+const REPO_HEADER = ['Question', 'Option A', 'Option B', 'Option C', 'Option D', 'Correct Answer', 'Subject', 'Explanation', 'Topic', 'QuestionID', 'Status'];
+const question = (n: number, status = 'Active') => [
+  `Question ${n}`,
+  'Option A',
+  'Option B',
+  'Option C',
+  'Option D',
+  'Option B',
+  'Data Analysis',
+  'Because B.',
+  'SQL',
+  `q${n}`,
+  status,
+];
+
+describe('learner journey', () => {
+  let sheet: MemorySheetClient;
+  let store: Store;
+  let app: ReturnType<typeof buildApp>;
+
+  const config = loadConfig({
+    NODE_ENV: 'test',
+    SHEET_ID: 'test-sheet',
+    SESSION_SECRET: 'x'.repeat(32),
+    GOOGLE_CLIENT_ID: 'test-client',
+    GOOGLE_CLIENT_SECRET: 'test-secret',
+    GOOGLE_REDIRECT_URI: 'http://localhost:3000/auth/google/callback',
+  });
+
+  function newUser(email: string) {
+    const id = store.newId();
+    store.users.insert({ id, googleId: `g-${email}`, email, name: 'Test Learner', pictureUrl: null, role: 'learner', ageBand: null, onboardedAt: null, createdAt: new Date() });
+    const cookie = `sid=${app.signCookie(id)}`;
+    const call = (method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE', path: string, payload?: object) =>
+      app.inject({ method, url: path, headers: { cookie }, ...(payload ? { payload } : {}) });
+    return { id, call };
+  }
+
+  async function onboarded(email: string, questionsPerDay = 3) {
+    const u = newUser(email);
+    expect((await u.call('POST', '/api/onboarding/age', { dateOfBirth: '1990-05-01' })).json()).toEqual({ route: 'adult' });
+    const setup = await u.call('POST', '/api/onboarding/setup', {
+      subjectIds: ['data-analysis'],
+      questionsPerDay,
+      morningReminder: true,
+      eveningNudge: false,
+      timeZone: 'Africa/Lagos',
+    });
+    expect(setup.statusCode).toBe(200);
+    return u;
+  }
+
+  const quizRow = (id: string) => store.quizzes.rows.find((q) => q.id === id)!;
+
+  beforeAll(async () => {
+    sheet = new MemorySheetClient({
+      Repo: [REPO_HEADER, ...[1, 2, 3, 4, 5].map((n) => question(n)), question(6, 'Draft')],
+      'Study Notes': [['Question', 'Study Note'], ['Question 1', 'WHERE filters rows.']],
+    });
+    store = new Store(sheet);
+    await store.open();
+    app = buildApp(config, store);
+    await app.ready();
+  });
+
+  afterAll(async () => {
+    await app?.close();
+  });
+
+  it('refuses under 13s and removes their account', async () => {
+    const u = newUser('young@example.test');
+    const res = await u.call('POST', '/api/onboarding/age', { dateOfBirth: '2020-01-01' });
+    expect(res.statusCode).toBe(403);
+    expect(store.users.rows.find((x) => x.id === u.id)).toBeUndefined();
+  });
+
+  it('sends 13 to 20 year olds to the student sign-up without finishing set-up', async () => {
+    const u = newUser('student@example.test');
+    const dob = new Date();
+    dob.setUTCFullYear(dob.getUTCFullYear() - 16);
+    expect((await u.call('POST', '/api/onboarding/age', { dateOfBirth: dob.toISOString().slice(0, 10) })).json()).toEqual({ route: 'student' });
+    const setup = await u.call('POST', '/api/onboarding/setup', {
+      subjectIds: ['data-analysis'],
+      questionsPerDay: 3,
+      morningReminder: true,
+      eveningNudge: true,
+      timeZone: 'Africa/Lagos',
+    });
+    expect(setup.statusCode).toBe(403);
+  });
+
+  it('runs a daily quiz from start to results, then a practice round and progress', async () => {
+    const u = await onboarded('adult@example.test');
+
+    const today = (await u.call('GET', '/api/today')).json();
+    expect(today.quiz).toMatchObject({ status: 'ready', total: 3, durationSeconds: 180, split: [{ subjectId: 'data-analysis', count: 3 }] });
+    expect((await u.call('GET', '/api/today')).json().quiz.id).toBe(today.quiz.id); // one daily quiz per day
+
+    const started = (await u.call('POST', `/api/quizzes/${today.quiz.id}/start`)).json();
+    expect(started.questions).toHaveLength(3);
+    expect(JSON.stringify(started)).not.toContain('answerKey');
+    expect(JSON.stringify(started)).not.toContain('Question 6'); // drafts never reach learners
+
+    expect((await u.call('PUT', `/api/quizzes/${today.quiz.id}/answers/1`, { key: 'B' })).statusCode).toBe(200);
+    expect((await u.call('PUT', `/api/quizzes/${today.quiz.id}/answers/2`, { key: 'Z' })).statusCode).toBe(400);
+    expect((await u.call('POST', `/api/quizzes/${today.quiz.id}/submit`, { answers: [{ position: 2, key: 'C' }] })).statusCode).toBe(200);
+
+    const results = (await u.call('GET', `/api/quizzes/${today.quiz.id}/results`)).json();
+    expect(results).toMatchObject({ correct: 1, total: 3, percent: 33 });
+    expect(results.review[1]).toMatchObject({ correct: false, chosenKey: 'C', answerKey: 'B', explanation: 'Because B.' });
+    expect(results.review[2]).toMatchObject({ correct: false, chosenKey: null });
+
+    expect((await u.call('PUT', `/api/quizzes/${today.quiz.id}/answers/3`, { key: 'B' })).statusCode).toBe(409);
+    expect((await u.call('POST', `/api/quizzes/${today.quiz.id}/practice`)).json()).toMatchObject({ kind: 'practice', total: 2 });
+
+    const p = (await u.call('GET', '/api/progress')).json();
+    expect(p).toMatchObject({ streak: 1, quizzesDone: 1, accuracy: 33 });
+    expect(p.trend).toHaveLength(1);
+  });
+
+  it('writes the quiz and answers to the sheet, tagged with the learner', async () => {
+    const u = await onboarded('sheet@example.test');
+    const { quiz } = (await u.call('GET', '/api/today')).json();
+    await store.flush();
+    const quizzes = sheet.data.get('App Quizzes')!;
+    expect(quizzes.find((r) => r[0] === quiz.id)?.[1]).toBe(u.id);
+    expect(sheet.data.get('App Answers')!.filter((r) => r[0] === quiz.id && r[1] === u.id)).toHaveLength(3);
+  });
+
+  it('submits a quiz on its own once its time has run out', async () => {
+    const u = await onboarded('slow@example.test');
+    const { quiz } = (await u.call('GET', '/api/today')).json();
+    await u.call('POST', `/api/quizzes/${quiz.id}/start`);
+    quizRow(quiz.id).startedAt = new Date(Date.now() - 60 * 60 * 1000);
+    expect((await u.call('GET', `/api/quizzes/${quiz.id}`)).json().status).toBe('done');
+  });
+
+  it('refuses to start a daily quiz left untaken on an earlier day', async () => {
+    const u = await onboarded('late@example.test');
+    const { quiz } = (await u.call('GET', '/api/today')).json();
+    quizRow(quiz.id).forDate = '2020-01-01';
+    const res = await u.call('POST', `/api/quizzes/${quiz.id}/start`);
+    expect(res.statusCode).toBe(409);
+    expect(res.json().error).toBe('expired');
+  });
+
+  it('counts a quiz started and abandoned on an earlier day once its time is up', async () => {
+    const u = await onboarded('abandoned@example.test');
+    const { quiz } = (await u.call('GET', '/api/today')).json();
+    await u.call('POST', `/api/quizzes/${quiz.id}/start`);
+    Object.assign(quizRow(quiz.id), { forDate: '2020-01-01', startedAt: new Date(Date.now() - 2 * 60 * 60 * 1000) });
+    expect((await u.call('GET', '/api/progress')).json().quizzesDone).toBe(1);
+  });
+
+  it('keeps an answer sent after submission out of the results', async () => {
+    const u = await onboarded('afterwards@example.test');
+    const { quiz } = (await u.call('GET', '/api/today')).json();
+    await u.call('POST', `/api/quizzes/${quiz.id}/start`);
+    await u.call('POST', `/api/quizzes/${quiz.id}/submit`, { answers: [{ position: 1, key: 'A' }] });
+    expect((await u.call('PUT', `/api/quizzes/${quiz.id}/answers/1`, { key: 'B' })).statusCode).toBe(409);
+    const results = (await u.call('GET', `/api/quizzes/${quiz.id}/results`)).json();
+    expect(results.review[0]).toMatchObject({ chosenKey: 'A', correct: false, answerKey: 'B' });
+  });
+
+  it('keeps one learner’s quiz private from another', async () => {
+    const a = await onboarded('a@example.test');
+    const b = await onboarded('b@example.test');
+    const { quiz } = (await a.call('GET', '/api/today')).json();
+    expect((await b.call('GET', `/api/quizzes/${quiz.id}`)).statusCode).toBe(404);
+    expect((await b.call('POST', `/api/quizzes/${quiz.id}/start`)).statusCode).toBe(404);
+  });
+
+  it('updates settings, exports data and deletes the account and its rows', async () => {
+    const u = await onboarded('leaver@example.test');
+    await u.call('GET', '/api/today');
+    expect((await u.call('PATCH', '/api/settings', { questionsPerDay: 5 })).statusCode).toBe(200);
+    expect((await u.call('GET', '/api/settings')).json().questionsPerDay).toBe(5);
+    expect((await u.call('PATCH', '/api/settings', { questionsPerDay: 500 })).statusCode).toBe(400);
+    expect((await u.call('PATCH', '/api/settings', { timeZone: 'Pacific/Kiritimati' })).statusCode).toBe(400);
+
+    const exported = await u.call('GET', '/api/me/export');
+    expect(exported.headers['content-disposition']).toContain('attachment');
+    expect(exported.json().account.email).toBe('leaver@example.test');
+    expect(exported.json().account.googleId).toBeUndefined();
+
+    expect((await u.call('DELETE', '/api/me')).statusCode).toBe(200);
+    await store.flush();
+    for (const tab of ['App Users', 'App Settings', 'App Quizzes', 'App Answers']) {
+      expect(sheet.data.get(tab)!.some((r) => r.includes(u.id)), tab).toBe(false);
+    }
+  });
+});
