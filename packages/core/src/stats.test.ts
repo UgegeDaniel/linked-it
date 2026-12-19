@@ -1,0 +1,48 @@
+import { describe, expect, it } from 'vitest';
+import { focusTopics, localDateKey, streakDays } from './stats.js';
+
+describe('localDateKey', () => {
+  it('uses the learner’s time zone, not UTC', () => {
+    // 23:30 UTC on 31 Dec is already 1 Jan in Lagos (UTC+1).
+    const t = new Date(Date.UTC(2026, 11, 31, 23, 30));
+    expect(localDateKey(t, 'Africa/Lagos')).toBe('2027-01-01');
+    expect(localDateKey(t, 'UTC')).toBe('2026-12-31');
+  });
+});
+
+describe('streakDays', () => {
+  it('counts consecutive days ending today', () => {
+    expect(streakDays(['2027-01-03', '2027-01-04', '2027-01-05'], '2027-01-05')).toBe(3);
+  });
+  it('keeps the streak alive until today’s quiz is done', () => {
+    expect(streakDays(['2027-01-03', '2027-01-04'], '2027-01-05')).toBe(2);
+  });
+  it('breaks on a missed day', () => {
+    expect(streakDays(['2027-01-01', '2027-01-03'], '2027-01-05')).toBe(0);
+    expect(streakDays(['2027-01-01', '2027-01-04', '2027-01-05'], '2027-01-05')).toBe(2);
+  });
+  it('ignores duplicates and order, and crosses month ends', () => {
+    expect(streakDays(['2027-02-01', '2027-01-31', '2027-02-01'], '2027-02-01')).toBe(2);
+  });
+  it('is 0 with no quizzes', () => {
+    expect(streakDays([], '2027-01-05')).toBe(0);
+  });
+});
+
+describe('focusTopics', () => {
+  const answers = [
+    ...Array.from({ length: 4 }, (_, i) => ({ topicId: 'joins', topicName: 'SQL joins', correct: i === 0 })),
+    ...Array.from({ length: 4 }, (_, i) => ({ topicId: 'state', topicName: 'React state', correct: i < 2 })),
+    ...Array.from({ length: 4 }, () => ({ topicId: 'el', topicName: 'Expected loss', correct: true })),
+    { topicId: 'rare', topicName: 'Rare', correct: false },
+  ];
+  it('lists the weakest topics first, skipping ones with too few answers or that are strong', () => {
+    expect(focusTopics(answers)).toEqual([
+      { topicId: 'joins', topicName: 'SQL joins', percent: 25, answered: 4 },
+      { topicId: 'state', topicName: 'React state', percent: 50, answered: 4 },
+    ]);
+  });
+  it('limits the list', () => {
+    expect(focusTopics(answers, { limit: 1 })).toHaveLength(1);
+  });
+});
