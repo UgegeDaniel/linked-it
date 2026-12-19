@@ -112,11 +112,70 @@ describe('Store', () => {
     expect(sheet.data.get('App Users')).toHaveLength(2);
   });
 
-  it('reloads from the sheet when a write keeps failing, so memory matches the sheet', async () => {
+  it('keeps memory and tries again later when a write keeps failing', async () => {
     const { sheet, store } = await openStore();
     sheet.failNext = 3;
     store.users.insert(user('a'));
     await store.flush();
-    expect(store.users.rows).toHaveLength(0);
+    expect(store.users.rows).toHaveLength(1);
+    expect(store.inSync).toBe(false);
+    store.users.insert(user('b'));
+    await store.flush();
+    expect(store.inSync).toBe(true);
+    expect(sheet.data.get('App Users')!.slice(1).map((r) => r[0])).toEqual(['a', 'b']);
+  });
+
+  it('never loses other rows when a removal fails to write', async () => {
+    const { sheet, store } = await openStore();
+    store.users.insert(user('a'));
+    store.users.insert(user('b'));
+    store.users.insert(user('c'));
+    await store.flush();
+    sheet.failNext = 3;
+    store.users.remove((u) => u.id === 'a');
+    await store.flush();
+    expect(sheet.data.get('App Users')!.slice(1).map((r) => r[0])).toEqual(['a', 'b', 'c']); // untouched, not cleared
+    await store.close();
+    expect(sheet.data.get('App Users')!.slice(1).filter((r) => r.some((c) => c)).map((r) => r[0])).toEqual(['b', 'c']);
+  });
+
+  it('writes a change to the right row after an earlier write failed', async () => {
+    const { sheet, store } = await openStore();
+    sheet.failNext = 3;
+    const a = user('a');
+    const b = user('b');
+    store.users.insert(a);
+    await store.flush();
+    store.users.insert(b);
+    b.name = 'Started';
+    store.users.save(b);
+    await store.flush();
+    const body = sheet.data.get('App Users')!.slice(1);
+    expect(body.map((r) => [r[0], r[3]])).toEqual([['a', 'Test'], ['b', 'Started']]);
+  });
+
+  it('closes a gap left by a blank row so later updates hit the right record', async () => {
+    const header = APP_TABS.users.header;
+    const row = (id: string) => header.map((h) => (h === 'UserID' ? id : h === 'Name' ? 'Test' : h === 'CreatedAt' ? '2026-12-19T09:00:00.000Z' : ''));
+    const { sheet, store } = await openStore({ 'App Users': [header, row('a'), [], row('b')] });
+    await store.flush();
+    const b = store.users.rows.find((u) => u.id === 'b')!;
+    b.name = 'Changed';
+    store.users.save(b);
+    await store.flush();
+    const body = sheet.data.get('App Users')!.slice(1).filter((r) => r.some((c) => c));
+    expect(body.map((r) => [r[0], r[3]])).toEqual([['a', 'Test'], ['b', 'Changed']]);
+  });
+
+  it('rewrites the tab when a removal happens while a write is in flight', async () => {
+    const { sheet, store } = await openStore();
+    store.users.insert(user('a'));
+    store.users.insert(user('b'));
+    const pending = store.flush();
+    store.users.remove((u) => u.id === 'a');
+    await pending;
+    await store.flush();
+    const body = sheet.data.get('App Users')!.slice(1).filter((r) => r.some((c) => c));
+    expect(body.map((r) => r[0])).toEqual(['b']);
   });
 });

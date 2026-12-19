@@ -7,11 +7,16 @@ export interface SheetClient {
   addTab(title: string, header: string[]): Promise<void>;
   /** All rows, header first. Missing trailing cells are ''. */
   read(tab: string): Promise<string[][]>;
-  append(tab: string, rows: string[][]): Promise<void>;
-  /** Overwrites one row; `row` counts from 1 (the header). */
-  update(tab: string, row: number, values: string[]): Promise<void>;
-  /** Replaces everything below the header. */
-  replaceBody(tab: string, rows: string[][]): Promise<void>;
+  /**
+   * Writes each block of rows starting at its row (counted from 1, the header), in one request that
+   * succeeds or fails as a whole. Nothing is cleared: to blank a row, write empty cells over it.
+   */
+  write(tab: string, blocks: RowBlock[]): Promise<void>;
+}
+
+export interface RowBlock {
+  row: number;
+  rows: string[][];
 }
 
 const SCOPE = 'https://www.googleapis.com/auth/spreadsheets';
@@ -48,7 +53,7 @@ export class GoogleSheetClient implements SheetClient {
 
   async addTab(title: string, header: string[]) {
     await this.call('POST', ':batchUpdate', { requests: [{ addSheet: { properties: { title, gridProperties: { frozenRowCount: 1 } } } }] });
-    await this.update(title, 1, header);
+    await this.write(title, [{ row: 1, rows: [header] }]);
   }
 
   async read(tab: string) {
@@ -60,22 +65,12 @@ export class GoogleSheetClient implements SheetClient {
     return rows.map((row) => Array.from({ length: Math.max(width, row.length) }, (_, i) => row[i] ?? ''));
   }
 
-  async append(tab: string, rows: string[][]) {
-    await this.call('POST', `/values/${encodeURIComponent(a1(tab, 'A1'))}:append`, { values: rows }, {
+  async write(tab: string, blocks: RowBlock[]) {
+    if (!blocks.length) return;
+    await this.call('POST', '/values:batchUpdate', {
       valueInputOption: 'RAW',
-      insertDataOption: 'INSERT_ROWS',
+      data: blocks.map((b) => ({ range: a1(tab, `A${b.row}`), values: b.rows })),
     });
-  }
-
-  async update(tab: string, row: number, values: string[]) {
-    await this.call('PUT', `/values/${encodeURIComponent(a1(tab, `A${row}`))}`, { values: [values] }, { valueInputOption: 'RAW' });
-  }
-
-  async replaceBody(tab: string, rows: string[][]) {
-    await this.call('POST', `/values/${encodeURIComponent(a1(tab, 'A2:ZZ'))}:clear`, {});
-    if (rows.length) {
-      await this.call('PUT', `/values/${encodeURIComponent(a1(tab, 'A2'))}`, { values: rows }, { valueInputOption: 'RAW' });
-    }
   }
 }
 
@@ -109,17 +104,14 @@ export class MemorySheetClient implements SheetClient {
     if (!rows) throw new Error(`No tab named ${tab}`);
     return rows.map((r) => [...r]);
   }
-  async append(tab: string, rows: string[][]) {
-    this.maybeFail();
-    this.data.get(tab)!.push(...rows.map((r) => [...r]));
-  }
-  async update(tab: string, row: number, values: string[]) {
-    this.maybeFail();
-    this.data.get(tab)![row - 1] = [...values];
-  }
-  async replaceBody(tab: string, rows: string[][]) {
+  async write(tab: string, blocks: RowBlock[]) {
     this.maybeFail();
     const t = this.data.get(tab)!;
-    this.data.set(tab, [t[0]!, ...rows.map((r) => [...r])]);
+    for (const b of blocks) {
+      b.rows.forEach((r, k) => {
+        while (t.length < b.row - 1 + k) t.push([]);
+        t[b.row - 1 + k] = [...r];
+      });
+    }
   }
 }

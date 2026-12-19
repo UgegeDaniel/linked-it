@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import type { SheetClient } from './sheet-client.js';
+import type { RowBlock, SheetClient } from './sheet-client.js';
 
 // The app's data lives in a Google Sheet. The store loads it into memory, answers every read from
 // memory, and writes each change through to the sheet in order. Changes to memory are synchronous,
@@ -167,50 +167,108 @@ export const APP_TABS = {
   } satisfies TableSpec<WaitlistEntry>,
 };
 
-type Enqueue = (label: string, op: () => Promise<void>) => void;
-
+/**
+ * One app tab. Memory is the source of truth: changes land in `rows` at once, and `sync` brings the
+ * sheet in line with memory as it is when the sync runs. Row numbers are never worked out ahead of
+ * time, and nothing is ever reloaded from the sheet after start-up.
+ */
 class Table<T> {
   rows: T[] = [];
+  /** How many body rows the sheet may hold, blanks included: everything up to here is ours to overwrite. */
+  private sheetRows = 0;
+  /** The first `synced` records of `rows` are in the sheet at rows 2.. in this order. */
+  private synced = 0;
+  private changed = new Set<T>();
+  /** Rewrite the whole body: after a removal, a failed write, or blank rows found at start-up. */
+  private rewrite = false;
 
   constructor(
     private readonly spec: TableSpec<T>,
     private readonly client: SheetClient,
-    private readonly enqueue: Enqueue,
+    private readonly schedule: () => void,
   ) {}
+
+  get name() {
+    return this.spec.name;
+  }
+
+  get inSync() {
+    return !this.rewrite && this.changed.size === 0 && this.synced === this.rows.length;
+  }
 
   load(raw: string[][]) {
     const [header = [], ...body] = raw;
     const idx = new Map(header.map((h, i) => [h.trim(), i]));
-    this.rows = body.filter((r) => r.some((c) => c !== '')).map((r) => this.spec.fromRow((h) => r[idx.get(h) ?? -1] ?? ''));
+    const filled = body.filter((r) => r.some((c) => c !== ''));
+    this.rows = filled.map((r) => this.spec.fromRow((h) => r[idx.get(h) ?? -1] ?? ''));
+    this.sheetRows = body.length;
+    this.synced = this.rows.length;
+    this.changed.clear();
+    // A blank row in the middle would shift positions; close the gap with one rewrite.
+    this.rewrite = filled.length !== body.length;
+    if (this.rewrite) this.schedule();
   }
 
   insert(rec: T) {
     this.rows.push(rec);
-    const row = this.spec.toRow(rec);
-    this.enqueue(`add to ${this.spec.name}`, () => this.client.append(this.spec.name, [row]));
+    this.schedule();
   }
 
   insertMany(recs: T[]) {
     if (!recs.length) return;
     this.rows.push(...recs);
-    const rows = recs.map(this.spec.toRow);
-    this.enqueue(`add to ${this.spec.name}`, () => this.client.append(this.spec.name, rows));
+    this.schedule();
   }
 
   /** Call after changing `rec` in place. */
   save(rec: T) {
-    const i = this.rows.indexOf(rec);
-    if (i === -1) throw new Error(`Not in ${this.spec.name}`);
-    const row = this.spec.toRow(rec);
-    this.enqueue(`update ${this.spec.name}`, () => this.client.update(this.spec.name, i + 2, row));
+    if (!this.rows.includes(rec)) throw new Error(`Not in ${this.spec.name}`);
+    this.changed.add(rec);
+    this.schedule();
   }
 
   remove(pred: (r: T) => boolean) {
     const before = this.rows.length;
     this.rows = this.rows.filter((r) => !pred(r));
     if (this.rows.length === before) return;
-    const body = this.rows.map(this.spec.toRow);
-    this.enqueue(`remove from ${this.spec.name}`, () => this.client.replaceBody(this.spec.name, body));
+    this.rewrite = true;
+    this.schedule();
+  }
+
+  /** Writes what changed since the last sync, as one request. On failure the next sync rewrites the whole body. */
+  async sync() {
+    if (this.inSync) return;
+    const width = this.spec.header.length;
+    const rows = [...this.rows];
+    const blocks: RowBlock[] = [];
+    if (this.rewrite) {
+      const body = rows.map(this.spec.toRow);
+      // Blank out leftover rows in the same request, so a failure never leaves the tab half cleared.
+      while (body.length < this.sheetRows) body.push(Array<string>(width).fill(''));
+      if (body.length) blocks.push({ row: 2, rows: body });
+    } else {
+      for (const rec of this.changed) {
+        const i = rows.indexOf(rec);
+        if (i !== -1 && i < this.synced) blocks.push({ row: i + 2, rows: [this.spec.toRow(rec)] });
+      }
+      if (rows.length > this.synced) blocks.push({ row: this.synced + 2, rows: rows.slice(this.synced).map(this.spec.toRow) });
+    }
+    // Changes made while the request is in flight are picked up by the next sync.
+    this.changed.clear();
+    this.rewrite = false;
+    const reach = Math.max(this.sheetRows, rows.length);
+    try {
+      await this.client.write(this.spec.name, blocks);
+      this.sheetRows = reach;
+      this.synced = rows.length;
+      // A removal during the request moved rows: `rows` is no longer what the sheet holds.
+      if (this.rows.length < rows.length || this.rows.some((r, i) => i < rows.length && r !== rows[i])) this.rewrite = true;
+    } catch (err) {
+      // Some of it may have landed: rewrite everything next time, covering every row it may have reached.
+      this.sheetRows = reach;
+      this.rewrite = true;
+      throw err;
+    }
   }
 }
 
@@ -315,38 +373,66 @@ export class Store {
   content: Content = { subjects: [], questions: [], skipped: [] };
 
   private queue: Promise<void> = Promise.resolve();
+  private queued = false;
+  private retryTimer: NodeJS.Timeout | null = null;
   private timer: NodeJS.Timeout | null = null;
   private readonly log: NonNullable<StoreOptions['log']>;
+  private readonly tables: Table<unknown>[];
 
   constructor(
     private readonly client: SheetClient,
     private readonly options: StoreOptions = {},
   ) {
     this.log = options.log ?? { info: () => {}, error: (m) => console.error(m) };
-    const enqueue: Enqueue = (label, op) => {
-      this.queue = this.queue.then(() => this.write(label, op));
-    };
-    this.users = new Table(APP_TABS.users, client, enqueue);
-    this.settings = new Table(APP_TABS.settings, client, enqueue);
-    this.quizzes = new Table(APP_TABS.quizzes, client, enqueue);
-    this.answers = new Table(APP_TABS.answers, client, enqueue);
-    this.waitlist = new Table(APP_TABS.waitlist, client, enqueue);
+    const schedule = () => this.schedule();
+    this.users = new Table(APP_TABS.users, client, schedule);
+    this.settings = new Table(APP_TABS.settings, client, schedule);
+    this.quizzes = new Table(APP_TABS.quizzes, client, schedule);
+    this.answers = new Table(APP_TABS.answers, client, schedule);
+    this.waitlist = new Table(APP_TABS.waitlist, client, schedule);
+    this.tables = [this.users, this.settings, this.quizzes, this.answers, this.waitlist] as Table<unknown>[];
   }
 
-  /** Retries a failed write; if it still fails, reloads the app tabs so memory matches the sheet again. */
-  private async write(label: string, op: () => Promise<void>) {
-    for (let attempt = 1; ; attempt++) {
-      try {
-        return await op();
-      } catch (err) {
-        if (attempt >= 3) {
-          this.log.error(`Sheet write failed (${label}): ${(err as Error).message}. Reloading from the sheet.`);
-          await this.loadAppTabs().catch((e) => this.log.error(`Reload failed: ${(e as Error).message}`));
-          return;
+  /** Queues one sync of every table. Changes made in the same tick share it. */
+  private schedule() {
+    if (this.queued) return;
+    this.queued = true;
+    this.queue = this.queue.then(() => {
+      this.queued = false;
+      return this.syncAll();
+    });
+  }
+
+  /** Brings each tab in line with memory, trying 3 times; if a tab still fails, tries again in 30 seconds. */
+  private async syncAll() {
+    for (const table of this.tables) {
+      for (let attempt = 1; !table.inSync; attempt++) {
+        try {
+          await table.sync();
+        } catch (err) {
+          if (attempt >= 3) {
+            this.log.error(`Sheet write to ${table.name} failed: ${(err as Error).message}. Will try again in 30s.`);
+            this.retryLater();
+            break;
+          }
+          await new Promise((r) => setTimeout(r, 250 * 2 ** attempt));
         }
-        await new Promise((r) => setTimeout(r, 250 * 2 ** attempt));
       }
     }
+  }
+
+  private retryLater() {
+    if (this.retryTimer) return;
+    this.retryTimer = setTimeout(() => {
+      this.retryTimer = null;
+      this.schedule();
+    }, 30_000);
+    this.retryTimer.unref();
+  }
+
+  /** True when every change in memory is in the sheet. */
+  get inSync() {
+    return this.tables.every((t) => t.inSync);
   }
 
   /** Creates any missing app tab, then loads everything. */
@@ -380,14 +466,23 @@ export class Store {
     for (const s of this.content.skipped) this.log.info(`Repo row ${s.row} skipped: ${s.reason}`);
   }
 
-  /** Resolves when every change made so far is in the sheet. */
-  flush(): Promise<void> {
-    return this.queue;
+  /** Resolves when the writes queued so far have run (check `inSync` to know they all succeeded). */
+  async flush(): Promise<void> {
+    let q;
+    do {
+      q = this.queue;
+      await q;
+    } while (q !== this.queue);
   }
 
+  /** Stops timers and tries once more to write anything not yet in the sheet. */
   async close() {
     if (this.timer) clearInterval(this.timer);
+    if (this.retryTimer) clearTimeout(this.retryTimer);
+    this.retryTimer = null;
+    this.schedule();
     await this.flush();
+    if (!this.inSync) this.log.error('Some changes could not be written to the sheet before shutting down.');
   }
 
   newId(): string {

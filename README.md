@@ -31,7 +31,7 @@ pnpm install
 pnpm dev                      # web on http://localhost:5173, API on http://localhost:3000
 ```
 
-Run only **one** server against the sheet at a time: it keeps the data in memory and writes changes through in order.
+Run only **one** server against the sheet at a time: it keeps the data in memory and writes changes through in order. Its memory is the master copy of the `App …` tabs, so don't edit those tabs by hand while it runs: it will write over the edits. If a write fails, it keeps trying every 30 seconds.
 
 Never commit `.env`, `service-account.json` or the Google `client_secret_*.json` file; all are in `.gitignore`.
 

@@ -59,7 +59,8 @@ function grade(store: Store, quiz: Quiz, now: Date) {
   if (quiz.submittedAt) return;
   let correct = 0;
   for (const a of itemsOf(store, quiz.id)) {
-    a.answerKey = store.question(a.questionId)?.answerKey ?? a.answerKey;
+    // Marked against the key recorded when the quiz was made, so a later edit to the Repo tab can't change it.
+    a.answerKey ??= store.question(a.questionId)?.answerKey ?? null;
     a.correct = a.chosenKey !== null && a.chosenKey === a.answerKey;
     if (a.correct) correct += 1;
     store.answers.save(a);
@@ -126,7 +127,7 @@ function createQuiz(store: Store, userId: string, kind: Quiz['kind'], forDate: s
   };
   store.quizzes.insert(quiz);
   store.answers.insertMany(
-    questionIds.map((questionId, i) => ({ quizId: quiz.id, userId, position: i + 1, questionId, chosenKey: null, answerKey: null, correct: null, answeredAt: null })),
+    questionIds.map((questionId, i) => ({ quizId: quiz.id, userId, position: i + 1, questionId, chosenKey: null, answerKey: store.question(questionId)?.answerKey ?? null, correct: null, answeredAt: null })),
   );
   return quiz;
 }

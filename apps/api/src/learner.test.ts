@@ -169,6 +169,21 @@ describe('learner journey', () => {
     expect(results.review[0]).toMatchObject({ chosenKey: 'A', correct: false, answerKey: 'B' });
   });
 
+  it('marks a quiz against the answer keys it started with, even if the Repo tab changes', async () => {
+    const u = await onboarded('edited@example.test');
+    const { quiz } = (await u.call('GET', '/api/today')).json();
+    const started = (await u.call('POST', `/api/quizzes/${quiz.id}/start`)).json();
+    const first = store.content.questions.find((q) => q.prompt === started.questions[0].prompt)!;
+    const original = first.answerKey;
+    first.answerKey = 'D'; // an editor changes the Correct Answer mid-quiz
+    try {
+      await u.call('POST', `/api/quizzes/${quiz.id}/submit`, { answers: [{ position: 1, key: 'B' }] });
+      expect((await u.call('GET', `/api/quizzes/${quiz.id}/results`)).json().review[0]).toMatchObject({ correct: true, answerKey: 'B' });
+    } finally {
+      first.answerKey = original;
+    }
+  });
+
   it('keeps one learner’s quiz private from another', async () => {
     const a = await onboarded('a@example.test');
     const b = await onboarded('b@example.test');
