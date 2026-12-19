@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Weekly project</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2E6F73}a:hover{color:#0F3D3E}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F5F1EA; color: #0A0F14; font-family: Manrope, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 22px 20px 12px; overflow: hidden">
+<div style="display: flex; align-items: center; gap: 8px"><span style="font-size: 12px; font-weight: 800; color: #0F3D3E; background: #E3EFEF; padding: 3px 10px; border-radius: 999px">Data Analysis</span><span style="font-size: 12.5px; font-weight: 600; color: #5C6B6E">14 to 20 December</span></div>
+<h1 style="margin: 0; font-size: 24px; line-height: 1.2; font-weight: 800; letter-spacing: -0.02em">Lab D1: SQL on a public dataset</h1>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; font-size: 11px; font-weight: 700; text-align: center">
+<div style="background: #EFE8DD; border-radius: 9px; padding: 7px 0; color: #5C6B6E">Mon<div style="display: flex; gap: 2px; justify-content: center; margin-top: 5px"><span style="width: 9px; height: 9px; border-radius: 3px; background: #2E6F73"></span><span style="width: 9px; height: 9px; border-radius: 3px; background: #2E6F73"></span></div></div>
+<div style="background: #EFE8DD; border-radius: 9px; padding: 7px 0; color: #5C6B6E">Tue<div style="display: flex; gap: 2px; justify-content: center; margin-top: 5px"><span style="width: 9px; height: 9px; border-radius: 3px; background: #2E6F73"></span></div></div>
+<div style="background: #EFE8DD; border-radius: 9px; padding: 7px 0; color: #5C6B6E">Wed<div style="display: flex; gap: 2px; justify-content: center; margin-top: 5px"><span style="width: 9px; height: 9px; border-radius: 3px; background: #2E6F73"></span><span style="width: 9px; height: 9px; border-radius: 3px; background: #2E6F73"></span></div></div>
+<div style="background: #EFE8DD; border-radius: 9px; padding: 7px 0; color: #5C6B6E">Thu<div style="display: flex; gap: 2px; justify-content: center; margin-top: 5px"><span style="width: 9px; height: 9px; border-radius: 3px; background: #2E6F73"></span></div></div>
+<div style="background: #EFE8DD; border-radius: 9px; padding: 7px 0; color: #5C6B6E">Fri<div style="display: flex; gap: 2px; justify-content: center; margin-top: 5px"><span style="width: 9px; height: 9px; box-sizing: border-box; border-radius: 3px; border: 2px solid #C6601F; background: #F8E9DC"></span><span style="width: 9px; height: 9px; box-sizing: border-box; border-radius: 3px; border: 2px solid #C6601F; background: #F8E9DC"></span></div></div>
+<div style="background: #C6601F; border-radius: 9px; padding: 7px 0; color: #FFFFFF">Sat<div style="display: flex; gap: 2px; justify-content: center; margin-top: 5px"><span style="width: 9px; height: 9px; box-sizing: border-box; border-radius: 3px; border: 2px solid #FFFFFF"></span></div></div>
+<div style="background: #EFE8DD; border-radius: 9px; padding: 7px 0; color: #5C6B6E">Sun<div style="margin-top: 5px; font-size: 9.5px; line-height: 9px">Hand in</div></div>
+</div>
+<div style="display: flex; align-items: center; gap: 8px; font-size: 13px"><b>6 of 9 milestones</b><span style="color: #A84E16; background: #F8E6DC; padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 12px">2 behind plan</span><span style="margin-left: auto; display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; color: #24393B"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"></circle><circle cx="6" cy="18" r="2.5"></circle><circle cx="18" cy="9" r="2.5"></circle><path d="M6 8.5v7M18 11.5c0 3-4 3-9.5 4.5"></path></svg>lab-d1-sql</span></div>
+<div style="font-size: 13px; font-weight: 800; color: #A84E16; margin-top: 4px">Catch up from Friday</div>
+<sc-for list="{{late}}" as="m" hint-placeholder-count="2">
+<div style="display: flex; gap: 12px; align-items: flex-start; background: #FFFFFF; border: 1px solid #E6DED2; border-radius: 14px; padding: 12px 14px">
+<button type="button" role="checkbox" aria-checked="{{m.on}}" aria-label="Mark done" onClick="{{m.toggle}}" style="flex: none; width: 24px; height: 24px; border-radius: 8px; border: 2px solid {{m.border}}; background: {{m.fill}}; padding: 0; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button>
+<div style="display: flex; flex-direction: column; gap: 5px"><div style="font-size: 14px; font-weight: 700; line-height: 1.4">{{m.task}}</div><span style="align-self: flex-start; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11.5px; background: #EFE8DD; color: #24393B; padding: 2px 6px; border-radius: 6px">{{m.commit}}</span></div>
+</div>
+</sc-for>
+<div style="font-size: 13px; font-weight: 800; color: #24393B; margin-top: 4px">Today, Saturday</div>
+<sc-for list="{{today}}" as="m" hint-placeholder-count="1">
+<div style="display: flex; gap: 12px; align-items: flex-start; background: #FFFFFF; border: 1px solid #E6DED2; border-radius: 14px; padding: 12px 14px">
+<button type="button" role="checkbox" aria-checked="{{m.on}}" aria-label="Mark done" onClick="{{m.toggle}}" style="flex: none; width: 24px; height: 24px; border-radius: 8px; border: 2px solid {{m.border}}; background: {{m.fill}}; padding: 0; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button>
+<div style="display: flex; flex-direction: column; gap: 5px"><div style="font-size: 14px; font-weight: 700; line-height: 1.4">{{m.task}}</div><span style="align-self: flex-start; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11.5px; background: #EFE8DD; color: #24393B; padding: 2px 6px; border-radius: 6px">{{m.commit}}</span></div>
+</div>
+</sc-for>
+<div style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: #5C6B6E; padding: 2px 2px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2E6F73" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>6 done earlier this week, 2 ticked by GitHub commits</div>
+</div>
+<div style="padding: 8px 20px 10px">
+<a href="HandIn.dc.html" style="display: flex; align-items: center; justify-content: center; height: 50px; border-radius: 14px; background: #0F3D3E; color: #FFFFFF; font-weight: 800; font-size: 15px; text-decoration: none">Go to hand-in</a>
+</div>
+<nav aria-label="Main" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #FFFFFF; border-top: 1px solid #E6DED2; padding: 8px 8px 22px">
+<a href="Today.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 0; border-radius: 12px; color: #5C6B6E; font-size: 12px; font-weight: 700; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>Today</a>
+<a href="Project.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 0; border-radius: 12px; background: #E3EFEF; color: #0F3D3E; font-size: 12px; font-weight: 800; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v13H3z"></path><path d="M8 7V4h8v3"></path><path d="M3 12h18"></path></svg>Project</a>
+<a href="Progress.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 0; border-radius: 12px; color: #5C6B6E; font-size: 12px; font-weight: 700; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"></path><path d="M6 16l4-5 4 3 5-7"></path></svg>Progress</a>
+<a href="Settings.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 0; border-radius: 12px; color: #5C6B6E; font-size: 12px; font-weight: 700; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"></path><circle cx="16" cy="6" r="2"></circle><circle cx="10" cy="12" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg>Settings</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const done = (this.state && this.state.done) || {};
+const make = (id, task, commit) => {
+const on = !!done[id];
+return { task, commit, on: on ? 'true' : 'false', border: on ? '#2E6F73' : '#B8C4C5', fill: on ? '#2E6F73' : '#FFFFFF', toggle: () => this.setState({ done: Object.assign({}, done, { [id]: !on }) }) };
+};
+return {
+late: [make('m7', 'Answer three business questions with GROUP BY and HAVING', 'feat: add aggregate queries'), make('m8', 'Join the sales table to a regions table', 'feat: add join queries')],
+today: [make('m9', 'Spice: rank top titles per year with a window function', 'feat: add window ranking')]
+};
+}
+}
+</script>
+</body>
+</html>

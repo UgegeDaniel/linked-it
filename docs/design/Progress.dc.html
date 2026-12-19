@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Progress</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2E6F73}a:hover{color:#0F3D3E}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F5F1EA; color: #0A0F14; font-family: Manrope, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 24px 20px 16px; overflow: hidden">
+<h1 style="margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.02em">Progress</h1>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div style="background: #FFFFFF; border: 1px solid #E6DED2; border-radius: 16px; padding: 12px 14px"><div style="font-size: 22px; font-weight: 800">5 days</div><div style="font-size: 12.5px; font-weight: 600; color: #5C6B6E">Current streak</div></div>
+<div style="background: #FFFFFF; border: 1px solid #E6DED2; border-radius: 16px; padding: 12px 14px"><div style="font-size: 22px; font-weight: 800">71%</div><div style="font-size: 12.5px; font-weight: 600; color: #5C6B6E">All-time accuracy</div></div>
+<div style="background: #FFFFFF; border: 1px solid #E6DED2; border-radius: 16px; padding: 12px 14px"><div style="font-size: 22px; font-weight: 800">18</div><div style="font-size: 12.5px; font-weight: 600; color: #5C6B6E">Quizzes done</div></div>
+<div style="background: #FFFFFF; border: 1px solid #E6DED2; border-radius: 16px; padding: 12px 14px"><div style="font-size: 22px; font-weight: 800">2</div><div style="font-size: 12.5px; font-weight: 600; color: #5C6B6E">Projects handed in</div></div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E6DED2; border-radius: 20px; padding: 16px 16px 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 15px; font-weight: 800">Score trend</span><span style="font-size: 12px; color: #5C6B6E">Last 10 quizzes</span></div>
+<svg width="318" height="120" viewBox="0 0 318 120" role="img" aria-label="Overall score rose from 40 to 75 percent over the last 10 quizzes" style="display: block; margin-top: 8px"><line x1="0" y1="10" x2="318" y2="10" stroke="#EFE8DD"></line><line x1="0" y1="60" x2="318" y2="60" stroke="#EFE8DD"></line><line x1="0" y1="110" x2="318" y2="110" stroke="#EFE8DD"></line><polyline points="4,90 38,82 72,86 106,70 140,74 174,58 208,62 242,48 276,44 312,35" fill="none" stroke="#0A0F14" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></polyline><polyline points="4,80 38,74 72,70 106,66 140,60 174,52 208,50 242,40 276,36 312,22" fill="none" stroke="#2E6F73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"></polyline><polyline points="4,100 38,94 72,98 106,80 140,86 174,70 208,74 242,60 276,58 312,52" fill="none" stroke="#C6601F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"></polyline><circle cx="312" cy="35" r="4.5" fill="#0A0F14"></circle></svg>
+<div style="display: flex; gap: 14px; font-size: 12px; color: #5C6B6E; margin-top: 4px"><span><span style="display: inline-block; width: 10px; height: 3px; background: #0A0F14; vertical-align: middle; margin-right: 5px"></span>Overall</span><span><span style="display: inline-block; width: 10px; height: 3px; background: #2E6F73; vertical-align: middle; margin-right: 5px"></span>Data</span><span><span style="display: inline-block; width: 10px; height: 3px; background: #C6601F; vertical-align: middle; margin-right: 5px"></span>Web Dev</span></div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E6DED2; border-radius: 20px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 15px; font-weight: 800">Topics to focus on</div>
+<div style="display: grid; grid-template-columns: 1fr 80px 36px; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 600"><span>SQL joins</span><div style="height: 7px; border-radius: 999px; background: #EFE8DD"><div style="width: 45%; height: 7px; border-radius: 999px; background: #2E6F73"></div></div><span style="text-align: right">45%</span></div>
+<div style="display: grid; grid-template-columns: 1fr 80px 36px; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 600"><span>React state</span><div style="height: 7px; border-radius: 999px; background: #EFE8DD"><div style="width: 52%; height: 7px; border-radius: 999px; background: #C6601F"></div></div><span style="text-align: right">52%</span></div>
+<a href="Notes.dc.html" style="align-self: flex-start; font-size: 13.5px; font-weight: 800; color: #2E6F73; text-decoration: none; padding: 4px 0">Practise these topics</a>
+</div>
+</div>
+<nav aria-label="Main" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #FFFFFF; border-top: 1px solid #E6DED2; padding: 8px 8px 22px">
+<a href="Today.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 0; border-radius: 12px; color: #5C6B6E; font-size: 12px; font-weight: 700; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>Today</a>
+<a href="Project.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 0; border-radius: 12px; color: #5C6B6E; font-size: 12px; font-weight: 700; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v13H3z"></path><path d="M8 7V4h8v3"></path><path d="M3 12h18"></path></svg>Project</a>
+<a href="Progress.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 0; border-radius: 12px; background: #E3EFEF; color: #0F3D3E; font-size: 12px; font-weight: 800; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"></path><path d="M6 16l4-5 4 3 5-7"></path></svg>Progress</a>
+<a href="Settings.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 0; border-radius: 12px; color: #5C6B6E; font-size: 12px; font-weight: 700; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"></path><circle cx="16" cy="6" r="2"></circle><circle cx="10" cy="12" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg>Settings</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
