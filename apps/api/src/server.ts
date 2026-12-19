@@ -2,9 +2,31 @@ import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { GoogleSheetClient, Store } from '@linkedit/store';
 import { buildApp } from './app.js';
-import { loadConfig } from './config.js';
+import { ZodError } from 'zod';
+import { loadConfig, type Config } from './config.js';
 
-const config = loadConfig();
+/** Stops with one plain line saying what is wrong, never printing a setting's value. */
+function fail(message: string): never {
+  console.error(`linkedIt can't start: ${message}`);
+  process.exit(1);
+}
+
+let config: Config;
+try {
+  config = loadConfig();
+} catch (err) {
+  if (err instanceof ZodError) {
+    fail(`fix these settings: ${err.issues.map((i) => `${i.path.join('.')} (${i.message})`).join(', ')}`);
+  }
+  fail((err as Error).message);
+}
+if (config.GOOGLE_SERVICE_ACCOUNT_JSON) {
+  try {
+    JSON.parse(config.GOOGLE_SERVICE_ACCOUNT_JSON);
+  } catch {
+    fail('GOOGLE_SERVICE_ACCOUNT_JSON is not valid JSON: paste the whole key file, from { to }.');
+  }
+}
 if (!config.GOOGLE_SERVICE_ACCOUNT_JSON && config.GOOGLE_SERVICE_ACCOUNT_FILE && !existsSync(config.GOOGLE_SERVICE_ACCOUNT_FILE)) {
   console.error(
     `No service account key at ${resolve(config.GOOGLE_SERVICE_ACCOUNT_FILE)}.\n` +
@@ -17,7 +39,9 @@ const sheet = new GoogleSheetClient(config.SHEET_ID, {
   json: config.GOOGLE_SERVICE_ACCOUNT_JSON,
 });
 const store = new Store(sheet, { contentRefreshMs: 5 * 60 * 1000 });
-await store.open();
+await store.open().catch((err: Error) =>
+  fail(`could not open the Google Sheet ${config.SHEET_ID}: ${err.message}. Check the sheet is shared with the service account as Editor.`),
+);
 const app = buildApp(config, store);
 app.log.info(`Sheet loaded: ${store.content.questions.length} active questions, ${store.users.rows.length} accounts`);
 
