@@ -10,9 +10,6 @@
     "start": "pnpm --filter @linkedit/api start",
     "build": "pnpm -r build",
     "typecheck": "pnpm -r typecheck",
-    "test": "pnpm -r test",
-    "db:generate": "pnpm --filter @linkedit/db generate",
-    "db:migrate": "pnpm --filter @linkedit/db migrate",
-    "db:seed": "pnpm --filter @linkedit/db seed"
+    "test": "pnpm -r test"
   }
 }
