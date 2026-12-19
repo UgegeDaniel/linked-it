@@ -1,8 +1,17 @@
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { GoogleSheetClient, Store } from '@linkedit/store';
 import { buildApp } from './app.js';
 import { loadConfig } from './config.js';
 
 const config = loadConfig();
+if (!config.GOOGLE_SERVICE_ACCOUNT_JSON && config.GOOGLE_SERVICE_ACCOUNT_FILE && !existsSync(config.GOOGLE_SERVICE_ACCOUNT_FILE)) {
+  console.error(
+    `No service account key at ${resolve(config.GOOGLE_SERVICE_ACCOUNT_FILE)}.\n` +
+      'Create one in Google Cloud Console, save it there, and share the sheet with its email as Editor (see the README).',
+  );
+  process.exit(1);
+}
 const sheet = new GoogleSheetClient(config.SHEET_ID, {
   keyFile: config.GOOGLE_SERVICE_ACCOUNT_FILE,
   json: config.GOOGLE_SERVICE_ACCOUNT_JSON,
