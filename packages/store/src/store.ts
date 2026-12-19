@@ -172,9 +172,6 @@ export const APP_TABS = {
  * sheet in line with memory as it is when the sync runs. Row numbers are never worked out ahead of
  * time, and nothing is ever reloaded from the sheet after start-up.
  */
-/** Rows per request when a whole tab is rewritten, to keep each request well under Google's size limit. */
-const REWRITE_ROWS = 5000;
-
 class Table<T> {
   rows: T[] = [];
   /** How many body rows the sheet may hold, blanks included: everything up to here is ours to overwrite. */
@@ -239,9 +236,10 @@ class Table<T> {
   }
 
   /**
-   * Writes what changed since the last sync. Small changes go in one request, which Google applies
-   * whole or not at all, so a failure just leaves them to be sent again. A full rewrite goes in parts
-   * of REWRITE_ROWS rows; if one part fails, the next sync rewrites everything again.
+   * Writes what changed since the last sync in one request, which Google applies whole or not at all,
+   * so a failure leaves the sheet as it was and the same changes are sent again. A full rewrite is one
+   * request too: in parts, an interrupted rewrite would leave rows duplicated across the parts. Google
+   * caps a request at about 10 MB, roughly 75,000 answer rows; well before then, move off the sheet.
    */
   async sync() {
     if (this.inSync) return;
@@ -254,7 +252,7 @@ class Table<T> {
       const body = rows.map(this.spec.toRow);
       // Old rows past the end are blanked over, never cleared first, so a failure can't empty the tab.
       while (body.length < this.sheetRows) body.push(Array<string>(width).fill(''));
-      for (let k = 0; k < body.length; k += REWRITE_ROWS) blocks.push({ row: 2 + k, rows: body.slice(k, k + REWRITE_ROWS) });
+      if (body.length) blocks.push({ row: 2, rows: body });
     } else {
       for (const rec of this.changed) {
         const i = rows.indexOf(rec);
@@ -267,8 +265,7 @@ class Table<T> {
     this.rewrite = false;
     const reach = Math.max(this.sheetRows, rows.length);
     try {
-      if (wasRewrite) for (const b of blocks) await this.client.write(this.spec.name, [b]);
-      else await this.client.write(this.spec.name, blocks);
+      await this.client.write(this.spec.name, blocks);
       this.sheetRows = reach;
       this.synced = rows.length;
       // A removal during the request moved rows: `rows` is no longer what the sheet holds.
