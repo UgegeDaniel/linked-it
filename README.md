@@ -42,3 +42,17 @@ pnpm typecheck
 pnpm test
 pnpm build && pnpm start      # production: the API on PORT also serves the built web app (set WEB_DIST in .env)
 ```
+
+## Deploying to Fly.io
+
+`fly.toml` and `Dockerfile` are for Fly only: Fly builds the image on its own servers, so you don't need Docker locally. `.dockerignore` keeps `.env`, `service-account.json` and the OAuth client file out of the image.
+
+1. Run **one** machine (the sheet store keeps data in memory): `fly scale count 1 -a linked-it`.
+2. Set the secrets once (each is the same value as in your `.env`, except the URLs):
+   ```
+   fly secrets set -a linked-it SHEET_ID=... SESSION_SECRET=... GOOGLE_CLIENT_ID=... GOOGLE_CLIENT_SECRET=... \
+     APP_URL=https://linked-it.fly.dev GOOGLE_REDIRECT_URI=https://linked-it.fly.dev/auth/google/callback
+   fly secrets set -a linked-it GOOGLE_SERVICE_ACCOUNT_JSON="$(cat service-account.json)"
+   ```
+3. In Google Cloud Console, add `https://linked-it.fly.dev/auth/google/callback` to the OAuth client's authorised redirect URIs.
+4. `fly deploy`.

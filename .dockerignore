@@ -1,14 +1,10 @@
-# Secrets — never commit
-client_secret*.json
-service-account*.json
+# Keep secrets and local build output out of the image.
 .env
 .env.*
-!.env.example
-
-node_modules/
-dist/
-coverage/
-playwright-report/
-test-results/
+service-account*.json
+client_secret*.json
+**/node_modules
+**/dist
+.git
+coverage
 *.log
-.DS_Store
