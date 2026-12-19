@@ -1,0 +1,404 @@
+import { randomUUID } from 'node:crypto';
+import type { SheetClient } from './sheet-client.js';
+
+// The app's data lives in a Google Sheet. The store loads it into memory, answers every read from
+// memory, and writes each change through to the sheet in order. Changes to memory are synchronous,
+// so a check-then-change in one tick cannot interleave with another request (one server only).
+
+export type AgeBand = 'under13' | 'student' | 'adult';
+
+export interface User {
+  id: string;
+  googleId: string;
+  email: string;
+  name: string;
+  pictureUrl: string | null;
+  role: 'learner' | 'admin';
+  ageBand: AgeBand | null;
+  onboardedAt: Date | null;
+  createdAt: Date;
+}
+
+export interface Settings {
+  userId: string;
+  questionsPerDay: number;
+  subjectIds: string[];
+  morningReminder: boolean;
+  eveningNudge: boolean;
+  timeZone: string;
+}
+
+export interface Quiz {
+  id: string;
+  userId: string;
+  kind: 'daily' | 'practice';
+  /** The learner's calendar day, 'YYYY-MM-DD'. */
+  forDate: string;
+  durationSeconds: number;
+  total: number;
+  createdAt: Date;
+  startedAt: Date | null;
+  submittedAt: Date | null;
+  correct: number | null;
+}
+
+export interface Answer {
+  quizId: string;
+  userId: string;
+  position: number;
+  questionId: string;
+  chosenKey: string | null;
+  /** The right answer as it was when the quiz was marked. */
+  answerKey: string | null;
+  correct: boolean | null;
+  answeredAt: Date | null;
+}
+
+export interface WaitlistEntry {
+  email: string;
+  joinedOn: string;
+}
+
+export interface Subject {
+  id: string;
+  name: string;
+  shortName: string;
+  blurb: string;
+  sortOrder: number;
+}
+
+export interface Question {
+  id: string;
+  subjectId: string;
+  topicId: string;
+  topicName: string;
+  prompt: string;
+  options: { key: string; text: string }[];
+  answerKey: string;
+  explanation: string;
+  /** The study note for this question, from the Study Notes tab ('' if none). */
+  note: string;
+}
+
+// --- Cell conversions ---
+
+const str = (v: string | null | undefined) => v ?? '';
+const date = (d: Date | null) => (d ? d.toISOString() : '');
+const parseDate = (s: string) => (s ? new Date(s) : null);
+const bool = (b: boolean | null) => (b === null ? '' : b ? 'TRUE' : 'FALSE');
+const parseBool = (s: string) => (s === '' ? null : /^(true|yes|1)$/i.test(s));
+const int = (n: number | null) => (n === null ? '' : String(n));
+const parseInt10 = (s: string) => (s === '' ? null : Number.parseInt(s, 10));
+
+interface TableSpec<T> {
+  name: string;
+  header: string[];
+  toRow: (r: T) => string[];
+  fromRow: (cell: (h: string) => string) => T;
+}
+
+export const APP_TABS = {
+  users: {
+    name: 'App Users',
+    header: ['UserID', 'GoogleID', 'Email', 'Name', 'PictureURL', 'Role', 'AgeBand', 'OnboardedAt', 'CreatedAt'],
+    toRow: (u) => [u.id, u.googleId, u.email, u.name, str(u.pictureUrl), u.role, str(u.ageBand), date(u.onboardedAt), date(u.createdAt)],
+    fromRow: (c) => ({
+      id: c('UserID'),
+      googleId: c('GoogleID'),
+      email: c('Email'),
+      name: c('Name'),
+      pictureUrl: c('PictureURL') || null,
+      role: c('Role') === 'admin' ? 'admin' : 'learner',
+      ageBand: (c('AgeBand') || null) as AgeBand | null,
+      onboardedAt: parseDate(c('OnboardedAt')),
+      createdAt: parseDate(c('CreatedAt')) ?? new Date(0),
+    }),
+  } satisfies TableSpec<User>,
+  settings: {
+    name: 'App Settings',
+    header: ['UserID', 'QuestionsPerDay', 'SubjectIDs', 'MorningReminder', 'EveningNudge', 'TimeZone'],
+    toRow: (s) => [s.userId, String(s.questionsPerDay), s.subjectIds.join(','), bool(s.morningReminder), bool(s.eveningNudge), s.timeZone],
+    fromRow: (c) => ({
+      userId: c('UserID'),
+      questionsPerDay: parseInt10(c('QuestionsPerDay')) ?? 10,
+      subjectIds: c('SubjectIDs').split(',').filter(Boolean),
+      morningReminder: parseBool(c('MorningReminder')) ?? true,
+      eveningNudge: parseBool(c('EveningNudge')) ?? true,
+      timeZone: c('TimeZone') || 'Africa/Lagos',
+    }),
+  } satisfies TableSpec<Settings>,
+  quizzes: {
+    name: 'App Quizzes',
+    header: ['QuizID', 'UserID', 'Kind', 'ForDate', 'DurationSeconds', 'Total', 'CreatedAt', 'StartedAt', 'SubmittedAt', 'Correct'],
+    toRow: (q) => [q.id, q.userId, q.kind, q.forDate, String(q.durationSeconds), String(q.total), date(q.createdAt), date(q.startedAt), date(q.submittedAt), int(q.correct)],
+    fromRow: (c) => ({
+      id: c('QuizID'),
+      userId: c('UserID'),
+      kind: c('Kind') === 'practice' ? 'practice' : 'daily',
+      forDate: c('ForDate'),
+      durationSeconds: parseInt10(c('DurationSeconds')) ?? 0,
+      total: parseInt10(c('Total')) ?? 0,
+      createdAt: parseDate(c('CreatedAt')) ?? new Date(0),
+      startedAt: parseDate(c('StartedAt')),
+      submittedAt: parseDate(c('SubmittedAt')),
+      correct: parseInt10(c('Correct')),
+    }),
+  } satisfies TableSpec<Quiz>,
+  answers: {
+    name: 'App Answers',
+    header: ['QuizID', 'UserID', 'Position', 'QuestionID', 'ChosenKey', 'AnswerKey', 'Correct', 'AnsweredAt'],
+    toRow: (a) => [a.quizId, a.userId, String(a.position), a.questionId, str(a.chosenKey), str(a.answerKey), bool(a.correct), date(a.answeredAt)],
+    fromRow: (c) => ({
+      quizId: c('QuizID'),
+      userId: c('UserID'),
+      position: parseInt10(c('Position')) ?? 0,
+      questionId: c('QuestionID'),
+      chosenKey: c('ChosenKey') || null,
+      answerKey: c('AnswerKey') || null,
+      correct: parseBool(c('Correct')),
+      answeredAt: parseDate(c('AnsweredAt')),
+    }),
+  } satisfies TableSpec<Answer>,
+  waitlist: {
+    name: 'App Waitlist',
+    header: ['Email', 'JoinedOn'],
+    toRow: (w) => [w.email, w.joinedOn],
+    fromRow: (c) => ({ email: c('Email'), joinedOn: c('JoinedOn') }),
+  } satisfies TableSpec<WaitlistEntry>,
+};
+
+type Enqueue = (label: string, op: () => Promise<void>) => void;
+
+class Table<T> {
+  rows: T[] = [];
+
+  constructor(
+    private readonly spec: TableSpec<T>,
+    private readonly client: SheetClient,
+    private readonly enqueue: Enqueue,
+  ) {}
+
+  load(raw: string[][]) {
+    const [header = [], ...body] = raw;
+    const idx = new Map(header.map((h, i) => [h.trim(), i]));
+    this.rows = body.filter((r) => r.some((c) => c !== '')).map((r) => this.spec.fromRow((h) => r[idx.get(h) ?? -1] ?? ''));
+  }
+
+  insert(rec: T) {
+    this.rows.push(rec);
+    const row = this.spec.toRow(rec);
+    this.enqueue(`add to ${this.spec.name}`, () => this.client.append(this.spec.name, [row]));
+  }
+
+  insertMany(recs: T[]) {
+    if (!recs.length) return;
+    this.rows.push(...recs);
+    const rows = recs.map(this.spec.toRow);
+    this.enqueue(`add to ${this.spec.name}`, () => this.client.append(this.spec.name, rows));
+  }
+
+  /** Call after changing `rec` in place. */
+  save(rec: T) {
+    const i = this.rows.indexOf(rec);
+    if (i === -1) throw new Error(`Not in ${this.spec.name}`);
+    const row = this.spec.toRow(rec);
+    this.enqueue(`update ${this.spec.name}`, () => this.client.update(this.spec.name, i + 2, row));
+  }
+
+  remove(pred: (r: T) => boolean) {
+    const before = this.rows.length;
+    this.rows = this.rows.filter((r) => !pred(r));
+    if (this.rows.length === before) return;
+    const body = this.rows.map(this.spec.toRow);
+    this.enqueue(`remove from ${this.spec.name}`, () => this.client.replaceBody(this.spec.name, body));
+  }
+}
+
+// --- Content: the Repo and Study Notes tabs, which people edit by hand ---
+
+const SHORT_NAMES: Record<string, string> = {
+  'data analysis': 'Data',
+  'web development': 'Web Dev',
+  'full stack web development': 'Web Dev',
+  'credit risk analysis': 'Credit Risk',
+  'credit risk': 'Credit Risk',
+};
+
+export function slug(s: string): string {
+  return s
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
+export interface Content {
+  subjects: Subject[];
+  questions: Question[];
+  /** Rows skipped, with the reason, so a person can fix the sheet. */
+  skipped: { row: number; reason: string }[];
+}
+
+/** Reads the question bank. Only rows with Status 'Active' and a Correct Answer matching an option are used. */
+export function parseContent(repo: string[][], notes: string[][]): Content {
+  const [header = [], ...body] = repo;
+  const col = new Map(header.map((h, i) => [h.trim().toLowerCase(), i]));
+  const get = (r: string[], h: string) => (r[col.get(h.toLowerCase()) ?? -1] ?? '').trim();
+
+  const noteByPrompt = new Map<string, string>();
+  for (const r of notes.slice(1)) if (r[0]?.trim() && r[1]?.trim()) noteByPrompt.set(r[0].trim(), r[1].trim());
+
+  const subjects = new Map<string, Subject & { topics: Set<string> }>();
+  const questions: Question[] = [];
+  const skipped: Content['skipped'] = [];
+  const seen = new Set<string>();
+
+  body.forEach((r, i) => {
+    const row = i + 2;
+    const prompt = get(r, 'Question');
+    if (!prompt) return;
+    if (!/^active$/i.test(get(r, 'Status'))) return;
+    const subjectName = get(r, 'Subject');
+    const id = get(r, 'QuestionID');
+    if (!subjectName || !id) return skipped.push({ row, reason: 'missing Subject or QuestionID' });
+    if (seen.has(id)) return skipped.push({ row, reason: `QuestionID ${id} is used twice` });
+    const options = ['A', 'B', 'C', 'D'].map((key) => ({ key, text: get(r, `Option ${key}`) })).filter((o) => o.text);
+    const correct = get(r, 'Correct Answer');
+    const answer = options.find((o) => o.text === correct) ?? options.find((o) => o.key === correct.toUpperCase());
+    if (options.length < 2 || !answer) return skipped.push({ row, reason: 'Correct Answer does not match any option' });
+
+    const subjectId = slug(subjectName);
+    const topicName = get(r, 'Topic') || 'General';
+    if (!subjects.has(subjectId)) {
+      subjects.set(subjectId, {
+        id: subjectId,
+        name: subjectName,
+        shortName: SHORT_NAMES[subjectName.toLowerCase()] ?? subjectName,
+        blurb: '',
+        sortOrder: subjects.size,
+        topics: new Set(),
+      });
+    }
+    subjects.get(subjectId)!.topics.add(topicName);
+    seen.add(id);
+    questions.push({
+      id,
+      subjectId,
+      topicId: `${subjectId}/${slug(topicName)}`,
+      topicName,
+      prompt,
+      options,
+      answerKey: answer.key,
+      explanation: get(r, 'Explanation'),
+      note: noteByPrompt.get(prompt) ?? '',
+    });
+  });
+
+  return {
+    subjects: [...subjects.values()].map(({ topics, ...s }) => ({ ...s, blurb: [...topics].slice(0, 4).join(', ') })),
+    questions,
+    skipped,
+  };
+}
+
+export interface StoreOptions {
+  /** How often to re-read the Repo and Study Notes tabs. */
+  contentRefreshMs?: number;
+  log?: { info: (msg: string) => void; error: (msg: string) => void };
+}
+
+export class Store {
+  readonly users: Table<User>;
+  readonly settings: Table<Settings>;
+  readonly quizzes: Table<Quiz>;
+  readonly answers: Table<Answer>;
+  readonly waitlist: Table<WaitlistEntry>;
+  content: Content = { subjects: [], questions: [], skipped: [] };
+
+  private queue: Promise<void> = Promise.resolve();
+  private timer: NodeJS.Timeout | null = null;
+  private readonly log: NonNullable<StoreOptions['log']>;
+
+  constructor(
+    private readonly client: SheetClient,
+    private readonly options: StoreOptions = {},
+  ) {
+    this.log = options.log ?? { info: () => {}, error: (m) => console.error(m) };
+    const enqueue: Enqueue = (label, op) => {
+      this.queue = this.queue.then(() => this.write(label, op));
+    };
+    this.users = new Table(APP_TABS.users, client, enqueue);
+    this.settings = new Table(APP_TABS.settings, client, enqueue);
+    this.quizzes = new Table(APP_TABS.quizzes, client, enqueue);
+    this.answers = new Table(APP_TABS.answers, client, enqueue);
+    this.waitlist = new Table(APP_TABS.waitlist, client, enqueue);
+  }
+
+  /** Retries a failed write; if it still fails, reloads the app tabs so memory matches the sheet again. */
+  private async write(label: string, op: () => Promise<void>) {
+    for (let attempt = 1; ; attempt++) {
+      try {
+        return await op();
+      } catch (err) {
+        if (attempt >= 3) {
+          this.log.error(`Sheet write failed (${label}): ${(err as Error).message}. Reloading from the sheet.`);
+          await this.loadAppTabs().catch((e) => this.log.error(`Reload failed: ${(e as Error).message}`));
+          return;
+        }
+        await new Promise((r) => setTimeout(r, 250 * 2 ** attempt));
+      }
+    }
+  }
+
+  /** Creates any missing app tab, then loads everything. */
+  async open() {
+    const existing = new Set(await this.client.tabs());
+    for (const spec of Object.values(APP_TABS)) {
+      if (!existing.has(spec.name)) await this.client.addTab(spec.name, spec.header);
+    }
+    await this.loadAppTabs();
+    await this.refreshContent();
+    if (this.options.contentRefreshMs) {
+      this.timer = setInterval(() => void this.refreshContent().catch((e) => this.log.error(`Content refresh failed: ${e.message}`)), this.options.contentRefreshMs);
+      this.timer.unref();
+    }
+  }
+
+  private async loadAppTabs() {
+    const [u, s, q, a, w] = await Promise.all(Object.values(APP_TABS).map((t) => this.client.read(t.name)));
+    this.users.load(u!);
+    this.settings.load(s!);
+    this.quizzes.load(q!);
+    this.answers.load(a!);
+    this.waitlist.load(w!);
+  }
+
+  async refreshContent() {
+    const tabs = new Set(await this.client.tabs());
+    const repo = tabs.has('Repo') ? await this.client.read('Repo') : [];
+    const notes = tabs.has('Study Notes') ? await this.client.read('Study Notes') : [];
+    this.content = parseContent(repo, notes);
+    for (const s of this.content.skipped) this.log.info(`Repo row ${s.row} skipped: ${s.reason}`);
+  }
+
+  /** Resolves when every change made so far is in the sheet. */
+  flush(): Promise<void> {
+    return this.queue;
+  }
+
+  async close() {
+    if (this.timer) clearInterval(this.timer);
+    await this.flush();
+  }
+
+  newId(): string {
+    return randomUUID();
+  }
+
+  question(id: string): Question | undefined {
+    return this.content.questions.find((q) => q.id === id);
+  }
+
+  subject(id: string): Subject | undefined {
+    return this.content.subjects.find((s) => s.id === id);
+  }
+}
