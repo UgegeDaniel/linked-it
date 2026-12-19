@@ -67,7 +67,7 @@ const user = (id: string): User => ({
 
 async function openStore(initial: Record<string, string[][]> = {}) {
   const sheet = new MemorySheetClient({ Repo: [REPO_HEADER, repoRow()], ...initial });
-  const store = new Store(sheet);
+  const store = new Store(sheet, { minWriteGapMs: 0 });
   await store.open();
   return { sheet, store };
 }
@@ -99,7 +99,7 @@ describe('Store', () => {
     const { sheet, store } = await openStore();
     store.users.insert({ ...user('a'), onboardedAt: new Date('2026-12-19T10:00:00Z'), ageBand: 'adult' });
     await store.flush();
-    const again = new Store(sheet);
+    const again = new Store(sheet, { minWriteGapMs: 0 });
     await again.open();
     expect(again.users.rows[0]).toMatchObject({ id: 'a', ageBand: 'adult', onboardedAt: new Date('2026-12-19T10:00:00Z') });
   });
@@ -177,5 +177,31 @@ describe('Store', () => {
     await store.flush();
     const body = sheet.data.get('App Users')!.slice(1).filter((r) => r.some((c) => c));
     expect(body.map((r) => r[0])).toEqual(['b']);
+  });
+
+  it('sends a failed small change again without rewriting the tab', async () => {
+    const { sheet, store } = await openStore();
+    const a = user('a');
+    store.users.insert(a);
+    await store.flush();
+    const before = sheet.writes;
+    sheet.failNext = 1;
+    a.name = 'Changed';
+    store.users.save(a);
+    await store.flush();
+    expect(sheet.writes - before).toBe(2);
+    expect(sheet.data.get('App Users')![1]![3]).toBe('Changed');
+  });
+
+  it('spaces writes out to stay inside the quota', async () => {
+    const sheet = new MemorySheetClient({ Repo: [REPO_HEADER, repoRow()] });
+    const store = new Store(sheet, { minWriteGapMs: 200 });
+    await store.open();
+    const started = Date.now();
+    store.users.insert(user('a'));
+    await store.flush();
+    store.users.insert(user('b'));
+    await store.flush();
+    expect(Date.now() - started).toBeGreaterThanOrEqual(190);
   });
 });

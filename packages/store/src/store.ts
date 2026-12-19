@@ -172,6 +172,9 @@ export const APP_TABS = {
  * sheet in line with memory as it is when the sync runs. Row numbers are never worked out ahead of
  * time, and nothing is ever reloaded from the sheet after start-up.
  */
+/** Rows per request when a whole tab is rewritten, to keep each request well under Google's size limit. */
+const REWRITE_ROWS = 5000;
+
 class Table<T> {
   rows: T[] = [];
   /** How many body rows the sheet may hold, blanks included: everything up to here is ours to overwrite. */
@@ -235,17 +238,23 @@ class Table<T> {
     this.schedule();
   }
 
-  /** Writes what changed since the last sync, as one request. On failure the next sync rewrites the whole body. */
+  /**
+   * Writes what changed since the last sync. Small changes go in one request, which Google applies
+   * whole or not at all, so a failure just leaves them to be sent again. A full rewrite goes in parts
+   * of REWRITE_ROWS rows; if one part fails, the next sync rewrites everything again.
+   */
   async sync() {
     if (this.inSync) return;
     const width = this.spec.header.length;
     const rows = [...this.rows];
     const blocks: RowBlock[] = [];
+    const wasRewrite = this.rewrite;
+    const changed = [...this.changed];
     if (this.rewrite) {
       const body = rows.map(this.spec.toRow);
-      // Blank out leftover rows in the same request, so a failure never leaves the tab half cleared.
+      // Old rows past the end are blanked over, never cleared first, so a failure can't empty the tab.
       while (body.length < this.sheetRows) body.push(Array<string>(width).fill(''));
-      if (body.length) blocks.push({ row: 2, rows: body });
+      for (let k = 0; k < body.length; k += REWRITE_ROWS) blocks.push({ row: 2 + k, rows: body.slice(k, k + REWRITE_ROWS) });
     } else {
       for (const rec of this.changed) {
         const i = rows.indexOf(rec);
@@ -258,15 +267,18 @@ class Table<T> {
     this.rewrite = false;
     const reach = Math.max(this.sheetRows, rows.length);
     try {
-      await this.client.write(this.spec.name, blocks);
+      if (wasRewrite) for (const b of blocks) await this.client.write(this.spec.name, [b]);
+      else await this.client.write(this.spec.name, blocks);
       this.sheetRows = reach;
       this.synced = rows.length;
       // A removal during the request moved rows: `rows` is no longer what the sheet holds.
       if (this.rows.length < rows.length || this.rows.some((r, i) => i < rows.length && r !== rows[i])) this.rewrite = true;
     } catch (err) {
-      // Some of it may have landed: rewrite everything next time, covering every row it may have reached.
+      // Send the same changes again next time. Rows past the end may have landed, so later rewrites
+      // blank up to `reach`; a removal made meanwhile has already set `rewrite`.
       this.sheetRows = reach;
-      this.rewrite = true;
+      for (const rec of changed) this.changed.add(rec);
+      if (wasRewrite) this.rewrite = true;
       throw err;
     }
   }
@@ -361,6 +373,8 @@ export function parseContent(repo: string[][], notes: string[][]): Content {
 export interface StoreOptions {
   /** How often to re-read the Repo and Study Notes tabs. */
   contentRefreshMs?: number;
+  /** Least time between two writes to the sheet (default 1000), to stay inside Google's quota of 60 writes a minute. */
+  minWriteGapMs?: number;
   log?: { info: (msg: string) => void; error: (msg: string) => void };
 }
 
@@ -403,22 +417,38 @@ export class Store {
     });
   }
 
-  /** Brings each tab in line with memory, trying 3 times; if a tab still fails, tries again in 30 seconds. */
+  /**
+   * Brings each tab in line with memory: a few passes per tab, so a busy tab can't hold up the others.
+   * Passes are spaced out to stay inside Google's write quota. After 3 failures in a row a tab waits 30 seconds.
+   */
   private async syncAll() {
     for (const table of this.tables) {
-      for (let attempt = 1; !table.inSync; attempt++) {
+      let failures = 0;
+      for (let pass = 0; pass < 3 && !table.inSync; pass++) {
+        await this.spaceOut();
         try {
           await table.sync();
+          failures = 0;
         } catch (err) {
-          if (attempt >= 3) {
+          failures += 1;
+          if (failures >= 3) {
             this.log.error(`Sheet write to ${table.name} failed: ${(err as Error).message}. Will try again in 30s.`);
             this.retryLater();
             break;
           }
-          await new Promise((r) => setTimeout(r, 250 * 2 ** attempt));
+          await new Promise((r) => setTimeout(r, 250 * 2 ** failures));
         }
       }
     }
+    if (!this.inSync && !this.retryTimer) this.schedule();
+  }
+
+  private lastWrite = 0;
+
+  private async spaceOut() {
+    const wait = this.lastWrite + (this.options.minWriteGapMs ?? 1000) - Date.now();
+    if (wait > 0) await new Promise((r) => setTimeout(r, wait));
+    this.lastWrite = Date.now();
   }
 
   private retryLater() {

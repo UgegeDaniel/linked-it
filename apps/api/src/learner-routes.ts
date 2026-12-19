@@ -246,7 +246,13 @@ export function registerLearnerRoutes(app: FastifyInstance, store: Store, requir
       exportedAt: new Date().toISOString(),
       account,
       settings: store.settings.rows.find((s) => s.userId === user.id) ?? null,
-      quizzes: myQuizzes.map((q) => ({ ...q, answers: store.answers.rows.filter((a) => a.quizId === q.id) })),
+      quizzes: myQuizzes.map((q) => ({
+        ...q,
+        answers: store.answers.rows
+          .filter((a) => a.quizId === q.id)
+          // Answer keys are recorded when a quiz is made; keep them hidden until it is marked.
+          .map((a) => (q.submittedAt ? a : { ...a, answerKey: null, correct: null })),
+      })),
     };
   });
 

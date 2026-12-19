@@ -64,7 +64,7 @@ describe('learner journey', () => {
       Repo: [REPO_HEADER, ...[1, 2, 3, 4, 5].map((n) => question(n)), question(6, 'Draft')],
       'Study Notes': [['Question', 'Study Note'], ['Question 1', 'WHERE filters rows.']],
     });
-    store = new Store(sheet);
+    store = new Store(sheet, { minWriteGapMs: 0 });
     await store.open();
     app = buildApp(config, store);
     await app.ready();
@@ -204,6 +204,8 @@ describe('learner journey', () => {
     expect(exported.headers['content-disposition']).toContain('attachment');
     expect(exported.json().account.email).toBe('leaver@example.test');
     expect(exported.json().account.googleId).toBeUndefined();
+    const unmarked = exported.json().quizzes.find((q: { submittedAt: string | null }) => !q.submittedAt);
+    expect(unmarked.answers.every((x: { answerKey: string | null }) => x.answerKey === null)).toBe(true);
 
     expect((await u.call('DELETE', '/api/me')).statusCode).toBe(200);
     await store.flush();
