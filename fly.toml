@@ -1,6 +1,7 @@
 # Fly.io settings. Exactly ONE machine: the sheet store keeps data in memory and
 # writes it through to the sheet, so two machines would overwrite each other's rows.
 app = "linked-it"
+primary_region = "iad"
 
 [env]
   NODE_ENV = "production"
