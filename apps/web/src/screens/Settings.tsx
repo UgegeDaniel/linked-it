@@ -1,0 +1,177 @@
+import { useRef, useState } from 'react';
+import { api, type Me, type Settings as SettingsData, type Subject } from '../api';
+import { InstallButton } from '../InstallButton';
+import { navigate } from '../router';
+import { Avatar, Failed, Icon, Loading, Stepper, Switch, TabBar } from '../ui';
+import { useLoad } from '../useLoad';
+
+/** 13 Settings */
+export function Settings({ me, onSignedOut }: { me: Me; onSignedOut: () => void }) {
+  const data = useLoad(() => Promise.all([api.settings(), api.subjects()]));
+  if (data.status === 'loading') return <Loading />;
+  if (data.status === 'error') return <Failed onRetry={data.reload} />;
+  return <SettingsForm me={me} initial={data.data[0]} allSubjects={data.data[1]} onSignedOut={onSignedOut} />;
+}
+
+function SettingsForm({ me, initial, allSubjects, onSignedOut }: { me: Me; initial: SettingsData; allSubjects: Subject[]; onSignedOut: () => void }) {
+  const [s, setS] = useState(initial);
+  const [subjectIds, setSubjectIds] = useState(initial.subjects.map((x) => x.id));
+  const [status, setStatus] = useState<string | null>(null);
+  const queue = useRef<Promise<unknown>>(Promise.resolve());
+
+  /** Saves changes one at a time, in order. If one fails, shows what the server actually has. */
+  function save(patch: Parameters<typeof api.updateSettings>[0]) {
+    setStatus(null);
+    queue.current = queue.current.then(async () => {
+      try {
+        await api.updateSettings(patch);
+        setStatus('Saved. Changes apply from your next quiz.');
+      } catch {
+        setStatus('Couldn’t save that change. Please try again.');
+        const fresh = await api.settings().catch(() => null);
+        if (fresh) {
+          setS(fresh);
+          setSubjectIds(fresh.subjects.map((x) => x.id));
+        }
+      }
+    });
+  }
+
+  function toggleSubject(id: string) {
+    const next = subjectIds.includes(id) ? subjectIds.filter((x) => x !== id) : [...subjectIds, id];
+    if (next.length === 0) return setStatus('Keep at least one subject.');
+    setSubjectIds(next);
+    save({ subjectIds: next });
+  }
+
+  function set<K extends 'questionsPerDay' | 'morningReminder' | 'eveningNudge'>(key: K, value: SettingsData[K]) {
+    setS((x) => ({ ...x, [key]: value }));
+    save({ [key]: value });
+  }
+
+  async function signOut() {
+    await api.logout();
+    onSignedOut();
+    navigate('/', { replace: true });
+  }
+
+  async function deleteAccount() {
+    if (!window.confirm('Delete your account and all your quiz history? This cannot be undone.')) return;
+    try {
+      await api.deleteAccount();
+      onSignedOut();
+      navigate('/', { replace: true });
+    } catch {
+      setStatus('Couldn’t delete your account. Please try again.');
+    }
+  }
+
+  return (
+    <div className="screen">
+      <div className="body">
+        <h1 className="h1" style={{ fontSize: 26 }}>
+          Settings
+        </h1>
+        <div className="card row" style={{ gap: 14 }}>
+          <Avatar name={me.name} src={me.pictureUrl} size={52} />
+          <div style={{ minWidth: 0 }}>
+            <div style={{ fontWeight: 800, fontSize: 16 }}>{me.name}</div>
+            <div className="muted" style={{ fontSize: 13.5, overflowWrap: 'anywhere' }}>
+              {me.email}
+            </div>
+          </div>
+        </div>
+
+        <h2 className="label muted">Quiz</h2>
+        <div className="list">
+          <div className="list-row">
+            <div style={{ flex: 1 }}>
+              <div className="title">Questions per day</div>
+              <div className="small muted">One minute per question</div>
+            </div>
+            <Stepper label="Questions per day" value={s.questionsPerDay} min={3} max={30} onChange={(n) => set('questionsPerDay', n)} />
+          </div>
+          <div className="list-row" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 8 }}>
+            <div className="title">Subjects</div>
+            <div className="row" style={{ flexWrap: 'wrap', gap: 8 }}>
+              {allSubjects.map((sub) => (
+                <button
+                  key={sub.id}
+                  type="button"
+                  className="choice"
+                  aria-pressed={subjectIds.includes(sub.id)}
+                  style={{ width: 'auto', minHeight: 44, padding: '8px 12px', gap: 8 }}
+                  onClick={() => toggleSubject(sub.id)}
+                >
+                  <span className="tick" aria-hidden="true" style={{ width: 18, height: 18, backgroundSize: '18px' }} />
+                  {sub.shortName}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="list-row">
+            <div style={{ flex: 1 }}>
+              <div className="title">Morning reminder</div>
+              <div className="small muted">7:00 am, by email</div>
+            </div>
+            <Switch label="Morning reminder" checked={s.morningReminder} onChange={(v) => set('morningReminder', v)} />
+          </div>
+          <div className="list-row">
+            <div style={{ flex: 1 }}>
+              <div className="title">Evening nudge</div>
+              <div className="small muted">7:00 pm, only if you haven’t done the quiz</div>
+            </div>
+            <Switch label="Evening nudge" checked={s.eveningNudge} onChange={(v) => set('eveningNudge', v)} />
+          </div>
+        </div>
+        <p className="small muted" role="status" aria-live="polite" style={{ minHeight: 18 }}>
+          {status}
+        </p>
+
+        <h2 className="label muted">Connections</h2>
+        <div className="list">
+          {[
+            ['GitHub', 'Ticks milestones from your commits'],
+            ['LinkedIn', 'Post finished projects'],
+            ['Google Sheet sync', 'A copy of your progress in your Drive'],
+          ].map(([name, desc]) => (
+            <div key={name} className="list-row">
+              <div style={{ flex: 1 }}>
+                <div className="title">{name}</div>
+                <div className="small muted">{desc}</div>
+              </div>
+              <span className="pill" style={{ background: 'var(--sand)', color: 'var(--muted)' }}>
+                Coming soon
+              </span>
+            </div>
+          ))}
+        </div>
+
+        <h2 className="label muted">App and data</h2>
+        <div className="list">
+          <div className="list-row">
+            <div className="title" style={{ flex: 1 }}>
+              Install linkedIt on this device
+            </div>
+            <InstallButton className="btn btn-secondary btn-inline" />
+          </div>
+          <div className="list-row">
+            <a className="title row" href="/api/me/export" download style={{ gap: 8, color: 'var(--teal)', textDecoration: 'none' }}>
+              <Icon.download />
+              Download my data
+            </a>
+          </div>
+          <div className="list-row">
+            <button className="link-btn danger" style={{ padding: 0 }} onClick={deleteAccount}>
+              Delete my account
+            </button>
+          </div>
+        </div>
+        <button className="btn btn-secondary" onClick={signOut}>
+          Sign out
+        </button>
+      </div>
+      <TabBar current="/settings" />
+    </div>
+  );
+}

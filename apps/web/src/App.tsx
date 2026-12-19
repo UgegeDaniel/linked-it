@@ -1,0 +1,69 @@
+import { useCallback, useEffect, useState } from 'react';
+import { getMe, type Me } from './api';
+import { match, navigate, usePath } from './router';
+import { Notes, ProgressScreen, Quiz, Results, Today } from './screens/Learn';
+import { Settings } from './screens/Settings';
+import { About, Landing, Setup, StudentHandoff, TooYoung, Welcome } from './screens/SignUp';
+import { Failed, Loading } from './ui';
+
+type State = { status: 'loading' } | { status: 'error' } | { status: 'ready'; me: Me | null };
+
+const SIGNED_OUT_PATHS = ['/', '/too-young', '/onboarding/student'];
+const ONBOARDING_PATHS = ['/welcome', '/onboarding/about', '/onboarding/student', '/onboarding/setup'];
+
+/** Where a person may be, given who they are; null means the path is fine. */
+export function redirectFor(me: Me | null, path: string): string | null {
+  if (!me) return SIGNED_OUT_PATHS.includes(path) ? null : '/';
+  if (!me.onboarded) {
+    if (path === '/onboarding/setup' && me.ageBand !== 'adult') return '/onboarding/about';
+    return ONBOARDING_PATHS.includes(path) ? null : '/welcome';
+  }
+  return ONBOARDING_PATHS.includes(path) || path === '/' ? '/today' : null;
+}
+
+export function App() {
+  const path = usePath();
+  const [state, setState] = useState<State>({ status: 'loading' });
+
+  const load = useCallback(
+    () =>
+      getMe()
+        .then((me) => setState({ status: 'ready', me }))
+        .catch(() => setState({ status: 'error' })),
+    [],
+  );
+  useEffect(() => void load(), [load]);
+
+  const me = state.status === 'ready' ? state.me : null;
+  const target = state.status === 'ready' ? redirectFor(me, path) : null;
+  useEffect(() => {
+    if (target) navigate(target, { replace: true });
+  }, [target]);
+
+  const signedOut = useCallback(() => setState({ status: 'ready', me: null }), []);
+
+  if (state.status === 'loading') return <Loading />;
+  if (state.status === 'error') return <Failed onRetry={load} />;
+  if (target) return null;
+
+  if (!me) {
+    if (path === '/too-young') return <TooYoung />;
+    if (path === '/onboarding/student') return <StudentHandoff onSignedOut={signedOut} />;
+    return <Landing />;
+  }
+
+  if (!me.onboarded) {
+    if (path === '/onboarding/about') return <About onSignedOut={signedOut} onAgeChecked={load} />;
+    if (path === '/onboarding/student') return <StudentHandoff onSignedOut={signedOut} />;
+    if (path === '/onboarding/setup') return <Setup onDone={load} />;
+    return <Welcome me={me} onSignOut={() => fetch('/auth/logout', { method: 'POST' }).then(() => (window.location.href = '/auth/google'))} />;
+  }
+
+  let params;
+  if ((params = match('/quiz/:id/notes', path))) return <Notes key={params.id} quizId={params.id!} />;
+  if ((params = match('/quiz/:id/results', path))) return <Results key={params.id} quizId={params.id!} />;
+  if ((params = match('/quiz/:id', path))) return <Quiz key={params.id} quizId={params.id!} />;
+  if (path === '/progress') return <ProgressScreen />;
+  if (path === '/settings') return <Settings me={me} onSignedOut={signedOut} />;
+  return <Today me={me} />;
+}

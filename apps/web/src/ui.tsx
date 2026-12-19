@@ -1,0 +1,217 @@
+import type { ReactNode } from 'react';
+import { Link } from './router';
+
+const SUBJECT_COLOURS = ['#2E6F73', '#C6601F', '#7FB3B8', '#0F3D3E', '#A84E16'];
+
+/** A steady colour per subject, by its place in the learner's list. */
+export function subjectColour(index: number): string {
+  return SUBJECT_COLOURS[index % SUBJECT_COLOURS.length]!;
+}
+
+export function initials(name: string): string {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]!.toUpperCase())
+    .join('');
+}
+
+export function firstName(name: string): string {
+  return name.split(/\s+/)[0] ?? name;
+}
+
+export function Brand() {
+  return (
+    <div className="brand">
+      <div className="brand-mark" aria-hidden="true">
+        L
+      </div>
+      <span>linkedIt</span>
+    </div>
+  );
+}
+
+export function Avatar({ name, src, size = 48 }: { name: string; src?: string | null; size?: number }) {
+  return (
+    <div className="avatar" style={{ width: size, height: size, fontSize: size * 0.36 }}>
+      {src ? <img src={src} alt="" referrerPolicy="no-referrer" /> : <span aria-hidden="true">{initials(name)}</span>}
+    </div>
+  );
+}
+
+const stroke = { fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
+
+export const Icon = {
+  back: () => (
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" {...stroke} strokeWidth={2.2}>
+      <path d="M15 6l-6 6 6 6" />
+    </svg>
+  ),
+  close: () => (
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" {...stroke} strokeWidth={2.2}>
+      <path d="M6 6l12 12M18 6L6 18" />
+    </svg>
+  ),
+  clock: () => (
+    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" {...stroke} stroke="#7FB3B8" strokeWidth={2.2}>
+      <circle cx="12" cy="13" r="8" />
+      <path d="M12 9v4l2 2M9 2h6" />
+    </svg>
+  ),
+  flame: () => (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="#C6601F" aria-hidden="true">
+      <path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z" />
+    </svg>
+  ),
+  lock: () => (
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" {...stroke} stroke="#0F3D3E" style={{ flex: 'none', marginTop: 1 }}>
+      <rect x="5" y="11" width="14" height="10" rx="2" />
+      <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+    </svg>
+  ),
+  today: () => (
+    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" {...stroke}>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+    </svg>
+  ),
+  progress: () => (
+    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" {...stroke}>
+      <path d="M3 20h18" />
+      <path d="M6 16l4-5 4 3 5-7" />
+    </svg>
+  ),
+  settings: () => (
+    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" {...stroke}>
+      <path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12" />
+      <circle cx="16" cy="6" r="2" />
+      <circle cx="10" cy="12" r="2" />
+      <circle cx="18" cy="18" r="2" />
+    </svg>
+  ),
+  download: () => (
+    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" {...stroke} strokeWidth={2.2}>
+      <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
+    </svg>
+  ),
+};
+
+const TABS = [
+  { to: '/today', label: 'Today', icon: Icon.today },
+  { to: '/progress', label: 'Progress', icon: Icon.progress },
+  { to: '/settings', label: 'Settings', icon: Icon.settings },
+];
+
+export function TabBar({ current }: { current: string }) {
+  return (
+    <nav className="tabbar" aria-label="Main">
+      {TABS.map(({ to, label, icon: I }) => (
+        <Link key={to} to={to} aria-current={current === to ? 'page' : undefined}>
+          <I />
+          {label}
+        </Link>
+      ))}
+    </nav>
+  );
+}
+
+export function StepHeader({ step, of, back }: { step: number; of: number; back: string }) {
+  return (
+    <div className="steps">
+      <Link to={back} className="icon-btn" aria-label="Back">
+        <Icon.back />
+      </Link>
+      <div className="track" aria-hidden="true">
+        {Array.from({ length: of }, (_, i) => (
+          <span key={i} className={i < step ? 'on' : ''} />
+        ))}
+      </div>
+      <span className="label muted">
+        {step} of {of}
+      </span>
+    </div>
+  );
+}
+
+export function Stepper({ value, min, max, onChange, label }: { value: number; min: number; max: number; onChange: (n: number) => void; label: string }) {
+  return (
+    <div className="stepper" role="group" aria-label={label}>
+      <button type="button" aria-label={`Fewer ${label.toLowerCase()}`} disabled={value <= min} onClick={() => onChange(value - 1)}>
+        −
+      </button>
+      <output aria-live="polite">{value}</output>
+      <button type="button" aria-label={`More ${label.toLowerCase()}`} disabled={value >= max} onClick={() => onChange(value + 1)}>
+        +
+      </button>
+    </div>
+  );
+}
+
+export function Switch({ checked, onChange, label }: { checked: boolean; onChange: (v: boolean) => void; label: string }) {
+  return <button type="button" role="switch" className="switch" aria-checked={checked} aria-label={label} onClick={() => onChange(!checked)} />;
+}
+
+export function BarRow({ label, percent, colour, value, wide = false }: { label: string; percent: number; colour: string; value: ReactNode; wide?: boolean }) {
+  return (
+    <div className={`bar-row${wide ? ' wide' : ''}`}>
+      <span>{label}</span>
+      <div className="bar" aria-hidden="true">
+        <div style={{ width: `${Math.max(0, Math.min(100, percent))}%`, background: colour }} />
+      </div>
+      <span style={{ textAlign: 'right' }}>{value}</span>
+    </div>
+  );
+}
+
+export function ScoreRing({ percent, size = 104 }: { percent: number; size?: number }) {
+  const r = 52;
+  const c = 2 * Math.PI * r;
+  return (
+    <svg width={size} height={size} viewBox="0 0 132 132" role="img" aria-label={`${percent} percent`} style={{ flex: 'none' }}>
+      <circle cx="66" cy="66" r={r} fill="none" stroke="#EFE8DD" strokeWidth="12" />
+      <circle
+        cx="66"
+        cy="66"
+        r={r}
+        fill="none"
+        stroke="#2E6F73"
+        strokeWidth="12"
+        strokeLinecap="round"
+        strokeDasharray={c}
+        strokeDashoffset={c * (1 - percent / 100)}
+        transform="rotate(-90 66 66)"
+      />
+      <text x="66" y="74" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="28" fontWeight="800" fill="#0A0F14">
+        {percent}%
+      </text>
+    </svg>
+  );
+}
+
+export function Loading() {
+  return (
+    <div className="screen">
+      <div className="body" aria-busy="true">
+        <p className="muted">Loading…</p>
+      </div>
+    </div>
+  );
+}
+
+export function Failed({ onRetry }: { onRetry?: () => void }) {
+  return (
+    <div className="screen">
+      <div className="body">
+        <p className="error" role="alert">
+          Something went wrong.
+        </p>
+        {onRetry && (
+          <button className="btn btn-secondary btn-inline" onClick={onRetry}>
+            Try again
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
