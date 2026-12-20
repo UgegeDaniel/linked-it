@@ -183,3 +183,102 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--t
   .landing-cta { align-self: start; max-width: 360px; }
   .landing-cta p { text-align: left; }
 }
+
+/* --- Loader: the two linked rings (design: docs/design/Loader.dc.html) --- */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: #0a0f14;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 0 24px;
+  font-family: Manrope, system-ui, sans-serif;
+}
+.loader-mark {
+  width: min(390px, 100%);
+  height: auto;
+  overflow: visible;
+}
+.loader-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.loader-name {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+.loader-status {
+  font-size: 14.5px;
+  color: #a9c4c6;
+  display: flex;
+  align-items: center;
+}
+.loader-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #eadcc8;
+  margin-left: 4px;
+  animation: loader-dots 1.3s infinite;
+}
+.loader-dot:nth-child(2) { animation-delay: 0.2s; }
+.loader-dot:nth-child(3) { animation-delay: 0.4s; }
+.loader-a { animation: loader-ring-a 2.6s cubic-bezier(0.3, 0.7, 0.4, 1) infinite; }
+.loader-b { animation: loader-ring-b 2.6s cubic-bezier(0.3, 0.7, 0.4, 1) infinite; }
+.loader-link { animation: loader-link 2.6s linear infinite; }
+.loader-pair { animation: loader-squash 2.6s ease-out infinite; transform-origin: 0 0; }
+
+@keyframes loader-ring-a {
+  0% { transform: translate(-250px, 0); opacity: 0; }
+  6% { opacity: 1; }
+  22% { transform: translate(-150px, -70px); }
+  40% { transform: translate(-40px, 0); }
+  50% { transform: translate(-14px, -22px); }
+  60% { transform: translate(0, 0); }
+  66% { transform: translate(2px, 0); }
+  70% { transform: translate(0, 0); }
+  86% { transform: translate(0, 0); opacity: 1; }
+  100% { transform: translate(0, 0); opacity: 0; }
+}
+@keyframes loader-ring-b {
+  0% { transform: translate(250px, 0); opacity: 0; }
+  6% { opacity: 1; }
+  22% { transform: translate(150px, -70px); }
+  40% { transform: translate(40px, 0); }
+  50% { transform: translate(14px, -22px); }
+  60% { transform: translate(0, 0); }
+  66% { transform: translate(-2px, 0); }
+  70% { transform: translate(0, 0); }
+  86% { transform: translate(0, 0); opacity: 1; }
+  100% { transform: translate(0, 0); opacity: 0; }
+}
+@keyframes loader-link {
+  0%, 59% { opacity: 0; }
+  61%, 86% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes loader-squash {
+  0%, 58% { transform: scale(1, 1); }
+  62% { transform: scale(1.08, 0.92); }
+  68% { transform: scale(0.97, 1.03); }
+  74%, 100% { transform: scale(1, 1); }
+}
+@keyframes loader-dots {
+  0%, 20% { opacity: 0.25; }
+  50% { opacity: 1; }
+  80%, 100% { opacity: 0.25; }
+}
+/* Without motion, show the rings already linked. */
+@media (prefers-reduced-motion: reduce) {
+  .loader-a, .loader-b, .loader-link, .loader-pair, .loader-dot { animation: none; }
+}
+

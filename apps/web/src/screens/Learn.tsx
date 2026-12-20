@@ -112,7 +112,7 @@ export function Notes({ quizId }: { quizId: string }) {
     // Notes are only for a quiz not yet started.
     if (moveOn) navigate(moveOn.status === 'done' ? `/quiz/${moveOn.id}/results` : `/quiz/${moveOn.id}`, { replace: true });
   }, [moveOn]);
-  if (quiz.status === 'loading' || moveOn) return <Loading />;
+  if (quiz.status === 'loading' || moveOn) return <Loading label="Getting your test ready" />;
   if (quiz.status === 'error') return <Failed onRetry={quiz.reload} />;
   const q = quiz.data;
 
@@ -258,7 +258,7 @@ export function Quiz({ quizId }: { quizId: string }) {
   }, [quiz, left, submit]);
 
   if (failed) return <Failed />;
-  if (!quiz) return <Loading />;
+  if (!quiz) return <Loading label="Getting your test ready" />;
 
   const q = quiz.questions[index]!;
   const last = index === quiz.questions.length - 1;
@@ -340,7 +340,7 @@ export function Quiz({ quizId }: { quizId: string }) {
 export function Results({ quizId }: { quizId: string }) {
   const results = useLoad(() => api.results(quizId), [quizId]);
   const [busy, setBusy] = useState(false);
-  if (results.status === 'loading') return <Loading />;
+  if (results.status === 'loading') return <Loading label="Marking your answers" />;
   if (results.status === 'error') return <Failed onRetry={results.reload} />;
   const r = results.data;
   const missed = r.review.filter((x) => !x.correct);

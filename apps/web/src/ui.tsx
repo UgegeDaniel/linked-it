@@ -189,11 +189,32 @@ export function ScoreRing({ percent, size = 104 }: { percent: number; size?: num
   );
 }
 
-export function Loading() {
+/** The linkedIt loader: two rings swing in and link up, then fade and go again. */
+export function Loading({ label = 'Loading' }: { label?: string }) {
   return (
-    <div className="screen">
-      <div className="body" aria-busy="true">
-        <p className="muted">Loading…</p>
+    <div className="loader" aria-busy="true">
+      <svg className="loader-mark" viewBox="-195 -110 390 220" aria-hidden="true">
+        <g className="loader-pair">
+          <g className="loader-a">
+            <circle cx="-32" cy="0" r="46" fill="none" stroke="#C6601F" strokeWidth="14" />
+          </g>
+          <g className="loader-b">
+            <circle cx="32" cy="0" r="46" fill="none" stroke="#7FB3B8" strokeWidth="14" />
+          </g>
+          <g className="loader-a">
+            {/* The orange ring passes over the teal one at the top, so they read as linked. */}
+            <path className="loader-link" d="M -14.8 -42.7 A 46 46 0 0 1 10.0 -18.7" fill="none" stroke="#C6601F" strokeWidth="14" />
+          </g>
+        </g>
+      </svg>
+      <div className="loader-text">
+        <div className="loader-name">linkedIt</div>
+        <div className="loader-status" role="status">
+          {label}
+          <span className="loader-dot" />
+          <span className="loader-dot" />
+          <span className="loader-dot" />
+        </div>
       </div>
     </div>
   );

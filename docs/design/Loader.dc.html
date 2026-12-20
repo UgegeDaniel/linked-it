@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Loader</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2E6F73}a:hover{color:#0F3D3E}
+input:focus,select:focus{outline:none;border-color:#2E6F73;box-shadow:0 0 0 3px #E3EFEF}
+
+@keyframes ringA{0%{transform:translate(-250px,0);opacity:0}6%{opacity:1}22%{transform:translate(-150px,-70px)}40%{transform:translate(-40px,0)}50%{transform:translate(-14px,-22px)}60%{transform:translate(0,0)}66%{transform:translate(2px,0)}70%{transform:translate(0,0)}86%{transform:translate(0,0);opacity:1}100%{transform:translate(0,0);opacity:0}}
+@keyframes ringB{0%{transform:translate(250px,0);opacity:0}6%{opacity:1}22%{transform:translate(150px,-70px)}40%{transform:translate(40px,0)}50%{transform:translate(14px,-22px)}60%{transform:translate(0,0)}66%{transform:translate(-2px,0)}70%{transform:translate(0,0)}86%{transform:translate(0,0);opacity:1}100%{transform:translate(0,0);opacity:0}}
+@keyframes link{0%,59%{opacity:0}61%,86%{opacity:1}100%{opacity:0}}
+@keyframes squash{0%,58%{transform:scale(1,1)}62%{transform:scale(1.08,.92)}68%{transform:scale(.97,1.03)}74%,100%{transform:scale(1,1)}}
+@keyframes dots{0%,20%{opacity:.25}50%{opacity:1}80%,100%{opacity:.25}}
+.ra{animation:ringA 2.6s cubic-bezier(.3,.7,.4,1) infinite}
+.rb{animation:ringB 2.6s cubic-bezier(.3,.7,.4,1) infinite}
+.lk{animation:ringA 2.6s cubic-bezier(.3,.7,.4,1) infinite}
+.lk path{animation:link 2.6s linear infinite}
+.pair{animation:squash 2.6s ease-out infinite;transform-origin:0 0}
+.d1,.d2,.d3{animation:dots 1.3s infinite}.d2{animation-delay:.2s}.d3{animation-delay:.4s}
+@media (prefers-reduced-motion: reduce){.ra,.rb,.lk,.pair,.d1,.d2,.d3,.lk path{animation:none}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #0A0F14; color: #0A0F14; font-family: Manrope, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: 0 24px"><svg width="390" height="220" viewBox="-195 -110 390 220" role="img" aria-label="Two linked rings, the linkedIt mark, loading" style="overflow: visible"><g class="pair"><g class="ra"><circle cx="-32" cy="0" r="46" fill="none" stroke="#C6601F" stroke-width="14"></circle></g><g class="rb"><circle cx="32" cy="0" r="46" fill="none" stroke="#7FB3B8" stroke-width="14"></circle></g><g class="lk"><path d="M -14.8 -42.7 A 46 46 0 0 1 10.0 -18.7" fill="none" stroke="#C6601F" stroke-width="14" stroke-linecap="butt"></path></g></g></svg><div style="display: flex; flex-direction: column; align-items: center; gap: 8px"><div style="font-size: 24px; font-weight: 800; letter-spacing: -0.02em; color: #FFFFFF">linkedIt</div><div role="status" style="font-size: 14.5px; color: #A9C4C6; display: flex; align-items: center">Getting your test ready<span class="d1" style="display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #EADCC8; margin-left: 4px"></span><span class="d2" style="display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #EADCC8; margin-left: 4px"></span><span class="d3" style="display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #EADCC8; margin-left: 4px"></span></div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
