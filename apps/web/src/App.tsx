@@ -5,6 +5,7 @@ import { Notes, ProgressScreen, Quiz, Results, Today } from './screens/Learn';
 import { Settings } from './screens/Settings';
 import { About, Landing, Setup, StudentHandoff, TooYoung, Welcome } from './screens/SignUp';
 import { Failed, Loading } from './ui';
+import { atLeast } from './useLoad';
 
 type State = { status: 'loading' } | { status: 'error' } | { status: 'ready'; me: Me | null };
 
@@ -25,14 +26,16 @@ export function App() {
   const path = usePath();
   const [state, setState] = useState<State>({ status: 'loading' });
 
+  // Only the first load shows the loader, so only it waits the loader's minimum; later reloads
+  // (after the age check or set-up) happen behind the current screen and should be quick.
   const load = useCallback(
-    () =>
-      getMe()
+    (first = false) =>
+      (first ? atLeast(getMe()) : getMe())
         .then((me) => setState({ status: 'ready', me }))
         .catch(() => setState({ status: 'error' })),
     [],
   );
-  useEffect(() => void load(), [load]);
+  useEffect(() => void load(true), [load]);
 
   const me = state.status === 'ready' ? state.me : null;
   const target = state.status === 'ready' ? redirectFor(me, path) : null;
@@ -43,7 +46,15 @@ export function App() {
   const signedOut = useCallback(() => setState({ status: 'ready', me: null }), []);
 
   if (state.status === 'loading') return <Loading />;
-  if (state.status === 'error') return <Failed onRetry={load} />;
+  if (state.status === 'error')
+    return (
+      <Failed
+        onRetry={() => {
+          setState({ status: 'loading' });
+          void load(true);
+        }}
+      />
+    );
   if (target) return null;
 
   if (!me) {
@@ -53,9 +64,9 @@ export function App() {
   }
 
   if (!me.onboarded) {
-    if (path === '/onboarding/about') return <About onSignedOut={signedOut} onAgeChecked={load} />;
+    if (path === '/onboarding/about') return <About onSignedOut={signedOut} onAgeChecked={() => load()} />;
     if (path === '/onboarding/student') return <StudentHandoff onSignedOut={signedOut} />;
-    if (path === '/onboarding/setup') return <Setup onDone={load} />;
+    if (path === '/onboarding/setup') return <Setup onDone={() => load()} />;
     return <Welcome me={me} onSignOut={() => fetch('/auth/logout', { method: 'POST' }).then(() => (window.location.href = '/auth/google'))} />;
   }
 

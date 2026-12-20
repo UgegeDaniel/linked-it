@@ -189,7 +189,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--t
   position: fixed;
   inset: 0;
   z-index: 50;
-  background: #0a0f14;
+  background: var(--ink, #0a0f14);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -197,30 +197,12 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--t
   gap: 28px;
   padding: 0 24px;
   font-family: Manrope, system-ui, sans-serif;
+  animation: loader-in 0.35s ease-out both;
 }
-.loader-mark {
-  width: min(390px, 100%);
-  height: auto;
-  overflow: visible;
-}
-.loader-text {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
-.loader-name {
-  font-size: 24px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: #fff;
-}
-.loader-status {
-  font-size: 14.5px;
-  color: #a9c4c6;
-  display: flex;
-  align-items: center;
-}
+.loader-mark { width: min(390px, 100%); height: auto; overflow: visible; }
+.loader-text { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.loader-name { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
+.loader-status { font-size: 14.5px; color: #a9c4c6; display: flex; align-items: center; }
 .loader-dot {
   display: inline-block;
   width: 6px;
@@ -228,57 +210,94 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--t
   border-radius: 50%;
   background: #eadcc8;
   margin-left: 4px;
-  animation: loader-dots 1.3s infinite;
+  animation: loader-dots 1.4s ease-in-out infinite;
 }
 .loader-dot:nth-child(2) { animation-delay: 0.2s; }
 .loader-dot:nth-child(3) { animation-delay: 0.4s; }
-.loader-a { animation: loader-ring-a 2.6s cubic-bezier(0.3, 0.7, 0.4, 1) infinite; }
-.loader-b { animation: loader-ring-b 2.6s cubic-bezier(0.3, 0.7, 0.4, 1) infinite; }
-.loader-link { animation: loader-link 2.6s linear infinite; }
-.loader-pair { animation: loader-squash 2.6s ease-out infinite; transform-origin: 0 0; }
 
-@keyframes loader-ring-a {
-  0% { transform: translate(-250px, 0); opacity: 0; }
-  6% { opacity: 1; }
-  22% { transform: translate(-150px, -70px); }
-  40% { transform: translate(-40px, 0); }
-  50% { transform: translate(-14px, -22px); }
-  60% { transform: translate(0, 0); }
-  66% { transform: translate(2px, 0); }
-  70% { transform: translate(0, 0); }
-  86% { transform: translate(0, 0); opacity: 1; }
-  100% { transform: translate(0, 0); opacity: 0; }
+/* One 3-second cycle: glide in (0-50%), link with a soft squash (50-66%), hold, fade (84-100%). */
+.loader-ax { animation: loader-ax 3s infinite; }
+.loader-bx { animation: loader-bx 3s infinite; }
+.loader-y { animation: loader-y 3s infinite; }
+.loader-link { animation: loader-link 3s infinite; }
+.loader-pair { animation: loader-pair 3s infinite; transform-origin: 0 0; }
+
+@keyframes loader-ax {
+  0% { transform: translateX(-170px); animation-timing-function: cubic-bezier(0.25, 0.6, 0.3, 1); }
+  50% { transform: translateX(0); }
+  100% { transform: translateX(0); }
 }
-@keyframes loader-ring-b {
-  0% { transform: translate(250px, 0); opacity: 0; }
-  6% { opacity: 1; }
-  22% { transform: translate(150px, -70px); }
-  40% { transform: translate(40px, 0); }
-  50% { transform: translate(14px, -22px); }
-  60% { transform: translate(0, 0); }
-  66% { transform: translate(-2px, 0); }
-  70% { transform: translate(0, 0); }
-  86% { transform: translate(0, 0); opacity: 1; }
-  100% { transform: translate(0, 0); opacity: 0; }
+@keyframes loader-bx {
+  0% { transform: translateX(170px); animation-timing-function: cubic-bezier(0.25, 0.6, 0.3, 1); }
+  50% { transform: translateX(0); }
+  100% { transform: translateX(0); }
+}
+@keyframes loader-y {
+  0% { transform: translateY(0); animation-timing-function: cubic-bezier(0.3, 0.6, 0.5, 1); }
+  24% { transform: translateY(-34px); animation-timing-function: cubic-bezier(0.5, 0, 0.6, 0.6); }
+  50% { transform: translateY(0); }
+  100% { transform: translateY(0); }
 }
 @keyframes loader-link {
-  0%, 59% { opacity: 0; }
-  61%, 86% { opacity: 1; }
-  100% { opacity: 0; }
+  0%, 49% { opacity: 0; }
+  53%, 100% { opacity: 1; }
 }
-@keyframes loader-squash {
-  0%, 58% { transform: scale(1, 1); }
-  62% { transform: scale(1.08, 0.92); }
-  68% { transform: scale(0.97, 1.03); }
-  74%, 100% { transform: scale(1, 1); }
+@keyframes loader-pair {
+  0% { opacity: 0; transform: scale(1, 1); animation-timing-function: ease-out; }
+  12% { opacity: 1; }
+  50% { transform: scale(1, 1); animation-timing-function: ease-out; }
+  56% { transform: scale(1.06, 0.94); animation-timing-function: ease-in-out; }
+  63% { transform: scale(0.98, 1.02); animation-timing-function: ease-in-out; }
+  70% { transform: scale(1, 1); }
+  84% { opacity: 1; animation-timing-function: ease-in; }
+  100% { opacity: 0; transform: scale(1, 1); }
 }
 @keyframes loader-dots {
-  0%, 20% { opacity: 0.25; }
+  0%, 100% { opacity: 0.25; }
   50% { opacity: 1; }
-  80%, 100% { opacity: 0.25; }
 }
-/* Without motion, show the rings already linked. */
-@media (prefers-reduced-motion: reduce) {
-  .loader-a, .loader-b, .loader-link, .loader-pair, .loader-dot { animation: none; }
+@keyframes loader-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
+/* Left behind when the loader goes: fades from the loader's dark to the page. */
+.loader-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: var(--ink, #0a0f14);
+  pointer-events: none;
+  animation: loader-veil 0.5s ease-out forwards;
+}
+@keyframes loader-veil {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* --- Pages coming in: the page fades in and its blocks rise into place one after another --- */
+.screen { animation: page-in 0.4s ease-out backwards; }
+.screen > .body > *,
+.screen > .footer { animation: rise-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+.screen > .body > *:nth-child(2) { animation-delay: 0.05s; }
+.screen > .body > *:nth-child(3) { animation-delay: 0.1s; }
+.screen > .body > *:nth-child(4) { animation-delay: 0.15s; }
+.screen > .body > *:nth-child(5) { animation-delay: 0.2s; }
+.screen > .body > *:nth-child(n + 6) { animation-delay: 0.25s; }
+.screen > .footer { animation-delay: 0.2s; }
+@keyframes page-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Without motion: rings shown already linked, no veil, pages appear at once. */
+@media (prefers-reduced-motion: reduce) {
+  .loader, .loader-ax, .loader-bx, .loader-y, .loader-pair, .loader-dot,
+  .screen, .screen > .body > *, .screen > .footer { animation: none; }
+  .loader-link { animation: none; opacity: 1; }
+  .loader-veil { display: none; }
+}

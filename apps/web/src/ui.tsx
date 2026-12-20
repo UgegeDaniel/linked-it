@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { Link } from './router';
 
 const SUBJECT_COLOURS = ['#2E6F73', '#C6601F', '#7FB3B8', '#0F3D3E', '#A84E16'];
@@ -189,21 +189,34 @@ export function ScoreRing({ percent, size = 104 }: { percent: number; size?: num
   );
 }
 
-/** The linkedIt loader: two rings swing in and link up, then fade and go again. */
+/** The linkedIt loader: two rings glide in on an arc and link up, then fade and go again. */
 export function Loading({ label = 'Loading' }: { label?: string }) {
+  // When the page arrives, leave a dark veil that fades out, so the loader dissolves into the page.
+  useEffect(
+    () => () => {
+      const veil = document.createElement('div');
+      veil.className = 'loader-veil';
+      document.body.appendChild(veil);
+      window.setTimeout(() => veil.remove(), 600);
+    },
+    [],
+  );
   return (
     <div className="loader" aria-busy="true">
       <svg className="loader-mark" viewBox="-195 -110 390 220" aria-hidden="true">
         <g className="loader-pair">
-          <g className="loader-a">
-            <circle cx="-32" cy="0" r="46" fill="none" stroke="#C6601F" strokeWidth="14" />
+          {/* Each ring moves sideways and up-and-down on separate layers, so its path is one smooth arc. */}
+          <g className="loader-bx">
+            <g className="loader-y">
+              <circle cx="32" cy="0" r="46" fill="none" stroke="#7FB3B8" strokeWidth="14" />
+            </g>
           </g>
-          <g className="loader-b">
-            <circle cx="32" cy="0" r="46" fill="none" stroke="#7FB3B8" strokeWidth="14" />
-          </g>
-          <g className="loader-a">
-            {/* The orange ring passes over the teal one at the top, so they read as linked. */}
-            <path className="loader-link" d="M -14.8 -42.7 A 46 46 0 0 1 10.0 -18.7" fill="none" stroke="#C6601F" strokeWidth="14" />
+          <g className="loader-ax">
+            <g className="loader-y">
+              <circle cx="-32" cy="0" r="46" fill="none" stroke="#C6601F" strokeWidth="14" />
+              {/* Hides the teal ring under the orange one at the top, so the two read as linked. */}
+              <path className="loader-link" d="M -14.8 -42.7 A 46 46 0 0 1 10.0 -18.7" fill="none" stroke="#C6601F" strokeWidth="14" />
+            </g>
           </g>
         </g>
       </svg>
