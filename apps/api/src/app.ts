@@ -45,7 +45,13 @@ export function buildApp(config: Config, store: Store) {
   app.get('/health', async () => ({ ok: true, app: config.APP_NAME }));
 
   // --- Google sign-in: name, email and profile picture only ---
-  app.get('/auth/google', { config: { rateLimit: { max: 10, timeWindow: '1 minute' } } }, async (_req, reply) => {
+  const appHost = new URL(config.APP_URL).host;
+  /** The address the browser used: a proxy such as Vercel passes it in x-forwarded-host. */
+  const publicHost = (req: FastifyRequest) => String(req.headers['x-forwarded-host'] ?? req.headers.host ?? '').split(',')[0]!.trim();
+
+  app.get('/auth/google', { config: { rateLimit: { max: 10, timeWindow: '1 minute' } } }, async (req, reply) => {
+    // Google returns to APP_URL, so the state cookie must be set there: start again on that address.
+    if (secure && publicHost(req) !== appHost) return reply.redirect(`${config.APP_URL}/auth/google`);
     const state = randomBytes(16).toString('hex');
     reply.setCookie(STATE_COOKIE, state, { ...cookieOpts, maxAge: 600 });
     const url = google.generateAuthUrl({ scope: ['openid', 'email', 'profile'], state, prompt: 'select_account' });
@@ -56,7 +62,11 @@ export function buildApp(config: Config, store: Store) {
     const { code, state } = z.object({ code: z.string(), state: z.string() }).parse(req.query);
     const stored = req.cookies[STATE_COOKIE] ? req.unsignCookie(req.cookies[STATE_COOKIE]!) : null;
     reply.clearCookie(STATE_COOKIE, { path: '/' });
-    if (!stored?.valid || stored.value !== state) return reply.code(400).send({ error: 'Invalid sign-in state' });
+    if (!stored?.valid || stored.value !== state) {
+      // Expired, reused or started elsewhere: back to the start page to sign in again.
+      req.log.warn('Sign-in state did not match');
+      return reply.redirect(`${config.APP_URL}/?signin=retry`);
+    }
 
     const { tokens } = await google.getToken(code);
     const ticket = await google.verifyIdToken({ idToken: tokens.id_token!, audience: config.GOOGLE_CLIENT_ID });
