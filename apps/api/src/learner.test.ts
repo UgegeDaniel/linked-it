@@ -212,6 +212,7 @@ describe('learner journey', () => {
     expect((await u.call('PUT', `/api/project/${project.id}/milestones/2`, { done: true })).json().doneCount).toBe(2);
     expect((await u.call('PUT', `/api/project/${project.id}/milestones/9`, { done: true })).statusCode).toBe(400);
 
+    expect((await u.call('GET', `/api/project/${project.id}/post`)).statusCode).toBe(409); // nothing to share before hand-in
     expect((await u.call('POST', `/api/project/${project.id}/hand-in`, { link: 'javascript:alert(1)', ticked: [] })).statusCode).toBe(400);
     const handed = await u.call('POST', `/api/project/${project.id}/hand-in`, {
       link: 'https://github.com/someone/lab-d1-sql',

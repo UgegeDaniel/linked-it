@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
 /** The loader stays up at least this long, so it reads as a moment rather than a flicker. */
 export const MIN_LOADER_MS = 2000;
@@ -28,5 +28,6 @@ export function useLoad<T>(fn: () => Promise<T>, deps: unknown[] = []): Load<T> 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [...deps, tick]);
   const reload = useCallback(() => setTick((t) => t + 1), []);
-  return { ...state, reload };
+  // The same object until the state changes, so effects that depend on it run only when it does.
+  return useMemo(() => ({ ...state, reload }), [state, reload]);
 }

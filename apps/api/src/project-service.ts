@@ -18,7 +18,7 @@ import { learnerSettings, todayKey } from './quiz-service.js';
 
 export class ProjectError extends Error {
   constructor(
-    readonly code: 'not_found' | 'handed_in' | 'week_over' | 'bad_milestone',
+    readonly code: 'not_found' | 'handed_in' | 'week_over' | 'bad_milestone' | 'not_handed_in',
     readonly status: number,
   ) {
     super(code);
@@ -40,6 +40,7 @@ export function projectView(p: LearnerProject, todayDate: string) {
   const today = sameWeek ? dayOfWeek(todayDate) : 7;
   const ticked = new Set(p.ticked);
   const score = p.score ?? projectScore(p.spec.rubric, done.size, total, ticked);
+  const maxScore = p.spec.rubric.reduce((n, r) => n + r.points, 0);
   return {
     id: p.id,
     projectId: p.projectId,
@@ -58,8 +59,9 @@ export function projectView(p: LearnerProject, todayDate: string) {
     rubric: p.spec.rubric.map((r) => ({ ...r, auto: r.name === MILESTONES_ITEM, ticked: r.name === MILESTONES_ITEM || ticked.has(r.name) })),
     link: p.link,
     score,
-    maxScore: p.spec.rubric.reduce((n, r) => n + r.points, 0),
-    grade: grade(score),
+    maxScore,
+    // Graded on the percentage, so a rubric that doesn't total 100 is graded fairly.
+    grade: grade(Math.round((score * 100) / Math.max(maxScore, 1))),
     handedInAt: p.handedInAt,
     canHandIn: !p.handedInAt && sameWeek,
   };
@@ -172,6 +174,7 @@ export function draftPost(v: ProjectView): string {
 
 export function projectPost(store: Store, userId: string, id: string, now: Date) {
   const p = own(store, userId, id);
+  if (!p.handedInAt) throw new ProjectError('not_handed_in', 409);
   const view = projectView(p, todayKey(store, userId, now));
   return { project: view, post: draftPost(view) };
 }

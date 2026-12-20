@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { api, type Project, type ProjectMilestone, type ProjectSummary } from '../api';
 import { Link, navigate } from '../router';
 import { Failed, Icon, Loading, ScoreRing, Switch, TabBar } from '../ui';
@@ -95,15 +95,16 @@ function MilestoneRow({ m, onToggle, locked }: { m: ProjectMilestone; onToggle: 
 /** 10 Project */
 export function ProjectScreen() {
   const page = useLoad(() => api.project());
-  const [project, setProject] = useState<Project | null>(null);
+  // Local changes (ticks) layered over what was loaded; cleared when the page loads again.
+  const [override, setOverride] = useState<Project | null>(null);
   const [error, setError] = useState(false);
-  useEffect(() => {
-    if (page.status === 'ready') setProject(page.data.project);
-  }, [page]);
+  const latest = useRef(0);
+  useEffect(() => setOverride(null), [page]);
 
   if (page.status === 'loading') return <Loading />;
   if (page.status === 'error') return <Failed onRetry={page.reload} />;
   const { past } = page.data;
+  const project = override ?? page.data.project;
 
   if (!project) {
     return (
@@ -121,13 +122,20 @@ export function ProjectScreen() {
   const p = project;
   const locked = !p.canHandIn;
   const toggle = (m: ProjectMilestone) => {
-    // Show the tick at once; the server's answer replaces it.
-    setProject({ ...p, milestones: p.milestones.map((x) => (x.index === m.index ? { ...x, done: !m.done } : x)), doneCount: p.doneCount + (m.done ? -1 : 1) });
+    // Show the tick at once. Only the reply to the latest tick is used, since it holds every tick before it.
+    setOverride({ ...p, milestones: p.milestones.map((x) => (x.index === m.index ? { ...x, done: !m.done } : x)), doneCount: p.doneCount + (m.done ? -1 : 1) });
     setError(false);
-    api.setMilestone(p.id, m.index, !m.done).then(setProject, () => {
-      setError(true);
-      page.reload();
-    });
+    const n = ++latest.current;
+    api.setMilestone(p.id, m.index, !m.done).then(
+      (saved) => {
+        if (n === latest.current) setOverride(saved);
+      },
+      () => {
+        if (n !== latest.current) return;
+        setError(true);
+        page.reload();
+      },
+    );
   };
 
   const late = p.milestones.filter((m) => !m.done && m.day < p.today);
@@ -288,7 +296,8 @@ export function HandIn() {
   const milestonesItem = p.rubric.find((r) => r.auto);
   const milestonePoints = milestonesItem ? Math.round((milestonesItem.points * p.doneCount) / Math.max(p.total, 1)) : 0;
   const score = milestonePoints + p.rubric.filter((r) => !r.auto && ticked.has(r.name)).reduce((n, r) => n + r.points, 0);
-  const grade = score >= 90 ? 'Distinction' : score >= 75 ? 'Merit' : score >= 60 ? 'Pass' : 'Not yet';
+  const percent = Math.round((score * 100) / Math.max(p.maxScore, 1));
+  const grade = percent >= 90 ? 'Distinction' : percent >= 75 ? 'Merit' : percent >= 60 ? 'Pass' : 'Not yet';
   const validLink = /^https?:\/\/\S+\.\S+/i.test(link.trim());
 
   const submit = async () => {
@@ -337,7 +346,7 @@ export function HandIn() {
         </div>
         <div className="card" style={{ borderRadius: 18, padding: 16 }}>
           <div className="row" style={{ gap: 14 }}>
-            <ScoreRing percent={Math.round((score / Math.max(p.maxScore, 1)) * 100)} size={72} />
+            <ScoreRing percent={percent} size={72} />
             <div>
               <div style={{ fontSize: 16, fontWeight: 800 }}>
                 Self-score: {score}, {grade}
@@ -413,18 +422,22 @@ export function HandIn() {
 /** 12 Share */
 export function Share({ id }: { id: string }) {
   const data = useLoad(() => api.projectPost(id), [id]);
-  const [post, setPost] = useState<string | null>(null);
+  // The learner's edits; until they type, the draft as loaded.
+  const [edited, setPost] = useState<string | null>(null);
   const [preview, setPreview] = useState(true);
+  // Only a handed-in project has anything to share.
+  const notHandedIn = data.status === 'ready' && !data.data.project.handedInAt;
   useEffect(() => {
-    if (data.status === 'ready') setPost(data.data.post);
-  }, [data]);
+    if (notHandedIn) navigate('/project', { replace: true });
+  }, [notHandedIn]);
 
   if (data.status === 'error') return <Failed onRetry={data.reload} />;
-  if (data.status === 'loading' || post === null) return <Loading />;
+  if (data.status === 'loading' || notHandedIn) return <Loading />;
   const { project } = data.data;
+  const post = edited ?? data.data.post;
   const link = project.link?.replace(/^https?:\/\//, '') ?? '';
   // Without the preview, take the link out so LinkedIn doesn't turn it into a card.
-  const text = preview || !link ? post : post.replace(new RegExp(`\\n?Code: ${link.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\n?`), '\n');
+  const text = preview || !link ? post : post.replace(new RegExp(`\\n*Code: ${link.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?=\\n|$)`), '');
 
   const publish = () => {
     window.open(`https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(text)}`, '_blank', 'noopener');
