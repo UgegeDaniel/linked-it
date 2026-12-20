@@ -288,7 +288,7 @@ export function progress(store: Store, userId: string, now: Date) {
     streak: streakDays(daily.map((q) => q.forDate), today),
     accuracy: log.length ? Math.round((right / log.length) * 100) : null,
     quizzesDone: daily.length,
-    projectsHandedIn: 0,
+    projectsHandedIn: store.projects.rows.filter((p) => p.userId === userId && p.handedInAt).length,
     subjects: subjects.map((s) => ({ id: s.id, shortName: s.shortName })),
     trend: last10.map((q) => {
       const bySubject: Record<string, { right: number; total: number }> = {};

@@ -80,6 +80,35 @@ export interface Question {
   note: string;
 }
 
+/** A project from the Projects tab. */
+export interface ProjectSpec {
+  id: string;
+  subjectId: string;
+  subjectName: string;
+  title: string;
+  brief: string;
+  milestones: { task: string; commit: string; doneWhen: string }[];
+  rubric: { points: number; name: string; description: string }[];
+}
+
+/** A learner's project for one week. `spec` is a copy taken when the week began, so edits to the sheet don't move ticks. */
+export interface LearnerProject {
+  id: string;
+  userId: string;
+  projectId: string;
+  /** The Monday of the week, 'YYYY-MM-DD' in the learner's time zone. */
+  weekStart: string;
+  spec: ProjectSpec;
+  /** Indexes of the milestones ticked done. */
+  done: number[];
+  /** Rubric items the learner ticked at hand-in. */
+  ticked: string[];
+  link: string | null;
+  score: number | null;
+  handedInAt: Date | null;
+  createdAt: Date;
+}
+
 // --- Cell conversions ---
 
 const str = (v: string | null | undefined) => v ?? '';
@@ -89,6 +118,13 @@ const bool = (b: boolean | null) => (b === null ? '' : b ? 'TRUE' : 'FALSE');
 const parseBool = (s: string) => (s === '' ? null : /^(true|yes|1)$/i.test(s));
 const int = (n: number | null) => (n === null ? '' : String(n));
 const parseInt10 = (s: string) => (s === '' ? null : Number.parseInt(s, 10));
+function parseJson<T>(s: string, fallback: T): T {
+  try {
+    return s ? (JSON.parse(s) as T) : fallback;
+  } catch {
+    return fallback;
+  }
+}
 
 interface TableSpec<T> {
   name: string;
@@ -159,6 +195,36 @@ export const APP_TABS = {
       answeredAt: parseDate(c('AnsweredAt')),
     }),
   } satisfies TableSpec<Answer>,
+  projects: {
+    name: 'App Projects',
+    header: ['ID', 'UserID', 'ProjectID', 'WeekStart', 'Project', 'Done', 'Ticked', 'Link', 'Score', 'HandedInAt', 'CreatedAt'],
+    toRow: (p) => [
+      p.id,
+      p.userId,
+      p.projectId,
+      p.weekStart,
+      JSON.stringify(p.spec),
+      p.done.join(','),
+      JSON.stringify(p.ticked),
+      str(p.link),
+      int(p.score),
+      date(p.handedInAt),
+      date(p.createdAt),
+    ],
+    fromRow: (c) => ({
+      id: c('ID'),
+      userId: c('UserID'),
+      projectId: c('ProjectID'),
+      weekStart: c('WeekStart'),
+      spec: parseJson<ProjectSpec>(c('Project'), { id: c('ProjectID'), subjectId: '', subjectName: '', title: c('ProjectID'), brief: '', milestones: [], rubric: [] }),
+      done: c('Done') ? c('Done').split(',').map(Number).filter(Number.isInteger) : [],
+      ticked: parseJson<string[]>(c('Ticked'), []),
+      link: c('Link') || null,
+      score: parseInt10(c('Score')),
+      handedInAt: parseDate(c('HandedInAt')),
+      createdAt: parseDate(c('CreatedAt')) ?? new Date(0),
+    }),
+  } satisfies TableSpec<LearnerProject>,
   waitlist: {
     name: 'App Waitlist',
     header: ['Email', 'JoinedOn'],
@@ -301,8 +367,51 @@ export function slug(s: string): string {
 export interface Content {
   subjects: Subject[];
   questions: Question[];
+  /** Active rows of the Projects tab whose subject matches a question subject. */
+  projects: ProjectSpec[];
   /** Rows skipped, with the reason, so a person can fix the sheet. */
   skipped: { row: number; reason: string }[];
+}
+
+/**
+ * Reads the Projects tab. Milestones are lines of "task | commit message | done when"; rubric lines are
+ * "points | name | description". A project's subject is matched to a question subject by name, or by
+ * short name ("Full Stack Web Development" and "Web Development" are both Web Dev).
+ */
+export function parseProjects(rows: string[][], subjects: Subject[], skipped: Content['skipped'] = []): ProjectSpec[] {
+  const [header = [], ...body] = rows;
+  const col = new Map(header.map((h, i) => [h.trim().toLowerCase(), i]));
+  const get = (r: string[], h: string) => (r[col.get(h.toLowerCase()) ?? -1] ?? '').trim();
+  const cells = (line: string) => line.split('|').map((c) => c.trim());
+  const out: ProjectSpec[] = [];
+  body.forEach((r, i) => {
+    const row = i + 2;
+    if (!/^active$/i.test(get(r, 'Status'))) return;
+    const id = get(r, 'ProjectID');
+    const subjectName = get(r, 'Subject');
+    const subject =
+      subjects.find((s) => s.id === slug(subjectName)) ??
+      subjects.find((s) => s.shortName === (SHORT_NAMES[subjectName.toLowerCase()] ?? subjectName));
+    if (!id || !subject) return skipped.push({ row, reason: `Projects: ${id || 'a project'} has no matching question subject` });
+    const milestones = get(r, 'Milestones')
+      .split(/\r?\n/)
+      .filter((l) => l.trim())
+      .map((l) => {
+        const [task = '', commit = '', doneWhen = ''] = cells(l);
+        return { task, commit, doneWhen };
+      });
+    const rubric = get(r, 'Rubric')
+      .split(/\r?\n/)
+      .filter((l) => l.trim())
+      .map((l) => {
+        const [points = '0', name = '', description = ''] = cells(l);
+        return { points: Number.parseInt(points, 10) || 0, name, description };
+      })
+      .filter((x) => x.name && x.points > 0);
+    if (!milestones.length || !rubric.length) return skipped.push({ row, reason: `Projects: ${id} has no milestones or rubric` });
+    out.push({ id, subjectId: subject.id, subjectName: subject.name, title: get(r, 'Title') || id, brief: get(r, 'Brief'), milestones, rubric });
+  });
+  return out;
 }
 
 /** Reads the question bank. Only rows with Status 'Active' and a Correct Answer matching an option are used. */
@@ -363,6 +472,7 @@ export function parseContent(repo: string[][], notes: string[][]): Content {
   return {
     subjects: [...subjects.values()].map(({ topics, ...s }) => ({ ...s, blurb: [...topics].slice(0, 4).join(', ') })),
     questions,
+    projects: [],
     skipped,
   };
 }
@@ -380,8 +490,9 @@ export class Store {
   readonly settings: Table<Settings>;
   readonly quizzes: Table<Quiz>;
   readonly answers: Table<Answer>;
+  readonly projects: Table<LearnerProject>;
   readonly waitlist: Table<WaitlistEntry>;
-  content: Content = { subjects: [], questions: [], skipped: [] };
+  content: Content = { subjects: [], questions: [], projects: [], skipped: [] };
 
   private queue: Promise<void> = Promise.resolve();
   private queued = false;
@@ -400,8 +511,9 @@ export class Store {
     this.settings = new Table(APP_TABS.settings, client, schedule);
     this.quizzes = new Table(APP_TABS.quizzes, client, schedule);
     this.answers = new Table(APP_TABS.answers, client, schedule);
+    this.projects = new Table(APP_TABS.projects, client, schedule);
     this.waitlist = new Table(APP_TABS.waitlist, client, schedule);
-    this.tables = [this.users, this.settings, this.quizzes, this.answers, this.waitlist] as Table<unknown>[];
+    this.tables = [this.users, this.settings, this.quizzes, this.answers, this.projects, this.waitlist] as Table<unknown>[];
   }
 
   /** Queues one sync of every table. Changes made in the same tick share it. */
@@ -477,11 +589,14 @@ export class Store {
   }
 
   private async loadAppTabs() {
-    const [u, s, q, a, w] = await Promise.all(Object.values(APP_TABS).map((t) => this.client.read(t.name)));
+    const [u, s, q, a, p, w] = await Promise.all(
+      [APP_TABS.users, APP_TABS.settings, APP_TABS.quizzes, APP_TABS.answers, APP_TABS.projects, APP_TABS.waitlist].map((t) => this.client.read(t.name)),
+    );
     this.users.load(u!);
     this.settings.load(s!);
     this.quizzes.load(q!);
     this.answers.load(a!);
+    this.projects.load(p!);
     this.waitlist.load(w!);
   }
 
@@ -489,7 +604,10 @@ export class Store {
     const tabs = new Set(await this.client.tabs());
     const repo = tabs.has('Repo') ? await this.client.read('Repo') : [];
     const notes = tabs.has('Study Notes') ? await this.client.read('Study Notes') : [];
-    this.content = parseContent(repo, notes);
+    const projects = tabs.has('Projects') ? await this.client.read('Projects') : [];
+    const content = parseContent(repo, notes);
+    content.projects = parseProjects(projects, content.subjects, content.skipped);
+    this.content = content;
     for (const s of this.content.skipped) this.log.info(`Repo row ${s.row} skipped: ${s.reason}`);
   }
 

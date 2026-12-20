@@ -63,6 +63,19 @@ describe('learner journey', () => {
     sheet = new MemorySheetClient({
       Repo: [REPO_HEADER, ...[1, 2, 3, 4, 5].map((n) => question(n)), question(6, 'Draft')],
       'Study Notes': [['Question', 'Study Note'], ['Question 1', 'WHERE filters rows.']],
+      Projects: [
+        ['ProjectID', 'Subject', 'Title', 'Brief', 'Milestones', 'Rubric', 'Source', 'Status'],
+        [
+          'LAB-D1',
+          'Data Analysis',
+          'Lab D1: SQL on a public dataset',
+          'Goal: answer three questions with SQL.',
+          'Set up the repo | docs: add README | Pushed\nLoad the data | feat: load data | Rows counted\nSpice: a window function | feat: add ranking | Top 3 per year',
+          '60 | Milestones done | From your ticks.\n10 | Commit habits | Small commits.\n10 | README | How to run it.\n10 | Spice step | It works.\n10 | Working result | A link.',
+          'Labs',
+          'Active',
+        ],
+      ],
     });
     store = new Store(sheet, { minWriteGapMs: 0 });
     await store.open();
@@ -184,6 +197,42 @@ describe('learner journey', () => {
     }
   });
 
+  it('runs the weekly project from Today to hand-in and a post draft', async () => {
+    const u = await onboarded('builder@example.test');
+    const today = (await u.call('GET', '/api/today')).json();
+    expect(today.project).toMatchObject({ title: 'Lab D1: SQL on a public dataset', subjectName: 'Data Analysis', doneCount: 0, total: 3 });
+    expect(today.project.days).toHaveLength(6);
+
+    const { project } = (await u.call('GET', '/api/project')).json();
+    expect(project.id).toBe(today.project.id); // one project per week
+    expect(project.milestones.map((m: { day: number }) => m.day)).toEqual([0, 2, 4]);
+    expect(project.milestones[2].spice).toBe(true);
+
+    expect((await u.call('PUT', `/api/project/${project.id}/milestones/0`, { done: true })).json().doneCount).toBe(1);
+    expect((await u.call('PUT', `/api/project/${project.id}/milestones/2`, { done: true })).json().doneCount).toBe(2);
+    expect((await u.call('PUT', `/api/project/${project.id}/milestones/9`, { done: true })).statusCode).toBe(400);
+
+    expect((await u.call('POST', `/api/project/${project.id}/hand-in`, { link: 'javascript:alert(1)', ticked: [] })).statusCode).toBe(400);
+    const handed = await u.call('POST', `/api/project/${project.id}/hand-in`, {
+      link: 'https://github.com/someone/lab-d1-sql',
+      ticked: ['README', 'Spice step', 'Milestones done', 'Made up'],
+    });
+    expect(handed.statusCode).toBe(200);
+    // 60 x 2/3 = 40, plus README and Spice step; ticking "Milestones done" or unknown items earns nothing.
+    expect(handed.json().project).toMatchObject({ score: 60, grade: 'Pass', link: 'https://github.com/someone/lab-d1-sql' });
+    expect(handed.json().post).toContain('github.com/someone/lab-d1-sql');
+    expect(handed.json().post).toContain('#LearningInPublic');
+
+    expect((await u.call('PUT', `/api/project/${project.id}/milestones/1`, { done: true })).statusCode).toBe(409);
+    expect((await u.call('POST', `/api/project/${project.id}/hand-in`, { link: 'https://x.test', ticked: [] })).statusCode).toBe(409);
+    expect((await u.call('GET', `/api/project/${project.id}/post`)).json().project.score).toBe(60);
+    expect((await u.call('GET', '/api/progress')).json().projectsHandedIn).toBe(1);
+
+    const other = await onboarded('nosy@example.test');
+    expect((await other.call('PUT', `/api/project/${project.id}/milestones/1`, { done: true })).statusCode).toBe(404);
+    expect((await other.call('GET', `/api/project/${project.id}/post`)).statusCode).toBe(404);
+  });
+
   it('keeps one learner’s quiz private from another', async () => {
     const a = await onboarded('a@example.test');
     const b = await onboarded('b@example.test');
@@ -195,6 +244,7 @@ describe('learner journey', () => {
   it('updates settings, exports data and deletes the account and its rows', async () => {
     const u = await onboarded('leaver@example.test');
     await u.call('GET', '/api/today');
+    expect(store.projects.rows.some((p) => p.userId === u.id)).toBe(true);
     expect((await u.call('PATCH', '/api/settings', { questionsPerDay: 5 })).statusCode).toBe(200);
     expect((await u.call('GET', '/api/settings')).json().questionsPerDay).toBe(5);
     expect((await u.call('PATCH', '/api/settings', { questionsPerDay: 500 })).statusCode).toBe(400);
@@ -209,7 +259,7 @@ describe('learner journey', () => {
 
     expect((await u.call('DELETE', '/api/me')).statusCode).toBe(200);
     await store.flush();
-    for (const tab of ['App Users', 'App Settings', 'App Quizzes', 'App Answers']) {
+    for (const tab of ['App Users', 'App Settings', 'App Quizzes', 'App Answers', 'App Projects']) {
       expect(sheet.data.get(tab)!.some((r) => r.includes(u.id)), tab).toBe(false);
     }
   });

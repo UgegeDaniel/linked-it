@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { MemorySheetClient } from './sheet-client.js';
-import { APP_TABS, parseContent, Store, type User } from './store.js';
+import { APP_TABS, parseContent, parseProjects, Store, type User } from './store.js';
 
 // The Repo tab's real header, as in the "Daily Assessments" sheet.
 const REPO_HEADER = ['Question', 'Option A', 'Option B', 'Option C', 'Option D', 'Correct Answer', 'Question Type', 'Difficulty Level', 'Subject', 'Explanation', 'Source File', 'Topic', 'QuestionID', 'Status', 'Reset From'];
@@ -203,5 +203,38 @@ describe('Store', () => {
     store.users.insert(user('b'));
     await store.flush();
     expect(Date.now() - started).toBeGreaterThanOrEqual(190);
+  });
+});
+
+describe('parseProjects', () => {
+  const header = ['ProjectID', 'Subject', 'Title', 'Brief', 'Milestones', 'Rubric', 'Source', 'Status'];
+  const subjects = [
+    { id: 'data-analysis', name: 'Data Analysis', shortName: 'Data', blurb: '', sortOrder: 0 },
+    { id: 'web-development', name: 'Web Development', shortName: 'Web Dev', blurb: '', sortOrder: 1 },
+  ];
+  const row = (id: string, subject: string, status = 'Active') => [
+    id,
+    subject,
+    `Lab ${id}`,
+    'Goal: practise.',
+    'Set up the repo | docs: add README | Pushed\nSpice: dark mode | feat: add dark mode | Both modes readable',
+    '60 | Milestones done | From your ticks.\n10 | README | How to run it.\nnot a number | Broken | x',
+    'Assessments',
+    status,
+  ];
+
+  it('reads milestones and rubric lines and matches subjects by name or short name', () => {
+    const skipped: { row: number; reason: string }[] = [];
+    const out = parseProjects([header, row('D1', 'Data Analysis'), row('W1', 'Full Stack Web Development'), row('X', 'Data Analysis', 'Draft'), row('C1', 'Credit Risk')], subjects, skipped);
+    expect(out.map((p) => [p.id, p.subjectId])).toEqual([
+      ['D1', 'data-analysis'],
+      ['W1', 'web-development'],
+    ]);
+    expect(out[0]!.milestones[1]).toEqual({ task: 'Spice: dark mode', commit: 'feat: add dark mode', doneWhen: 'Both modes readable' });
+    expect(out[0]!.rubric).toEqual([
+      { points: 60, name: 'Milestones done', description: 'From your ticks.' },
+      { points: 10, name: 'README', description: 'How to run it.' },
+    ]);
+    expect(skipped).toEqual([{ row: 5, reason: 'Projects: C1 has no matching question subject' }]);
   });
 });

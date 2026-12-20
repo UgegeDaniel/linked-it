@@ -14,6 +14,7 @@ import {
   startQuiz,
   submitQuiz,
 } from './quiz-service.js';
+import { getProject, handIn, projectPost, projectSummary, setMilestone } from './project-service.js';
 import { SESSION_COOKIE } from './session.js';
 
 type RequireUser = (req: FastifyRequest, reply: FastifyReply) => Promise<User | null>;
@@ -64,6 +65,7 @@ export function registerLearnerRoutes(app: FastifyInstance, store: Store, requir
   /** Removes an account and everything it owns from the sheet. */
   function deleteAccount(userId: string) {
     store.answers.remove((a) => a.userId === userId);
+    store.projects.remove((p) => p.userId === userId);
     store.quizzes.remove((q) => q.userId === userId);
     store.settings.remove((s) => s.userId === userId);
     store.users.remove((u) => u.id === userId);
@@ -153,7 +155,50 @@ export function registerLearnerRoutes(app: FastifyInstance, store: Store, requir
       if (!(err instanceof QuizError && err.code === 'no_questions')) throw err;
     }
     const p = progress(store, user.id, now);
-    return { quiz, streak: p.streak, focus: p.focus };
+    return { quiz, streak: p.streak, focus: p.focus, project: projectSummary(store, user.id, now) };
+  });
+
+  // --- Weekly project (10-12) ---
+
+  const projectParams = z.object({ id: z.string().uuid() });
+
+  app.get('/api/project', async (req, reply) => {
+    const user = await requireLearner(req, reply);
+    if (!user) return;
+    return getProject(store, user.id, new Date());
+  });
+
+  app.put('/api/project/:id/milestones/:index', async (req, reply) => {
+    const user = await requireLearner(req, reply);
+    if (!user) return;
+    const { id, index } = z.object({ id: z.string().uuid(), index: z.coerce.number().int().min(0).max(100) }).parse(req.params);
+    const { done } = z.object({ done: z.boolean() }).parse(req.body);
+    return setMilestone(store, user.id, id, index, done, new Date());
+  });
+
+  app.post('/api/project/:id/hand-in', async (req, reply) => {
+    const user = await requireLearner(req, reply);
+    if (!user) return;
+    const { id } = projectParams.parse(req.params);
+    const body = z
+      .object({
+        link: z
+          .string()
+          .trim()
+          .url()
+          .max(500)
+          .refine((u) => /^https?:\/\//i.test(u), 'Use a web link'),
+        ticked: z.array(z.string().max(100)).max(20).default([]),
+      })
+      .parse(req.body);
+    return handIn(store, user.id, id, body, new Date());
+  });
+
+  app.get('/api/project/:id/post', async (req, reply) => {
+    const user = await requireLearner(req, reply);
+    if (!user) return;
+    const { id } = projectParams.parse(req.params);
+    return projectPost(store, user.id, id, new Date());
   });
 
   app.get('/api/quizzes/:id', async (req, reply) => {
@@ -246,6 +291,7 @@ export function registerLearnerRoutes(app: FastifyInstance, store: Store, requir
       exportedAt: new Date().toISOString(),
       account,
       settings: store.settings.rows.find((s) => s.userId === user.id) ?? null,
+      projects: store.projects.rows.filter((p) => p.userId === user.id),
       quizzes: myQuizzes.map((q) => ({
         ...q,
         answers: store.answers.rows

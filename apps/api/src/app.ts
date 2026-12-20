@@ -9,6 +9,7 @@ import { OAuth2Client } from 'google-auth-library';
 import { z } from 'zod';
 import type { Config } from './config.js';
 import { registerLearnerRoutes } from './learner-routes.js';
+import { ProjectError } from './project-service.js';
 import { QuizError } from './quiz-service.js';
 
 import { SESSION_COOKIE } from './session.js';
@@ -127,7 +128,7 @@ export function buildApp(config: Config, store: Store) {
 
   app.setErrorHandler((err: FastifyError, req, reply) => {
     if (err instanceof z.ZodError) return reply.code(400).send({ error: 'Invalid request', issues: err.issues });
-    if (err instanceof QuizError) return reply.code(err.status).send({ error: err.code });
+    if (err instanceof QuizError || err instanceof ProjectError) return reply.code(err.status).send({ error: err.code });
     req.log.error(err);
     return reply.code(err.statusCode ?? 500).send({ error: err.statusCode ? err.message : 'Something went wrong' });
   });
