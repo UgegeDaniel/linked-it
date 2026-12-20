@@ -3,6 +3,7 @@ import { api, ApiError, type Me, type QuizSummary, type StartedQuiz } from '../a
 import { Link, navigate } from '../router';
 import { BarRow, Failed, firstName, Icon, Loading, ScoreRing, subjectColour, TabBar } from '../ui';
 import { useLoad } from '../useLoad';
+import { ProjectCard } from './Project';
 
 function greeting(now = new Date()) {
   const h = now.getHours();
@@ -22,7 +23,7 @@ export function Today({ me }: { me: Me }) {
   const today = useLoad(() => api.today());
   if (today.status === 'loading') return <Loading />;
   if (today.status === 'error') return <Failed onRetry={today.reload} />;
-  const { quiz, streak, focus } = today.data;
+  const { quiz, streak, focus, project } = today.data;
 
   return (
     <div className="screen">
@@ -44,6 +45,7 @@ export function Today({ me }: { me: Me }) {
           )}
         </div>
         <QuizCard quiz={quiz} />
+        {project && <ProjectCard project={project} />}
         {focus.length > 0 && (
           <div className="card">
             <h2 className="label muted">Focus topics this week</h2>

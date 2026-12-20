@@ -90,6 +90,25 @@ export const Icon = {
       <circle cx="18" cy="18" r="2" />
     </svg>
   ),
+  project: () => (
+    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" {...stroke}>
+      <rect x="3" y="7" width="18" height="13" rx="2" />
+      <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18" />
+    </svg>
+  ),
+  check: () => (
+    <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" {...stroke} strokeWidth={3.2}>
+      <path d="M5 12.5l4.5 4.5L19 7.5" />
+    </svg>
+  ),
+  branch: () => (
+    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" {...stroke}>
+      <circle cx="6" cy="5" r="2" />
+      <circle cx="6" cy="19" r="2" />
+      <circle cx="18" cy="8" r="2" />
+      <path d="M6 7v10M18 10c0 4-6 3-11.5 7.5" />
+    </svg>
+  ),
   download: () => (
     <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" {...stroke} strokeWidth={2.2}>
       <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
@@ -99,6 +118,7 @@ export const Icon = {
 
 const TABS = [
   { to: '/today', label: 'Today', icon: Icon.today },
+  { to: '/project', label: 'Project', icon: Icon.project },
   { to: '/progress', label: 'Progress', icon: Icon.progress },
   { to: '/settings', label: 'Settings', icon: Icon.settings },
 ];

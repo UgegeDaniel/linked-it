@@ -33,10 +33,66 @@ export interface TopicScore {
   answered: number;
 }
 
+export type Grade = 'Distinction' | 'Merit' | 'Pass' | 'Not yet';
+
+/** This week's project as the Today card shows it. Days run 0 = Monday to 5 = Saturday; Sunday is hand-in. */
+export interface ProjectSummary {
+  id: string;
+  title: string;
+  subjectName: string;
+  /** 0 = Monday ... 6 = Sunday. */
+  today: number;
+  days: { planned: number; done: number }[];
+  doneCount: number;
+  total: number;
+  behind: number;
+  handedIn: boolean;
+  score: number;
+  grade: Grade;
+}
+
+export interface ProjectMilestone {
+  index: number;
+  task: string;
+  commit: string;
+  doneWhen: string;
+  /** The day it's planned for, 0 = Monday ... 5 = Saturday. */
+  day: number;
+  done: boolean;
+  spice: boolean;
+}
+
+export interface Project {
+  id: string;
+  title: string;
+  subjectName: string;
+  brief: string;
+  weekStart: string;
+  weekEnd: string;
+  today: number;
+  milestones: ProjectMilestone[];
+  doneCount: number;
+  total: number;
+  behind: number;
+  rubric: { points: number; name: string; description: string; auto: boolean; ticked: boolean }[];
+  link: string | null;
+  score: number;
+  maxScore: number;
+  grade: Grade;
+  handedInAt: string | null;
+  canHandIn: boolean;
+}
+
+export interface ProjectPage {
+  project: Project | null;
+  past: { id: string; title: string; subjectName: string; weekStart: string; handedIn: boolean; score: number; grade: Grade }[];
+}
+
 export interface Today {
   quiz: QuizSummary | null;
   streak: number;
   focus: TopicScore[];
+  project: ProjectSummary | null;
 }
 
 export interface StartedQuiz {
@@ -145,6 +201,10 @@ export const api = {
   results: (id: string) => call<Results>('GET', `/api/quizzes/${id}/results`),
   practice: (id: string) => call<QuizSummary>('POST', `/api/quizzes/${id}/practice`, {}),
   progress: () => call<Progress>('GET', '/api/progress'),
+  project: () => call<ProjectPage>('GET', '/api/project'),
+  setMilestone: (id: string, index: number, done: boolean) => call<Project>('PUT', `/api/project/${id}/milestones/${index}`, { done }),
+  handIn: (id: string, link: string, ticked: string[]) => call<{ project: Project; post: string }>('POST', `/api/project/${id}/hand-in`, { link, ticked }),
+  projectPost: (id: string) => call<{ project: Project; post: string }>('GET', `/api/project/${id}/post`),
   settings: () => call<Settings>('GET', '/api/settings'),
   updateSettings: (body: Partial<{ subjectIds: string[]; questionsPerDay: number; morningReminder: boolean; eveningNudge: boolean }>) =>
     call<{ ok: true }>('PATCH', '/api/settings', body),

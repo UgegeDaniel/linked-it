@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { getMe, type Me } from './api';
 import { match, navigate, usePath } from './router';
 import { Notes, ProgressScreen, Quiz, Results, Today } from './screens/Learn';
+import { HandIn, ProjectScreen, Share } from './screens/Project';
 import { Settings } from './screens/Settings';
 import { About, Landing, Setup, StudentHandoff, TooYoung, Welcome } from './screens/SignUp';
 import { Failed, Loading } from './ui';
@@ -74,6 +75,9 @@ export function App() {
   if ((params = match('/quiz/:id/notes', path))) return <Notes key={params.id} quizId={params.id!} />;
   if ((params = match('/quiz/:id/results', path))) return <Results key={params.id} quizId={params.id!} />;
   if ((params = match('/quiz/:id', path))) return <Quiz key={params.id} quizId={params.id!} />;
+  if (path === '/project') return <ProjectScreen />;
+  if (path === '/project/hand-in') return <HandIn />;
+  if ((params = match('/project/:id/share', path))) return <Share key={params.id} id={params.id!} />;
   if (path === '/progress') return <ProgressScreen />;
   if (path === '/settings') return <Settings me={me} onSignedOut={signedOut} />;
   return <Today me={me} />;
