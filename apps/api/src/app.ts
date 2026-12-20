@@ -3,6 +3,7 @@ import { existsSync } from 'node:fs';
 import cookie from '@fastify/cookie';
 import rateLimit from '@fastify/rate-limit';
 import fastifyStatic from '@fastify/static';
+import { ageOn, localDateKey } from '@linkedit/core';
 import type { Store } from '@linkedit/store';
 import Fastify, { type FastifyError, type FastifyReply, type FastifyRequest } from 'fastify';
 import { OAuth2Client } from 'google-auth-library';
@@ -91,6 +92,7 @@ export function buildApp(config: Config, store: Store) {
         role: 'learner',
         ageBand: null,
         onboardedAt: null,
+        dateOfBirth: null,
         createdAt: new Date(),
       };
       store.users.insert(user);
@@ -109,8 +111,14 @@ export function buildApp(config: Config, store: Store) {
   app.get('/api/me', async (req, reply) => {
     const user = await requireUser(req, reply);
     if (!user) return;
-    const { id, email, name, pictureUrl, role, ageBand, onboardedAt } = user;
-    return { id, email, name, pictureUrl, role, ageBand, onboarded: onboardedAt !== null };
+    const { id, email, name, pictureUrl, role, ageBand, onboardedAt, createdAt } = user;
+    // The look saved to the account, so it follows the learner to a new device.
+    const settings = store.settings.rows.find((s) => s.userId === id);
+    const appearance = settings ? { theme: settings.theme, mode: settings.mode } : null;
+    // Age on the learner's own calendar day; null for accounts made before the date of birth was kept.
+    const today = new Date(`${localDateKey(new Date(), settings?.timeZone ?? 'Africa/Lagos')}T00:00:00Z`);
+    const age = user.dateOfBirth ? ageOn(new Date(`${user.dateOfBirth}T00:00:00Z`), today) : null;
+    return { id, email, name, pictureUrl, role, ageBand, onboarded: onboardedAt !== null, joinedAt: createdAt.toISOString(), age, appearance };
   });
 
   registerLearnerRoutes(app, store, requireUser);

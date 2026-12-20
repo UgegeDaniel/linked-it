@@ -1,7 +1,8 @@
 import { useEffect, type ReactNode } from 'react';
 import { Link } from './router';
 
-const SUBJECT_COLOURS = ['#2E6F73', '#C6601F', '#7FB3B8', '#0F3D3E', '#A84E16'];
+// Theme colours, so subjects follow the learner's theme.
+const SUBJECT_COLOURS = ['var(--ring-b)', 'var(--ring-a)', 'var(--subject-3)', 'var(--primary)', 'var(--warn-ink)'];
 
 /** A steady colour per subject, by its place in the learner's list. */
 export function subjectColour(index: number): string {
@@ -54,18 +55,18 @@ export const Icon = {
     </svg>
   ),
   clock: () => (
-    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" {...stroke} stroke="#7FB3B8" strokeWidth={2.2}>
+    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" {...stroke} stroke="var(--ring-b)" strokeWidth={2.2}>
       <circle cx="12" cy="13" r="8" />
       <path d="M12 9v4l2 2M9 2h6" />
     </svg>
   ),
   flame: () => (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="#C6601F" aria-hidden="true">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--ring-a)" aria-hidden="true">
       <path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z" />
     </svg>
   ),
   lock: () => (
-    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" {...stroke} stroke="#0F3D3E" style={{ flex: 'none', marginTop: 1 }}>
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" {...stroke} stroke="var(--primary)" style={{ flex: 'none', marginTop: 1 }}>
       <rect x="5" y="11" width="14" height="10" rx="2" />
       <path d="M8 11V8a4 4 0 0 1 8 0v3" />
     </svg>
@@ -189,20 +190,20 @@ export function ScoreRing({ percent, size = 104 }: { percent: number; size?: num
   const c = 2 * Math.PI * r;
   return (
     <svg width={size} height={size} viewBox="0 0 132 132" role="img" aria-label={`${percent} percent`} style={{ flex: 'none' }}>
-      <circle cx="66" cy="66" r={r} fill="none" stroke="#EFE8DD" strokeWidth="12" />
+      <circle cx="66" cy="66" r={r} fill="none" stroke="var(--soft)" strokeWidth="12" />
       <circle
         cx="66"
         cy="66"
         r={r}
         fill="none"
-        stroke="#2E6F73"
+        stroke="var(--ring-b)"
         strokeWidth="12"
         strokeLinecap="round"
         strokeDasharray={c}
         strokeDashoffset={c * (1 - percent / 100)}
         transform="rotate(-90 66 66)"
       />
-      <text x="66" y="74" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="28" fontWeight="800" fill="#0A0F14">
+      <text x="66" y="74" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="28" fontWeight="800" fill="var(--text)">
         {percent}%
       </text>
     </svg>
@@ -228,14 +229,14 @@ export function Loading({ label = 'Loading' }: { label?: string }) {
           {/* Each ring moves sideways and up-and-down on separate layers, so its path is one smooth arc. */}
           <g className="loader-bx">
             <g className="loader-y">
-              <circle cx="32" cy="0" r="46" fill="none" stroke="#7FB3B8" strokeWidth="14" />
+              <circle cx="32" cy="0" r="46" fill="none" stroke="var(--ring-b)" strokeWidth="14" />
             </g>
           </g>
           <g className="loader-ax">
             <g className="loader-y">
-              <circle cx="-32" cy="0" r="46" fill="none" stroke="#C6601F" strokeWidth="14" />
+              <circle cx="-32" cy="0" r="46" fill="none" stroke="var(--ring-a)" strokeWidth="14" />
               {/* Hides the teal ring under the orange one at the top, so the two read as linked. */}
-              <path className="loader-link" d="M -14.8 -42.7 A 46 46 0 0 1 10.0 -18.7" fill="none" stroke="#C6601F" strokeWidth="14" />
+              <path className="loader-link" d="M -14.8 -42.7 A 46 46 0 0 1 10.0 -18.7" fill="none" stroke="var(--ring-a)" strokeWidth="14" />
             </g>
           </g>
         </g>

@@ -1,9 +1,18 @@
 import { useRef, useState } from 'react';
 import { api, type Me, type Settings as SettingsData, type Subject } from '../api';
 import { InstallButton } from '../InstallButton';
-import { navigate } from '../router';
+import { Link, navigate } from '../router';
+import { appearanceSummary } from './Appearance';
 import { Avatar, Failed, Icon, Loading, Stepper, Switch, TabBar } from '../ui';
 import { useLoad } from '../useLoad';
+
+// Shown when no date of birth was saved (accounts made before it was kept).
+const AGE_LABELS: Record<NonNullable<Me['ageBand']>, string> = {
+  under13: 'Under 13',
+  teen: '13 to 17',
+  student: '18 to 20',
+  adult: '21 and over',
+};
 
 /** 13 Settings */
 export function Settings({ me, onSignedOut }: { me: Me; onSignedOut: () => void }) {
@@ -72,14 +81,30 @@ function SettingsForm({ me, initial, allSubjects, onSignedOut }: { me: Me; initi
         <h1 className="h1" style={{ fontSize: 26 }}>
           Settings
         </h1>
-        <div className="card row" style={{ gap: 14 }}>
-          <Avatar name={me.name} src={me.pictureUrl} size={52} />
-          <div style={{ minWidth: 0 }}>
-            <div style={{ fontWeight: 800, fontSize: 16 }}>{me.name}</div>
-            <div className="muted" style={{ fontSize: 13.5, overflowWrap: 'anywhere' }}>
-              {me.email}
+        <div className="card">
+          <div className="row" style={{ gap: 14 }}>
+            <Avatar name={me.name} src={me.pictureUrl} size={52} />
+            <div style={{ minWidth: 0 }}>
+              <div style={{ fontWeight: 800, fontSize: 16 }}>{me.name}</div>
+              <div className="muted" style={{ fontSize: 13.5, overflowWrap: 'anywhere' }}>
+                {me.email}
+              </div>
             </div>
           </div>
+          <dl className="account-facts">
+            <div>
+              <dt>Age</dt>
+              <dd>{me.age ?? AGE_LABELS[me.ageBand ?? 'adult']}</dd>
+            </div>
+            <div>
+              <dt>Account</dt>
+              <dd>{me.role === 'admin' ? 'Admin' : me.ageBand === 'adult' ? 'Skills and projects' : 'Exam practice'}</dd>
+            </div>
+            <div>
+              <dt>Joined</dt>
+              <dd>{new Date(me.joinedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</dd>
+            </div>
+          </dl>
         </div>
 
         <h2 className="label muted">Quiz</h2>
@@ -140,7 +165,7 @@ function SettingsForm({ me, initial, allSubjects, onSignedOut }: { me: Me; initi
                 <div className="title">{name}</div>
                 <div className="small muted">{desc}</div>
               </div>
-              <span className="pill" style={{ background: 'var(--sand)', color: 'var(--muted)' }}>
+              <span className="pill" style={{ background: 'var(--soft)', color: 'var(--muted)' }}>
                 Coming soon
               </span>
             </div>
@@ -149,6 +174,23 @@ function SettingsForm({ me, initial, allSubjects, onSignedOut }: { me: Me; initi
 
         <h2 className="label muted">App and data</h2>
         <div className="list">
+          <Link to="/settings/appearance" className="list-row look-row">
+            <span className="look-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <circle cx="9" cy="12" r="6" />
+                <circle cx="15" cy="12" r="6" />
+              </svg>
+            </span>
+            <span style={{ flex: 1 }}>
+              <span className="title" style={{ display: 'block' }}>
+                Appearance
+              </span>
+              <span className="small muted">{appearanceSummary()}</span>
+            </span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true" className="muted">
+              <path d="M9 6l6 6-6 6" />
+            </svg>
+          </Link>
           <div className="list-row">
             <div className="title" style={{ flex: 1 }}>
               Install linkedIt on this device
@@ -156,7 +198,7 @@ function SettingsForm({ me, initial, allSubjects, onSignedOut }: { me: Me; initi
             <InstallButton className="btn btn-secondary btn-inline" />
           </div>
           <div className="list-row">
-            <a className="title row" href="/api/me/export" download style={{ gap: 8, color: 'var(--teal)', textDecoration: 'none' }}>
+            <a className="title row" href="/api/me/export" download style={{ gap: 8, color: 'var(--primary)', textDecoration: 'none' }}>
               <Icon.download />
               Download my data
             </a>

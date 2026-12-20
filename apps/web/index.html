@@ -3,7 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0a0f14" />
+    <meta name="theme-color" content="#F5F1EA" />
+    <script>
+      // Paint in the learner's last theme before the app loads (src/theme.ts saves these).
+      try {
+        var v = JSON.parse(localStorage.getItem('linkedit-vars') || 'null');
+        if (v) {
+          var r = document.documentElement;
+          for (var k in v.vars) r.style.setProperty(k, v.vars[k]);
+          r.style.colorScheme = v.look;
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', v.vars['--bg']);
+        }
+      } catch (e) {}
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />

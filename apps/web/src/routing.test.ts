@@ -12,6 +12,9 @@ const me = (over: Partial<Me> = {}): Me => ({
   role: 'learner',
   ageBand: null,
   onboarded: false,
+  joinedAt: '2026-12-01T09:00:00.000Z',
+  age: null,
+  appearance: null,
   ...over,
 });
 

@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
-import { getMe, type Me } from './api';
+import { api, getMe, type Me } from './api';
+import { AppearanceScreen } from './screens/Appearance';
+import { adoptAppearance } from './theme';
 import { match, navigate, usePath } from './router';
 import { Notes, ProgressScreen, Quiz, Results, Today } from './screens/Learn';
 import { HandIn, ProjectScreen, Share } from './screens/Project';
@@ -32,7 +34,10 @@ export function App() {
   const load = useCallback(
     (first = false) =>
       (first ? atLeast(getMe()) : getMe())
-        .then((me) => setState({ status: 'ready', me }))
+        .then((me) => {
+          if (me) adoptAppearance(me.id, me.appearance, (a) => api.updateSettings(a));
+          setState({ status: 'ready', me });
+        })
         .catch(() => setState({ status: 'error' })),
     [],
   );
@@ -80,5 +85,6 @@ export function App() {
   if ((params = match('/project/:id/share', path))) return <Share key={params.id} id={params.id!} />;
   if (path === '/progress') return <ProgressScreen />;
   if (path === '/settings') return <Settings me={me} onSignedOut={signedOut} />;
+  if (path === '/settings/appearance') return <AppearanceScreen me={me} />;
   return <Today me={me} />;
 }

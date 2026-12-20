@@ -1,5 +1,5 @@
 import { ageBand, localDateKey } from '@linkedit/core';
-import type { Store, User } from '@linkedit/store';
+import { THEME_IDS, THEME_MODES, type Store, type User } from '@linkedit/store';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import { z } from 'zod';
 import {
@@ -19,7 +19,11 @@ import { SESSION_COOKIE } from './session.js';
 
 type RequireUser = (req: FastifyRequest, reply: FastifyReply) => Promise<User | null>;
 
-const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+// A real calendar date (not 31 February) from 1900 on: it is stored as typed, so it must mean what it says.
+const isoDate = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}$/)
+  .refine((s) => s >= '1900-01-01' && new Date(`${s}T00:00:00Z`).toISOString().startsWith(s), 'Not a real date');
 const timeZone = z.string().refine((tz) => {
   try {
     new Intl.DateTimeFormat('en', { timeZone: tz });
@@ -43,7 +47,11 @@ const setupBody = z.object({
 });
 
 // The time zone is set once at sign-up; changing it could move quizzes onto other days.
-const settingsPatch = setupBody.omit({ timeZone: true }).partial().refine((b) => Object.keys(b).length > 0, 'Nothing to change');
+const settingsPatch = setupBody
+  .omit({ timeZone: true })
+  .extend({ theme: z.enum(THEME_IDS), mode: z.enum(THEME_MODES) })
+  .partial()
+  .refine((b) => Object.keys(b).length > 0, 'Nothing to change');
 
 export function registerLearnerRoutes(app: FastifyInstance, store: Store, requireUser: RequireUser) {
   /** A signed-in adult who has finished set-up. */
@@ -89,9 +97,11 @@ export function registerLearnerRoutes(app: FastifyInstance, store: Store, requir
       reply.clearCookie(SESSION_COOKIE, { path: '/' });
       return reply.code(403).send({ error: 'too_young' });
     }
-    // The date of birth itself is never stored.
-    if (band === 'adult' && !user.onboardedAt && user.ageBand !== 'adult') {
-      user.ageBand = 'adult';
+    // Kept for adults only, to show their age; under 21s' accounts are closed above or at the waitlist step.
+    if (!user.onboardedAt) {
+      // A later, younger date replaces an earlier adult one: nothing of the adult answer is kept.
+      user.ageBand = band === 'adult' ? 'adult' : null;
+      user.dateOfBirth = band === 'adult' ? body.dateOfBirth : null;
       store.users.save(user);
     }
     return { route: band };
@@ -120,7 +130,7 @@ export function registerLearnerRoutes(app: FastifyInstance, store: Store, requir
     const user = await requireUser(req, reply);
     if (!user) return;
     if (user.ageBand !== 'adult') return reply.code(403).send({ error: 'age_not_checked' });
-    const body = setupBody.parse(req.body);
+    const body = setupBody.extend({ theme: z.enum(THEME_IDS).optional(), mode: z.enum(THEME_MODES).optional() }).parse(req.body);
     const ids = knownSubjects(body.subjectIds);
     if (ids.length === 0) return reply.code(400).send({ error: 'unknown_subjects' });
 
@@ -136,7 +146,7 @@ export function registerLearnerRoutes(app: FastifyInstance, store: Store, requir
     if (existing) {
       Object.assign(existing, values);
       store.settings.save(existing);
-    } else store.settings.insert(values);
+    } else store.settings.insert({ ...values, theme: body.theme ?? 'ember', mode: body.mode ?? 'light' });
     user.onboardedAt = new Date();
     store.users.save(user);
     return { ok: true };
@@ -262,6 +272,8 @@ export function registerLearnerRoutes(app: FastifyInstance, store: Store, requir
       morningReminder: settings?.morningReminder ?? true,
       eveningNudge: settings?.eveningNudge ?? true,
       timeZone: settings?.timeZone ?? 'Africa/Lagos',
+      theme: settings?.theme ?? 'ember',
+      mode: settings?.mode ?? 'light',
       subjects: subjects.map(({ id, name, shortName }) => ({ id, name, shortName })),
     };
   });

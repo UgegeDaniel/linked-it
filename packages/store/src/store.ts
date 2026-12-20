@@ -17,6 +17,8 @@ export interface User {
   ageBand: AgeBand | null;
   onboardedAt: Date | null;
   createdAt: Date;
+  /** 'YYYY-MM-DD'. Kept only for adults who signed up after it began being saved. */
+  dateOfBirth: string | null;
 }
 
 export interface Settings {
@@ -26,7 +28,14 @@ export interface Settings {
   morningReminder: boolean;
   eveningNudge: boolean;
   timeZone: string;
+  theme: ThemeId;
+  mode: ThemeMode;
 }
+
+export const THEME_IDS = ['ember', 'royal', 'bordeaux', 'graphite', 'forest'] as const;
+export type ThemeId = (typeof THEME_IDS)[number];
+export const THEME_MODES = ['light', 'dark', 'system'] as const;
+export type ThemeMode = (typeof THEME_MODES)[number];
 
 export interface Quiz {
   id: string;
@@ -126,6 +135,10 @@ function parseJson<T>(s: string, fallback: T): T {
   }
 }
 
+function oneOf<T extends string>(allowed: readonly T[], value: string, fallback: T): T {
+  return (allowed as readonly string[]).includes(value) ? (value as T) : fallback;
+}
+
 interface TableSpec<T> {
   name: string;
   header: string[];
@@ -136,8 +149,8 @@ interface TableSpec<T> {
 export const APP_TABS = {
   users: {
     name: 'App Users',
-    header: ['UserID', 'GoogleID', 'Email', 'Name', 'PictureURL', 'Role', 'AgeBand', 'OnboardedAt', 'CreatedAt'],
-    toRow: (u) => [u.id, u.googleId, u.email, u.name, str(u.pictureUrl), u.role, str(u.ageBand), date(u.onboardedAt), date(u.createdAt)],
+    header: ['UserID', 'GoogleID', 'Email', 'Name', 'PictureURL', 'Role', 'AgeBand', 'OnboardedAt', 'CreatedAt', 'DateOfBirth'],
+    toRow: (u) => [u.id, u.googleId, u.email, u.name, str(u.pictureUrl), u.role, str(u.ageBand), date(u.onboardedAt), date(u.createdAt), str(u.dateOfBirth)],
     fromRow: (c) => ({
       id: c('UserID'),
       googleId: c('GoogleID'),
@@ -148,12 +161,13 @@ export const APP_TABS = {
       ageBand: (c('AgeBand') || null) as AgeBand | null,
       onboardedAt: parseDate(c('OnboardedAt')),
       createdAt: parseDate(c('CreatedAt')) ?? new Date(0),
+      dateOfBirth: /^\d{4}-\d{2}-\d{2}$/.test(c('DateOfBirth')) ? c('DateOfBirth') : null,
     }),
   } satisfies TableSpec<User>,
   settings: {
     name: 'App Settings',
-    header: ['UserID', 'QuestionsPerDay', 'SubjectIDs', 'MorningReminder', 'EveningNudge', 'TimeZone'],
-    toRow: (s) => [s.userId, String(s.questionsPerDay), s.subjectIds.join(','), bool(s.morningReminder), bool(s.eveningNudge), s.timeZone],
+    header: ['UserID', 'QuestionsPerDay', 'SubjectIDs', 'MorningReminder', 'EveningNudge', 'TimeZone', 'Theme', 'Mode'],
+    toRow: (s) => [s.userId, String(s.questionsPerDay), s.subjectIds.join(','), bool(s.morningReminder), bool(s.eveningNudge), s.timeZone, s.theme, s.mode],
     fromRow: (c) => ({
       userId: c('UserID'),
       questionsPerDay: parseInt10(c('QuestionsPerDay')) ?? 10,
@@ -161,6 +175,8 @@ export const APP_TABS = {
       morningReminder: parseBool(c('MorningReminder')) ?? true,
       eveningNudge: parseBool(c('EveningNudge')) ?? true,
       timeZone: c('TimeZone') || 'Africa/Lagos',
+      theme: oneOf(THEME_IDS, c('Theme'), 'ember'),
+      mode: oneOf(THEME_MODES, c('Mode'), 'light'),
     }),
   } satisfies TableSpec<Settings>,
   quizzes: {
@@ -589,15 +605,34 @@ export class Store {
   }
 
   private async loadAppTabs() {
-    const [u, s, q, a, p, w] = await Promise.all(
-      [APP_TABS.users, APP_TABS.settings, APP_TABS.quizzes, APP_TABS.answers, APP_TABS.projects, APP_TABS.waitlist].map((t) => this.client.read(t.name)),
-    );
+    const specs = [APP_TABS.users, APP_TABS.settings, APP_TABS.quizzes, APP_TABS.answers, APP_TABS.projects, APP_TABS.waitlist];
+    const raws = await Promise.all(specs.map((t) => this.client.read(t.name)));
+    for (const [i, spec] of specs.entries()) await this.upgradeHeader(spec, raws[i]!);
+    const [u, s, q, a, p, w] = raws;
     this.users.load(u!);
     this.settings.load(s!);
     this.quizzes.load(q!);
     this.answers.load(a!);
     this.projects.load(p!);
     this.waitlist.load(w!);
+  }
+
+  /**
+   * Rows are written by column position, so a tab's header must match ours. A tab made by an older
+   * version may lack columns added since at the end: add them (the rows' cells there are blank, which
+   * read as the defaults). Anything else would put values under the wrong headings, so refuse to start.
+   */
+  private async upgradeHeader(spec: { name: string; header: string[] }, raw: string[][]) {
+    const have = (raw[0] ?? []).map((h) => h.trim());
+    while (have.length && have[have.length - 1] === '') have.pop();
+    if (have.length === spec.header.length && have.every((h, i) => h === spec.header[i])) return;
+    if (have.length < spec.header.length && have.every((h, i) => h === spec.header[i])) {
+      await this.client.write(spec.name, [{ row: 1, rows: [spec.header] }]);
+      raw[0] = [...spec.header];
+      this.log.info(`${spec.name}: added columns ${spec.header.slice(have.length).join(', ')}`);
+      return;
+    }
+    throw new Error(`The ${spec.name} tab's header doesn't match: expected ${spec.header.join(', ')}`);
   }
 
   async refreshContent() {

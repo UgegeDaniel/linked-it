@@ -50,7 +50,7 @@ export function Today({ me }: { me: Me }) {
           <div className="card">
             <h2 className="label muted">Focus topics this week</h2>
             {focus.map((t, i) => (
-              <BarRow key={t.topicId} label={t.topicName} percent={t.percent} colour={i % 2 ? '#C6601F' : '#2E6F73'} value={`${t.percent}%`} />
+              <BarRow key={t.topicId} label={t.topicName} percent={t.percent} colour={i % 2 ? 'var(--ring-a)' : 'var(--ring-b)'} value={`${t.percent}%`} />
             ))}
           </div>
         )}
@@ -64,7 +64,7 @@ function QuizCard({ quiz }: { quiz: QuizSummary | null }) {
   if (!quiz) {
     return (
       <div className="card dark">
-        <div className="label" style={{ color: '#A9C4C6' }}>
+        <div className="label" style={{ color: 'var(--on-hero-muted)' }}>
           Today’s quiz
         </div>
         <p>There are no questions for your subjects yet. Try other subjects in Settings.</p>
@@ -79,7 +79,7 @@ function QuizCard({ quiz }: { quiz: QuizSummary | null }) {
         : { to: `/quiz/${quiz.id}/results`, text: 'See your results' };
   return (
     <div className="card dark">
-      <div className="label" style={{ color: '#A9C4C6' }}>
+      <div className="label" style={{ color: 'var(--on-hero-muted)' }}>
         Today’s quiz{quiz.status === 'done' ? ': done' : ''}
       </div>
       <div style={{ fontSize: 23, fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1.2 }}>
@@ -90,7 +90,7 @@ function QuizCard({ quiz }: { quiz: QuizSummary | null }) {
           <div key={s.subjectId} style={{ flex: s.count, background: subjectColour(i) }} />
         ))}
       </div>
-      <div className="row" style={{ gap: 12, fontSize: 12.5, color: '#D5E3E4', flexWrap: 'wrap' }}>
+      <div className="row" style={{ gap: 12, fontSize: 12.5, color: 'var(--on-hero-muted)', flexWrap: 'wrap' }}>
         {quiz.split.map((s) => (
           <span key={s.subjectId}>
             {s.shortName} {s.count}
@@ -286,14 +286,14 @@ export function Quiz({ quizId }: { quizId: string }) {
         <div className={`timer${left < 60_000 ? ' low' : ''}`} role="timer" aria-label={`${clock(left)} left`}>
           <Icon.clock />
           <b aria-hidden="true">{clock(left)}</b>
-          <span className="small" style={{ color: '#A9C4C6' }} aria-hidden="true">
+          <span className="small" style={{ color: 'var(--on-hero-muted)' }} aria-hidden="true">
             left
           </span>
           <div className="bar" aria-hidden="true">
-            <div style={{ width: `${(left / (quiz.durationSeconds * 1000)) * 100}%`, background: '#7FB3B8' }} />
+            <div style={{ width: `${(left / (quiz.durationSeconds * 1000)) * 100}%`, background: 'var(--ring-b)' }} />
           </div>
         </div>
-        <span className="label" style={{ color: 'var(--ink-2)', fontWeight: 800 }}>
+        <span className="label" style={{ color: 'var(--text-2)', fontWeight: 800 }}>
           {index + 1} of {quiz.questions.length}
         </span>
       </div>
@@ -388,10 +388,10 @@ export function Results({ quizId }: { quizId: string }) {
               Question {m.position}, {m.shortName}
             </div>
             <div style={{ fontSize: 14.5, fontWeight: 700, lineHeight: 1.4 }}>{m.prompt}</div>
-            <div style={{ fontSize: 13, lineHeight: 1.5, color: 'var(--ink-2)' }}>
+            <div style={{ fontSize: 13, lineHeight: 1.5, color: 'var(--text-2)' }}>
               <b>Your answer:</b> {m.chosenText ?? 'Not answered'}
               <br />
-              <b style={{ color: 'var(--teal)' }}>Right answer:</b> {m.answerText}
+              <b style={{ color: 'var(--primary)' }}>Right answer:</b> {m.answerText}
             </div>
             <p className="muted" style={{ fontSize: 13, lineHeight: 1.5 }}>
               {m.explanation}
@@ -462,7 +462,7 @@ export function ProgressScreen() {
               Nothing stands out yet. Topics show here once you’ve answered a few questions on them.
             </p>
           ) : (
-            p.focus.map((t, i) => <BarRow key={t.topicId} label={t.topicName} percent={t.percent} colour={i % 2 ? '#C6601F' : '#2E6F73'} value={`${t.percent}%`} />)
+            p.focus.map((t, i) => <BarRow key={t.topicId} label={t.topicName} percent={t.percent} colour={i % 2 ? 'var(--ring-a)' : 'var(--ring-b)'} value={`${t.percent}%`} />)
           )}
         </div>
       </div>
@@ -484,14 +484,14 @@ function TrendChart({ trend, subjects }: { trend: { date: string; percent: numbe
   const first = trend[0]!.percent;
   const last = trend[trend.length - 1]!.percent;
   const series = [
-    { key: 'overall', label: 'Overall', colour: '#0A0F14', width: 3, points: line(trend.map((t) => t.percent)) },
+    { key: 'overall', label: 'Overall', colour: 'var(--text)', width: 3, points: line(trend.map((t) => t.percent)) },
     ...subjects.slice(0, 3).map((s, i) => ({ key: s.id, label: s.shortName, colour: subjectColour(i), width: 2, points: line(trend.map((t) => t.bySubject[s.id])) })),
   ];
   return (
     <>
       <svg width="100%" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Overall score went from ${first} to ${last} percent over the last ${trend.length} quizzes`} style={{ display: 'block', marginTop: 8 }}>
         {[10, 60, 110].map((ly) => (
-          <line key={ly} x1="0" y1={ly} x2={W} y2={ly} stroke="#EFE8DD" />
+          <line key={ly} x1="0" y1={ly} x2={W} y2={ly} stroke="var(--soft)" />
         ))}
         {series.map((s) => (
           <polyline key={s.key} points={s.points} fill="none" stroke={s.colour} strokeWidth={s.width} strokeLinecap="round" strokeLinejoin="round" opacity={s.key === 'overall' ? 1 : 0.8} />

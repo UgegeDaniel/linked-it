@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
+import { currentAppearance } from '../theme';
 import { api, ApiError, localTimeZone, type Me, type Subject } from '../api';
 import { InstallButton } from '../InstallButton';
 import { Link, navigate } from '../router';
@@ -9,17 +10,17 @@ import { useLoad } from '../useLoad';
 export function Landing() {
   const paths = [
     {
-      colour: '#C6601F',
+      colour: 'var(--ring-a)',
       title: 'Exam practice, ages 13 to 20',
       text: 'A 60-question timed test every day for WAEC, NECO, JAMB and BECE. Under 18s need a parent’s approval.',
     },
     {
-      colour: '#2E6F73',
+      colour: 'var(--ring-b)',
       title: 'Skills and projects, 21 and over',
       text: 'A short timed quiz daily and a project every week in data, web development and credit risk.',
     },
     {
-      colour: '#7FB3B8',
+      colour: 'var(--subject-3)',
       title: 'Parents and tutors',
       text: 'Parents get a progress email every Saturday. Tutors set and adjust their students’ practice.',
     },
@@ -62,7 +63,7 @@ export function Landing() {
           </a>
           <p>
             Already signed up?{' '}
-            <a href="/auth/google" style={{ color: '#EADCC8', fontWeight: 700 }}>
+            <a href="/auth/google" style={{ color: 'var(--on-hero-muted)', fontWeight: 700 }}>
               Sign in
             </a>
           </p>
@@ -97,7 +98,7 @@ export function Welcome({ me, onSignOut }: { me: Me; onSignOut: () => void }) {
           <p className="muted" style={{ fontSize: 15, lineHeight: 1.5 }}>
             Signed in with Google as
             <br />
-            <b style={{ color: 'var(--ink-2)', overflowWrap: 'anywhere' }}>{me.email}</b>
+            <b style={{ color: 'var(--text-2)', overflowWrap: 'anywhere' }}>{me.email}</b>
           </p>
         </div>
         <div className="card" style={{ borderRadius: 18, gap: 12 }}>
@@ -402,6 +403,8 @@ export function Setup({ onDone }: { onDone: () => Promise<void> }) {
         morningReminder: morning,
         eveningNudge: evening,
         timeZone: localTimeZone(),
+        // Keep the look this device already has.
+        ...currentAppearance(),
       });
       await onDone();
       navigate('/today', { replace: true });

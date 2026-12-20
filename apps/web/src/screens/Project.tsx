@@ -262,7 +262,7 @@ function PastWeeks({ past }: { past: { id: string; title: string; weekStart: str
     <details className="more">
       <summary>Past weeks ({past.length})</summary>
       {past.map((w) => (
-        <div key={w.id} className="row" style={{ justifyContent: 'space-between', fontSize: 13.5, padding: '8px 0', borderTop: '1px solid var(--line)' }}>
+        <div key={w.id} className="row" style={{ justifyContent: 'space-between', fontSize: 13.5, padding: '8px 0', borderTop: '1px solid var(--border)' }}>
           <span>
             <b>{w.title}</b>
             <br />
@@ -447,7 +447,7 @@ export function Share({ id }: { id: string }) {
   return (
     <div className="screen">
       <div className="body" style={{ paddingTop: 28 }}>
-        <div className="row" style={{ background: 'var(--teal-soft)', borderRadius: 16, padding: '12px 14px' }}>
+        <div className="row" style={{ background: 'var(--tint)', borderRadius: 16, padding: '12px 14px' }}>
           <span className="done-badge">
             <Icon.check />
           </span>
@@ -484,7 +484,7 @@ export function Share({ id }: { id: string }) {
         <button type="button" className="btn btn-accent" onClick={publish}>
           Publish to LinkedIn
         </button>
-        <Link to="/today" className="btn" style={{ minHeight: 44, color: 'var(--teal)' }}>
+        <Link to="/today" className="btn" style={{ minHeight: 44, color: 'var(--primary)' }}>
           Not now
         </Link>
       </div>

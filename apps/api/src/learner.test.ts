@@ -36,7 +36,7 @@ describe('learner journey', () => {
 
   function newUser(email: string) {
     const id = store.newId();
-    store.users.insert({ id, googleId: `g-${email}`, email, name: 'Test Learner', pictureUrl: null, role: 'learner', ageBand: null, onboardedAt: null, createdAt: new Date() });
+    store.users.insert({ id, googleId: `g-${email}`, email, name: 'Test Learner', pictureUrl: null, role: 'learner', ageBand: null, onboardedAt: null, createdAt: new Date(), dateOfBirth: null });
     const cookie = `sid=${app.signCookie(id)}`;
     const call = (method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE', path: string, payload?: object) =>
       app.inject({ method, url: path, headers: { cookie }, ...(payload ? { payload } : {}) });
@@ -240,6 +240,56 @@ describe('learner journey', () => {
     const { quiz } = (await a.call('GET', '/api/today')).json();
     expect((await b.call('GET', `/api/quizzes/${quiz.id}`)).statusCode).toBe(404);
     expect((await b.call('POST', `/api/quizzes/${quiz.id}/start`)).statusCode).toBe(404);
+  });
+
+  it('saves the theme and mode to the account and returns them with the signed-in user', async () => {
+    const u = await onboarded('look@example.test');
+    expect((await u.call('GET', '/api/me')).json().appearance).toEqual({ theme: 'ember', mode: 'light' });
+    expect((await u.call('PATCH', '/api/settings', { theme: 'royal', mode: 'system' })).statusCode).toBe(200);
+    expect((await u.call('GET', '/api/settings')).json()).toMatchObject({ theme: 'royal', mode: 'system' });
+    expect((await u.call('GET', '/api/me')).json().appearance).toEqual({ theme: 'royal', mode: 'system' });
+    expect((await u.call('PATCH', '/api/settings', { theme: 'neon' })).statusCode).toBe(400);
+    expect((await u.call('PATCH', '/api/settings', { mode: 'dim' })).statusCode).toBe(400);
+  });
+
+  it('keeps the look chosen before set-up', async () => {
+    const u = newUser('device-look@example.test');
+    await u.call('POST', '/api/onboarding/age', { dateOfBirth: '1990-05-01' });
+    const setup = await u.call('POST', '/api/onboarding/setup', {
+      subjectIds: ['data-analysis'],
+      questionsPerDay: 3,
+      morningReminder: true,
+      eveningNudge: true,
+      timeZone: 'Africa/Lagos',
+      theme: 'forest',
+      mode: 'dark',
+    });
+    expect(setup.statusCode).toBe(200);
+    expect((await u.call('GET', '/api/me')).json().appearance).toEqual({ theme: 'forest', mode: 'dark' });
+  });
+
+  it('keeps an adult’s date of birth and shows their age, but not a younger person’s', async () => {
+    const u = await onboarded('age@example.test');
+    expect(store.users.rows.find((x) => x.id === u.id)!.dateOfBirth).toBe('1990-05-01');
+    const today = new Date();
+    const expected = today.getUTCFullYear() - 1990 - (today.getUTCMonth() < 4 ? 1 : 0);
+    expect(Math.abs((await u.call('GET', '/api/me')).json().age - expected)).toBeLessThanOrEqual(1);
+    expect((await u.call('GET', '/api/me/export')).json().account.dateOfBirth).toBe('1990-05-01');
+
+    const teen = newUser('teen-dob@example.test');
+    const dob = new Date();
+    dob.setUTCFullYear(dob.getUTCFullYear() - 16);
+    await teen.call('POST', '/api/onboarding/age', { dateOfBirth: dob.toISOString().slice(0, 10) });
+    expect(store.users.rows.find((x) => x.id === teen.id)?.dateOfBirth ?? null).toBeNull();
+
+    const changed = newUser('changed-dob@example.test');
+    await changed.call('POST', '/api/onboarding/age', { dateOfBirth: '1990-05-01' });
+    await changed.call('POST', '/api/onboarding/age', { dateOfBirth: dob.toISOString().slice(0, 10) });
+    expect(store.users.rows.find((x) => x.id === changed.id)).toMatchObject({ dateOfBirth: null, ageBand: null });
+
+    for (const bad of ['2000-02-31', '0001-01-01']) {
+      expect((await changed.call('POST', '/api/onboarding/age', { dateOfBirth: bad })).statusCode).toBe(400);
+    }
   });
 
   it('updates settings, exports data and deletes the account and its rows', async () => {

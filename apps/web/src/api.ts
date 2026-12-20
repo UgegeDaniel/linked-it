@@ -1,3 +1,5 @@
+import type { Mode, ThemeId } from './theme';
+
 export interface Me {
   id: string;
   email: string;
@@ -6,6 +8,12 @@ export interface Me {
   role: 'learner' | 'admin';
   ageBand: 'under13' | 'teen' | 'student' | 'adult' | null;
   onboarded: boolean;
+  /** When the account was made, ISO time. */
+  joinedAt: string;
+  /** Years, from the saved date of birth; null when none was saved. */
+  age: number | null;
+  /** The look saved to the account; null before set-up. */
+  appearance: { theme: ThemeId; mode: Mode } | null;
 }
 
 export interface Subject {
@@ -147,6 +155,8 @@ export interface Settings {
   morningReminder: boolean;
   eveningNudge: boolean;
   timeZone: string;
+  theme: ThemeId;
+  mode: Mode;
   subjects: { id: string; name: string; shortName: string }[];
 }
 
@@ -190,7 +200,7 @@ export const api = {
     call<{ route: 'adult' | 'student' }>('POST', '/api/onboarding/age', { dateOfBirth, timeZone: localTimeZone() }),
   joinStudentWaitlist: () => call<{ ok: true }>('POST', '/api/onboarding/student-waitlist', {}),
   subjects: () => call<Subject[]>('GET', '/api/subjects'),
-  setup: (body: { subjectIds: string[]; questionsPerDay: number; morningReminder: boolean; eveningNudge: boolean; timeZone: string }) =>
+  setup: (body: { subjectIds: string[]; questionsPerDay: number; morningReminder: boolean; eveningNudge: boolean; timeZone: string; theme?: ThemeId; mode?: Mode }) =>
     call<{ ok: true }>('POST', '/api/onboarding/setup', body),
   today: () => call<Today>('GET', '/api/today'),
   quiz: (id: string) => call<QuizSummary>('GET', `/api/quizzes/${id}`),
@@ -206,7 +216,7 @@ export const api = {
   handIn: (id: string, link: string, ticked: string[]) => call<{ project: Project; post: string }>('POST', `/api/project/${id}/hand-in`, { link, ticked }),
   projectPost: (id: string) => call<{ project: Project; post: string }>('GET', `/api/project/${id}/post`),
   settings: () => call<Settings>('GET', '/api/settings'),
-  updateSettings: (body: Partial<{ subjectIds: string[]; questionsPerDay: number; morningReminder: boolean; eveningNudge: boolean }>) =>
+  updateSettings: (body: Partial<{ subjectIds: string[]; questionsPerDay: number; morningReminder: boolean; eveningNudge: boolean; theme: ThemeId; mode: Mode }>) =>
     call<{ ok: true }>('PATCH', '/api/settings', body),
   deleteAccount: () => call<{ ok: true }>('DELETE', '/api/me'),
   logout: () => fetch('/auth/logout', { method: 'POST', credentials: 'include' }),

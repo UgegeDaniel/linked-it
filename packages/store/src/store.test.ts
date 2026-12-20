@@ -62,6 +62,7 @@ const user = (id: string): User => ({
   role: 'learner',
   ageBand: null,
   onboardedAt: null,
+  dateOfBirth: null,
   createdAt: new Date('2026-12-19T09:00:00Z'),
 });
 
@@ -102,6 +103,26 @@ describe('Store', () => {
     const again = new Store(sheet, { minWriteGapMs: 0 });
     await again.open();
     expect(again.users.rows[0]).toMatchObject({ id: 'a', ageBand: 'adult', onboardedAt: new Date('2026-12-19T10:00:00Z') });
+  });
+
+  it('adds new columns to an older tab header, keeping its rows, so they read back after a restart', async () => {
+    const old = ['UserID', 'QuestionsPerDay', 'SubjectIDs', 'MorningReminder', 'EveningNudge', 'TimeZone'];
+    const { sheet, store } = await openStore({ 'App Settings': [old, ['a', '12', 'data-analysis', 'TRUE', 'FALSE', 'Africa/Lagos']] });
+    expect(sheet.data.get('App Settings')![0]).toEqual(APP_TABS.settings.header);
+    const s = store.settings.rows[0]!;
+    expect(s).toMatchObject({ userId: 'a', questionsPerDay: 12, eveningNudge: false, theme: 'ember', mode: 'light' });
+    s.theme = 'forest';
+    s.mode = 'system';
+    store.settings.save(s);
+    await store.flush();
+    const again = new Store(sheet, { minWriteGapMs: 0 });
+    await again.open();
+    expect(again.settings.rows[0]).toMatchObject({ userId: 'a', questionsPerDay: 12, theme: 'forest', mode: 'system' });
+  });
+
+  it('refuses to start on a tab whose columns are in a different order', async () => {
+    const sheet = new MemorySheetClient({ Repo: [REPO_HEADER, repoRow()], 'App Settings': [['QuestionsPerDay', 'UserID']] });
+    await expect(new Store(sheet, { minWriteGapMs: 0 }).open()).rejects.toThrow(/App Settings/);
   });
 
   it('retries a failed write', async () => {
