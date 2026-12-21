@@ -4,5 +4,6 @@
     { "source": "/api/:path*", "destination": "https://linked-it.fly.dev/api/:path*" },
     { "source": "/auth/:path*", "destination": "https://linked-it.fly.dev/auth/:path*" },
     { "source": "/((?!assets/).*)", "destination": "/index.html" }
-  ]
+  ],
+  "headers": [{ "source": "/(.*)", "headers": [{ "key": "Accept-CH", "value": "Sec-CH-UA-Model, Sec-CH-UA-Platform" }] }]
 }

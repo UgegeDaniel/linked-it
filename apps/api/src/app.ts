@@ -13,6 +13,7 @@ import { registerLearnerRoutes } from './learner-routes.js';
 import { mailerFor, type Mailer } from './mailer.js';
 import { ProjectError } from './project-service.js';
 import { QuizError } from './quiz-service.js';
+import { recordSignIn, touchLastSeen } from './sign-ins.js';
 import { registerStudentRoutes } from './student-routes.js';
 import { applyDueRequests, TutorError } from './tutor-service.js';
 import { registerTutorRoutes } from './tutor-routes.js';
@@ -68,6 +69,7 @@ export function buildApp(config: Config, store: Store, mailer?: Mailer | null) {
       reply.code(401).send({ error: 'Not signed in' });
       return null;
     }
+    touchLastSeen(store, user, new Date());
     return user;
   }
 
@@ -137,6 +139,8 @@ export function buildApp(config: Config, store: Store, mailer?: Mailer | null) {
       store.users.insert(user);
     }
 
+    // When, on what device and roughly where: for the admin view. Never the IP address.
+    recordSignIn(store, user, req.headers, new Date());
     reply.setCookie(SESSION_COOKIE, `${user.id}:${user.sessionEpoch}`, { ...cookieOpts, maxAge: SESSION_MAX_AGE });
     return reply.redirect(user.onboardedAt ? `${config.APP_URL}/` : `${config.APP_URL}/welcome`);
   });

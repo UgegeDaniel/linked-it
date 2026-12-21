@@ -271,6 +271,14 @@ describe('learner journey', () => {
     expect((await u.call('GET', '/api/me')).json().appearance).toEqual({ theme: 'contrast', mode: 'dark' });
   });
 
+  it('notes when a signed-in person last used the app', async () => {
+    const u = newUser('seen@example.test');
+    const row = () => store.users.rows.find((x) => x.id === u.id)!;
+    expect(row().lastSeenAt).toBeNull();
+    await u.call('GET', '/api/me');
+    expect(row().lastSeenAt).toBeInstanceOf(Date);
+  });
+
   it('keeps the date of birth, shows the age, and lets a later date replace an earlier one', async () => {
     const u = await onboarded('age@example.test');
     expect(store.users.rows.find((x) => x.id === u.id)!.dateOfBirth).toBe('1990-05-01');
