@@ -36,7 +36,7 @@ describe('learner journey', () => {
 
   function newUser(email: string) {
     const id = store.newId();
-    store.users.insert({ id, googleId: `g-${email}`, email, name: 'Test Learner', pictureUrl: null, role: 'learner', ageBand: null, onboardedAt: null, createdAt: new Date(), dateOfBirth: null, sessionEpoch: 0 });
+    store.users.insert({ id, googleId: `g-${email}`, email, name: 'Test Learner', pictureUrl: null, role: 'learner', ageBand: null, onboardedAt: null, createdAt: new Date(), dateOfBirth: null, sessionEpoch: 0, lastSignInAt: null, lastSeenAt: null });
     const cookie = `sid=${app.signCookie(id)}`;
     const call = (method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE', path: string, payload?: object) =>
       app.inject({ method, url: path, headers: { cookie }, ...(payload ? { payload } : {}) });
@@ -269,6 +269,22 @@ describe('learner journey', () => {
     // The newer themes are accepted too.
     expect((await u.call('PATCH', '/api/settings', { theme: 'contrast' })).statusCode).toBe(200);
     expect((await u.call('GET', '/api/me')).json().appearance).toEqual({ theme: 'contrast', mode: 'dark' });
+  });
+
+  it('notes when a signed-in person last used the app', async () => {
+    const u = newUser('seen@example.test');
+    const row = () => store.users.rows.find((x) => x.id === u.id)!;
+    expect(row().lastSeenAt).toBeNull();
+    await u.call('GET', '/api/me');
+    expect(row().lastSeenAt).toBeInstanceOf(Date);
+  });
+
+  it('includes their sign-ins in the data they can download', async () => {
+    const u = newUser('mine@example.test');
+    store.signIns.insert({ id: 's1', userId: u.id, at: new Date('2026-12-21T09:00:00Z'), device: 'iPhone, Safari', place: 'Lagos, Nigeria' });
+    store.signIns.insert({ id: 's2', userId: 'someone-else', at: new Date('2026-12-21T09:00:00Z'), device: 'Mac, Chrome', place: 'Abuja, Nigeria' });
+    const exported = (await u.call('GET', '/api/me/export')).json();
+    expect(exported.signIns).toEqual([{ at: '2026-12-21T09:00:00.000Z', device: 'iPhone, Safari', place: 'Lagos, Nigeria' }]);
   });
 
   it('keeps the date of birth, shows the age, and lets a later date replace an earlier one', async () => {

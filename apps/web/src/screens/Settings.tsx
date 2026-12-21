@@ -348,6 +348,9 @@ function SettingsForm({
             </button>
           </div>
         </div>
+        <p className="small muted" style={{ margin: 0, lineHeight: 1.5 }}>
+          We keep the time, device and rough location (city) of each sign-in for 90 days, to keep your account safe. It’s in the data you can download.
+        </p>
         <button className="btn btn-secondary" onClick={signOut}>
           Sign out
         </button>

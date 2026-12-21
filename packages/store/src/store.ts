@@ -22,6 +22,32 @@ export interface User {
   dateOfBirth: string | null;
   /** Raised at sign-out: session cookies carry the number they were made with, so older ones stop working. */
   sessionEpoch: number;
+  /** The last Google sign-in. Not known for sign-ins before it began being kept. */
+  lastSignInAt: Date | null;
+  /** The last signed-in call to the app, kept to the hour. */
+  lastSeenAt: Date | null;
+}
+
+/** One Google sign-in, for the admin view. Kept 90 days; never the IP address or raw browser text. */
+export interface SignIn {
+  id: string;
+  userId: string;
+  at: Date;
+  /** e.g. "iPhone, Safari" or "Infinix X6833B, Chrome". */
+  device: string;
+  /** Approximate, from the network: e.g. "Lagos, Nigeria", or "Unknown". */
+  place: string;
+}
+
+/** An admin's change to an account. Written only; not shown in the app. */
+export interface AdminLogEntry {
+  id: string;
+  at: Date;
+  adminId: string;
+  userId: string;
+  action: 'edit' | 'delete';
+  /** JSON: for an edit, { field: [old, new] }; for a delete, { name, email }. */
+  details: string;
 }
 
 export interface Settings {
@@ -235,8 +261,22 @@ interface TableSpec<T> {
 export const APP_TABS = {
   users: {
     name: 'App Users',
-    header: ['UserID', 'GoogleID', 'Email', 'Name', 'PictureURL', 'Role', 'AgeBand', 'OnboardedAt', 'CreatedAt', 'DateOfBirth', 'SessionEpoch'],
-    toRow: (u) => [u.id, u.googleId, u.email, u.name, str(u.pictureUrl), u.role, str(u.ageBand), date(u.onboardedAt), date(u.createdAt), str(u.dateOfBirth), String(u.sessionEpoch)],
+    header: ['UserID', 'GoogleID', 'Email', 'Name', 'PictureURL', 'Role', 'AgeBand', 'OnboardedAt', 'CreatedAt', 'DateOfBirth', 'SessionEpoch', 'LastSignInAt', 'LastSeenAt'],
+    toRow: (u) => [
+      u.id,
+      u.googleId,
+      u.email,
+      u.name,
+      str(u.pictureUrl),
+      u.role,
+      str(u.ageBand),
+      date(u.onboardedAt),
+      date(u.createdAt),
+      str(u.dateOfBirth),
+      String(u.sessionEpoch),
+      date(u.lastSignInAt),
+      date(u.lastSeenAt),
+    ],
     fromRow: (c) => ({
       id: c('UserID'),
       googleId: c('GoogleID'),
@@ -249,6 +289,8 @@ export const APP_TABS = {
       createdAt: parseDate(c('CreatedAt')) ?? new Date(0),
       dateOfBirth: /^\d{4}-\d{2}-\d{2}$/.test(c('DateOfBirth')) ? c('DateOfBirth') : null,
       sessionEpoch: parseInt10(c('SessionEpoch')) ?? 0,
+      lastSignInAt: parseDate(c('LastSignInAt')),
+      lastSeenAt: parseDate(c('LastSeenAt')),
     }),
   } satisfies TableSpec<User>,
   settings: {
@@ -462,6 +504,25 @@ export const APP_TABS = {
     toRow: (w) => [w.email, w.joinedOn],
     fromRow: (c) => ({ email: c('Email'), joinedOn: c('JoinedOn') }),
   } satisfies TableSpec<WaitlistEntry>,
+  signIns: {
+    name: 'App Sign-ins',
+    header: ['ID', 'UserID', 'At', 'Device', 'Place'],
+    toRow: (s) => [s.id, s.userId, date(s.at), s.device, s.place],
+    fromRow: (c) => ({ id: c('ID'), userId: c('UserID'), at: parseDate(c('At')) ?? new Date(0), device: c('Device'), place: c('Place') }),
+  } satisfies TableSpec<SignIn>,
+  adminLog: {
+    name: 'App Admin Log',
+    header: ['ID', 'At', 'AdminID', 'UserID', 'Action', 'Details'],
+    toRow: (e) => [e.id, date(e.at), e.adminId, e.userId, e.action, e.details],
+    fromRow: (c) => ({
+      id: c('ID'),
+      at: parseDate(c('At')) ?? new Date(0),
+      adminId: c('AdminID'),
+      userId: c('UserID'),
+      action: oneOf(['edit', 'delete'] as const, c('Action'), 'edit'),
+      details: c('Details'),
+    }),
+  } satisfies TableSpec<AdminLogEntry>,
 };
 
 /**
@@ -737,6 +798,8 @@ export class Store {
   readonly requests: Table<ChangeRequest>;
   readonly emailLog: Table<EmailLogEntry>;
   readonly waitlist: Table<WaitlistEntry>;
+  readonly signIns: Table<SignIn>;
+  readonly adminLog: Table<AdminLogEntry>;
   content: Content = { subjects: [], questions: [], projects: [], skipped: [] };
 
   private queue: Promise<void> = Promise.resolve();
@@ -762,6 +825,8 @@ export class Store {
     this.requests = new Table(APP_TABS.requests, client, schedule);
     this.emailLog = new Table(APP_TABS.emailLog, client, schedule);
     this.waitlist = new Table(APP_TABS.waitlist, client, schedule);
+    this.signIns = new Table(APP_TABS.signIns, client, schedule);
+    this.adminLog = new Table(APP_TABS.adminLog, client, schedule);
     this.tables = [
       this.users,
       this.settings,
@@ -773,6 +838,8 @@ export class Store {
       this.requests,
       this.emailLog,
       this.waitlist,
+      this.signIns,
+      this.adminLog,
     ] as Table<unknown>[];
   }
 
@@ -860,10 +927,12 @@ export class Store {
       APP_TABS.requests,
       APP_TABS.emailLog,
       APP_TABS.waitlist,
+      APP_TABS.signIns,
+      APP_TABS.adminLog,
     ];
     const raws = await Promise.all(specs.map((t) => this.client.read(t.name)));
     for (const [i, spec] of specs.entries()) await this.upgradeHeader(spec, raws[i]!);
-    const [u, s, q, a, p, st, tu, rq, e, w] = raws;
+    const [u, s, q, a, p, st, tu, rq, e, w, si, al] = raws;
     this.users.load(u!);
     this.settings.load(s!);
     this.quizzes.load(q!);
@@ -874,6 +943,8 @@ export class Store {
     this.requests.load(rq!);
     this.emailLog.load(e!);
     this.waitlist.load(w!);
+    this.signIns.load(si!);
+    this.adminLog.load(al!);
   }
 
   /**

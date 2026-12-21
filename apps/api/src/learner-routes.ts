@@ -56,6 +56,11 @@ const settingsPatch = setupBody
   .partial()
   .refine((b) => Object.keys(b).length > 0, 'Nothing to change');
 
+/** Keeps only adult subjects that exist in the question bank. */
+export function knownSubjects(store: Store, ids: string[]): string[] {
+  return ids.filter((id) => store.subject(id) && !examSubject(id));
+}
+
 export function registerLearnerRoutes(app: FastifyInstance, store: Store, requireUser: RequireUser) {
   /** A signed-in learner, adult or student, who has finished sign-up. */
   async function requireOnboarded(req: FastifyRequest, reply: FastifyReply) {
@@ -92,11 +97,6 @@ export function registerLearnerRoutes(app: FastifyInstance, store: Store, requir
 
   /** Adults' subjects: those in the question bank, apart from students' exam subjects. */
   const adultSubjects = () => store.content.subjects.filter((s) => !examSubject(s.id));
-
-  /** Keeps only adult subjects that exist in the question bank. */
-  function knownSubjects(ids: string[]) {
-    return ids.filter((id) => store.subject(id) && !examSubject(id));
-  }
 
   const deleteAccount = (userId: string) => removeAccount(store, userId);
 
@@ -143,7 +143,7 @@ export function registerLearnerRoutes(app: FastifyInstance, store: Store, requir
     if (!user) return;
     if (user.ageBand !== 'adult') return reply.code(403).send({ error: 'age_not_checked' });
     const body = setupBody.extend({ theme: z.enum(THEME_IDS).optional(), mode: z.enum(THEME_MODES).optional() }).parse(req.body);
-    const ids = knownSubjects(body.subjectIds);
+    const ids = knownSubjects(store, body.subjectIds);
     if (ids.length === 0) return reply.code(400).send({ error: 'unknown_subjects' });
 
     const values = {
@@ -344,7 +344,7 @@ export function registerLearnerRoutes(app: FastifyInstance, store: Store, requir
     // A student's test is set with their tutor and parent (phase 5); they choose only the look.
     if (user.ageBand !== 'adult' && Object.keys(patch).some((k) => k !== 'theme' && k !== 'mode')) return reply.code(403).send({ error: 'ask_your_tutor' });
     const { subjectIds, ...rest } = patch;
-    const ids = subjectIds ? knownSubjects(subjectIds) : null;
+    const ids = subjectIds ? knownSubjects(store, subjectIds) : null;
     if (ids && ids.length === 0) return reply.code(400).send({ error: 'unknown_subjects' });
     const settings = store.settings.rows.find((s) => s.userId === user.id);
     if (!settings) return reply.code(409).send({ error: 'not_onboarded' });
@@ -371,6 +371,7 @@ export function registerLearnerRoutes(app: FastifyInstance, store: Store, requir
       tutor: store.tutors.rows.find((t) => t.userId === user.id) ?? null,
       changeRequests: store.requests.rows.filter((r) => r.studentId === user.id),
       projects: store.projects.rows.filter((p) => p.userId === user.id),
+      signIns: store.signIns.rows.filter((s) => s.userId === user.id).map(({ at, device, place }) => ({ at, device, place })),
       quizzes: myQuizzes.map((q) => ({
         ...q,
         answers: store.answers.rows

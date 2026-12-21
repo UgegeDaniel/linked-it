@@ -97,6 +97,12 @@ export const Icon = {
       <circle cx="18" cy="18" r="2" />
     </svg>
   ),
+  shield: () => (
+    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" {...stroke}>
+      <path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z" />
+      <path d="M9 12l2 2 4-4" />
+    </svg>
+  ),
   project: () => (
     <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" {...stroke}>
       <rect x="3" y="7" width="18" height="13" rx="2" />
@@ -145,10 +151,14 @@ export interface ConfirmOptions {
   cancelLabel?: string;
   /** For actions that can't be undone, such as deleting the account. */
   danger?: boolean;
+  /** When set, Confirm stays off until this exact text is typed: for deleting someone else's account. */
+  typeToConfirm?: string;
 }
 
-function ConfirmDialog({ title, body, confirmLabel, cancelLabel = 'Cancel', danger = false, onClose }: ConfirmOptions & { onClose: (ok: boolean) => void }) {
+function ConfirmDialog({ title, body, confirmLabel, cancelLabel = 'Cancel', danger = false, typeToConfirm, onClose }: ConfirmOptions & { onClose: (ok: boolean) => void }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const [typed, setTyped] = useState('');
+  const blocked = typeToConfirm !== undefined && typed.trim() !== typeToConfirm.trim();
   const id = useId();
   /** Where the press began: only one that starts and ends on the backdrop cancels, not a drag out of the box. */
   const pressedOn = useRef<EventTarget | null>(null);
@@ -190,11 +200,17 @@ function ConfirmDialog({ title, body, confirmLabel, cancelLabel = 'Cancel', dang
             {body}
           </div>
         )}
+        {typeToConfirm !== undefined && (
+          <div className="field">
+            <label htmlFor={`${id}-type`}>Type “{typeToConfirm}” to confirm</label>
+            <input id={`${id}-type`} className="input" value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" spellCheck={false} />
+          </div>
+        )}
         <div className="modal-actions">
           <button type="button" className="btn btn-secondary" autoFocus onClick={() => onClose(false)}>
             {cancelLabel}
           </button>
-          <button type="button" className={`btn ${danger ? 'btn-danger' : 'btn-primary'}`} onClick={() => onClose(true)}>
+          <button type="button" className={`btn ${danger ? 'btn-danger' : 'btn-primary'}`} disabled={blocked} onClick={() => onClose(true)}>
             {confirmLabel}
           </button>
         </div>
@@ -235,8 +251,17 @@ const STUDENT_TABS = [TABS[0]!, { to: '/history', label: 'History', icon: Icon.h
 /** Tutors' tabs: their students, change requests and Settings. */
 const TUTOR_TABS = [{ to: '/students', label: 'Students', icon: Icon.students }, { to: '/requests', label: 'Requests', icon: Icon.inbox }, TABS[3]!];
 
+const ADMIN_TAB = { to: '/admin', label: 'Admin', icon: Icon.shield };
+
+/** Set from the signed-in account: admins get an Admin tab before Settings, whichever tabs they see. */
+let adminTab = false;
+export function setAdminTab(on: boolean) {
+  adminTab = on;
+}
+
 export function TabBar({ current, student = false, tutor = false }: { current: string; student?: boolean; tutor?: boolean }) {
-  const tabs = tutor ? TUTOR_TABS : student ? STUDENT_TABS : TABS;
+  const base = tutor ? TUTOR_TABS : student ? STUDENT_TABS : TABS;
+  const tabs = adminTab ? [...base.slice(0, -1), ADMIN_TAB, base[base.length - 1]!] : base;
   return (
     <nav className="tabbar" aria-label="Main">
       {/* Shown only on wide screens, where the tab bar becomes a sidebar. */}

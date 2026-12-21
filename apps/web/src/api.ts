@@ -309,6 +309,63 @@ export interface Settings {
   subjects: { id: string; name: string; shortName: string }[];
 }
 
+export type AdminUserType = 'adult' | 'student' | 'tutor' | 'admin' | 'not set up';
+
+export interface AdminOverview {
+  users: Record<AdminUserType, number>;
+  signUps7d: number;
+  activeToday: number;
+  active7d: number;
+  tests7d: number;
+  testsAll: number;
+  averageScore7d: number | null;
+}
+
+export interface AdminUserRow {
+  id: string;
+  name: string;
+  email: string;
+  type: AdminUserType;
+  createdAt: string;
+  lastSignInAt: string | null;
+  lastSeenAt: string | null;
+  lastDevice: string | null;
+  lastPlace: string | null;
+}
+
+export interface AdminUser extends AdminUserRow {
+  role: 'learner' | 'admin' | 'tutor';
+  ageBand: 'under13' | 'student' | 'adult' | null;
+  dateOfBirth: string | null;
+  onboardedAt: string | null;
+  isSelf: boolean;
+  hasTutorRow: boolean;
+  student: {
+    firstName: string;
+    parentEmail: string | null;
+    consentNeeded: boolean;
+    approved: boolean;
+    waitingForApproval: boolean;
+    exams: string[];
+    tutorName: string;
+    tutorIsDefault: boolean;
+  } | null;
+  settings: { questionsPerDay: number; subjectIds: string[] } | null;
+  /** Adults: their progress. Students: their test history. */
+  progress: Progress | StudentHistory | null;
+  signIns: { at: string; device: string; place: string }[];
+}
+
+export type AdminEdit = Partial<{
+  admin: boolean;
+  name: string;
+  firstName: string;
+  dateOfBirth: string;
+  parentEmail: string;
+  questionsPerDay: number;
+  subjectIds: string[];
+}>;
+
 export function localTimeZone(): string {
   return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Africa/Lagos';
 }
@@ -378,6 +435,11 @@ export const api = {
   updateSettings: (body: Partial<{ subjectIds: string[]; questionsPerDay: number; morningReminder: boolean; eveningNudge: boolean; theme: ThemeId; mode: Mode }>) =>
     call<{ ok: true }>('PATCH', '/api/settings', body),
   deleteAccount: () => call<{ ok: true }>('DELETE', '/api/me'),
+  adminOverview: () => call<AdminOverview>('GET', '/api/admin/overview'),
+  adminUsers: () => call<{ users: AdminUserRow[] }>('GET', '/api/admin/users'),
+  adminUser: (id: string) => call<AdminUser>('GET', `/api/admin/users/${encodeURIComponent(id)}`),
+  adminEditUser: (id: string, body: AdminEdit) => call<AdminUser>('PATCH', `/api/admin/users/${encodeURIComponent(id)}`, body),
+  adminDeleteUser: (id: string) => call<{ ok: true }>('DELETE', `/api/admin/users/${encodeURIComponent(id)}`),
   tutorSignup: (body: { dateOfBirth: string; timeZone: string; fullName: string; phone: string; subjectIds: string[]; examIds: string[]; theme?: ThemeId; mode?: Mode }) =>
     call<{ ok: true }>('POST', '/api/tutor/signup', body),
   tutorHome: () => call<TutorHome>('GET', '/api/tutor/home'),

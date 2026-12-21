@@ -64,6 +64,7 @@ export function artFor(path: string, student: boolean): Art | null {
   if (path === '/progress') return photo('charts', '50% 50%');
   if (path === '/settings/appearance') return doodle('web');
   if (path === '/settings') return doodle('credit-risk');
+  if (path === '/admin' || path.startsWith('/admin/')) return doodle('data');
   return null;
 }
 

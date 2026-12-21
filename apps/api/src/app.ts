@@ -9,10 +9,12 @@ import Fastify, { type FastifyError, type FastifyReply, type FastifyRequest } fr
 import { OAuth2Client } from 'google-auth-library';
 import { z } from 'zod';
 import type { Config } from './config.js';
+import { registerAdminRoutes } from './admin-routes.js';
 import { registerLearnerRoutes } from './learner-routes.js';
 import { mailerFor, type Mailer } from './mailer.js';
 import { ProjectError } from './project-service.js';
 import { QuizError } from './quiz-service.js';
+import { recordSignIn, touchLastSeen } from './sign-ins.js';
 import { registerStudentRoutes } from './student-routes.js';
 import { applyDueRequests, TutorError } from './tutor-service.js';
 import { registerTutorRoutes } from './tutor-routes.js';
@@ -68,6 +70,7 @@ export function buildApp(config: Config, store: Store, mailer?: Mailer | null) {
       reply.code(401).send({ error: 'Not signed in' });
       return null;
     }
+    touchLastSeen(store, user, new Date());
     return user;
   }
 
@@ -130,11 +133,15 @@ export function buildApp(config: Config, store: Store, mailer?: Mailer | null) {
         onboardedAt: null,
         dateOfBirth: null,
         sessionEpoch: 0,
+        lastSignInAt: null,
+        lastSeenAt: null,
         createdAt: new Date(),
       };
       store.users.insert(user);
     }
 
+    // When, on what device and roughly where: for the admin view. Never the IP address.
+    recordSignIn(store, user, req.headers, new Date());
     reply.setCookie(SESSION_COOKIE, `${user.id}:${user.sessionEpoch}`, { ...cookieOpts, maxAge: SESSION_MAX_AGE });
     return reply.redirect(user.onboardedAt ? `${config.APP_URL}/` : `${config.APP_URL}/welcome`);
   });
@@ -175,6 +182,7 @@ export function buildApp(config: Config, store: Store, mailer?: Mailer | null) {
   registerLearnerRoutes(app, store, requireUser);
   registerStudentRoutes(app, store, config, sender, requireUser);
   registerTutorRoutes(app, store, config, sender, requireUser);
+  registerAdminRoutes(app, store, requireUser);
 
   // --- Built web app (production image) ---
   if (config.WEB_DIST && existsSync(config.WEB_DIST)) {
