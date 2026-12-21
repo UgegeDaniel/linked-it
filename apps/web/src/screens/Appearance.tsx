@@ -90,8 +90,9 @@ export function AppearanceScreen({ me }: { me: Me }) {
           </div>
         </div>
 
-        <h2 className="look-heading" id="theme-label">
-          Theme<span className="look-current">{THEMES[choice.theme].line}</span>
+        <h2 className="look-heading">
+          <span id="theme-label">Theme</span>
+          <span className="look-current">{THEMES[choice.theme].line}</span>
         </h2>
         <div role="radiogroup" aria-labelledby="theme-label" className="look-themes" onKeyDown={arrows}>
           {THEME_IDS.map((id) => {
@@ -105,6 +106,7 @@ export function AppearanceScreen({ me }: { me: Me }) {
                 aria-checked={choice.theme === id}
                 tabIndex={choice.theme === id ? 0 : -1}
                 className="look-theme"
+                aria-label={`${t.name}: ${t.line}`}
                 onClick={() => pick({ ...choice, theme: id })}
               >
                 <span className="look-swatches" aria-hidden="true">
@@ -113,8 +115,9 @@ export function AppearanceScreen({ me }: { me: Me }) {
                   <span style={{ background: v.accent }} />
                   <span style={{ background: v.ringB }} />
                 </span>
-                <span className="look-name" title={t.name}>
+                <span className="look-name">
                   {t.name}
+                  {choice.theme === id && <Icon.check />}
                 </span>
               </button>
             );
