@@ -1,5 +1,6 @@
-import { localDateKey } from '@linkedit/core';
+import { ageBand, localDateKey, needsParentApproval } from '@linkedit/core';
 import type { Store, User } from '@linkedit/store';
+import { deleteAccount } from './accounts.js';
 import { progress } from './quiz-service.js';
 import { studentHistory } from './student-test-service.js';
 import { examsOf, tutorName, tutorOf, tutorRow } from './tutor-service.js';
@@ -103,4 +104,121 @@ export function userDetail(store: Store, admin: User, user: User, now: Date) {
       .slice(0, 20)
       .map((s) => ({ at: s.at.toISOString(), device: s.device, place: s.place })),
   };
+}
+
+export interface AdminEdit {
+  admin?: boolean;
+  name?: string;
+  firstName?: string;
+  dateOfBirth?: string;
+  parentEmail?: string;
+  questionsPerDay?: number;
+  subjectIds?: string[];
+}
+
+export type AdminEditError =
+  'cannot_change_self' | 'not_for_students' | 'unusable_account' | 'age_group_change' | 'invalid_date' | 'adults_only' | 'students_only' | 'unknown_subjects';
+
+/**
+ * An admin's change to an account. Every field is checked before anything is written, so a refused
+ * edit changes nothing; a saved one is logged with each changed field's old and new value.
+ */
+export function editUser(store: Store, admin: User, user: User, body: AdminEdit, now: Date, knownSubjects: (ids: string[]) => string[]): AdminEditError | null {
+  const student = store.students.rows.find((s) => s.userId === user.id);
+  const tutor = tutorRow(store, user.id);
+  const settings = store.settings.rows.find((s) => s.userId === user.id);
+  const isStudent = user.ageBand === 'student' && Boolean(student);
+  const isAdult = user.ageBand === 'adult';
+
+  // --- Check everything first ---
+  let role = user.role;
+  if (body.admin !== undefined) {
+    if (user.id === admin.id) return 'cannot_change_self';
+    if (body.admin && user.role !== 'admin') {
+      if (!isAdult && !tutor) return 'not_for_students';
+      role = 'admin';
+    } else if (!body.admin && user.role === 'admin') {
+      role = tutor ? 'tutor' : 'learner';
+      if (role === 'learner' && !user.ageBand) return 'unusable_account';
+    }
+  }
+  if (body.dateOfBirth !== undefined) {
+    const dob = new Date(`${body.dateOfBirth}T00:00:00Z`);
+    const today = new Date(`${localDateKey(now, ZONE)}T00:00:00Z`);
+    if (Number.isNaN(dob.getTime()) || dob.toISOString().slice(0, 10) !== body.dateOfBirth) return 'invalid_date';
+    if (dob.getTime() > today.getTime()) return 'age_group_change';
+    // A tutor has no age group on file, but signed up as an adult.
+    const expected = user.ageBand ?? (tutor ? 'adult' : null);
+    if (!expected || ageBand(dob, today) !== expected) return 'age_group_change';
+    if (student && needsParentApproval(dob, today) !== student.consentNeeded) return 'age_group_change';
+  }
+  if ((body.firstName !== undefined || body.parentEmail !== undefined) && !isStudent) return 'students_only';
+  if ((body.questionsPerDay !== undefined || body.subjectIds !== undefined) && (!isAdult || !settings)) return 'adults_only';
+  const subjectIds = body.subjectIds ? knownSubjects(body.subjectIds) : undefined;
+  if (subjectIds && (subjectIds.length === 0 || subjectIds.length !== body.subjectIds!.length)) return 'unknown_subjects';
+
+  // --- Then write, noting what changed ---
+  const changes: Record<string, [unknown, unknown]> = {};
+  const note = (field: string, before: unknown, after: unknown) => {
+    if (JSON.stringify(before) !== JSON.stringify(after)) changes[field] = [before, after];
+  };
+  note('role', user.role, role);
+  user.role = role;
+  if (body.name !== undefined) {
+    note('name', user.name, body.name);
+    user.name = body.name;
+    if (tutor && tutor.fullName !== body.name) {
+      tutor.fullName = body.name;
+      store.tutors.save(tutor);
+    }
+  }
+  if (body.dateOfBirth !== undefined) {
+    note('dateOfBirth', user.dateOfBirth, body.dateOfBirth);
+    user.dateOfBirth = body.dateOfBirth;
+  }
+  store.users.save(user);
+  if (student && (body.firstName !== undefined || body.parentEmail !== undefined)) {
+    if (body.firstName !== undefined) {
+      note('firstName', student.firstName, body.firstName);
+      student.firstName = body.firstName;
+    }
+    if (body.parentEmail !== undefined) {
+      const email = body.parentEmail.toLowerCase();
+      note('parentEmail', student.parentEmail, email);
+      // A link sent to the old address must not approve: the student sends a fresh one from their waiting screen.
+      if (email !== student.parentEmail && student.consentNeeded && !student.approvedAt) student.consentNonce = null;
+      student.parentEmail = email;
+    }
+    store.students.save(student);
+  }
+  if (settings && (body.questionsPerDay !== undefined || subjectIds)) {
+    if (body.questionsPerDay !== undefined) {
+      note('questionsPerDay', settings.questionsPerDay, body.questionsPerDay);
+      settings.questionsPerDay = body.questionsPerDay;
+    }
+    if (subjectIds) {
+      note('subjectIds', settings.subjectIds, subjectIds);
+      settings.subjectIds = subjectIds;
+    }
+    store.settings.save(settings);
+  }
+  if (Object.keys(changes).length) {
+    store.adminLog.insert({ id: store.newId(), at: now, adminId: admin.id, userId: user.id, action: 'edit', details: JSON.stringify(changes) });
+  }
+  return null;
+}
+
+/** Removes an account and everything it owns, keeping a note of who it was. Never the admin's own. */
+export function deleteUserAsAdmin(store: Store, admin: User, user: User, now: Date): 'cannot_change_self' | null {
+  if (user.id === admin.id) return 'cannot_change_self';
+  store.adminLog.insert({
+    id: store.newId(),
+    at: now,
+    adminId: admin.id,
+    userId: user.id,
+    action: 'delete',
+    details: JSON.stringify({ name: user.name, email: user.email }),
+  });
+  deleteAccount(store, user.id);
+  return null;
 }

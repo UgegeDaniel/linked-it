@@ -1,11 +1,26 @@
 import type { Store, User } from '@linkedit/store';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import { z } from 'zod';
-import { overview, userDetail, usersList } from './admin-service.js';
+import { deleteUserAsAdmin, editUser, overview, userDetail, usersList } from './admin-service.js';
+import { knownSubjects } from './learner-routes.js';
 
 type RequireUser = (req: FastifyRequest, reply: FastifyReply) => Promise<User | null>;
 
 const idParams = z.object({ id: z.string().min(1).max(64) });
+
+const editBody = z
+  .object({
+    admin: z.boolean(),
+    name: z.string().trim().min(1).max(80),
+    firstName: z.string().trim().min(1).max(40),
+    dateOfBirth: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    parentEmail: z.string().trim().email().max(254),
+    questionsPerDay: z.number().int().min(3).max(30),
+    subjectIds: z.array(z.string()).min(1).max(10),
+  })
+  .partial()
+  .strict()
+  .refine((b) => Object.keys(b).length > 0, 'Nothing to change');
 
 /** The admin view: every account, their sign-ins and progress, and the app's totals. Admins only. */
 export function registerAdminRoutes(app: FastifyInstance, store: Store, requireUser: RequireUser) {
@@ -42,5 +57,26 @@ export function registerAdminRoutes(app: FastifyInstance, store: Store, requireU
     const user = target(req, reply);
     if (!user) return;
     return userDetail(store, admin, user, new Date());
+  });
+
+  app.patch('/api/admin/users/:id', { config: { rateLimit: { max: 60, timeWindow: '1 minute' } } }, async (req, reply) => {
+    const admin = await requireAdmin(req, reply);
+    if (!admin) return;
+    const user = target(req, reply);
+    if (!user) return;
+    const now = new Date();
+    const error = editUser(store, admin, user, editBody.parse(req.body), now, (ids) => knownSubjects(store, ids));
+    if (error) return reply.code(400).send({ error });
+    return userDetail(store, admin, user, now);
+  });
+
+  app.delete('/api/admin/users/:id', { config: { rateLimit: { max: 30, timeWindow: '1 minute' } } }, async (req, reply) => {
+    const admin = await requireAdmin(req, reply);
+    if (!admin) return;
+    const user = target(req, reply);
+    if (!user) return;
+    const error = deleteUserAsAdmin(store, admin, user, new Date());
+    if (error) return reply.code(400).send({ error });
+    return { ok: true };
   });
 }

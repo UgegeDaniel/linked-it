@@ -171,4 +171,156 @@ describe('admin', () => {
       expect((await a.call('GET', '/api/admin/users/00000000-0000-4000-8000-000000000000')).statusCode).toBe(404);
     });
   });
+
+  describe('changing', () => {
+    /** A date of birth for someone who turned `age` about a month ago. */
+    const bornAgo = (age: number) => {
+      const d = new Date();
+      d.setUTCFullYear(d.getUTCFullYear() - age);
+      d.setUTCMonth(d.getUTCMonth() - 1);
+      return d.toISOString().slice(0, 10);
+    };
+
+    function student(name: string, age: number, over: { consentNeeded?: boolean; approved?: boolean } = {}) {
+      const p = person(name, { ageBand: 'student', dateOfBirth: bornAgo(age) });
+      const consentNeeded = over.consentNeeded ?? age < 18;
+      store.students.insert({
+        userId: p.user.id,
+        firstName: name,
+        country: 'NG',
+        examIds: [],
+        parentName: 'Parent',
+        parentEmail: 'parent@example.test',
+        parentPhone: null,
+        consentNeeded,
+        consentNonce: 'nonce-1',
+        consentSentAt: new Date(),
+        consentSends: 1,
+        approvedAt: over.approved === false ? null : consentNeeded ? new Date() : null,
+        createdAt: new Date(),
+        tutorId: null,
+      });
+      return p;
+    }
+
+    function tutor(name: string) {
+      const p = person(name, { role: 'tutor', ageBand: null });
+      store.tutors.insert({
+        userId: p.user.id,
+        fullName: `${name} Full`,
+        phone: null,
+        subjectIds: [],
+        examIds: [],
+        code: `C${name}`,
+        verifiedAt: new Date(),
+        createdAt: new Date(),
+      });
+      return p;
+    }
+
+    const edit = (a: ReturnType<typeof admin>, id: string, body: object) => a.call('PATCH', `/api/admin/users/${id}`, body);
+    const log = () => store.adminLog.rows;
+
+    it('makes an adult an admin and logs the change', async () => {
+      const a = admin();
+      const b = person('Bola');
+      const res = await edit(a, b.user.id, { admin: true });
+      expect(res.statusCode).toBe(200);
+      expect(res.json()).toMatchObject({ role: 'admin', type: 'admin' });
+      expect(log()).toEqual([expect.objectContaining({ adminId: a.user.id, userId: b.user.id, action: 'edit' })]);
+      expect(JSON.parse(log()[0]!.details)).toEqual({ role: ['learner', 'admin'] });
+    });
+
+    it('never makes a student an admin', async () => {
+      const a = admin();
+      const s = student('Kid', 16);
+      expect((await edit(a, s.user.id, { admin: true })).json()).toEqual({ error: 'not_for_students' });
+      expect(s.user.role).toBe('learner');
+    });
+
+    it('returns a tutor who loses admin to being a tutor', async () => {
+      const a = admin();
+      const t = tutor('Tee');
+      t.user.role = 'admin';
+      expect((await edit(a, t.user.id, { admin: false })).json()).toMatchObject({ role: 'tutor' });
+    });
+
+    it('refuses to remove admin when the account could not be used afterwards', async () => {
+      const a = admin();
+      const b = person('Bare', { role: 'admin', ageBand: null });
+      expect((await edit(a, b.user.id, { admin: false })).json()).toEqual({ error: 'unusable_account' });
+      expect(b.user.role).toBe('admin');
+    });
+
+    it('does not let an admin change or delete their own account here', async () => {
+      const a = admin();
+      expect((await edit(a, a.user.id, { admin: false })).json()).toEqual({ error: 'cannot_change_self' });
+      expect((await a.call('DELETE', `/api/admin/users/${a.user.id}`)).json()).toEqual({ error: 'cannot_change_self' });
+      expect(a.user.role).toBe('admin');
+    });
+
+    it('changes an adult date of birth only within the adult age group', async () => {
+      const a = admin();
+      const b = person('Bola');
+      expect((await edit(a, b.user.id, { dateOfBirth: bornAgo(40) })).statusCode).toBe(200);
+      expect(b.user.dateOfBirth).toBe(bornAgo(40));
+      expect((await edit(a, b.user.id, { dateOfBirth: bornAgo(16) })).json()).toEqual({ error: 'age_group_change' });
+      expect(b.user.dateOfBirth).toBe(bornAgo(40));
+    });
+
+    it('refuses a student date of birth that changes whether a parent must approve', async () => {
+      const a = admin();
+      const s = student('Nineteen', 19);
+      expect((await edit(a, s.user.id, { dateOfBirth: bornAgo(17) })).json()).toEqual({ error: 'age_group_change' });
+      expect((await edit(a, s.user.id, { dateOfBirth: bornAgo(20) })).statusCode).toBe(200);
+    });
+
+    it('cancels the old approval link when a waiting student’s parent email changes', async () => {
+      const a = admin();
+      const s = student('Wait', 15, { approved: false });
+      const res = await edit(a, s.user.id, { parentEmail: 'New.Parent@Example.test' });
+      expect(res.statusCode).toBe(200);
+      const row = store.students.rows.find((x) => x.userId === s.user.id)!;
+      expect(row).toMatchObject({ parentEmail: 'new.parent@example.test', consentNonce: null });
+    });
+
+    it('changes a daily test only for adults', async () => {
+      const a = admin();
+      const s = student('Kid', 16);
+      expect((await edit(a, s.user.id, { questionsPerDay: 10 })).json()).toEqual({ error: 'adults_only' });
+      const b = person('Bola');
+      expect((await edit(a, b.user.id, { firstName: 'B' })).json()).toEqual({ error: 'students_only' });
+    });
+
+    it('saves nothing when one field is wrong', async () => {
+      const a = admin();
+      const b = person('Bola');
+      adultSettings(b.user.id);
+      expect((await edit(a, b.user.id, { name: 'Changed', subjectIds: ['no-such-subject'] })).json()).toEqual({ error: 'unknown_subjects' });
+      expect(b.user.name).toBe('Bola');
+      expect(log()).toHaveLength(0);
+      expect((await edit(a, b.user.id, { questionsPerDay: 7, subjectIds: ['data-analysis'] })).json()).toMatchObject({ settings: { questionsPerDay: 7 } });
+    });
+
+    it('renames a tutor where students see it too', async () => {
+      const a = admin();
+      const t = tutor('Tee');
+      await edit(a, t.user.id, { name: 'Mrs Tee' });
+      expect(t.user.name).toBe('Mrs Tee');
+      expect(store.tutors.rows.find((x) => x.userId === t.user.id)!.fullName).toBe('Mrs Tee');
+    });
+
+    it('deletes an account with everything it owns, and logs who it was', async () => {
+      const a = admin();
+      const b = person('Bola');
+      submitted(b.user.id, 1, 2, 1);
+      store.signIns.insert({ id: 's1', userId: b.user.id, at: new Date(), device: 'iPhone, Safari', place: 'Lagos, Nigeria' });
+      expect((await a.call('DELETE', `/api/admin/users/${b.user.id}`)).json()).toEqual({ ok: true });
+      expect(store.users.rows.some((u) => u.id === b.user.id)).toBe(false);
+      expect(store.quizzes.rows.some((q) => q.userId === b.user.id)).toBe(false);
+      expect(store.signIns.rows.some((x) => x.userId === b.user.id)).toBe(false);
+      expect(log()).toEqual([expect.objectContaining({ action: 'delete', userId: b.user.id })]);
+      expect(JSON.parse(log()[0]!.details)).toEqual({ name: 'Bola', email: 'bola@example.test' });
+    });
+  });
 });
