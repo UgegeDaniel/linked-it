@@ -160,7 +160,7 @@ export function StudentToday() {
           ) : (
             <>
               <div className="row" style={{ alignItems: 'baseline', gap: 10 }}>
-                <span style={{ fontSize: 30, fontWeight: 800, letterSpacing: '-0.02em' }}>
+                <span style={{ fontSize: 30, fontWeight: 800 }}>
                   {test.status !== 'done' ? plural(test.total, 'question') : test.percent === null ? 'Test finished' : `You scored ${test.percent}%`}
                 </span>
                 {test.status !== 'done' && <span style={{ fontSize: 16, fontWeight: 700, color: 'var(--on-hero-muted)' }}>{duration(test.durationSeconds)}</span>}
@@ -523,7 +523,7 @@ export function StudentResults({ quizId }: { quizId: string }) {
         <div className="card row" style={{ gap: 18 }}>
           <ScoreRing percent={r.percent} size={100} />
           <div className="stack" style={{ gap: 4 }}>
-            <h1 style={{ fontSize: 22, fontWeight: 800, letterSpacing: '-0.02em', margin: 0 }}>
+            <h1 style={{ fontSize: 22, fontWeight: 800, margin: 0 }}>
               {r.correct} of {r.total} correct
             </h1>
             <p className="muted" style={{ fontSize: 13.5, lineHeight: 1.45, margin: 0 }}>
