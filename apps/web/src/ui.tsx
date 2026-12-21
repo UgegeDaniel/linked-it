@@ -71,6 +71,12 @@ export const Icon = {
       <path d="M8 11V8a4 4 0 0 1 8 0v3" />
     </svg>
   ),
+  history: () => (
+    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" {...stroke}>
+      <circle cx="12" cy="13" r="8" />
+      <path d="M12 9v4l2 2M9 2h6" />
+    </svg>
+  ),
   today: () => (
     <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" {...stroke}>
       <circle cx="12" cy="12" r="4" />
@@ -224,7 +230,7 @@ const TABS = [
 ];
 
 /** Students' tabs: Today, their test history, their tutor and Settings. */
-const STUDENT_TABS = [TABS[0]!, { to: '/history', label: 'History', icon: Icon.clock }, { to: '/my-tutor', label: 'Tutor', icon: Icon.students }, TABS[3]!];
+const STUDENT_TABS = [TABS[0]!, { to: '/history', label: 'History', icon: Icon.history }, { to: '/my-tutor', label: 'Tutor', icon: Icon.students }, TABS[3]!];
 
 /** Tutors' tabs: their students, change requests and Settings. */
 const TUTOR_TABS = [{ to: '/students', label: 'Students', icon: Icon.students }, { to: '/requests', label: 'Requests', icon: Icon.inbox }, TABS[3]!];
@@ -233,6 +239,10 @@ export function TabBar({ current, student = false, tutor = false }: { current: s
   const tabs = tutor ? TUTOR_TABS : student ? STUDENT_TABS : TABS;
   return (
     <nav className="tabbar" aria-label="Main">
+      {/* Shown only on wide screens, where the tab bar becomes a sidebar. */}
+      <div className="tabbar-brand" aria-hidden="true">
+        <Brand />
+      </div>
       {tabs.map(({ to, label, icon: I }) => (
         <Link key={to} to={to} aria-current={current === to ? 'page' : undefined}>
           <I />

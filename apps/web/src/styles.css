@@ -450,9 +450,13 @@ span.chip { cursor: default; }
 .source-grid .chip { justify-content: center; border-radius: 12px; padding: 8px 4px; font-size: 13px; }
 .count-box { flex: none; width: 46px; height: 46px; border-radius: 12px; background: var(--hero); color: var(--on-hero); display: flex; align-items: center; justify-content: center; font-weight: 800; }
 /* Phase 5: tutors and change requests */
+/* A card laid out as a row (a person and a badge), and banners that are links. */
+.card.row { flex-direction: row; align-items: center; }
+a.banner, a.banner:hover { text-decoration: none; color: var(--text); }
 .note-box { background: var(--soft); border-radius: 16px; padding: 12px 14px; font-size: 13.5px; line-height: 1.55; color: var(--text-2); }
 .note-box b { color: var(--text); }
 .note-box.tint { background: var(--tint); color: var(--tint-ink); }
+.status-box .link-btn { color: inherit; text-decoration: underline; }
 .status-box { background: var(--tint); color: var(--tint-ink); border-radius: 14px; padding: 12px 14px; font-size: 13.5px; font-weight: 700; line-height: 1.5; }
 .size-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .size-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -480,3 +484,47 @@ span.chip { cursor: default; }
 .btn-danger:hover { color: var(--bg); filter: brightness(0.92); }
 @keyframes modal-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .modal[open] { animation: none; } }
+/* --- Responsive layout ---
+   Phones: one column, tab bar at the bottom (the rules above).
+   Tablets, 700px up: a wider column with more room.
+   Laptops, 1024px up: the tab bar becomes a sidebar on the left, and every screen's content sits in a
+   centred column, so pages read well at any width. Screens without tabs (sign-up, tests, the parent's
+   page) stay a centred column. */
+.tabbar-brand { display: none; }
+
+@media (min-width: 700px) {
+  .screen { max-width: 640px; }
+  .body { padding: 32px 28px 20px; gap: 16px; }
+  .body.roomy { padding: 40px 32px 36px; }
+  .footer, .action-bar { padding-left: 28px; padding-right: 28px; }
+  .h1 { font-size: 30px; }
+  .stats { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+  .size-btn { height: 50px; }
+  .modal { max-width: 460px; }
+}
+
+@media (min-width: 1024px) {
+  .screen { max-width: 760px; }
+  .body { padding: 40px 36px 28px; gap: 18px; }
+  .footer, .action-bar { padding-left: 36px; padding-right: 36px; }
+  .h1 { font-size: 32px; }
+  .qgrid { grid-template-columns: repeat(15, minmax(0, 1fr)); }
+}
+
+/* Screens with tabs: the tab bar becomes a sidebar on the left and the content is centred in what's left.
+   Only where :has() works; older browsers keep the bottom tab bar in the centred column. */
+@supports selector(:has(*)) {
+@media (min-width: 1024px) {
+  .screen:has(> .tabbar) { max-width: none; padding-left: 248px; }
+  .screen:has(> .tabbar) > :not(.tabbar, dialog) { width: 100%; max-width: 820px; margin-left: auto; margin-right: auto; }
+  .tabbar {
+    position: fixed; top: 0; bottom: 0; left: 0; width: 248px; z-index: 5;
+    grid-auto-flow: row; grid-auto-rows: min-content; grid-auto-columns: auto; align-content: start; gap: 4px;
+    border-top: 0; border-right: 1px solid var(--border); padding: 28px 16px;
+  }
+  .tabbar-brand { display: block; padding: 0 12px 22px; }
+  .tabbar a { flex-direction: row; justify-content: flex-start; gap: 12px; padding: 11px 14px; font-size: 14.5px; }
+  .tabbar a:hover { background: var(--soft); color: var(--text); }
+  .tabbar a[aria-current='page']:hover { background: var(--tint); color: var(--tint-ink); }
+}
+}
