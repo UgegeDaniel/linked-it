@@ -1,0 +1,41 @@
+name: Deploy API
+
+# Deploys the app to Fly.io whenever main changes, once the same checks as CI pass. The Fly image holds
+# the API and a built copy of the web app; Vercel builds the public web app from main on its own and
+# sends /api and /auth to Fly.
+# Needs the repository secret FLY_API_TOKEN: a deploy token from
+#   flyctl tokens create deploy -a linked-it
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deploy at a time, and never cancel one halfway: the app must stay on a single machine.
+concurrency:
+  group: deploy-fly
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    # A manual run could pick any branch; only main goes live.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test
+      - uses: superfly/flyctl-actions/setup-flyctl@ed8efb33836e8b2096c7fd3ba1c8afe303ebbff1 # v1.6
+      # --ha=false keeps exactly one machine (see fly.toml): the sheet store lives in memory.
+      - run: flyctl deploy --remote-only --ha=false
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
