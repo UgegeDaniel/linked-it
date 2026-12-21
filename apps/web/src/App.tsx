@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { api, getMe, type Me } from './api';
+import { artFor, Backdrop } from './art';
 import { AppearanceScreen } from './screens/Appearance';
 import { adoptAppearance } from './theme';
 import { match, navigate, usePath } from './router';
@@ -98,56 +99,67 @@ export function App() {
     );
   if (target) return null;
 
-  const consent = match('/consent/:token', path);
-  if (consent) return <Consent key={consent.token} token={consent.token!} />;
-  const parent = match('/parent/:token', path);
-  if (parent) return <ParentChange key={parent.token} token={parent.token!} />;
+  // The background is the route's, as the design gives it; the landing page has its own photo.
+  const art = !me && path === '/' ? null : artFor(path, Boolean(me?.student));
+  return (
+    <>
+      <Backdrop art={art} />
+      {screen()}
+    </>
+  );
 
-  if (!me) {
-    if (path === '/too-young') return <TooYoung />;
-    return <Landing />;
-  }
+  function screen() {
+    const consent = match('/consent/:token', path);
+    if (consent) return <Consent key={consent.token} token={consent.token!} />;
+    const parent = match('/parent/:token', path);
+    if (parent) return <ParentChange key={parent.token} token={parent.token!} />;
 
-  if (!me.onboarded) {
-    if (path === '/onboarding/about') return <About onSignedOut={signedOut} onAgeChecked={() => load()} />;
-    if (path === '/onboarding/student') return <StudentHandoff />;
-    if (path === '/onboarding/exams') return <StudentExams />;
-    if (path === '/onboarding/subjects') return <StudentSubjects />;
-    if (path === '/onboarding/parent') return <StudentParent me={me} onDone={() => load()} />;
-    if (path === '/onboarding/waiting') return <StudentWaiting me={me} onApproved={() => load()} onSignedOut={signedOut} />;
-    if (path === '/onboarding/setup') return <Setup onDone={() => load()} />;
-    if (path === '/onboarding/tutor') return <TutorSignup me={me} onDone={() => load()} />;
-    return <Welcome me={me} onSignOut={() => fetch('/auth/logout', { method: 'POST' }).then(() => (window.location.href = '/auth/google'))} />;
-  }
-
-  let params;
-  if (me.role === 'tutor' || me.role === 'admin') {
-    if ((params = match('/requests/:id', path))) return <TutorReview key={params.id} id={params.id!} />;
-    if (path === '/requests') return <TutorRequests />;
-    if ((params = match('/students/:id', path))) return <TutorStudentScreen key={params.id} id={params.id!} />;
-    if (path === '/students' || me.role === 'tutor') {
-      if (path === '/settings') return <Settings me={me} onSignedOut={signedOut} />;
-      if (path === '/settings/appearance') return <AppearanceScreen me={me} />;
-      return <TutorHome />;
+    if (!me) {
+      if (path === '/too-young') return <TooYoung />;
+      return <Landing />;
     }
+
+    if (!me.onboarded) {
+      if (path === '/onboarding/about') return <About onSignedOut={signedOut} onAgeChecked={() => load()} />;
+      if (path === '/onboarding/student') return <StudentHandoff />;
+      if (path === '/onboarding/exams') return <StudentExams />;
+      if (path === '/onboarding/subjects') return <StudentSubjects />;
+      if (path === '/onboarding/parent') return <StudentParent me={me} onDone={() => load()} />;
+      if (path === '/onboarding/waiting') return <StudentWaiting me={me} onApproved={() => load()} onSignedOut={signedOut} />;
+      if (path === '/onboarding/setup') return <Setup onDone={() => load()} />;
+      if (path === '/onboarding/tutor') return <TutorSignup me={me} onDone={() => load()} />;
+      return <Welcome me={me} onSignOut={() => fetch('/auth/logout', { method: 'POST' }).then(() => (window.location.href = '/auth/google'))} />;
+    }
+
+    let params;
+    if (me.role === 'tutor' || me.role === 'admin') {
+      if ((params = match('/requests/:id', path))) return <TutorReview key={params.id} id={params.id!} />;
+      if (path === '/requests') return <TutorRequests />;
+      if ((params = match('/students/:id', path))) return <TutorStudentScreen key={params.id} id={params.id!} />;
+      if (path === '/students' || me.role === 'tutor') {
+        if (path === '/settings') return <Settings me={me} onSignedOut={signedOut} />;
+        if (path === '/settings/appearance') return <AppearanceScreen me={me} />;
+        return <TutorHome />;
+      }
+    }
+    if (me.student) {
+      if (path === '/my-tutor/add') return <AddTutor />;
+      if (path === '/my-tutor') return <MyTutor />;
+      if ((params = match('/test/:id/results', path))) return <StudentResults key={params.id} quizId={params.id!} />;
+      if ((params = match('/test/:id/review', path))) return <StudentReview key={params.id} quizId={params.id!} />;
+      if ((params = match('/test/:id', path))) return <StudentTest key={params.id} quizId={params.id!} />;
+      if (path === '/history') return <StudentHistoryScreen />;
+      if (path === '/extra') return <StudentExtra me={me} />;
+    }
+    if ((params = match('/quiz/:id/notes', path))) return <Notes key={params.id} quizId={params.id!} />;
+    if ((params = match('/quiz/:id/results', path))) return <Results key={params.id} quizId={params.id!} />;
+    if ((params = match('/quiz/:id', path))) return <Quiz key={params.id} quizId={params.id!} />;
+    if (path === '/project') return <ProjectScreen />;
+    if (path === '/project/hand-in') return <HandIn />;
+    if ((params = match('/project/:id/share', path))) return <Share key={params.id} id={params.id!} />;
+    if (path === '/progress') return <ProgressScreen />;
+    if (path === '/settings') return <Settings me={me} onSignedOut={signedOut} />;
+    if (path === '/settings/appearance') return <AppearanceScreen me={me} />;
+    return me.student ? <StudentToday /> : <Today me={me} />;
   }
-  if (me.student) {
-    if (path === '/my-tutor/add') return <AddTutor />;
-    if (path === '/my-tutor') return <MyTutor />;
-    if ((params = match('/test/:id/results', path))) return <StudentResults key={params.id} quizId={params.id!} />;
-    if ((params = match('/test/:id/review', path))) return <StudentReview key={params.id} quizId={params.id!} />;
-    if ((params = match('/test/:id', path))) return <StudentTest key={params.id} quizId={params.id!} />;
-    if (path === '/history') return <StudentHistoryScreen />;
-    if (path === '/extra') return <StudentExtra me={me} />;
-  }
-  if ((params = match('/quiz/:id/notes', path))) return <Notes key={params.id} quizId={params.id!} />;
-  if ((params = match('/quiz/:id/results', path))) return <Results key={params.id} quizId={params.id!} />;
-  if ((params = match('/quiz/:id', path))) return <Quiz key={params.id} quizId={params.id!} />;
-  if (path === '/project') return <ProjectScreen />;
-  if (path === '/project/hand-in') return <HandIn />;
-  if ((params = match('/project/:id/share', path))) return <Share key={params.id} id={params.id!} />;
-  if (path === '/progress') return <ProgressScreen />;
-  if (path === '/settings') return <Settings me={me} onSignedOut={signedOut} />;
-  if (path === '/settings/appearance') return <AppearanceScreen me={me} />;
-  return me.student ? <StudentToday /> : <Today me={me} />;
 }
