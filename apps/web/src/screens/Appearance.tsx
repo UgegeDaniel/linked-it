@@ -84,14 +84,14 @@ export function AppearanceScreen({ me }: { me: Me }) {
             <span className="look-btn" style={{ background: 'var(--primary)', color: 'var(--on-primary)' }}>
               Continue
             </span>
-            <span className="look-btn" style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}>
+            <span className="look-btn accent" style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}>
               Start the quiz
             </span>
           </div>
         </div>
 
         <h2 className="look-heading" id="theme-label">
-          Theme
+          Theme<span className="look-current">{THEMES[choice.theme].line}</span>
         </h2>
         <div role="radiogroup" aria-labelledby="theme-label" className="look-themes" onKeyDown={arrows}>
           {THEME_IDS.map((id) => {
@@ -110,13 +110,12 @@ export function AppearanceScreen({ me }: { me: Me }) {
                 <span className="look-swatches" aria-hidden="true">
                   <span style={{ background: v.bg }} />
                   <span style={{ background: v.primary }} />
-                  <span style={{ background: v.ringA }} />
+                  <span style={{ background: v.accent }} />
+                  <span style={{ background: v.ringB }} />
                 </span>
-                <span style={{ flex: 1, minWidth: 0 }}>
-                  <span className="look-name">{t.name}</span>
-                  <span className="look-line">{t.line}</span>
+                <span className="look-name" title={t.name}>
+                  {t.name}
                 </span>
-                <span className="look-dot" aria-hidden="true" />
               </button>
             );
           })}

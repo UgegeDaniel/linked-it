@@ -39,7 +39,7 @@ export interface Settings {
   testDays: 'every' | 'school';
 }
 
-export const THEME_IDS = ['ember', 'royal', 'bordeaux', 'graphite', 'forest'] as const;
+export const THEME_IDS = ['ember', 'royal', 'bordeaux', 'graphite', 'forest', 'midnight', 'sky', 'coastal', 'coffee', 'lavender', 'adire', 'contrast', 'paper'] as const;
 export type ThemeId = (typeof THEME_IDS)[number];
 export const THEME_MODES = ['light', 'dark', 'system'] as const;
 export type ThemeMode = (typeof THEME_MODES)[number];
