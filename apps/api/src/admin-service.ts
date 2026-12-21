@@ -63,7 +63,15 @@ export function overview(store: Store, now: Date) {
     tests7d: week.length,
     testsAll: tests.length,
     averageScore7d: total ? Math.round((100 * week.reduce((n, q) => n + q.correct!, 0)) / total) : null,
+    emails7d: emailsSince(store, weekAgo),
   };
+}
+
+/** Scheduled emails sent since then, by kind (a parent stopping the report is not an email). */
+function emailsSince(store: Store, since: number) {
+  const counts = { report: 0, morning: 0, evening: 0 };
+  for (const r of store.sends.rows) if (r.kind !== 'report-stopped' && r.at.getTime() >= since) counts[r.kind] += 1;
+  return counts;
 }
 
 /** Everything the admin's page for one person shows. */
