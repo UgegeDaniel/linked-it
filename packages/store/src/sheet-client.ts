@@ -1,4 +1,5 @@
-import { GoogleAuth } from 'google-auth-library';
+import { readFileSync } from 'node:fs';
+import { GoogleAuth, JWT } from 'google-auth-library';
 
 /** The few spreadsheet operations the store needs. Rows are arrays of cell strings; row 1 is the header. */
 export interface SheetClient {
@@ -28,21 +29,24 @@ function a1(tab: string, range = '') {
 
 /** Talks to the Google Sheets API as a service account the sheet is shared with. */
 export class GoogleSheetClient implements SheetClient {
-  private auth: GoogleAuth;
+  private auth: JWT | GoogleAuth;
 
   constructor(
     private readonly spreadsheetId: string,
     credentials: { keyFile?: string; json?: string },
   ) {
-    this.auth = new GoogleAuth({
-      scopes: [SCOPE],
-      ...(credentials.json ? { credentials: JSON.parse(credentials.json) } : { keyFile: credentials.keyFile }),
-    });
+    // A JWT client from the service account key: google-auth-library deprecates GoogleAuth's keyFile and credentials options.
+    const json = credentials.json ?? (credentials.keyFile ? readFileSync(credentials.keyFile, 'utf8') : undefined);
+    if (json) {
+      const key = JSON.parse(json) as { client_email: string; private_key: string };
+      this.auth = new JWT({ email: key.client_email, key: key.private_key, scopes: [SCOPE] });
+    } else {
+      this.auth = new GoogleAuth({ scopes: [SCOPE] });
+    }
   }
 
   private async call<T>(method: 'GET' | 'POST' | 'PUT', path: string, data?: unknown, params?: Record<string, string>): Promise<T> {
-    const client = await this.auth.getClient();
-    const res = await client.request<T>({ url: `${BASE}/${this.spreadsheetId}${path}`, method, data, params });
+    const res = await this.auth.request<T>({ url: `${BASE}/${this.spreadsheetId}${path}`, method, data, params });
     return res.data;
   }
 
