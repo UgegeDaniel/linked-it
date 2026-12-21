@@ -38,7 +38,8 @@
   --subject-3: #88aaa9;
   --knob: #ffffff;
   --radius: 14px;
-  font-family: Manrope, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Edu VIC WA NT Hand', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  word-spacing: 0.12em;
   color: var(--text);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
@@ -78,7 +79,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--r
 .push { margin-top: auto; }
 
 /* Type */
-.h1 { font-size: 27px; line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; }
+.h1 { font-size: 27px; line-height: 1.15; font-weight: 800; letter-spacing: 0; }
 .h2 { font-size: 15px; font-weight: 800; }
 .label { font-size: 13px; font-weight: 700; }
 .muted { color: var(--muted); }
@@ -86,7 +87,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--r
 .center { text-align: center; }
 
 /* Brand */
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; letter-spacing: -0.01em; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; letter-spacing: 0; }
 .brand-mark { width: 32px; height: 32px; border-radius: 10px; background: var(--accent); color: var(--on-accent); display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 800; }
 
 /* Buttons */
@@ -140,7 +141,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--r
 /* Inputs */
 .field { display: flex; flex-direction: column; gap: 4px; }
 .field label { font-size: 12px; font-weight: 700; color: var(--muted); }
-.input { height: 50px; width: 100%; border: 1.5px solid var(--border); border-radius: 12px; padding: 0 14px; font: 700 17px Manrope, system-ui, sans-serif; color: var(--text); background: var(--surface); }
+.input { height: 50px; width: 100%; border: 1.5px solid var(--border); border-radius: 12px; padding: 0 14px; font: 700 17px 'Edu VIC WA NT Hand', system-ui, sans-serif; color: var(--text); background: var(--surface); }
 .stepper { display: flex; align-items: center; border: 1.5px solid var(--border); border-radius: 10px; overflow: hidden; }
 .stepper button { width: 44px; height: 44px; border: 0; background: var(--surface); font-weight: 800; font-size: 18px; cursor: pointer; }
 .stepper button:disabled { color: var(--control); cursor: not-allowed; }
@@ -194,7 +195,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--r
   grid-template-columns: minmax(0, 1fr); grid-template-areas: 'hero' 'paths' 'cta'; grid-template-rows: auto auto 1fr;
 }
 .landing-hero { grid-area: hero; display: flex; flex-direction: column; gap: 14px; margin-top: 22px; }
-.landing-hero h1 { font-size: 38px; line-height: 1.08; font-weight: 800; letter-spacing: -0.03em; }
+.landing-hero h1 { font-size: 38px; line-height: 1.08; font-weight: 800; letter-spacing: 0; }
 .landing-hero p { font-size: 15.5px; line-height: 1.55; color: var(--on-hero-muted); }
 .landing-paths { grid-area: paths; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .landing-paths li { display: flex; align-items: flex-start; gap: 14px; background: var(--hero-2); border-radius: 16px; padding: 14px 16px; }
@@ -258,7 +259,7 @@ button.rubric { cursor: pointer; }
 .rubric .box { flex: none; width: 22px; height: 22px; box-sizing: border-box; border-radius: 7px; border: 2px solid var(--control); background: var(--surface); display: flex; align-items: center; justify-content: center; color: var(--surface); }
 .rubric .box.on { border-color: var(--ring-b); background: var(--ring-b); }
 .rubric .box.auto { border: 0; background: var(--control); }
-.post { box-sizing: border-box; width: 100%; border: 1.5px solid var(--border); border-radius: 14px; padding: 14px; font: 500 14px/1.55 Manrope, system-ui, sans-serif; color: var(--text); background: var(--surface); resize: vertical; }
+.post { box-sizing: border-box; width: 100%; border: 1.5px solid var(--border); border-radius: 14px; padding: 14px; font: 500 14px/1.55 'Edu VIC WA NT Hand', system-ui, sans-serif; color: var(--text); background: var(--surface); resize: vertical; }
 .done-badge { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--ring-b); color: var(--surface); display: flex; align-items: center; justify-content: center; }
 
 /* --- Loader: the two linked rings (design: docs/design/Loader.dc.html) --- */
@@ -273,12 +274,12 @@ button.rubric { cursor: pointer; }
   justify-content: center;
   gap: 28px;
   padding: 0 24px;
-  font-family: Manrope, system-ui, sans-serif;
+  font-family: 'Edu VIC WA NT Hand', system-ui, sans-serif;
   animation: loader-in 0.35s ease-out both;
 }
 .loader-mark { width: min(390px, 100%); height: auto; overflow: visible; }
 .loader-text { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.loader-name { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; color: var(--on-hero); }
+.loader-name { font-size: 24px; font-weight: 800; letter-spacing: 0; color: var(--on-hero); }
 .loader-status { font-size: 14.5px; color: var(--on-hero-muted); display: flex; align-items: center; }
 .loader-dot {
   display: inline-block;
@@ -397,7 +398,7 @@ button.rubric { cursor: pointer; }
 .look-name { display: flex; align-items: flex-start; justify-content: space-between; gap: 4px; font-size: 12.5px; font-weight: 800; line-height: 1.25; }
 .look-name svg { flex: none; width: 15px; height: 15px; }
 .look-modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; background: var(--soft); padding: 4px; border-radius: 14px; }
-.look-modes button { height: 40px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); font: 800 13.5px Manrope, sans-serif; cursor: pointer; }
+.look-modes button { height: 40px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); font: 800 13.5px 'Edu VIC WA NT Hand', sans-serif; cursor: pointer; }
 .look-modes button[aria-checked='true'] { background: var(--surface); color: var(--text); }
 .look-theme:focus-visible, .look-modes button:focus-visible { outline: 3px solid var(--ring-b); outline-offset: 2px; }
 
@@ -409,7 +410,7 @@ button.rubric { cursor: pointer; }
 
 /* S2–S5 student sign-up */
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text); font: 700 13.5px Manrope, sans-serif; cursor: pointer; }
+.chip { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text); font: 700 13.5px 'Edu VIC WA NT Hand', sans-serif; cursor: pointer; }
 .chip[aria-checked='true'], .chip[aria-pressed='true'] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
 .chip[aria-disabled='true'] { cursor: default; }
 span.chip { cursor: default; }
@@ -432,7 +433,7 @@ span.chip { cursor: default; }
 .banner-action { font-size: 13px; font-weight: 800; color: var(--warn-ink); }
 .banner.static { cursor: default; font-size: 12.5px; color: var(--warn-ink); padding: 9px 12px; border-radius: 12px; gap: 8px; }
 .btn-outline-accent { background: transparent; color: var(--warn-ink); border: 1.5px solid var(--accent-edge); min-height: 46px; border-radius: 14px; font-size: 14.5px; }
-.flag-btn { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--surface); color: var(--warn-ink); font: 800 13px Manrope, sans-serif; cursor: pointer; }
+.flag-btn { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--surface); color: var(--warn-ink); font: 800 13px 'Edu VIC WA NT Hand', sans-serif; cursor: pointer; }
 .flag-btn[aria-pressed='true'] { border-color: var(--accent-edge); background: var(--warn-bg); }
 .pill.soft { color: var(--text-2); background: var(--soft); }
 .qgrid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; }
@@ -503,7 +504,7 @@ a.banner, a.banner:hover { text-decoration: none; color: var(--text); }
 .status-box { background: var(--tint); color: var(--tint-ink); border-radius: 14px; padding: 12px 14px; font-size: 13.5px; font-weight: 700; line-height: 1.5; }
 .size-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .size-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.size-btn { height: 46px; border-radius: 12px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text); font: 800 15px Manrope, sans-serif; cursor: pointer; }
+.size-btn { height: 46px; border-radius: 12px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text); font: 800 15px 'Edu VIC WA NT Hand', sans-serif; cursor: pointer; }
 .size-btn.small-text { font-size: 13.5px; }
 .size-btn[aria-checked='true'] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
 .size-btn:focus-visible { outline: 3px solid var(--ring-b); outline-offset: 2px; }
@@ -519,7 +520,7 @@ a.banner, a.banner:hover { text-decoration: none; color: var(--text); }
 .modal::backdrop { background: rgb(10 15 20 / 0.55); }
 .modal[open] { animation: modal-in 160ms ease-out; }
 .modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 20px 50px rgb(0 0 0 / 0.25); }
-.modal-title { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.01em; }
+.modal-title { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: 0; }
 .modal-body { color: var(--muted); font-size: 14.5px; line-height: 1.5; }
 .modal-actions { display: flex; gap: 10px; margin-top: 8px; }
 .modal-actions .btn { flex: 1; }
@@ -571,3 +572,5 @@ a.banner, a.banner:hover { text-decoration: none; color: var(--text); }
   .tabbar a[aria-current='page']:hover { background: var(--tint); color: var(--tint-ink); }
 }
 }
+/* Form controls don't inherit word spacing; the handwriting face needs it. */
+button, input, select, textarea { word-spacing: inherit; }

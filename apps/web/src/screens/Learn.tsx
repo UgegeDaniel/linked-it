@@ -83,7 +83,7 @@ function QuizCard({ quiz }: { quiz: QuizSummary | null }) {
       <div className="label" style={{ color: 'var(--on-hero-muted)' }}>
         Today’s quiz{quiz.status === 'done' ? ': done' : ''}
       </div>
-      <div style={{ fontSize: 23, fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1.2 }}>
+      <div style={{ fontSize: 23, fontWeight: 800, lineHeight: 1.2 }}>
         {quiz.status === 'done' ? `You scored ${quiz.percent}%` : `${plural(quiz.total, 'question')} in ${plural(minutes(quiz.durationSeconds), 'minute')}`}
       </div>
       <div className="split" aria-hidden="true">
@@ -318,7 +318,7 @@ export function Quiz({ quizId }: { quizId: string }) {
           <span className="pill">{q.subjectName}</span>
           {q.topicName}
         </div>
-        <h1 style={{ fontSize: 22, lineHeight: 1.4, fontWeight: 800, letterSpacing: '-0.01em' }}>{q.prompt}</h1>
+        <h1 style={{ fontSize: 22, lineHeight: 1.4, fontWeight: 800 }}>{q.prompt}</h1>
         <div role="radiogroup" aria-label="Answer options" className="stack" style={{ marginTop: 6 }}>
           {q.options.map((o) => (
             <button key={o.key} type="button" role="radio" aria-checked={answers[q.position] === o.key} className="option" onClick={() => choose(o.key)}>
@@ -379,7 +379,7 @@ export function Results({ quizId }: { quizId: string }) {
         <div className="card row" style={{ gap: 18 }}>
           <ScoreRing percent={r.percent} />
           <div className="stack" style={{ gap: 4 }}>
-            <h1 style={{ fontSize: 22, fontWeight: 800, letterSpacing: '-0.02em' }}>
+            <h1 style={{ fontSize: 22, fontWeight: 800 }}>
               {r.correct} of {r.total} correct
             </h1>
             <p className="muted" style={{ fontSize: 13.5, lineHeight: 1.45 }}>

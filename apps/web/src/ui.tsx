@@ -319,7 +319,7 @@ export function ScoreRing({ percent, size = 104 }: { percent: number; size?: num
         strokeDashoffset={c * (1 - percent / 100)}
         transform="rotate(-90 66 66)"
       />
-      <text x="66" y="74" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="28" fontWeight="800" fill="var(--text)">
+      <text x="66" y="74" textAnchor="middle" fontFamily="'Edu VIC WA NT Hand', sans-serif" fontSize="28" fontWeight="700" fill="var(--text)">
         {percent}%
       </text>
     </svg>
