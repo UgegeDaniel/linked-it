@@ -401,6 +401,7 @@ button.rubric { cursor: pointer; }
 .account-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--soft); }
 .account-facts dt { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
 .account-facts dd { margin: 2px 0 0; font-size: 13.5px; font-weight: 700; }
+.account-facts .wide { grid-column: span 2; }
 
 /* S2–S5 student sign-up */
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }

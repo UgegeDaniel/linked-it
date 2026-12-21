@@ -1,6 +1,6 @@
-import { STUDENT_QUESTIONS_PER_DAY } from '@linkedit/core';
+import { examShortName, STUDENT_QUESTIONS_PER_DAY } from '@linkedit/core';
 import { useRef, useState } from 'react';
-import { api, type Me, type Settings as SettingsData, type Subject } from '../api';
+import { api, type Me, type Settings as SettingsData, type StudentSignup, type Subject } from '../api';
 import { InstallButton } from '../InstallButton';
 import { Link, navigate } from '../router';
 import { appearanceSummary } from './Appearance';
@@ -36,13 +36,38 @@ function StudentTest({ subjects }: { subjects: SettingsData['subjects'] }) {
 
 /** 13 Settings */
 export function Settings({ me, onSignedOut }: { me: Me; onSignedOut: () => void }) {
-  const data = useLoad(() => Promise.all([api.settings(), api.subjects()]));
+  // Only extra facts for the account card: if they can't load, show Settings without them.
+  const data = useLoad(() =>
+    Promise.all([
+      api.settings(),
+      api.subjects(),
+      me.student
+        ? api
+            .student()
+            .then((r) => r.student)
+            .catch(() => null)
+        : Promise.resolve(null),
+    ]),
+  );
   if (data.status === 'loading') return <Loading />;
   if (data.status === 'error') return <Failed onRetry={data.reload} />;
-  return <SettingsForm me={me} initial={data.data[0]} allSubjects={data.data[1]} onSignedOut={onSignedOut} />;
+  return <SettingsForm me={me} initial={data.data[0]} allSubjects={data.data[1]} student={data.data[2]} onSignedOut={onSignedOut} />;
 }
 
-function SettingsForm({ me, initial, allSubjects, onSignedOut }: { me: Me; initial: SettingsData; allSubjects: Subject[]; onSignedOut: () => void }) {
+function SettingsForm({
+  me,
+  initial,
+  allSubjects,
+  student,
+  onSignedOut,
+}: {
+  me: Me;
+  initial: SettingsData;
+  allSubjects: Subject[];
+  /** A student's country and exams, shown on the account card; null for adults. */
+  student: StudentSignup | null;
+  onSignedOut: () => void;
+}) {
   const [s, setS] = useState(initial);
   const [subjectIds, setSubjectIds] = useState(initial.subjects.map((x) => x.id));
   const [status, setStatus] = useState<string | null>(null);
@@ -130,6 +155,18 @@ function SettingsForm({ me, initial, allSubjects, onSignedOut }: { me: Me; initi
                 })}
               </dd>
             </div>
+            {student && (
+              <>
+                <div>
+                  <dt>Country</dt>
+                  <dd>{student.country}</dd>
+                </div>
+                <div className="wide">
+                  <dt>Preparing for</dt>
+                  <dd>{student.examIds.map(examShortName).join(', ')}</dd>
+                </div>
+              </>
+            )}
           </dl>
         </div>
 
