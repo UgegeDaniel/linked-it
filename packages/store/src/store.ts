@@ -28,6 +28,31 @@ export interface User {
   lastSeenAt: Date | null;
 }
 
+/**
+ * A scheduled email that went out (report, morning reminder, evening nudge), recorded once Gmail took it,
+ * so a restart never sends it twice; or a parent's choice to stop the report (`report-stopped`).
+ * `forDate` is the learner's local date. `key` is empty, except for `report-stopped`: a keyed hash of the
+ * parent email it was stopped for, so a new parent starts getting the report again.
+ */
+export interface SendRecord {
+  kind: 'report' | 'morning' | 'evening' | 'report-stopped';
+  userId: string;
+  forDate: string;
+  key: string;
+  at: Date;
+}
+
+/** A tutor changed a student's test directly (not through a request), for the Saturday report. */
+export interface TestChange {
+  id: string;
+  studentId: string;
+  /** The tutor's user id. */
+  by: string;
+  /** e.g. "40 questions on school days". */
+  summary: string;
+  at: Date;
+}
+
 /** One Google sign-in, for the admin view. Kept 90 days; never the IP address or raw browser text. */
 export interface SignIn {
   id: string;
@@ -523,6 +548,24 @@ export const APP_TABS = {
       details: c('Details'),
     }),
   } satisfies TableSpec<AdminLogEntry>,
+  sends: {
+    name: 'App Sends',
+    header: ['Kind', 'UserID', 'ForDate', 'Key', 'At'],
+    toRow: (s) => [s.kind, s.userId, s.forDate, s.key, date(s.at)],
+    fromRow: (c) => ({
+      kind: oneOf(['report', 'morning', 'evening', 'report-stopped'] as const, c('Kind'), 'morning'),
+      userId: c('UserID'),
+      forDate: c('ForDate'),
+      key: c('Key'),
+      at: parseDate(c('At')) ?? new Date(0),
+    }),
+  } satisfies TableSpec<SendRecord>,
+  testChanges: {
+    name: 'App Test Changes',
+    header: ['ID', 'StudentID', 'By', 'Summary', 'At'],
+    toRow: (t) => [t.id, t.studentId, t.by, t.summary, date(t.at)],
+    fromRow: (c) => ({ id: c('ID'), studentId: c('StudentID'), by: c('By'), summary: c('Summary'), at: parseDate(c('At')) ?? new Date(0) }),
+  } satisfies TableSpec<TestChange>,
 };
 
 /**
@@ -800,6 +843,8 @@ export class Store {
   readonly waitlist: Table<WaitlistEntry>;
   readonly signIns: Table<SignIn>;
   readonly adminLog: Table<AdminLogEntry>;
+  readonly sends: Table<SendRecord>;
+  readonly testChanges: Table<TestChange>;
   content: Content = { subjects: [], questions: [], projects: [], skipped: [] };
 
   private queue: Promise<void> = Promise.resolve();
@@ -827,6 +872,8 @@ export class Store {
     this.waitlist = new Table(APP_TABS.waitlist, client, schedule);
     this.signIns = new Table(APP_TABS.signIns, client, schedule);
     this.adminLog = new Table(APP_TABS.adminLog, client, schedule);
+    this.sends = new Table(APP_TABS.sends, client, schedule);
+    this.testChanges = new Table(APP_TABS.testChanges, client, schedule);
     this.tables = [
       this.users,
       this.settings,
@@ -840,6 +887,8 @@ export class Store {
       this.waitlist,
       this.signIns,
       this.adminLog,
+      this.sends,
+      this.testChanges,
     ] as Table<unknown>[];
   }
 
@@ -929,10 +978,12 @@ export class Store {
       APP_TABS.waitlist,
       APP_TABS.signIns,
       APP_TABS.adminLog,
+      APP_TABS.sends,
+      APP_TABS.testChanges,
     ];
     const raws = await Promise.all(specs.map((t) => this.client.read(t.name)));
     for (const [i, spec] of specs.entries()) await this.upgradeHeader(spec, raws[i]!);
-    const [u, s, q, a, p, st, tu, rq, e, w, si, al] = raws;
+    const [u, s, q, a, p, st, tu, rq, e, w, si, al, se, tc] = raws;
     this.users.load(u!);
     this.settings.load(s!);
     this.quizzes.load(q!);
@@ -945,6 +996,8 @@ export class Store {
     this.waitlist.load(w!);
     this.signIns.load(si!);
     this.adminLog.load(al!);
+    this.sends.load(se!);
+    this.testChanges.load(tc!);
   }
 
   /**
