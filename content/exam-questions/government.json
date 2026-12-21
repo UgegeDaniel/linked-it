@@ -1,0 +1,827 @@
+[
+  {
+    "id": "c1830c266ff2d78a38ffd1b87dd8d0fc",
+    "question": "The ability to make others act in a way they would not otherwise choose, using force or influence, is called",
+    "options": [
+      "power",
+      "authority",
+      "legitimacy",
+      "sovereignty"
+    ],
+    "answer": "power",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Basic concepts of government",
+    "explanation": "Power is the capacity to make others obey. Authority is the recognised right to use power, so a robber has power over you but no authority."
+  },
+  {
+    "id": "4bfe05dbc32f7c41b1b55ca583c73f43",
+    "question": "The supreme power of a state to make and enforce laws within its territory, free from outside control, is",
+    "options": [
+      "sovereignty",
+      "democracy",
+      "authority",
+      "legitimacy"
+    ],
+    "answer": "sovereignty",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Basic concepts of government",
+    "explanation": "Sovereignty is a state's final, independent power over its own territory. Authority is the right to rule given to particular office holders, not the supreme power of the state itself."
+  },
+  {
+    "id": "9adb45771d2f5752b48c24bcdf89e394",
+    "question": "A government is said to have legitimacy when",
+    "options": [
+      "it has a written constitution",
+      "the people accept that it has the right to rule",
+      "it has a strong army to enforce its orders",
+      "its policies are popular with most citizens"
+    ],
+    "answer": "the people accept that it has the right to rule",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Basic concepts of government",
+    "explanation": "Legitimacy is the people's acceptance that those in power rightfully hold it. A government with a strong army may have power, but force alone does not make it legitimate."
+  },
+  {
+    "id": "704ddbf4958ead310cf42f31d8f0297c",
+    "question": "The concept of the rule of law is most closely associated with",
+    "options": [
+      "Karl Marx",
+      "Thomas Hobbes",
+      "Baron de Montesquieu",
+      "A. V. Dicey"
+    ],
+    "answer": "A. V. Dicey",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Basic concepts of government",
+    "explanation": "A. V. Dicey, a British jurist, set out the rule of law: supremacy of law, equality before the law and protection of rights. Montesquieu is linked with separation of powers instead."
+  },
+  {
+    "id": "aa8e2a48b2712f3f984924a0c4390956",
+    "question": "Government by the wealthy members of a society is called",
+    "options": [
+      "gerontocracy",
+      "monarchy",
+      "plutocracy",
+      "theocracy"
+    ],
+    "answer": "plutocracy",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Forms and systems of government",
+    "explanation": "'Pluto' refers to wealth, so plutocracy is rule by the rich. Gerontocracy is rule by elders and theocracy is rule by religious leaders."
+  },
+  {
+    "id": "45e32360123fcb731fd57f7baa17cc6f",
+    "question": "In a parliamentary system of government, the executive is",
+    "options": [
+      "elected separately from the legislature for a fixed term",
+      "unable to be removed by the legislature",
+      "collectively responsible to the legislature",
+      "headed by a president who is both head of state and head of government"
+    ],
+    "answer": "collectively responsible to the legislature",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Forms and systems of government",
+    "explanation": "In a parliamentary system the cabinet comes from parliament and must keep its confidence, or it can be removed. A president who is both head of state and head of government belongs to the presidential system."
+  },
+  {
+    "id": "bbc0070cb147340533309b0baeb57b85",
+    "question": "Which of the following is a feature of the presidential system of government?",
+    "options": [
+      "The president is both head of state and head of government",
+      "The executive can be removed by a vote of no confidence",
+      "Ministers must be members of the legislature",
+      "The prime minister is the head of government"
+    ],
+    "answer": "The president is both head of state and head of government",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Forms and systems of government",
+    "explanation": "In a presidential system one person, the president, holds both roles. A prime minister as head of government and votes of no confidence are features of the parliamentary system."
+  },
+  {
+    "id": "ae10af72ef20c78948ab33ee32549a64",
+    "question": "Federalism is a system of government in which",
+    "options": [
+      "only one political party is allowed to exist",
+      "all powers are concentrated in the central government",
+      "the component units are sovereign and the central government is weak",
+      "powers are shared by the constitution between a central government and component units"
+    ],
+    "answer": "powers are shared by the constitution between a central government and component units",
+    "difficulty": "Easy",
+    "type": "Conceptual",
+    "topic": "Forms and systems of government",
+    "explanation": "In a federation, the constitution divides powers between the centre and the states. Concentrating all power at the centre describes a unitary system, while sovereign units with a weak centre describe a confederation."
+  },
+  {
+    "id": "74608d37681e7de159c1652fa851e32d",
+    "question": "Which of the following countries operates a unitary system of government?",
+    "options": [
+      "the United States",
+      "Nigeria",
+      "Canada",
+      "France"
+    ],
+    "answer": "France",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Forms and systems of government",
+    "explanation": "France has one central government from which local bodies receive their powers. Nigeria, the United States and Canada are all federations."
+  },
+  {
+    "id": "c1a739eacd8ffd234c623b550c3caa5e",
+    "question": "A constitution that requires a special and difficult procedure to amend is described as",
+    "options": [
+      "unwritten",
+      "flexible",
+      "rigid",
+      "unitary"
+    ],
+    "answer": "rigid",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Constitutions",
+    "explanation": "A rigid constitution can only be changed by a special process, such as large majorities. A flexible constitution can be changed like an ordinary law."
+  },
+  {
+    "id": "0c7e4b99249355b04087214f6969d82d",
+    "question": "Which of the following countries is best known for having a largely unwritten constitution?",
+    "options": [
+      "the United States",
+      "Ghana",
+      "the United Kingdom",
+      "Nigeria"
+    ],
+    "answer": "the United Kingdom",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Constitutions",
+    "explanation": "The UK constitution is not in one single document; it comes from statutes, conventions and court decisions. Nigeria, the USA and Ghana each have a single written constitution."
+  },
+  {
+    "id": "08fa29838629470b4a7cb26b4706aa93",
+    "question": "Under the 1999 Constitution of Nigeria, residual matters are",
+    "options": [
+      "matters on which both federal and state governments can make laws",
+      "matters not on the Exclusive or Concurrent Lists, left to the states",
+      "matters on which only the federal government can make laws",
+      "matters reserved for traditional rulers"
+    ],
+    "answer": "matters not on the Exclusive or Concurrent Lists, left to the states",
+    "difficulty": "Hard",
+    "type": "Conceptual",
+    "topic": "Constitutions",
+    "explanation": "Residual matters are what is left over after the Exclusive and Concurrent Lists, and they belong to the states. Matters for both levels of government make up the Concurrent List, not the residual list."
+  },
+  {
+    "id": "8f1af0f8f7448740e4485c5c38926ed6",
+    "question": "Which of the following is on the Exclusive Legislative List of the 1999 Constitution of Nigeria?",
+    "options": [
+      "Markets and motor parks",
+      "Chieftaincy matters",
+      "Defence",
+      "Electricity"
+    ],
+    "answer": "Defence",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Constitutions",
+    "explanation": "Defence is for the federal government alone. Electricity is on the Concurrent List, chieftaincy is a residual (state) matter, and markets and motor parks are local government functions."
+  },
+  {
+    "id": "228c8efc8b146def6d7d958dd50463ac",
+    "question": "To alter an ordinary provision of the 1999 Constitution of Nigeria, a bill must be supported by",
+    "options": [
+      "four-fifths of each House of the National Assembly and all the State Houses of Assembly",
+      "at least two-thirds of the members of each House of the National Assembly and approved by the Houses of Assembly of at least two-thirds of the states",
+      "a national referendum of all registered voters",
+      "a simple majority of the members of the National Assembly"
+    ],
+    "answer": "at least two-thirds of the members of each House of the National Assembly and approved by the Houses of Assembly of at least two-thirds of the states",
+    "difficulty": "Hard",
+    "type": "Recall",
+    "topic": "Constitutions",
+    "explanation": "Section 9(2) requires two-thirds of each House of the National Assembly plus approval by two-thirds of the State Houses of Assembly. The stricter four-fifths rule applies only to special provisions, such as Chapter IV and section 9 itself."
+  },
+  {
+    "id": "9921539b59d77a67411cd0d4ab7ff114",
+    "question": "Constitutionalism means that",
+    "options": [
+      "government power is limited and rulers act according to the constitution",
+      "the head of state is above the constitution",
+      "the constitution can never be amended",
+      "a country must have a written constitution"
+    ],
+    "answer": "government power is limited and rulers act according to the constitution",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Constitutions",
+    "explanation": "Constitutionalism is the practice of limited government: rulers obey the constitution and respect citizens' rights. A country can have a written constitution and still ignore it, so having one is not enough."
+  },
+  {
+    "id": "20e10de38fda1235ebe33e687b3e4335",
+    "question": "The organ of government responsible for making laws is the",
+    "options": [
+      "judiciary",
+      "executive",
+      "civil service",
+      "legislature"
+    ],
+    "answer": "legislature",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Organs of government and separation of powers",
+    "explanation": "The legislature (parliament or National Assembly) makes laws. The executive carries out laws and the judiciary interprets them."
+  },
+  {
+    "id": "2a165a672438f8a19d08f184f0f518f3",
+    "question": "The theory of separation of powers is most closely associated with",
+    "options": [
+      "Baron de Montesquieu",
+      "Karl Marx",
+      "A. V. Dicey",
+      "Thomas Hobbes"
+    ],
+    "answer": "Baron de Montesquieu",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Organs of government and separation of powers",
+    "explanation": "Montesquieu argued in 1748 that legislative, executive and judicial powers should be held by different bodies to protect liberty. Dicey is linked with the rule of law, not separation of powers."
+  },
+  {
+    "id": "aa32f1884671ff65d729704b24af35c7",
+    "question": "Which of the following is an example of checks and balances?",
+    "options": [
+      "A court clerk filing records of a case",
+      "A political party nominating its candidates",
+      "A minister issuing a press statement on a new policy",
+      "The president refusing to sign a bill passed by the legislature"
+    ],
+    "answer": "The president refusing to sign a bill passed by the legislature",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Organs of government and separation of powers",
+    "explanation": "A veto lets the executive check the legislature, which is exactly what checks and balances means. A party nominating candidates is a party activity, not one organ of government limiting another."
+  },
+  {
+    "id": "08871caca2d3380ab2e3028e645f430b",
+    "question": "Judicial review is the power of the courts to",
+    "options": [
+      "review the salaries of judges",
+      "make new laws when the legislature is on recess",
+      "grant pardons to convicted persons",
+      "declare laws or executive actions unconstitutional and void"
+    ],
+    "answer": "declare laws or executive actions unconstitutional and void",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Organs of government and separation of powers",
+    "explanation": "Through judicial review, courts check that the other organs act within the constitution. Granting pardons is a power of the executive (the prerogative of mercy), not the courts."
+  },
+  {
+    "id": "c0f7b45d9d99364beec79c31f94bd791",
+    "question": "The National Assembly of Nigeria is made up of",
+    "options": [
+      "the Senate only",
+      "the House of Representatives and the State Houses of Assembly",
+      "the Senate and the House of Representatives",
+      "the Senate and the Federal Executive Council"
+    ],
+    "answer": "the Senate and the House of Representatives",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Organs of government and separation of powers",
+    "explanation": "Nigeria has a bicameral (two-chamber) legislature: the Senate and the House of Representatives. The Federal Executive Council is part of the executive, not the legislature."
+  },
+  {
+    "id": "34c1304f4a76409cebd86badf985a607",
+    "question": "How many members does the Nigerian Senate have under the 1999 Constitution?",
+    "options": [
+      "36",
+      "360",
+      "774",
+      "109"
+    ],
+    "answer": "109",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Organs of government and separation of powers",
+    "explanation": "Each of the 36 states elects 3 senators and the FCT elects 1, giving 36 × 3 + 1 = 109. 360 is the number of members of the House of Representatives."
+  },
+  {
+    "id": "8a430ec3298e4bf74e8b379c43a3dbbd",
+    "question": "Laws made by bodies other than the legislature, such as ministers or local councils, under powers given to them by the legislature are called",
+    "options": [
+      "acts of parliament",
+      "judicial precedents",
+      "constitutional conventions",
+      "delegated legislation"
+    ],
+    "answer": "delegated legislation",
+    "difficulty": "Hard",
+    "type": "Conceptual",
+    "topic": "Organs of government and separation of powers",
+    "explanation": "Delegated legislation, such as bye-laws, is made under authority passed down by the legislature. Acts of parliament are made by the legislature itself, so they are not delegated."
+  },
+  {
+    "id": "b01748d31e47d6c6a4d165e3255f1c5b",
+    "question": "The independence of the judiciary is best protected by",
+    "options": [
+      "security of tenure for judges",
+      "allowing political parties to appoint judges",
+      "letting the legislature change judges' salaries at will",
+      "making judges members of the cabinet"
+    ],
+    "answer": "security of tenure for judges",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Organs of government and separation of powers",
+    "explanation": "Judges who cannot easily be removed can decide cases without fear. Letting the legislature cut their pay at will would expose judges to pressure, weakening independence."
+  },
+  {
+    "id": "1e302675df01f986b783c21149c2ab14",
+    "question": "The highest court in Nigeria is the",
+    "options": [
+      "Federal High Court",
+      "Court of Appeal",
+      "Customary Court of Appeal",
+      "Supreme Court"
+    ],
+    "answer": "Supreme Court",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Organs of government and separation of powers",
+    "explanation": "The Supreme Court is Nigeria's final court of appeal. The Court of Appeal sits just below it, and its decisions can be appealed to the Supreme Court."
+  },
+  {
+    "id": "12f75dd175726175e4df2d93ecef9f7a",
+    "question": "The main aim of a political party is to",
+    "options": [
+      "win elections and control the government",
+      "interpret the laws of the country",
+      "make profit for its members",
+      "influence government policy without seeking office"
+    ],
+    "answer": "win elections and control the government",
+    "difficulty": "Easy",
+    "type": "Conceptual",
+    "topic": "Political parties and pressure groups",
+    "explanation": "Political parties contest elections in order to form the government. Influencing policy without seeking office describes a pressure group."
+  },
+  {
+    "id": "5c67f05fa33751e91adc6ab88dc0a774",
+    "question": "Pressure groups differ from political parties mainly because pressure groups",
+    "options": [
+      "always use violence to achieve their aims",
+      "contest elections in every constituency",
+      "never try to influence government policy",
+      "do not seek to form the government"
+    ],
+    "answer": "do not seek to form the government",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Political parties and pressure groups",
+    "explanation": "Pressure groups try to influence government decisions but do not try to take office. They do try to influence policy, which is their whole purpose, so that option is wrong."
+  },
+  {
+    "id": "46c44c60d93f3efea1111b24470fad93",
+    "question": "Nigeria's first political party, formed in 1923 under Herbert Macaulay, was the",
+    "options": [
+      "National Council of Nigeria and the Cameroons (NCNC)",
+      "Nigerian National Democratic Party (NNDP)",
+      "Action Group (AG)",
+      "Northern People's Congress (NPC)"
+    ],
+    "answer": "Nigerian National Democratic Party (NNDP)",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Political parties and pressure groups",
+    "explanation": "The NNDP was founded in 1923 to contest the elective seats created by the Clifford Constitution. The NCNC came later, in 1944."
+  },
+  {
+    "id": "c5a6c2b4deaa03d4d2e1a975c99e5d59",
+    "question": "Under the first-past-the-post electoral system, the winning candidate is the one who",
+    "options": [
+      "is ranked first by most voters after transfers",
+      "is chosen in proportion to the party's share of votes",
+      "gets the highest number of votes, even without an overall majority",
+      "gets more than half of all votes cast"
+    ],
+    "answer": "gets the highest number of votes, even without an overall majority",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Electoral systems",
+    "explanation": "First-past-the-post only needs more votes than any other candidate, not over 50%. Seats in proportion to vote share describes proportional representation."
+  },
+  {
+    "id": "f2ca261b16a6f06a6cfb0e3db3682da6",
+    "question": "The body responsible for conducting federal elections in Nigeria is the",
+    "options": [
+      "State Independent Electoral Commission (SIEC)",
+      "Code of Conduct Bureau (CCB)",
+      "National Judicial Council (NJC)",
+      "Independent National Electoral Commission (INEC)"
+    ],
+    "answer": "Independent National Electoral Commission (INEC)",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Electoral systems",
+    "explanation": "INEC organises presidential, governorship and National Assembly elections. A SIEC conducts only local government elections within its state."
+  },
+  {
+    "id": "c09a5a181f5a7fca0db514db604f535a",
+    "question": "Under the 1999 Constitution, to be declared winner of a Nigerian presidential election with two or more candidates, a candidate must score the highest number of votes and",
+    "options": [
+      "at least 50% of the votes cast in every state",
+      "at least 25% of the votes cast in every state",
+      "at least 25% of the votes cast in each of at least two-thirds of the states and the FCT",
+      "nothing else; the highest number of votes is enough"
+    ],
+    "answer": "at least 25% of the votes cast in each of at least two-thirds of the states and the FCT",
+    "difficulty": "Hard",
+    "type": "Recall",
+    "topic": "Electoral systems",
+    "explanation": "Section 134 adds a spread requirement: at least one-quarter of the votes in two-thirds of the states and the FCT. It does not require 25% in every state."
+  },
+  {
+    "id": "7a845b7b5056cad3038f5594e22c3f63",
+    "question": "Proportional representation is an electoral system in which",
+    "options": [
+      "the candidate with the most votes in each constituency wins",
+      "voters elect the head of state directly",
+      "only one party is allowed to contest",
+      "parties win seats according to their share of the votes"
+    ],
+    "answer": "parties win seats according to their share of the votes",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Electoral systems",
+    "explanation": "Under proportional representation a party with 30% of the votes gets about 30% of the seats. The candidate with most votes winning each constituency is first-past-the-post."
+  },
+  {
+    "id": "24feae17599828013ae108342562e53c",
+    "question": "Drawing constituency boundaries to give unfair advantage to a particular party is called",
+    "options": [
+      "ballot stuffing",
+      "vote buying",
+      "gerrymandering",
+      "delimitation"
+    ],
+    "answer": "gerrymandering",
+    "difficulty": "Hard",
+    "type": "Recall",
+    "topic": "Electoral systems",
+    "explanation": "Gerrymandering is the unfair manipulation of boundaries. Delimitation is simply the process of drawing boundaries, which can be done fairly."
+  },
+  {
+    "id": "4d60328f0af169b180e2a093707b67b1",
+    "question": "Under the 1999 Constitution, Nigerian citizenship can be acquired by",
+    "options": [
+      "payment of tax only",
+      "residence in Nigeria only",
+      "birth only",
+      "birth, registration and naturalisation"
+    ],
+    "answer": "birth, registration and naturalisation",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Citizenship and rights",
+    "explanation": "Chapter III of the Constitution recognises three ways: by birth, by registration and by naturalisation. Birth is only one of the three."
+  },
+  {
+    "id": "e0a45fddc155f1eb2f29fb02816eabae",
+    "question": "Which of the following is a fundamental right in Chapter IV of the 1999 Constitution of Nigeria?",
+    "options": [
+      "The right to free housing",
+      "The right to personal liberty",
+      "The right to free education at all levels",
+      "The right to paid employment"
+    ],
+    "answer": "The right to personal liberty",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Citizenship and rights",
+    "explanation": "Personal liberty is protected in section 35 of Chapter IV and can be enforced in court. Education and employment appear only as goals in Chapter II, not as enforceable rights."
+  },
+  {
+    "id": "a578f3ad9d61b68f29676570e986bfa6",
+    "question": "The Fundamental Objectives and Directive Principles of State Policy in Chapter II of the 1999 Constitution are generally",
+    "options": [
+      "justiciable, so any citizen can sue to enforce them",
+      "repealed and no longer part of the Constitution",
+      "applicable only to state governments",
+      "non-justiciable, so they cannot be enforced in a court"
+    ],
+    "answer": "non-justiciable, so they cannot be enforced in a court",
+    "difficulty": "Hard",
+    "type": "Conceptual",
+    "topic": "Citizenship and rights",
+    "explanation": "Section 6(6)(c) stops courts from ruling on whether the government has met the Chapter II objectives. The rights in Chapter IV, by contrast, are justiciable."
+  },
+  {
+    "id": "4f7445bae210c29942076e2abff4b767",
+    "question": "The civil service is best described as",
+    "options": [
+      "the body of permanent officials who carry out government policies",
+      "the elected members of the legislature",
+      "the officials of the ruling party",
+      "the judges who interpret the laws"
+    ],
+    "answer": "the body of permanent officials who carry out government policies",
+    "difficulty": "Easy",
+    "type": "Conceptual",
+    "topic": "Public administration",
+    "explanation": "Civil servants are permanent, non-political employees who implement policy. Legislators are elected for fixed terms and are politicians, not civil servants."
+  },
+  {
+    "id": "db615558764fafb9a401c756bea18a54",
+    "question": "The principle of anonymity in the civil service means that civil servants",
+    "options": [
+      "work without receiving salaries",
+      "are appointed in secret",
+      "are not publicly praised or blamed for government policies",
+      "cannot vote in elections"
+    ],
+    "answer": "are not publicly praised or blamed for government policies",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Public administration",
+    "explanation": "Ministers take public responsibility for policies, so civil servants stay out of the spotlight. Anonymity has nothing to do with being appointed secretly."
+  },
+  {
+    "id": "c10a90968718485d23a19c2d7e3dce17",
+    "question": "A public corporation is",
+    "options": [
+      "a charity run by volunteers",
+      "a department inside a government ministry",
+      "a government-owned enterprise set up by law to provide services",
+      "a private company listed on the stock exchange"
+    ],
+    "answer": "a government-owned enterprise set up by law to provide services",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Public administration",
+    "explanation": "A public corporation is created by statute, owned by the government and run with some independence. A ministry department is directly under a minister and is not a separate corporation."
+  },
+  {
+    "id": "586bafde460db65de47011034127475b",
+    "question": "The body that serves as Nigeria's ombudsman, investigating complaints of injustice by public officials, is the",
+    "options": [
+      "Public Complaints Commission",
+      "Independent National Electoral Commission",
+      "National Judicial Council",
+      "Code of Conduct Tribunal"
+    ],
+    "answer": "Public Complaints Commission",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Public administration",
+    "explanation": "The Public Complaints Commission investigates citizens' complaints against government bodies and officials. The Code of Conduct Tribunal tries public officers for breaking the code of conduct, which is a different role."
+  },
+  {
+    "id": "9628cd14408bbc8e0eaa7fcb19f62dc8",
+    "question": "In the pre-colonial Hausa-Fulani political system, the head of an emirate was the",
+    "options": [
+      "Emir",
+      "Alaafin",
+      "Oba",
+      "Eze"
+    ],
+    "answer": "Emir",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Pre-colonial administration",
+    "explanation": "Each Hausa-Fulani emirate was ruled by an Emir. The Alaafin was the ruler of the Oyo Empire in Yorubaland."
+  },
+  {
+    "id": "49bf3bad972b8c67dd2ef4e3537cf79b",
+    "question": "In the pre-colonial Oyo Empire, the council of kingmakers that could ask the Alaafin to commit suicide was the",
+    "options": [
+      "Oyo Mesi",
+      "Ogboni",
+      "Ekpe",
+      "Ama-ala"
+    ],
+    "answer": "Oyo Mesi",
+    "difficulty": "Hard",
+    "type": "Recall",
+    "topic": "Pre-colonial administration",
+    "explanation": "The Oyo Mesi, led by the Bashorun, could reject an Alaafin by presenting him with an empty calabash or parrot's eggs. The Ogboni was a separate cult that checked the power of the Oyo Mesi."
+  },
+  {
+    "id": "bb64bfacc357afe853b10af4a3106aa6",
+    "question": "The pre-colonial Igbo political system is usually described as",
+    "options": [
+      "acephalous (decentralised)",
+      "a centralised monarchy",
+      "a military dictatorship",
+      "a theocracy"
+    ],
+    "answer": "acephalous (decentralised)",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Pre-colonial administration",
+    "explanation": "Most Igbo communities had no single ruler; authority was shared among elders, age grades and assemblies. Centralised monarchy describes systems such as Oyo or Benin."
+  },
+  {
+    "id": "c60efb10097d432a3245fc825ad7796e",
+    "question": "In the pre-colonial Hausa-Fulani emirate system, the official in charge of the treasury was the",
+    "options": [
+      "Madawaki",
+      "Waziri",
+      "Ma'aji",
+      "Alkali"
+    ],
+    "answer": "Ma'aji",
+    "difficulty": "Hard",
+    "type": "Recall",
+    "topic": "Pre-colonial administration",
+    "explanation": "The Ma'aji kept the emirate's treasury. The Waziri was the chief adviser or head of administration, while the Alkali was the judge."
+  },
+  {
+    "id": "f640648b90a6a84c2ba359697535e10c",
+    "question": "The system of indirect rule in Nigeria is most closely associated with",
+    "options": [
+      "Lord Lugard",
+      "Herbert Macaulay",
+      "Sir Arthur Richards",
+      "Sir Hugh Clifford"
+    ],
+    "answer": "Lord Lugard",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Colonial administration",
+    "explanation": "Frederick Lugard used traditional rulers to govern Northern Nigeria on behalf of the British. Herbert Macaulay was a nationalist who opposed colonial rule."
+  },
+  {
+    "id": "325bf560317d37c8469cca102c138f4b",
+    "question": "Indirect rule was least successful in which part of Nigeria?",
+    "options": [
+      "The West",
+      "It was equally successful in all parts",
+      "The North",
+      "The East"
+    ],
+    "answer": "The East",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Colonial administration",
+    "explanation": "Most Igbo communities had no centralised rulers, so the British created warrant chiefs whom the people did not accept. The North already had emirs with strong authority, so indirect rule worked best there."
+  },
+  {
+    "id": "a961ad5a39abc7bf0fed739bb44b7155",
+    "question": "The Northern and Southern Protectorates of Nigeria were amalgamated in",
+    "options": [
+      "1914",
+      "1900",
+      "1922",
+      "1960"
+    ],
+    "answer": "1914",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Colonial administration",
+    "explanation": "Lord Lugard amalgamated the two protectorates in 1914 to form one Nigeria. 1960 is the year of independence."
+  },
+  {
+    "id": "5914f0dcf828ffdf3232a3ba4869ece6",
+    "question": "Which constitution first introduced the elective principle in Nigeria?",
+    "options": [
+      "The Macpherson Constitution of 1951",
+      "The Lyttleton Constitution of 1954",
+      "The Clifford Constitution of 1922",
+      "The Richards Constitution of 1946"
+    ],
+    "answer": "The Clifford Constitution of 1922",
+    "difficulty": "Hard",
+    "type": "Recall",
+    "topic": "Nigerian constitutional development",
+    "explanation": "The Clifford Constitution allowed Lagos and Calabar to elect members to the Legislative Council. The Richards Constitution came later and is linked with regionalism."
+  },
+  {
+    "id": "73a8516b942da85eca75f2ab49c77905",
+    "question": "Which constitution first made Nigeria a federation?",
+    "options": [
+      "The Lyttleton Constitution of 1954",
+      "The Richards Constitution of 1946",
+      "The Independence Constitution of 1960",
+      "The Macpherson Constitution of 1951"
+    ],
+    "answer": "The Lyttleton Constitution of 1954",
+    "difficulty": "Hard",
+    "type": "Recall",
+    "topic": "Nigerian constitutional development",
+    "explanation": "The Lyttleton Constitution created a true federal structure, giving regions their own powers. The Richards Constitution introduced regions but kept Nigeria under a unitary government."
+  },
+  {
+    "id": "45f9e504efad05b7338cac74182893c5",
+    "question": "Nigeria became a republic in",
+    "options": [
+      "1960",
+      "1979",
+      "1963",
+      "1966"
+    ],
+    "answer": "1963",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Nigerian constitutional development",
+    "explanation": "On 1 October 1963 Nigeria replaced the British monarch as head of state with a Nigerian president. In 1960 Nigeria became independent but was not yet a republic."
+  },
+  {
+    "id": "80c1ea0674ba5b33f83795409bf7e0a4",
+    "question": "The 1979 Constitution of Nigeria introduced",
+    "options": [
+      "the elective principle",
+      "the presidential system of government",
+      "the regional system",
+      "the parliamentary system of government"
+    ],
+    "answer": "the presidential system of government",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Nigerian constitutional development",
+    "explanation": "The 1979 Constitution replaced the Westminster parliamentary model with an American-style presidential system. The elective principle had already come in 1922."
+  },
+  {
+    "id": "0a21e3e9eb2eb1940679111f6400849a",
+    "question": "The Economic Community of West African States (ECOWAS) was established in 1975 by the Treaty of",
+    "options": [
+      "Abuja",
+      "Accra",
+      "Lomé",
+      "Lagos"
+    ],
+    "answer": "Lagos",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "International organisations",
+    "explanation": "ECOWAS was founded on 28 May 1975 by the Treaty of Lagos. Abuja is the location of the ECOWAS Commission's headquarters today, which makes it a tempting but wrong answer."
+  },
+  {
+    "id": "51497f048931123b9091261af25f54c4",
+    "question": "The headquarters of the African Union is in",
+    "options": [
+      "Nairobi",
+      "Addis Ababa",
+      "Accra",
+      "Abuja"
+    ],
+    "answer": "Addis Ababa",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "International organisations",
+    "explanation": "The AU, like the OAU before it, is based in Addis Ababa, Ethiopia. Abuja hosts the ECOWAS Commission, not the AU."
+  },
+  {
+    "id": "beeae61d9d8574327ded0d00f79d433c",
+    "question": "Which organ of the United Nations has five permanent members with veto power?",
+    "options": [
+      "The International Court of Justice",
+      "The General Assembly",
+      "The Economic and Social Council",
+      "The Security Council"
+    ],
+    "answer": "The Security Council",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "International organisations",
+    "explanation": "The Security Council's five permanent members can veto its decisions. In the General Assembly every member state has one equal vote and there is no veto."
+  },
+  {
+    "id": "59c0f474d1c584853a6f4b8026d9daf3",
+    "question": "The Organisation of African Unity (OAU) was replaced by the African Union (AU), which was formally launched in",
+    "options": [
+      "1999",
+      "1963",
+      "1975",
+      "2002"
+    ],
+    "answer": "2002",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "International organisations",
+    "explanation": "The AU was launched in Durban, South Africa, in 2002. 1963 is the year the OAU itself was founded."
+  },
+  {
+    "id": "1c0ff5610136588b515cffda1805ca11",
+    "question": "ECOMOG, set up by ECOWAS, was mainly used for",
+    "options": [
+      "printing a common West African currency",
+      "organising regional football competitions",
+      "peacekeeping and ceasefire monitoring in member states",
+      "collecting customs duties"
+    ],
+    "answer": "peacekeeping and ceasefire monitoring in member states",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "International organisations",
+    "explanation": "ECOMOG (the ECOWAS Ceasefire Monitoring Group) sent troops to restore peace in countries such as Liberia and Sierra Leone. It was a military force, not an economic or monetary body."
+  }
+]

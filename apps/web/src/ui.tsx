@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react';
+import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { Link } from './router';
 
 // Theme colours, so subjects follow the learner's theme.
@@ -71,6 +71,12 @@ export const Icon = {
       <path d="M8 11V8a4 4 0 0 1 8 0v3" />
     </svg>
   ),
+  history: () => (
+    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" {...stroke}>
+      <circle cx="12" cy="13" r="8" />
+      <path d="M12 9v4l2 2M9 2h6" />
+    </svg>
+  ),
   today: () => (
     <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" {...stroke}>
       <circle cx="12" cy="12" r="4" />
@@ -110,12 +116,111 @@ export const Icon = {
       <path d="M6 7v10M18 10c0 4-6 3-11.5 7.5" />
     </svg>
   ),
+  students: () => (
+    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" {...stroke}>
+      <circle cx="9" cy="8" r="3.5" />
+      <path d="M3 20c0-3.5 2.7-5.5 6-5.5s6 2 6 5.5" />
+      <path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3 2.4 3 5.2" />
+    </svg>
+  ),
+  inbox: () => (
+    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" {...stroke}>
+      <path d="M3 13l3-8h12l3 8v6H3z" />
+      <path d="M3 13h5l1 3h6l1-3h5" />
+    </svg>
+  ),
   download: () => (
     <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" {...stroke} strokeWidth={2.2}>
       <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
     </svg>
   ),
 };
+
+// --- Confirmation modal, in place of the browser's confirm box ---
+
+export interface ConfirmOptions {
+  title: string;
+  body?: ReactNode;
+  confirmLabel: string;
+  cancelLabel?: string;
+  /** For actions that can't be undone, such as deleting the account. */
+  danger?: boolean;
+}
+
+function ConfirmDialog({ title, body, confirmLabel, cancelLabel = 'Cancel', danger = false, onClose }: ConfirmOptions & { onClose: (ok: boolean) => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const id = useId();
+  /** Where the press began: only one that starts and ends on the backdrop cancels, not a drag out of the box. */
+  const pressedOn = useRef<EventTarget | null>(null);
+  // A modal <dialog> keeps focus inside, dims the page and closes on Escape. It is removed rather than
+  // closed, so give focus back to whatever opened it (the browser only does that on close()).
+  useEffect(() => {
+    const d = ref.current;
+    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    if (d && !d.open) d.showModal();
+    return () => {
+      if (d?.open) d.close();
+      if (opener?.isConnected) opener.focus();
+    };
+  }, []);
+  return (
+    <dialog
+      ref={ref}
+      className="modal"
+      aria-labelledby={`${id}-title`}
+      aria-describedby={body ? `${id}-body` : undefined}
+      onCancel={(e) => {
+        e.preventDefault();
+        onClose(false);
+      }}
+      onPointerDown={(e) => {
+        pressedOn.current = e.target;
+      }}
+      onClick={(e) => {
+        // A tap on the dimmed backdrop outside the box is a cancel.
+        if (e.target === e.currentTarget && pressedOn.current === e.currentTarget) onClose(false);
+      }}
+    >
+      <div className="modal-box">
+        <h2 id={`${id}-title`} className="modal-title">
+          {title}
+        </h2>
+        {body && (
+          <div id={`${id}-body`} className="modal-body">
+            {body}
+          </div>
+        )}
+        <div className="modal-actions">
+          <button type="button" className="btn btn-secondary" autoFocus onClick={() => onClose(false)}>
+            {cancelLabel}
+          </button>
+          <button type="button" className={`btn ${danger ? 'btn-danger' : 'btn-primary'}`} onClick={() => onClose(true)}>
+            {confirmLabel}
+          </button>
+        </div>
+      </div>
+    </dialog>
+  );
+}
+
+/**
+ * Asks in a modal: `const [dialog, confirm] = useConfirm();` render `dialog`, then `if (await confirm({...}))`.
+ * Cancel has the focus first, so Enter never confirms by accident.
+ */
+export function useConfirm(): [ReactNode, (options: ConfirmOptions) => Promise<boolean>] {
+  const [open, setOpen] = useState<{ options: ConfirmOptions; resolve: (ok: boolean) => void } | null>(null);
+  const confirm = useCallback((options: ConfirmOptions) => new Promise<boolean>((resolve) => setOpen({ options, resolve })), []);
+  const dialog = open ? (
+    <ConfirmDialog
+      {...open.options}
+      onClose={(ok) => {
+        open.resolve(ok);
+        setOpen(null);
+      }}
+    />
+  ) : null;
+  return [dialog, confirm];
+}
 
 const TABS = [
   { to: '/today', label: 'Today', icon: Icon.today },
@@ -124,10 +229,21 @@ const TABS = [
   { to: '/settings', label: 'Settings', icon: Icon.settings },
 ];
 
-export function TabBar({ current }: { current: string }) {
+/** Students' tabs: Today, their test history, their tutor and Settings. */
+const STUDENT_TABS = [TABS[0]!, { to: '/history', label: 'History', icon: Icon.history }, { to: '/my-tutor', label: 'Tutor', icon: Icon.students }, TABS[3]!];
+
+/** Tutors' tabs: their students, change requests and Settings. */
+const TUTOR_TABS = [{ to: '/students', label: 'Students', icon: Icon.students }, { to: '/requests', label: 'Requests', icon: Icon.inbox }, TABS[3]!];
+
+export function TabBar({ current, student = false, tutor = false }: { current: string; student?: boolean; tutor?: boolean }) {
+  const tabs = tutor ? TUTOR_TABS : student ? STUDENT_TABS : TABS;
   return (
     <nav className="tabbar" aria-label="Main">
-      {TABS.map(({ to, label, icon: I }) => (
+      {/* Shown only on wide screens, where the tab bar becomes a sidebar. */}
+      <div className="tabbar-brand" aria-hidden="true">
+        <Brand />
+      </div>
+      {tabs.map(({ to, label, icon: I }) => (
         <Link key={to} to={to} aria-current={current === to ? 'page' : undefined}>
           <I />
           {label}

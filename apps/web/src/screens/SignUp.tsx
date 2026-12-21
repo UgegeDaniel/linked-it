@@ -1,3 +1,4 @@
+import { oldEnoughToTutor } from '@linkedit/core';
 import { useEffect, useState, type FormEvent } from 'react';
 import { currentAppearance } from '../theme';
 import { api, ApiError, localTimeZone, type Me, type Subject } from '../api';
@@ -5,6 +6,7 @@ import { InstallButton } from '../InstallButton';
 import { Link, navigate } from '../router';
 import { Avatar, Brand, Icon, StepHeader, Stepper, subjectColour, Switch, firstName } from '../ui';
 import { useLoad } from '../useLoad';
+import { TUTOR_DOB_KEY } from './Tutor';
 
 /** 01 Landing */
 export function Landing() {
@@ -12,7 +14,7 @@ export function Landing() {
     {
       colour: 'var(--ring-a)',
       title: 'Exam practice, ages 13 to 20',
-      text: 'A 60-question timed test every day for WAEC, NECO, JAMB and BECE. Under 18s need a parent’s approval.',
+      text: 'A 60-question timed test every day for WAEC, JAMB, GCSE, SAT and more. Under 18s need a parent’s approval.',
     },
     {
       colour: 'var(--ring-b)',
@@ -140,14 +142,14 @@ const WHO: { key: Who; title: string; desc: string; note: string }[] = [
   {
     key: 'student',
     title: 'Student, 13 to 20',
-    desc: 'WAEC, NECO, JAMB and BECE practice',
+    desc: 'Exam practice: WAEC, JAMB, GCSE, SAT and more',
     note: 'If you are under 18, a parent or guardian approves your account by email before you start.',
   },
   {
     key: 'tutor',
     title: 'Tutor',
     desc: 'Set and follow your students’ practice',
-    note: 'Tutors must be 18 or over, and we verify every tutor before students can add them.',
+    note: 'Tutors must be 18 or over. Students add you with your tutor code.',
   },
 ];
 
@@ -171,7 +173,6 @@ export function About({ onSignedOut, onAgeChecked }: { onSignedOut: () => void; 
   const [year, setYear] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const [tutorSoon, setTutorSoon] = useState(false);
   const current = WHO.find((w) => w.key === who)!;
 
   async function submit(e: FormEvent) {
@@ -179,11 +180,16 @@ export function About({ onSignedOut, onAgeChecked }: { onSignedOut: () => void; 
     setError(null);
     const dob = parseDateOfBirth(day.trim(), month.trim(), year.trim());
     if ('error' in dob) return setError(dob.error);
-    if (who === 'tutor') return setTutorSoon(true);
+    if (who === 'tutor') {
+      // Tutors give their details on the next screen, which sends the date of birth with them.
+      if (!oldEnoughToTutor(new Date(`${dob.date}T00:00:00Z`), new Date())) return setError('Tutors must be 18 or over.');
+      sessionStorage.setItem(TUTOR_DOB_KEY, dob.date);
+      return navigate('/onboarding/tutor');
+    }
     setBusy(true);
     try {
       const { route } = await api.checkAge(dob.date);
-      if (route === 'adult') await onAgeChecked(); // so set-up sees the new age band
+      await onAgeChecked(); // so the next screens see the new age band
       navigate(route === 'adult' ? '/onboarding/setup' : '/onboarding/student');
     } catch (err) {
       if (err instanceof ApiError && err.code === 'too_young') {
@@ -193,23 +199,6 @@ export function About({ onSignedOut, onAgeChecked }: { onSignedOut: () => void; 
     } finally {
       setBusy(false);
     }
-  }
-
-  if (tutorSoon) {
-    return (
-      <div className="screen">
-        <div className="body roomy">
-          <StepHeader step={1} of={2} back="/welcome" />
-          <h1 className="h1">Tutor sign-up opens soon</h1>
-          <p className="muted" style={{ lineHeight: 1.55 }}>
-            We’re building tutor accounts next. Until then you can sign up as an adult learner if you’re 21 or over.
-          </p>
-          <button className="btn btn-secondary push" onClick={() => setTutorSoon(false)}>
-            Back
-          </button>
-        </div>
-      </div>
-    );
   }
 
   return (
@@ -274,45 +263,8 @@ export function About({ onSignedOut, onAgeChecked }: { onSignedOut: () => void; 
   );
 }
 
-/** 03b Under 21: go to student sign-up (student sign-up itself arrives in phase 3) */
-export function StudentHandoff({ onSignedOut }: { onSignedOut: () => void }) {
-  const [busy, setBusy] = useState(false);
-  const [done, setDone] = useState(false);
-  const [error, setError] = useState(false);
-
-  async function join() {
-    setBusy(true);
-    setError(false);
-    try {
-      await api.joinStudentWaitlist();
-      setDone(true);
-      onSignedOut();
-    } catch {
-      setError(true);
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  if (done) {
-    return (
-      <div className="screen">
-        <div className="body roomy">
-          <Brand />
-          <h1 className="h1" style={{ marginTop: 40 }}>
-            Student sign-up opens soon
-          </h1>
-          <p className="muted" style={{ lineHeight: 1.55 }}>
-            We’ve kept your email so we can tell you when it opens. Everything else you entered has been removed.
-          </p>
-          <Link to="/" className="btn btn-secondary push">
-            Back to the start
-          </Link>
-        </div>
-      </div>
-    );
-  }
-
+/** 03b Under 21: the student sign-up */
+export function StudentHandoff() {
   return (
     <div className="screen">
       <div className="body roomy">
@@ -324,29 +276,20 @@ export function StudentHandoff({ onSignedOut }: { onSignedOut: () => void }) {
         </div>
         <h1 className="h1">You’re signing up as a student</h1>
         <p className="muted" style={{ lineHeight: 1.55, fontSize: 15 }}>
-          You’re under 21, so you’ll use the student sign-up: practice for WAEC, NECO, JAMB and BECE, with a daily timed test.
+          You’re under 21, so you’ll use the student sign-up: practice for exams like WAEC, JAMB, GCSE and the SAT, with a daily timed test.
         </p>
         <div className="card">
           <h2 className="h2">What happens next</h2>
           <ol style={{ margin: 0, paddingLeft: 20, lineHeight: 1.7, fontSize: 14.5 }}>
             <li>Choose your country, exams and subjects</li>
             <li>Add your parent or guardian’s details</li>
-            <li>They approve your account by email</li>
+            <li>If you’re under 18, they approve your account by email</li>
           </ol>
         </div>
-        <div className="callout">
-          <Icon.lock />
-          <span>Until your parent approves, we only keep the details you enter on these screens.</span>
-        </div>
-        {error && (
-          <p className="error" role="alert">
-            That didn’t work. Please try again.
-          </p>
-        )}
         <div className="stack push" style={{ gap: 8 }}>
-          <button className="btn btn-primary" onClick={join} disabled={busy}>
+          <Link to="/onboarding/exams" className="btn btn-primary">
             Continue to student sign-up
-          </button>
+          </Link>
           <Link to="/onboarding/about" className="link-btn">
             I entered the wrong date
           </Link>

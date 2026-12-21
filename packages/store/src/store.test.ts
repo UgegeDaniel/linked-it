@@ -63,6 +63,7 @@ const user = (id: string): User => ({
   ageBand: null,
   onboardedAt: null,
   dateOfBirth: null,
+  sessionEpoch: 0,
   createdAt: new Date('2026-12-19T09:00:00Z'),
 });
 
@@ -257,5 +258,21 @@ describe('parseProjects', () => {
       { points: 10, name: 'README', description: 'How to run it.' },
     ]);
     expect(skipped).toEqual([{ row: 5, reason: 'Projects: C1 has no matching question subject' }]);
+  });
+});
+
+describe('parseContent: past-paper source', () => {
+  it('reads the optional Exam and Year columns, and leaves original questions without a source', () => {
+    const header = ['Question', 'Option A', 'Option B', 'Correct Answer', 'Subject', 'QuestionID', 'Status', 'Exam', 'Year'];
+    const { questions } = parseContent(
+      [
+        header,
+        ['Q1', 'a', 'b', 'a', 'Mathematics', 'q1', 'Active', 'WAEC', '2019'],
+        ['Q2', 'a', 'b', 'a', 'Mathematics', 'q2', 'Active', '', ''],
+        ['Q3', 'a', 'b', 'a', 'Mathematics', 'q3', 'Active', 'WAEC', 'recent'],
+      ],
+      [],
+    );
+    expect(questions.map((q) => q.source)).toEqual(['WAEC 2019', '', '']);
   });
 });

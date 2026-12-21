@@ -5,15 +5,50 @@ export interface Me {
   email: string;
   name: string;
   pictureUrl: string | null;
-  role: 'learner' | 'admin';
-  ageBand: 'under13' | 'teen' | 'student' | 'adult' | null;
+  /** An admin is also the default tutor. */
+  role: 'learner' | 'admin' | 'tutor';
+  ageBand: 'under13' | 'student' | 'adult' | null;
   onboarded: boolean;
   /** When the account was made, ISO time. */
   joinedAt: string;
   /** Years, from the saved date of birth; null when none was saved. */
   age: number | null;
+  /** 'YYYY-MM-DD', when one was saved. */
+  dateOfBirth: string | null;
+  /** For 13 to 20 year olds: where their sign-up is. */
+  student: { stage: 'details' | 'waiting' | 'open' } | null;
   /** The look saved to the account; null before set-up. */
   appearance: { theme: ThemeId; mode: Mode } | null;
+}
+
+export interface ParentDetails {
+  name: string;
+  email: string;
+  phone?: string;
+}
+
+/** A student's sign-up as the server has it (S5). The approval link itself is never sent here. */
+export interface StudentSignup {
+  firstName: string;
+  country: string;
+  examIds: string[];
+  subjectIds: string[];
+  parent: { name: string; email: string; phone: string | null } | null;
+  consentNeeded: boolean;
+  sentAt: string | null;
+  expiresAt: string | null;
+  approved: boolean;
+  emailPreview: { to: string; subject: string; text: string } | null;
+}
+
+export interface ConsentRequest {
+  status: 'pending' | 'approved';
+  firstName: string;
+  dateOfBirth: string | null;
+  parentName: string | null;
+  exams: string[];
+  subjects: string[];
+  questionsPerDay: number;
 }
 
 export interface Subject {
@@ -25,7 +60,8 @@ export interface Subject {
 
 export interface QuizSummary {
   id: string;
-  kind: 'daily' | 'practice';
+  kind: 'daily' | 'practice' | 'extra';
+  forDate: string;
   status: 'ready' | 'in_progress' | 'done';
   total: number;
   durationSeconds: number;
@@ -113,6 +149,8 @@ export interface StartedQuiz {
     chosenKey: string | null;
     subjectName: string;
     topicName: string;
+    /** The past paper, as "WAEC 2019"; '' for original questions. */
+    source: string;
     prompt: string;
     options: { key: string; text: string }[];
   }[];
@@ -120,16 +158,23 @@ export interface StartedQuiz {
 
 export interface Results {
   id: string;
-  kind: 'daily' | 'practice';
+  kind: 'daily' | 'practice' | 'extra';
+  forDate: string;
+  /** A daily test taken after its day. */
+  late: boolean;
   correct: number;
   total: number;
   percent: number;
   secondsTaken: number;
   durationSeconds: number;
+  /** The average of the daily tests in the week before, or null. */
+  lastWeekPercent: number | null;
+  practiseNext: { shortName: string; topicName: string; correct: number; total: number }[];
   bySubject: { subjectId: string; shortName: string; correct: number; total: number }[];
   review: {
     position: number;
     shortName: string;
+    topicName: string;
     prompt: string;
     correct: boolean;
     chosenKey: string | null;
@@ -138,6 +183,110 @@ export interface Results {
     answerText: string;
     explanation: string;
   }[];
+}
+
+export interface StudentToday {
+  firstName: string;
+  exams: string[];
+  streak: number;
+  test: QuizSummary | null;
+  /** No test today: a weekend, when the test is on school days only. */
+  dayOff: boolean;
+  overdue: { date: string; weekday: string; quiz: QuizSummary | null }[];
+  week: { done: number; of: number };
+  average: number | null;
+}
+
+export type ExtraSource = 'weak' | 'new' | 'missed' | 'mixed';
+
+// --- Tutors and changes to the daily test (S9, S10, T1 to T3, P3) ---
+
+export type TestDays = 'every' | 'school';
+
+export interface TestSetup {
+  questionsPerDay: number;
+  focusSubjectIds: string[];
+  testDays: TestDays;
+  split: { subjectId: string; shortName: string; count: number }[];
+}
+
+export interface TestSubject {
+  id: string;
+  shortName: string;
+}
+
+export interface ChangeRequest {
+  id: string;
+  from: 'student' | 'parent';
+  status: 'pending' | 'approved' | 'declined' | 'auto' | 'applied' | 'cancelled' | 'superseded';
+  studentId: string;
+  studentName: string;
+  firstName: string;
+  questionsPerDay: number;
+  focus: TestSubject[];
+  reason: string;
+  createdAt: string;
+  decidedAt: string | null;
+  autoApplyAt: string | null;
+  applied: { questionsPerDay: number; focusSubjectIds: string[]; testDays: TestDays; focus: TestSubject[] } | null;
+}
+
+export interface StudentTutor {
+  tutor: { name: string; isDefault: boolean; verified: boolean; subjects: string[] };
+  test: TestSetup;
+  subjects: TestSubject[];
+  request: ChangeRequest | null;
+  parentChoiceUntil: string | null;
+}
+
+export interface TutorWeek {
+  done: number;
+  of: number;
+  average: number | null;
+}
+
+export interface TutorHome {
+  name: string;
+  isDefault: boolean;
+  verified: boolean;
+  code: string | null;
+  pending: ChangeRequest[];
+  students: { id: string; name: string; pictureUrl: string | null; exams: string[]; week: TutorWeek; request: boolean }[];
+}
+
+export interface TutorStudent {
+  id: string;
+  name: string;
+  pictureUrl: string | null;
+  exams: string[];
+  week: TutorWeek;
+  test: TestSetup;
+  subjects: TestSubject[];
+  hardTopics: { name: string; subject: string; percent: number; answered: number }[];
+  request: ChangeRequest | null;
+  parentChoiceUntil: string | null;
+}
+
+export interface TestChange {
+  questionsPerDay: number;
+  focusSubjectIds: string[];
+  testDays: TestDays;
+}
+
+export interface StudentHistory {
+  month: string;
+  testsThisMonth: number;
+  average: number | null;
+  extrasThisMonth: number;
+  /** percent is null while a test closed at its deadline may still take answers made offline. */
+  rows: { id: string; date: string; type: 'daily' | 'extra' | 'overdue'; what: string; percent: number | null; minutes: number }[];
+}
+
+/** An answer to send; `at` (server time) marks one chosen offline. */
+export interface SentAnswer {
+  position: number;
+  key: string;
+  at?: string;
 }
 
 export interface Progress {
@@ -198,7 +347,14 @@ export async function getMe(): Promise<Me | null> {
 export const api = {
   checkAge: (dateOfBirth: string) =>
     call<{ route: 'adult' | 'student' }>('POST', '/api/onboarding/age', { dateOfBirth, timeZone: localTimeZone() }),
-  joinStudentWaitlist: () => call<{ ok: true }>('POST', '/api/onboarding/student-waitlist', {}),
+  student: () => call<{ student: StudentSignup | null }>('GET', '/api/student'),
+  studentDetails: (body: { country: string; examIds: string[]; subjectIds: string[]; firstName: string; parent: ParentDetails | null; timeZone: string; theme?: ThemeId; mode?: Mode }) =>
+    call<{ status: 'open' | 'waiting'; student?: StudentSignup }>('POST', '/api/student/details', body),
+  resendConsent: (parent?: ParentDetails) => call<{ student: StudentSignup }>('POST', '/api/student/resend', parent ? { parent } : {}),
+  restartStudent: () => call<{ ok: true }>('POST', '/api/student/restart', {}),
+  consent: (token: string) => call<ConsentRequest>('GET', `/api/consent/${encodeURIComponent(token)}`),
+  decide: (token: string, decision: 'approve' | 'reject') =>
+    call<{ status: 'approved' | 'rejected' }>('POST', `/api/consent/${encodeURIComponent(token)}`, { decision }),
   subjects: () => call<Subject[]>('GET', '/api/subjects'),
   setup: (body: { subjectIds: string[]; questionsPerDay: number; morningReminder: boolean; eveningNudge: boolean; timeZone: string; theme?: ThemeId; mode?: Mode }) =>
     call<{ ok: true }>('POST', '/api/onboarding/setup', body),
@@ -206,11 +362,14 @@ export const api = {
   quiz: (id: string) => call<QuizSummary>('GET', `/api/quizzes/${id}`),
   start: (id: string) => call<StartedQuiz>('POST', `/api/quizzes/${id}/start`, {}),
   answer: (id: string, position: number, key: string) => call<{ ok: true }>('PUT', `/api/quizzes/${id}/answers/${position}`, { key }),
-  submit: (id: string, answers: { position: number; key: string }[], keepalive = false) =>
-    call<{ ok: true }>('POST', `/api/quizzes/${id}/submit`, { answers }, { keepalive }),
+  submit: (id: string, answers: SentAnswer[], keepalive = false) => call<{ ok: true }>('POST', `/api/quizzes/${id}/submit`, { answers }, { keepalive }),
   results: (id: string) => call<Results>('GET', `/api/quizzes/${id}/results`),
   practice: (id: string) => call<QuizSummary>('POST', `/api/quizzes/${id}/practice`, {}),
   progress: () => call<Progress>('GET', '/api/progress'),
+  studentToday: () => call<StudentToday>('GET', '/api/student/today'),
+  openOverdue: (date: string) => call<QuizSummary>('POST', `/api/student/overdue/${date}`, {}),
+  extraTest: (counts: Record<string, number>, from: ExtraSource) => call<QuizSummary>('POST', '/api/student/extra', { counts, from }),
+  studentHistory: () => call<StudentHistory>('GET', '/api/student/history'),
   project: () => call<ProjectPage>('GET', '/api/project'),
   setMilestone: (id: string, index: number, done: boolean) => call<Project>('PUT', `/api/project/${id}/milestones/${index}`, { done }),
   handIn: (id: string, link: string, ticked: string[]) => call<{ project: Project; post: string }>('POST', `/api/project/${id}/hand-in`, { link, ticked }),
@@ -219,5 +378,26 @@ export const api = {
   updateSettings: (body: Partial<{ subjectIds: string[]; questionsPerDay: number; morningReminder: boolean; eveningNudge: boolean; theme: ThemeId; mode: Mode }>) =>
     call<{ ok: true }>('PATCH', '/api/settings', body),
   deleteAccount: () => call<{ ok: true }>('DELETE', '/api/me'),
+  tutorSignup: (body: { dateOfBirth: string; timeZone: string; fullName: string; phone: string; subjectIds: string[]; examIds: string[]; theme?: ThemeId; mode?: Mode }) =>
+    call<{ ok: true }>('POST', '/api/tutor/signup', body),
+  tutorHome: () => call<TutorHome>('GET', '/api/tutor/home'),
+  tutorRequests: () => call<{ pending: ChangeRequest[]; recent: ChangeRequest[] }>('GET', '/api/tutor/requests'),
+  tutorRequest: (id: string) =>
+    call<{ request: ChangeRequest; now: TestSetup; subjects: TestSubject[]; parentChoiceUntil: string | null }>('GET', `/api/tutor/requests/${encodeURIComponent(id)}`),
+  decideRequest: (id: string, body: ({ decision: 'approve' } & TestChange) | { decision: 'decline' }) =>
+    call<{ request: ChangeRequest }>('POST', `/api/tutor/requests/${encodeURIComponent(id)}`, body),
+  tutorStudent: (id: string) => call<TutorStudent>('GET', `/api/tutor/students/${encodeURIComponent(id)}`),
+  setStudentTest: (id: string, change: TestChange) => call<{ test: TestSetup }>('PUT', `/api/tutor/students/${encodeURIComponent(id)}/test`, change),
+  myTutor: () => call<StudentTutor>('GET', '/api/student/tutor'),
+  findTutor: (code: string) =>
+    call<{ name: string; subjects: string[]; exams: string[]; verified: boolean }>('GET', `/api/tutors/${encodeURIComponent(code)}`),
+  addTutor: (code: string) => call<StudentTutor>('POST', '/api/student/tutor', { code }),
+  removeTutor: () => call<StudentTutor>('DELETE', '/api/student/tutor'),
+  askForChange: (body: { questionsPerDay: number; focusSubjectIds: string[]; reason: string }) => call<StudentTutor>('POST', '/api/student/requests', body),
+  cancelRequest: (id: string) => call<StudentTutor>('DELETE', `/api/student/requests/${encodeURIComponent(id)}`),
+  parentPage: (token: string) =>
+    call<{ firstName: string; tutorName: string; test: TestSetup; subjects: TestSubject[] }>('GET', `/api/parent/${encodeURIComponent(token)}`),
+  parentChange: (token: string, body: { questionsPerDay: number; focusSubjectIds: string[]; note: string }) =>
+    call<{ test: TestSetup; tutorName: string }>('POST', `/api/parent/${encodeURIComponent(token)}`, body),
   logout: () => fetch('/auth/logout', { method: 'POST', credentials: 'include' }),
 };

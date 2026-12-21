@@ -15,6 +15,9 @@ const schema = z.object({
   GOOGLE_CLIENT_SECRET: z.string().min(1),
   GOOGLE_REDIRECT_URI: z.string().url(),
   WEB_DIST: z.string().optional(),
+  /** Gmail address and app password for sending email (parent approval). Without them, emails are printed in development. */
+  SMTP_USER: z.string().email().optional(),
+  SMTP_PASS: z.string().min(1).optional(),
 });
 
 export type Config = z.infer<typeof schema>;

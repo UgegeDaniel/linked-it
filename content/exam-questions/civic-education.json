@@ -1,0 +1,827 @@
+[
+  {
+    "id": "138c47c524925c712287196b3a0d3fdd",
+    "question": "Honesty, integrity and self-discipline are examples of",
+    "options": [
+      "traffic rules",
+      "fundamental rights",
+      "moral values",
+      "national symbols"
+    ],
+    "answer": "moral values",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Values",
+    "explanation": "Values are the standards of good behaviour that guide how we act, and these three are moral values. Fundamental rights are legal protections given by the constitution, not personal qualities."
+  },
+  {
+    "id": "d751b14c82c2c2b0030dbd5c958dcc3f",
+    "question": "A person who has integrity is one who",
+    "options": [
+      "always obeys whoever is most powerful",
+      "stays honest and keeps to strong moral principles even when no one is watching",
+      "is rich and well known",
+      "is the most popular person in the community"
+    ],
+    "answer": "stays honest and keeps to strong moral principles even when no one is watching",
+    "difficulty": "Easy",
+    "type": "Conceptual",
+    "topic": "Values",
+    "explanation": "Integrity means doing what is right consistently, whether or not anyone sees. Obeying the most powerful person is not integrity, because the powerful can ask you to do wrong."
+  },
+  {
+    "id": "8df2e7a35abf8433f9387e5d891d7311",
+    "question": "Contentment as a value means",
+    "options": [
+      "refusing to work hard to improve oneself",
+      "being jealous of other people's success",
+      "wanting to become rich by any means",
+      "being satisfied with what one has lawfully earned"
+    ],
+    "answer": "being satisfied with what one has lawfully earned",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Values",
+    "explanation": "A contented person is satisfied with what they have honestly earned and does not chase wealth by cheating. Contentment does not mean laziness; you can still work hard to improve your life."
+  },
+  {
+    "id": "a1d7c1c25e0aeab464bee20d4a25da5d",
+    "question": "Members of a community come together every month to clear their blocked drainage without being paid. This is an example of",
+    "options": [
+      "political apathy",
+      "cooperation",
+      "nepotism",
+      "cultism"
+    ],
+    "answer": "cooperation",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Values",
+    "explanation": "Working together freely for a shared goal is cooperation. Nepotism means favouring your relatives, which has nothing to do with joint community work."
+  },
+  {
+    "id": "f8ad70d84d56e16a544848f6a095fd86",
+    "question": "A citizen is best described as a person who",
+    "options": [
+      "is visiting a country for a short time",
+      "is a legal member of a state, with rights and duties",
+      "holds a political office",
+      "lives in a city rather than a village"
+    ],
+    "answer": "is a legal member of a state, with rights and duties",
+    "difficulty": "Easy",
+    "type": "Conceptual",
+    "topic": "Citizenship",
+    "explanation": "Citizenship is legal membership of a state, which brings rights such as voting and duties such as paying tax. A short-term visitor is a foreigner, not a citizen."
+  },
+  {
+    "id": "03732b81ea0b0f9d605e43219b6db17a",
+    "question": "Ada was born in London to a Nigerian mother and a British father. Under the 1999 Constitution of Nigeria, Ada is",
+    "options": [
+      "a Nigerian citizen by birth",
+      "a Nigerian citizen by registration",
+      "not a Nigerian citizen, because she was born abroad",
+      "a Nigerian citizen by naturalisation"
+    ],
+    "answer": "a Nigerian citizen by birth",
+    "difficulty": "Hard",
+    "type": "Application",
+    "topic": "Citizenship",
+    "explanation": "Section 25 makes a person born outside Nigeria a citizen by birth if either parent is a Nigerian citizen. Being born abroad does not cancel this, so she does not need registration or naturalisation."
+  },
+  {
+    "id": "c5976ff77e0ff8f6d93bc0612cea6a65",
+    "question": "Which of the following is a duty of a citizen rather than a right?",
+    "options": [
+      "Right to fair hearing",
+      "Paying taxes",
+      "Freedom of expression",
+      "Right to life"
+    ],
+    "answer": "Paying taxes",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Citizenship",
+    "explanation": "Paying taxes is something the citizen owes the state. Freedom of expression, life and fair hearing are rights the state must protect for the citizen."
+  },
+  {
+    "id": "f93ab6ecbe10475270dd44e6c45bf345",
+    "question": "Human rights are",
+    "options": [
+      "rules made by schools for students",
+      "rights enjoyed only by government officials",
+      "privileges given only to rich people",
+      "basic rights that every person is entitled to simply because they are human"
+    ],
+    "answer": "basic rights that every person is entitled to simply because they are human",
+    "difficulty": "Easy",
+    "type": "Conceptual",
+    "topic": "Human rights",
+    "explanation": "Human rights belong to everyone equally because of their humanity. They are not privileges, so they cannot be reserved for the rich or powerful."
+  },
+  {
+    "id": "a568ec9de9fed1c7a52e9e308b06fb43",
+    "question": "The Universal Declaration of Human Rights was adopted by the United Nations General Assembly in",
+    "options": [
+      "1948",
+      "1966",
+      "1945",
+      "1960"
+    ],
+    "answer": "1948",
+    "difficulty": "Hard",
+    "type": "Recall",
+    "topic": "Human rights",
+    "explanation": "The UDHR was adopted on 10 December 1948, now celebrated as Human Rights Day. 1945 is the year the United Nations itself was founded."
+  },
+  {
+    "id": "5be0f0025a9bb4de7a4af074af2226d8",
+    "question": "Which body in Nigeria is set up mainly to promote and protect human rights?",
+    "options": [
+      "National Drug Law Enforcement Agency",
+      "National Human Rights Commission",
+      "Federal Road Safety Corps",
+      "Independent National Electoral Commission"
+    ],
+    "answer": "National Human Rights Commission",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Human rights",
+    "explanation": "The National Human Rights Commission investigates abuses and promotes human rights. INEC conducts elections and has no general human rights role."
+  },
+  {
+    "id": "191177ff5350bd51485b200cde27549b",
+    "question": "Under the 1999 Constitution, the right to life may lawfully be limited when",
+    "options": [
+      "a police officer suspects a person of stealing",
+      "a person refuses to pay a debt",
+      "a community decides a person is a witch",
+      "a court sentence is carried out for a criminal offence of which a person has been convicted"
+    ],
+    "answer": "a court sentence is carried out for a criminal offence of which a person has been convicted",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Human rights",
+    "explanation": "Section 33 allows a life to be taken only in limited cases, such as carrying out a lawful court sentence. Mere police suspicion is not a conviction, so killing a suspect is unlawful."
+  },
+  {
+    "id": "1c477e1a4f9a08183697e6b2d9118499",
+    "question": "Under the 1999 Constitution, a person arrested in a place where there is a competent court within 40 kilometres must be brought before a court within",
+    "options": [
+      "two days",
+      "one week",
+      "one month",
+      "one day"
+    ],
+    "answer": "one day",
+    "difficulty": "Hard",
+    "type": "Recall",
+    "topic": "Human rights",
+    "explanation": "Section 35(5) defines 'reasonable time' as one day where a court is within 40 km. Two days applies only in other cases, where no court is that close."
+  },
+  {
+    "id": "71e702918500cb3f2cb6320abd677dcf",
+    "question": "Which of the following is an abuse of human rights?",
+    "options": [
+      "Collecting taxes from citizens",
+      "Detaining a suspect for months without trial",
+      "Police directing traffic at a busy junction",
+      "Prosecuting a suspected thief in a court of law"
+    ],
+    "answer": "Detaining a suspect for months without trial",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Human rights",
+    "explanation": "Holding someone for months without trial violates the rights to personal liberty and fair hearing. Prosecuting a suspect in court is the lawful way to deal with crime, not an abuse."
+  },
+  {
+    "id": "fe260e59ef3ad4a15ad004b296dcac34",
+    "question": "The rule of law means that",
+    "options": [
+      "laws apply only during elections",
+      "the ruler's wishes are the law",
+      "the law is supreme and everyone is equal before it",
+      "only poor people must obey the law"
+    ],
+    "answer": "the law is supreme and everyone is equal before it",
+    "difficulty": "Easy",
+    "type": "Conceptual",
+    "topic": "Rule of law",
+    "explanation": "Under the rule of law nobody is above the law, including leaders. If the ruler's wishes were law, that would be arbitrary rule, the opposite of the rule of law."
+  },
+  {
+    "id": "30a36e711adfc76e46caf3f8b6e1fc3a",
+    "question": "Which of the following is a limitation to the rule of law in Nigeria?",
+    "options": [
+      "The independence of the judiciary",
+      "The freedom of the press",
+      "The immunity clause that protects certain office holders from prosecution while in office",
+      "The right of every accused person to a fair hearing"
+    ],
+    "answer": "The immunity clause that protects certain office holders from prosecution while in office",
+    "difficulty": "Hard",
+    "type": "Application",
+    "topic": "Rule of law",
+    "explanation": "Section 308 shields the President, Vice-President, Governors and Deputy Governors from prosecution while in office, so they are not treated equally with other citizens during that time. Fair hearing, judicial independence and a free press all support the rule of law."
+  },
+  {
+    "id": "5caf8f6ca153e6654fa290bd3dc800f5",
+    "question": "Democracy was famously defined as 'government of the people, by the people, for the people' by",
+    "options": [
+      "Baron de Montesquieu",
+      "A. V. Dicey",
+      "Karl Marx",
+      "Abraham Lincoln"
+    ],
+    "answer": "Abraham Lincoln",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Democracy",
+    "explanation": "Abraham Lincoln used these words in his Gettysburg Address in 1863. Montesquieu is known for separation of powers, not this definition."
+  },
+  {
+    "id": "22fe0698949e83ddff199aa57c964458",
+    "question": "Which of the following is a feature of democracy?",
+    "options": [
+      "A ruler who stays in power for life",
+      "Banning all opposition parties",
+      "Periodic free and fair elections",
+      "Government control of all newspapers"
+    ],
+    "answer": "Periodic free and fair elections",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Democracy",
+    "explanation": "Regular, free and fair elections let citizens choose and change their leaders. Banning opposition parties removes that choice, which is a feature of dictatorship."
+  },
+  {
+    "id": "21d413361df67c1d4a505e6263a95bdd",
+    "question": "Direct democracy, in which all citizens met to make decisions themselves, was practised in",
+    "options": [
+      "the Sokoto Caliphate",
+      "ancient Greek city-states such as Athens",
+      "modern Nigeria",
+      "the British Empire"
+    ],
+    "answer": "ancient Greek city-states such as Athens",
+    "difficulty": "Hard",
+    "type": "Recall",
+    "topic": "Democracy",
+    "explanation": "In ancient Athens, adult male citizens met in an assembly to vote on laws themselves. Modern Nigeria is a representative democracy, where citizens elect people to decide for them."
+  },
+  {
+    "id": "a5fe2acd13944139924914f3e51cde2a",
+    "question": "In a democracy, a free press helps mainly by",
+    "options": [
+      "making laws for the country",
+      "conducting elections",
+      "informing citizens and holding the government accountable",
+      "deciding court cases"
+    ],
+    "answer": "informing citizens and holding the government accountable",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Democracy",
+    "explanation": "A free press reports what the government does, so citizens can judge their leaders. Making laws is the work of the legislature, not the press."
+  },
+  {
+    "id": "bf5144d4ac2bd3f17a5e00182adea5cf",
+    "question": "The colours of the Nigerian national flag are",
+    "options": [
+      "white, green, white",
+      "green, white, green",
+      "green, yellow, red",
+      "green, white, red"
+    ],
+    "answer": "green, white, green",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "National consciousness and identity",
+    "explanation": "The flag has three vertical bands: green, white, green. Green stands for agriculture and white for peace, so there is no red or yellow."
+  },
+  {
+    "id": "6586be40e9ca7fbc0ba2d5fe491822d4",
+    "question": "The National Youth Service Corps (NYSC) was established in",
+    "options": [
+      "1999",
+      "1960",
+      "1979",
+      "1973"
+    ],
+    "answer": "1973",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "National consciousness and identity",
+    "explanation": "NYSC was set up in 1973, after the civil war, to help unite young Nigerians. 1960 is the year of independence."
+  },
+  {
+    "id": "e02b79471db2ceaad90f3f085e78c3e5",
+    "question": "The motto of Nigeria is",
+    "options": [
+      "Unity, Labour and Discipline",
+      "Unity and Faith, Peace and Progress",
+      "Peace, Love and Prosperity",
+      "Faith, Justice and Freedom"
+    ],
+    "answer": "Unity and Faith, Peace and Progress",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "National consciousness and identity",
+    "explanation": "'Unity and Faith, Peace and Progress' appears on the national coat of arms. The other options sound similar but are not Nigeria's motto."
+  },
+  {
+    "id": "d873f0d1d34fed439d1eee35394fa637",
+    "question": "National consciousness means",
+    "options": [
+      "loyalty only to one's ethnic group",
+      "knowing the names of all past leaders",
+      "travelling to every state in the country",
+      "awareness of being a citizen of a nation and putting national interest above ethnic interest"
+    ],
+    "answer": "awareness of being a citizen of a nation and putting national interest above ethnic interest",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "National consciousness and identity",
+    "explanation": "National consciousness is a sense of belonging to the whole nation and caring about its interest. Loyalty only to one's ethnic group is tribalism, the opposite."
+  },
+  {
+    "id": "b65c8c167eaf6c356fc6d5a5a074cdb1",
+    "question": "On the Nigerian coat of arms, the white Y-shaped band on the black shield represents",
+    "options": [
+      "Nigeria's fertile soil",
+      "the Rivers Niger and Benue",
+      "peace and unity",
+      "dignity and pride"
+    ],
+    "answer": "the Rivers Niger and Benue",
+    "difficulty": "Hard",
+    "type": "Recall",
+    "topic": "National consciousness and identity",
+    "explanation": "The wavy white Y shows the meeting of the Niger and Benue rivers at Lokoja. The black shield itself stands for Nigeria's fertile soil."
+  },
+  {
+    "id": "d72711c727ef9bb999c099a92040e206",
+    "question": "Which of the following is a consequence of cultism in schools?",
+    "options": [
+      "More respect for school rules",
+      "Stronger friendship among all students",
+      "Violence and loss of lives",
+      "Better examination results"
+    ],
+    "answer": "Violence and loss of lives",
+    "difficulty": "Easy",
+    "type": "Conceptual",
+    "topic": "Cultism",
+    "explanation": "Cult clashes often lead to attacks, injuries and deaths. Cultism disrupts learning, so it does not improve examination results."
+  },
+  {
+    "id": "f8878683d276ec9928dce540ba3bd9e5",
+    "question": "Which of the following is the best way to reduce cultism in schools?",
+    "options": [
+      "Expelling students without any investigation",
+      "Counselling students and strictly enforcing school rules against cult activities",
+      "Allowing cult groups to register like other clubs",
+      "Ignoring cult activities so they die out by themselves"
+    ],
+    "answer": "Counselling students and strictly enforcing school rules against cult activities",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Cultism",
+    "explanation": "Guidance teaches students the dangers of cults and firm rules discourage them. Expelling students without investigation is unfair and can punish innocent students."
+  },
+  {
+    "id": "6a701199f74ca04c939c8a6eb4a8359d",
+    "question": "The agency mainly responsible for fighting illegal drug trafficking in Nigeria is the",
+    "options": [
+      "EFCC",
+      "NAFDAC",
+      "FRSC",
+      "NDLEA"
+    ],
+    "answer": "NDLEA",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Drug abuse",
+    "explanation": "The National Drug Law Enforcement Agency arrests and prosecutes drug traffickers. NAFDAC regulates the quality of food and medicines but is not the main anti-trafficking agency."
+  },
+  {
+    "id": "d8a35e355696aea74492ff1a6b711414",
+    "question": "Drug abuse means",
+    "options": [
+      "storing drugs safely at home",
+      "taking medicine exactly as a doctor prescribed",
+      "using drugs without a prescription, in excess, or for non-medical purposes",
+      "buying drugs from a registered pharmacy"
+    ],
+    "answer": "using drugs without a prescription, in excess, or for non-medical purposes",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Drug abuse",
+    "explanation": "Drug abuse is the wrong or harmful use of drugs. Taking medicine as prescribed by a doctor is correct use, not abuse."
+  },
+  {
+    "id": "05c068d7de219749bd7f9109b17d7dfd",
+    "question": "Which agency regulates and controls the quality of food, drugs and cosmetics in Nigeria?",
+    "options": [
+      "NHRC",
+      "NDLEA",
+      "NAFDAC",
+      "NOA"
+    ],
+    "answer": "NAFDAC",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Drug abuse",
+    "explanation": "The National Agency for Food and Drug Administration and Control checks that these products are safe. The NDLEA fights illegal drugs but does not register food or cosmetics."
+  },
+  {
+    "id": "4fce682d92b0c4d3d626698fb9bd09bd",
+    "question": "HIV can be transmitted through",
+    "options": [
+      "sharing cups and plates",
+      "sharing unsterilised needles or blades",
+      "mosquito bites",
+      "shaking hands"
+    ],
+    "answer": "sharing unsterilised needles or blades",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "HIV/AIDS",
+    "explanation": "HIV spreads through blood and certain body fluids, so shared needles or blades can carry it. It is not spread by casual contact such as handshakes or sharing cups."
+  },
+  {
+    "id": "22f432efd54c06cfeb76b2c020be03bc",
+    "question": "AIDS stands for",
+    "options": [
+      "Acquired Immune Deficiency Syndrome",
+      "Advanced Infectious Deficiency Syndrome",
+      "Acquired Infection Disease Syndrome",
+      "Active Immune Disorder Sickness"
+    ],
+    "answer": "Acquired Immune Deficiency Syndrome",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "HIV/AIDS",
+    "explanation": "AIDS means Acquired Immune Deficiency Syndrome, the late stage of HIV infection. The other options sound similar but are not the correct expansion."
+  },
+  {
+    "id": "cc4a49f46bfac75165190004281f202d",
+    "question": "What is the right attitude towards people living with HIV?",
+    "options": [
+      "Avoiding any contact with them",
+      "Keeping their status secret from them",
+      "Showing them care and not discriminating against them",
+      "Asking them to leave school or work"
+    ],
+    "answer": "Showing them care and not discriminating against them",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "HIV/AIDS",
+    "explanation": "People living with HIV deserve respect and support, and casual contact does not spread the virus. Avoiding them is stigma, which harms them and discourages others from getting tested."
+  },
+  {
+    "id": "cedd2700281256d3abd34812c78b1a90",
+    "question": "HIV mainly attacks the body's",
+    "options": [
+      "bones",
+      "digestive system",
+      "immune system",
+      "red blood cells"
+    ],
+    "answer": "immune system",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "HIV/AIDS",
+    "explanation": "HIV destroys white blood cells (CD4 cells) that fight infection, weakening the immune system. It does not mainly target red blood cells, which carry oxygen."
+  },
+  {
+    "id": "2d7c534aa133deb6538435ef2c4c58a8",
+    "question": "In the 'ABC' approach to HIV prevention, the letters stand for",
+    "options": [
+      "Attention, Behaviour, Counselling",
+      "Antibiotics, Bed rest, Check-ups",
+      "Abstinence, Be faithful, Condom use",
+      "Avoid, Blood, Care"
+    ],
+    "answer": "Abstinence, Be faithful, Condom use",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "HIV/AIDS",
+    "explanation": "ABC means Abstinence, Being faithful to one uninfected partner and correct Condom use. Antibiotics do not cure or prevent HIV, which is a virus."
+  },
+  {
+    "id": "d1a02a0f689544387a99367c567b1701",
+    "question": "Public servants are expected to be",
+    "options": [
+      "neutral and loyal to the government of the day",
+      "active members of the ruling party",
+      "loyal only to their ethnic group",
+      "free to disobey lawful instructions"
+    ],
+    "answer": "neutral and loyal to the government of the day",
+    "difficulty": "Easy",
+    "type": "Conceptual",
+    "topic": "Public service",
+    "explanation": "Public servants must serve any elected government fairly, without party bias. Being active in the ruling party would break their political neutrality."
+  },
+  {
+    "id": "0b59af692eb8a8b653e927d00f5c6222",
+    "question": "Which body receives the asset declarations of public officers in Nigeria?",
+    "options": [
+      "Code of Conduct Bureau",
+      "Federal Road Safety Corps",
+      "National Drug Law Enforcement Agency",
+      "Independent National Electoral Commission"
+    ],
+    "answer": "Code of Conduct Bureau",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Public service",
+    "explanation": "The Code of Conduct Bureau collects and checks public officers' declarations of their assets. INEC deals with elections, not asset declarations."
+  },
+  {
+    "id": "074924e18c30e328bbd3080bed09acd9",
+    "question": "The Federal Character principle in the Nigerian public service is meant to",
+    "options": [
+      "reserve top jobs for people from the capital",
+      "ensure that appointments reflect the diversity of the country's states and peoples",
+      "make sure only the most senior officers are promoted",
+      "abolish the civil service examinations"
+    ],
+    "answer": "ensure that appointments reflect the diversity of the country's states and peoples",
+    "difficulty": "Hard",
+    "type": "Conceptual",
+    "topic": "Public service",
+    "explanation": "The Federal Character principle spreads public appointments across states and groups so that no section dominates. It is about fair representation, not seniority."
+  },
+  {
+    "id": "a1e3f66ee1df4354e22f06e32fc7c295",
+    "question": "Which agency investigates advance-fee fraud ('419') and money laundering in Nigeria?",
+    "options": [
+      "NAFDAC",
+      "EFCC",
+      "NDLEA",
+      "FRSC"
+    ],
+    "answer": "EFCC",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Public service",
+    "explanation": "The Economic and Financial Crimes Commission handles fraud and money laundering. The NDLEA deals with drug offences, not financial crimes."
+  },
+  {
+    "id": "a9fd39d45d739a1e9290ddc6556200d0",
+    "question": "The supreme law of Nigeria is the",
+    "options": [
+      "Constitution",
+      "Edicts of state governments",
+      "Acts of the National Assembly",
+      "Customary law"
+    ],
+    "answer": "Constitution",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "The Nigerian constitution",
+    "explanation": "Section 1 of the 1999 Constitution declares it supreme, so any law that conflicts with it is void. Acts of the National Assembly must agree with the Constitution."
+  },
+  {
+    "id": "66ce2ec6969e22f68ed6847a50b80d48",
+    "question": "Chapter IV of the 1999 Constitution of Nigeria deals with",
+    "options": [
+      "the legislature",
+      "fundamental objectives and directive principles of state policy",
+      "citizenship",
+      "fundamental rights"
+    ],
+    "answer": "fundamental rights",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "The Nigerian constitution",
+    "explanation": "Chapter IV lists rights such as life, dignity, personal liberty and fair hearing. Citizenship is in Chapter III, and the fundamental objectives are in Chapter II."
+  },
+  {
+    "id": "1dc0b7eadd8d388c2757d8ec75def5f9",
+    "question": "Under the 1999 Constitution (as amended), what is the minimum age to contest for the office of President of Nigeria?",
+    "options": [
+      "35 years",
+      "30 years",
+      "25 years",
+      "40 years"
+    ],
+    "answer": "35 years",
+    "difficulty": "Hard",
+    "type": "Recall",
+    "topic": "The Nigerian constitution",
+    "explanation": "The 'Not Too Young To Run' amendment of 2018 lowered the age from 40 to 35. 40 was the old requirement before that amendment."
+  },
+  {
+    "id": "d3bbd43378f4d41f5b9722071e9b6a64",
+    "question": "The minimum age for voting in Nigerian elections is",
+    "options": [
+      "16 years",
+      "18 years",
+      "25 years",
+      "21 years"
+    ],
+    "answer": "18 years",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "The Nigerian constitution",
+    "explanation": "Every Nigerian citizen aged 18 and above can register to vote. 25 is the minimum age to contest for the House of Representatives, not to vote."
+  },
+  {
+    "id": "472d79ffb956edc7a017c270ae87ec45",
+    "question": "Which of the following is a duty of a responsible parent?",
+    "options": [
+      "Providing the child with food, shelter, education and guidance",
+      "Punishing the child harshly for every mistake",
+      "Sending the child to hawk instead of attending school",
+      "Leaving the child to train himself or herself"
+    ],
+    "answer": "Providing the child with food, shelter, education and guidance",
+    "difficulty": "Easy",
+    "type": "Conceptual",
+    "topic": "Responsible parenthood",
+    "explanation": "Responsible parents meet their children's basic needs and guide them. Sending a child to hawk instead of attending school denies the child an education."
+  },
+  {
+    "id": "82923d58ebd0457cbba221d35dbec20c",
+    "question": "Family planning helps parents to",
+    "options": [
+      "space births and have the number of children they can care for",
+      "choose the sex of their children",
+      "avoid all responsibility for their children",
+      "have as many children as possible"
+    ],
+    "answer": "space births and have the number of children they can care for",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Responsible parenthood",
+    "explanation": "Family planning lets parents decide when to have children and how many, so they can provide for each one. It is not about having as many children as possible."
+  },
+  {
+    "id": "61efa62b5f310c2e007b817dd6f2ad76",
+    "question": "Which of the following is an example of child abuse?",
+    "options": [
+      "Making a 10-year-old hawk goods on the street during school hours",
+      "Reading stories with a child at bedtime",
+      "Taking a sick child to hospital",
+      "Asking a child to help with chores after school"
+    ],
+    "answer": "Making a 10-year-old hawk goods on the street during school hours",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Responsible parenthood",
+    "explanation": "Child hawking during school hours exposes the child to danger and denies them education. Light chores after school are a normal part of growing up, not abuse."
+  },
+  {
+    "id": "25ba30dd8e0313227edcefe981b8d805",
+    "question": "The Child's Rights Act, which protects the rights of children in Nigeria, was passed in",
+    "options": [
+      "1999",
+      "2010",
+      "2003",
+      "1989"
+    ],
+    "answer": "2003",
+    "difficulty": "Hard",
+    "type": "Recall",
+    "topic": "Responsible parenthood",
+    "explanation": "Nigeria passed the Child's Rights Act in 2003 to bring the UN Convention on the Rights of the Child into its law. 1989 is the year the UN Convention itself was adopted."
+  },
+  {
+    "id": "d51630faef85d770a0242961bb6e9bc0",
+    "question": "The agency responsible for road safety on Nigerian highways is the",
+    "options": [
+      "National Orientation Agency (NOA)",
+      "National Drug Law Enforcement Agency (NDLEA)",
+      "Federal Road Safety Corps (FRSC)",
+      "Economic and Financial Crimes Commission (EFCC)"
+    ],
+    "answer": "Federal Road Safety Corps (FRSC)",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Traffic regulations",
+    "explanation": "The FRSC enforces traffic rules and works to prevent road crashes. The NOA runs public enlightenment campaigns but does not police the roads."
+  },
+  {
+    "id": "5eeb2a00d6959f3b9ae41292b543bcb0",
+    "question": "A zebra crossing is a place on the road where",
+    "options": [
+      "drivers may overtake",
+      "pedestrians may cross safely",
+      "vehicles may park",
+      "animals are allowed to cross"
+    ],
+    "answer": "pedestrians may cross safely",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Traffic regulations",
+    "explanation": "The black and white stripes mark a pedestrian crossing, where drivers should give way to people on foot. Parking and overtaking on or near a zebra crossing are dangerous and not allowed."
+  },
+  {
+    "id": "7109cfd6cd849316643f289cd7771a30",
+    "question": "When a traffic light changes from green to amber, a driver should",
+    "options": [
+      "turn left only",
+      "sound the horn and continue",
+      "speed up to pass before the light turns red",
+      "prepare to stop, and stop if it is safe to do so"
+    ],
+    "answer": "prepare to stop, and stop if it is safe to do so",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Traffic regulations",
+    "explanation": "Amber warns that red is coming, so drivers should stop unless they are too close to stop safely. Speeding up to beat the red light is a major cause of crashes."
+  },
+  {
+    "id": "99833eec47d4a1ebe9ea8841d802a7fb",
+    "question": "Which of the following practices helps most to reduce road accidents?",
+    "options": [
+      "Obeying speed limits",
+      "Using a phone while driving",
+      "Driving after drinking alcohol",
+      "Overtaking on bends"
+    ],
+    "answer": "Obeying speed limits",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Traffic regulations",
+    "explanation": "Keeping to speed limits gives drivers time to react and stop. Overtaking on bends, phoning and drink-driving all increase the risk of crashes."
+  },
+  {
+    "id": "3b75b27da784ffe0ea4f2a252968f2e9",
+    "question": "Where there is no footpath, pedestrians walking along a road should walk",
+    "options": [
+      "zigzagging across the road",
+      "in the middle of the road",
+      "facing oncoming traffic",
+      "with their backs to oncoming traffic"
+    ],
+    "answer": "facing oncoming traffic",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Traffic regulations",
+    "explanation": "Facing the traffic lets you see vehicles coming and step aside in time. With your back to traffic you cannot see danger approaching."
+  },
+  {
+    "id": "00cbd69963de882e0ab67a7e085add2e",
+    "question": "Popular participation means",
+    "options": [
+      "the government making all decisions without the people",
+      "the involvement of citizens in the political process, for example by voting",
+      "watching political events on television",
+      "only politicians taking part in elections"
+    ],
+    "answer": "the involvement of citizens in the political process, for example by voting",
+    "difficulty": "Easy",
+    "type": "Conceptual",
+    "topic": "Popular participation",
+    "explanation": "Popular participation is citizens taking part in how they are governed, through voting, campaigning or contacting representatives. Simply watching events on television is not active participation."
+  },
+  {
+    "id": "c27bbdd0c434e8f99a338dbae2353a42",
+    "question": "Which of the following is a cause of political apathy?",
+    "options": [
+      "Electoral malpractice that makes people lose trust in elections",
+      "Free and fair elections",
+      "Political education of citizens",
+      "Good governance"
+    ],
+    "answer": "Electoral malpractice that makes people lose trust in elections",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Popular participation",
+    "explanation": "When elections are rigged, many people feel their vote does not count and stop taking part. Free and fair elections encourage participation rather than apathy."
+  },
+  {
+    "id": "4018bb8a0d77c61e582869158ca1ce43",
+    "question": "Which of the following is a lawful form of popular participation?",
+    "options": [
+      "Registering to vote twice",
+      "Selling one's vote",
+      "Snatching ballot boxes",
+      "Signing a petition to one's legislator"
+    ],
+    "answer": "Signing a petition to one's legislator",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Popular participation",
+    "explanation": "Petitioning a representative is a peaceful, legal way to make your views known. Ballot snatching, vote selling and double registration are electoral offences."
+  },
+  {
+    "id": "eef9ed78dacfb78e31bba63c5caf98fc",
+    "question": "The process by which constituents remove their elected legislator before the end of the legislator's tenure is called",
+    "options": [
+      "by-election",
+      "impeachment",
+      "referendum",
+      "recall"
+    ],
+    "answer": "recall",
+    "difficulty": "Hard",
+    "type": "Recall",
+    "topic": "Popular participation",
+    "explanation": "Recall lets voters in a constituency remove their own representative. Impeachment is removal of an executive office holder, such as a governor, by the legislature."
+  }
+]

@@ -1,29 +1,77 @@
+import { examShortName } from '@linkedit/core';
 import { useRef, useState } from 'react';
-import { api, type Me, type Settings as SettingsData, type Subject } from '../api';
+import { api, type Me, type Settings as SettingsData, type StudentSignup, type Subject } from '../api';
 import { InstallButton } from '../InstallButton';
 import { Link, navigate } from '../router';
 import { appearanceSummary } from './Appearance';
-import { Avatar, Failed, Icon, Loading, Stepper, Switch, TabBar } from '../ui';
+import { Avatar, Failed, Icon, Loading, Stepper, Switch, TabBar, useConfirm } from '../ui';
 import { useLoad } from '../useLoad';
 
 // Shown when no date of birth was saved (accounts made before it was kept).
 const AGE_LABELS: Record<NonNullable<Me['ageBand']>, string> = {
   under13: 'Under 13',
-  teen: '13 to 17',
-  student: '18 to 20',
+  student: '13 to 20',
   adult: '21 and over',
 };
 
-/** 13 Settings */
-export function Settings({ me, onSignedOut }: { me: Me; onSignedOut: () => void }) {
-  const data = useLoad(() => Promise.all([api.settings(), api.subjects()]));
-  if (data.status === 'loading') return <Loading />;
-  if (data.status === 'error') return <Failed onRetry={data.reload} />;
-  return <SettingsForm me={me} initial={data.data[0]} allSubjects={data.data[1]} onSignedOut={onSignedOut} />;
+/** A student's daily test, set with their tutor and parent rather than here. */
+function StudentTest({ subjects, questionsPerDay }: { subjects: SettingsData['subjects']; questionsPerDay: number }) {
+  return (
+    <>
+      <h2 className="label muted">Your daily test</h2>
+      <div className="list">
+        <div className="list-row">
+          <div style={{ flex: 1 }}>
+            <div className="title">
+              {questionsPerDay} questions in {questionsPerDay} minutes
+            </div>
+            <div className="small muted">{subjects.map((x) => x.name).join(', ')}</div>
+          </div>
+        </div>
+      </div>
+      <p className="small muted" style={{ margin: 0 }}>
+        Want a different number or mix? <Link to="/my-tutor">Ask your tutor</Link>; your parent can change it too.
+      </p>
+    </>
+  );
 }
 
-function SettingsForm({ me, initial, allSubjects, onSignedOut }: { me: Me; initial: SettingsData; allSubjects: Subject[]; onSignedOut: () => void }) {
+/** 13 Settings */
+export function Settings({ me, onSignedOut }: { me: Me; onSignedOut: () => void }) {
+  // Only extra facts for the account card: if they can't load, show Settings without them.
+  const data = useLoad(() =>
+    Promise.all([
+      api.settings(),
+      api.subjects(),
+      me.student
+        ? api
+            .student()
+            .then((r) => r.student)
+            .catch(() => null)
+        : Promise.resolve(null),
+    ]),
+  );
+  if (data.status === 'loading') return <Loading />;
+  if (data.status === 'error') return <Failed onRetry={data.reload} />;
+  return <SettingsForm me={me} initial={data.data[0]} allSubjects={data.data[1]} student={data.data[2]} onSignedOut={onSignedOut} />;
+}
+
+function SettingsForm({
+  me,
+  initial,
+  allSubjects,
+  student,
+  onSignedOut,
+}: {
+  me: Me;
+  initial: SettingsData;
+  allSubjects: Subject[];
+  /** A student's country and exams, shown on the account card; null for adults. */
+  student: StudentSignup | null;
+  onSignedOut: () => void;
+}) {
   const [s, setS] = useState(initial);
+  const [dialog, confirm] = useConfirm();
   const [subjectIds, setSubjectIds] = useState(initial.subjects.map((x) => x.id));
   const [status, setStatus] = useState<string | null>(null);
   const queue = useRef<Promise<unknown>>(Promise.resolve());
@@ -65,7 +113,14 @@ function SettingsForm({ me, initial, allSubjects, onSignedOut }: { me: Me; initi
   }
 
   async function deleteAccount() {
-    if (!window.confirm('Delete your account and all your quiz history? This cannot be undone.')) return;
+    const sure = await confirm({
+      title: 'Delete your account?',
+      body: 'Your account and all your quiz history will be deleted. This can’t be undone.',
+      confirmLabel: 'Delete my account',
+      cancelLabel: 'Keep it',
+      danger: true,
+    });
+    if (!sure) return;
     try {
       await api.deleteAccount();
       onSignedOut();
@@ -77,6 +132,7 @@ function SettingsForm({ me, initial, allSubjects, onSignedOut }: { me: Me; initi
 
   return (
     <div className="screen">
+      {dialog}
       <div className="body">
         <h1 className="h1" style={{ fontSize: 26 }}>
           Settings
@@ -98,79 +154,143 @@ function SettingsForm({ me, initial, allSubjects, onSignedOut }: { me: Me; initi
             </div>
             <div>
               <dt>Account</dt>
-              <dd>{me.role === 'admin' ? 'Admin' : me.ageBand === 'adult' ? 'Skills and projects' : 'Exam practice'}</dd>
+              <dd>{me.role === 'admin' ? 'Admin' : me.role === 'tutor' ? 'Tutor' : me.ageBand === 'adult' ? 'Skills and projects' : 'Exam practice'}</dd>
             </div>
             <div>
               <dt>Joined</dt>
-              <dd>{new Date(me.joinedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</dd>
+              <dd>
+                {new Date(me.joinedAt).toLocaleDateString('en-GB', {
+                  day: 'numeric',
+                  month: 'long',
+                  year: 'numeric',
+                })}
+              </dd>
             </div>
+            {student && (
+              <>
+                <div>
+                  <dt>Country</dt>
+                  <dd>{student.country}</dd>
+                </div>
+                <div className="wide">
+                  <dt>Preparing for</dt>
+                  <dd>{student.examIds.map(examShortName).join(', ')}</dd>
+                </div>
+              </>
+            )}
           </dl>
         </div>
 
-        <h2 className="label muted">Quiz</h2>
-        <div className="list">
-          <div className="list-row">
-            <div style={{ flex: 1 }}>
-              <div className="title">Questions per day</div>
-              <div className="small muted">One minute per question</div>
+        {(me.role === 'tutor' || me.role === 'admin') && (
+          <>
+            <h2 className="label muted">Tutoring</h2>
+            <div className="list">
+              <Link to="/students" className="list-row plain-link">
+                <span style={{ flex: 1 }}>
+                  <span className="title" style={{ display: 'block' }}>
+                    Your students
+                  </span>
+                  <span className="small muted">{me.role === 'admin' ? 'As the default tutor: students without their own' : 'Their tests, requests and your tutor code'}</span>
+                </span>
+              </Link>
             </div>
-            <Stepper label="Questions per day" value={s.questionsPerDay} min={3} max={30} onChange={(n) => set('questionsPerDay', n)} />
-          </div>
-          <div className="list-row" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 8 }}>
-            <div className="title">Subjects</div>
-            <div className="row" style={{ flexWrap: 'wrap', gap: 8 }}>
-              {allSubjects.map((sub) => (
-                <button
-                  key={sub.id}
-                  type="button"
-                  className="choice"
-                  aria-pressed={subjectIds.includes(sub.id)}
-                  style={{ width: 'auto', minHeight: 44, padding: '8px 12px', gap: 8 }}
-                  onClick={() => toggleSubject(sub.id)}
-                >
-                  <span className="tick" aria-hidden="true" style={{ width: 18, height: 18, backgroundSize: '18px' }} />
-                  {sub.shortName}
-                </button>
-              ))}
+          </>
+        )}
+
+        {me.role === 'tutor' ? null : me.student ? (
+          <StudentTest subjects={s.subjects} questionsPerDay={s.questionsPerDay} />
+        ) : (
+          <>
+            <h2 className="label muted">Quiz</h2>
+            <div className="list">
+              <div className="list-row">
+                <div style={{ flex: 1 }}>
+                  <div className="title">Questions per day</div>
+                  <div className="small muted">One minute per question</div>
+                </div>
+                <Stepper label="Questions per day" value={s.questionsPerDay} min={3} max={30} onChange={(n) => set('questionsPerDay', n)} />
+              </div>
+              <div
+                className="list-row"
+                style={{
+                  flexDirection: 'column',
+                  alignItems: 'stretch',
+                  gap: 8,
+                }}
+              >
+                <div className="title">Subjects</div>
+                <div className="row" style={{ flexWrap: 'wrap', gap: 8 }}>
+                  {allSubjects.map((sub) => (
+                    <button
+                      key={sub.id}
+                      type="button"
+                      className="choice"
+                      aria-pressed={subjectIds.includes(sub.id)}
+                      style={{
+                        width: 'auto',
+                        minHeight: 44,
+                        padding: '8px 12px',
+                        gap: 8,
+                      }}
+                      onClick={() => toggleSubject(sub.id)}
+                    >
+                      <span
+                        className="tick"
+                        aria-hidden="true"
+                        style={{
+                          width: 18,
+                          height: 18,
+                          backgroundSize: '18px',
+                        }}
+                      />
+                      {sub.shortName}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div className="list-row">
+                <div style={{ flex: 1 }}>
+                  <div className="title">Morning reminder</div>
+                  <div className="small muted">7:00 am, by email</div>
+                </div>
+                <Switch label="Morning reminder" checked={s.morningReminder} onChange={(v) => set('morningReminder', v)} />
+              </div>
+              <div className="list-row">
+                <div style={{ flex: 1 }}>
+                  <div className="title">Evening nudge</div>
+                  <div className="small muted">7:00 pm, only if you haven’t done the quiz</div>
+                </div>
+                <Switch label="Evening nudge" checked={s.eveningNudge} onChange={(v) => set('eveningNudge', v)} />
+              </div>
             </div>
-          </div>
-          <div className="list-row">
-            <div style={{ flex: 1 }}>
-              <div className="title">Morning reminder</div>
-              <div className="small muted">7:00 am, by email</div>
-            </div>
-            <Switch label="Morning reminder" checked={s.morningReminder} onChange={(v) => set('morningReminder', v)} />
-          </div>
-          <div className="list-row">
-            <div style={{ flex: 1 }}>
-              <div className="title">Evening nudge</div>
-              <div className="small muted">7:00 pm, only if you haven’t done the quiz</div>
-            </div>
-            <Switch label="Evening nudge" checked={s.eveningNudge} onChange={(v) => set('eveningNudge', v)} />
-          </div>
-        </div>
+          </>
+        )}
         <p className="small muted" role="status" aria-live="polite" style={{ minHeight: 18 }}>
           {status}
         </p>
 
-        <h2 className="label muted">Connections</h2>
-        <div className="list">
-          {[
-            ['GitHub', 'Ticks milestones from your commits'],
-            ['LinkedIn', 'Post finished projects'],
-            ['Google Sheet sync', 'A copy of your progress in your Drive'],
-          ].map(([name, desc]) => (
-            <div key={name} className="list-row">
-              <div style={{ flex: 1 }}>
-                <div className="title">{name}</div>
-                <div className="small muted">{desc}</div>
-              </div>
-              <span className="pill" style={{ background: 'var(--soft)', color: 'var(--muted)' }}>
-                Coming soon
-              </span>
+        {!me.student && me.role !== 'tutor' && (
+          <>
+            <h2 className="label muted">Connections</h2>
+            <div className="list">
+              {[
+                ['GitHub', 'Ticks milestones from your commits'],
+                ['LinkedIn', 'Post finished projects'],
+                ['Google Sheet sync', 'A copy of your progress in your Drive'],
+              ].map(([name, desc]) => (
+                <div key={name} className="list-row">
+                  <div style={{ flex: 1 }}>
+                    <div className="title">{name}</div>
+                    <div className="small muted">{desc}</div>
+                  </div>
+                  <span className="pill" style={{ background: 'var(--soft)', color: 'var(--muted)' }}>
+                    Coming soon
+                  </span>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
+          </>
+        )}
 
         <h2 className="label muted">App and data</h2>
         <div className="list">
@@ -187,7 +307,17 @@ function SettingsForm({ me, initial, allSubjects, onSignedOut }: { me: Me; initi
               </span>
               <span className="small muted">{appearanceSummary()}</span>
             </span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true" className="muted">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              aria-hidden="true"
+              className="muted"
+            >
               <path d="M9 6l6 6-6 6" />
             </svg>
           </Link>
@@ -198,7 +328,16 @@ function SettingsForm({ me, initial, allSubjects, onSignedOut }: { me: Me; initi
             <InstallButton className="btn btn-secondary btn-inline" />
           </div>
           <div className="list-row">
-            <a className="title row" href="/api/me/export" download style={{ gap: 8, color: 'var(--primary)', textDecoration: 'none' }}>
+            <a
+              className="title row"
+              href="/api/me/export"
+              download
+              style={{
+                gap: 8,
+                color: 'var(--primary)',
+                textDecoration: 'none',
+              }}
+            >
               <Icon.download />
               Download my data
             </a>
@@ -213,7 +352,7 @@ function SettingsForm({ me, initial, allSubjects, onSignedOut }: { me: Me; initi
           Sign out
         </button>
       </div>
-      <TabBar current="/settings" />
+      <TabBar current="/settings" student={!!me.student} tutor={me.role === 'tutor'} />
     </div>
   );
 }

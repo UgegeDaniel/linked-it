@@ -1,0 +1,827 @@
+[
+  {
+    "id": "d461862c8febc11c32d26106cfab2b17",
+    "question": "In which organelle does most aerobic respiration take place?",
+    "options": [
+      "Mitochondrion",
+      "Ribosome",
+      "Nucleus",
+      "Chloroplast"
+    ],
+    "answer": "Mitochondrion",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Cells",
+    "explanation": "Mitochondria release energy from glucose using oxygen. Chloroplasts do photosynthesis, which stores energy rather than releasing it."
+  },
+  {
+    "id": "1fdb31c59ce1162a313eb1dd399735e0",
+    "question": "Which structure is found in plant cells but not in animal cells?",
+    "options": [
+      "Cellulose cell wall",
+      "Ribosomes",
+      "Cell membrane",
+      "Cytoplasm"
+    ],
+    "answer": "Cellulose cell wall",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Cells",
+    "explanation": "Plant cells have a rigid cellulose cell wall outside the membrane. Every cell, plant or animal, has a cell membrane."
+  },
+  {
+    "id": "e8c81fb75d70b5856236cc62fb705355",
+    "question": "Which statement best defines osmosis?",
+    "options": [
+      "The movement of water molecules from a concentrated solution to a dilute solution",
+      "The movement of solute molecules from a high to a low concentration",
+      "The movement of water molecules from a dilute solution to a more concentrated solution through a partially permeable membrane",
+      "The uptake of water using energy from respiration"
+    ],
+    "answer": "The movement of water molecules from a dilute solution to a more concentrated solution through a partially permeable membrane",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Cells",
+    "explanation": "Osmosis is the net movement of water, not solute, across a partially permeable membrane towards the more concentrated solution. Solute moving down a gradient is diffusion."
+  },
+  {
+    "id": "241df775dfc6650ffc9891c803cc343f",
+    "question": "A red blood cell is placed in distilled water. What happens to it?",
+    "options": [
+      "It becomes plasmolysed",
+      "It swells and bursts",
+      "It shrinks and becomes wrinkled",
+      "It stays the same because its cell wall protects it"
+    ],
+    "answer": "It swells and bursts",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Cells",
+    "explanation": "Water enters by osmosis, and with no cell wall to resist, the cell bursts. Red blood cells have no cell wall, and plasmolysis only happens to plant cells in concentrated solutions."
+  },
+  {
+    "id": "81b917240fecd7b2aa155b53fad07f07",
+    "question": "A drawing of a cell is 24 mm long. The real cell is 12 µm long. What is the magnification? (1 mm = 1000 µm)",
+    "options": [
+      "×20 000",
+      "×2",
+      "×2000",
+      "×200"
+    ],
+    "answer": "×2000",
+    "difficulty": "Hard",
+    "type": "Calculation",
+    "topic": "Cells",
+    "explanation": "Convert to the same unit: 24 mm = 24 000 µm, and 24 000 ÷ 12 = 2000. ×2 comes from dividing 24 by 12 without converting millimetres to micrometres."
+  },
+  {
+    "id": "00571b1e1729e6677a07fc52936fa7ba",
+    "question": "Which reagent turns blue-black in the presence of starch?",
+    "options": [
+      "Limewater",
+      "Biuret reagent",
+      "Iodine solution",
+      "Benedict's solution"
+    ],
+    "answer": "Iodine solution",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Nutrition and enzymes",
+    "explanation": "Iodine changes from orange-brown to blue-black with starch. Benedict's solution tests for reducing sugars such as glucose."
+  },
+  {
+    "id": "df872f9c3cd15975125791a297ab0774",
+    "question": "Salivary amylase digests starch into",
+    "options": [
+      "maltose",
+      "sucrose",
+      "fatty acids and glycerol",
+      "amino acids"
+    ],
+    "answer": "maltose",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Nutrition and enzymes",
+    "explanation": "Amylase breaks starch into the sugar maltose. Amino acids come from protein digestion by proteases, not from starch."
+  },
+  {
+    "id": "f5ac80d8b7d68f961af6aaa1cc03dd9c",
+    "question": "What are the raw materials for photosynthesis?",
+    "options": [
+      "Carbon dioxide and glucose",
+      "Oxygen and water",
+      "Glucose and oxygen",
+      "Carbon dioxide and water"
+    ],
+    "answer": "Carbon dioxide and water",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Nutrition and enzymes",
+    "explanation": "Plants use carbon dioxide and water, with light energy, to make glucose and oxygen. Glucose and oxygen are the products, not the raw materials."
+  },
+  {
+    "id": "97d9ab5beec49fb8084e35cca0cf2905",
+    "question": "Why does an enzyme stop working at a high temperature such as 70 °C?",
+    "options": [
+      "The shape of its active site changes, so the substrate no longer fits",
+      "The enzyme molecules move too slowly",
+      "The enzyme is killed like a living cell",
+      "The substrate molecules become too large"
+    ],
+    "answer": "The shape of its active site changes, so the substrate no longer fits",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Nutrition and enzymes",
+    "explanation": "Heat breaks the bonds holding the enzyme's shape, so it is denatured and the substrate cannot bind. Enzymes are proteins, not living things, so they cannot be 'killed'."
+  },
+  {
+    "id": "e955551d4f608f5fb5dae79b44170f68",
+    "question": "How does bile help in the digestion of fats?",
+    "options": [
+      "It digests fats into fatty acids and glycerol",
+      "It converts fats into glucose",
+      "It emulsifies fats into small droplets, giving lipase a larger surface area to act on",
+      "It absorbs fats into the blood"
+    ],
+    "answer": "It emulsifies fats into small droplets, giving lipase a larger surface area to act on",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Nutrition and enzymes",
+    "explanation": "Bile contains no enzymes; it breaks fat into tiny droplets so lipase can work faster. Lipase, not bile, splits fats into fatty acids and glycerol."
+  },
+  {
+    "id": "ae67004e6f800f999da49dc12e05e2b7",
+    "question": "Which blood vessels carry blood away from the heart at high pressure?",
+    "options": [
+      "Lymph vessels",
+      "Veins",
+      "Capillaries",
+      "Arteries"
+    ],
+    "answer": "Arteries",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Transport",
+    "explanation": "Arteries have thick, muscular, elastic walls to carry blood away from the heart under high pressure. Veins carry blood back to the heart at low pressure."
+  },
+  {
+    "id": "9ad83c72df9298566dae3dfd888e4c0f",
+    "question": "Why does the left ventricle have a thicker muscular wall than the right ventricle?",
+    "options": [
+      "It pumps blood all round the body, while the right ventricle pumps blood only to the lungs",
+      "It pumps a much larger volume of blood than the right ventricle",
+      "It must push blood through the valves into the atrium",
+      "It receives blood from the lungs at high pressure"
+    ],
+    "answer": "It pumps blood all round the body, while the right ventricle pumps blood only to the lungs",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Transport",
+    "explanation": "The body circuit is much longer than the lung circuit, so higher pressure is needed. Both ventricles pump the same volume of blood each beat; the difference is the pressure."
+  },
+  {
+    "id": "8a98e22d5c5d0d6837446c4e9d39c841",
+    "question": "Which blood vessel carries deoxygenated blood away from the heart?",
+    "options": [
+      "Pulmonary vein",
+      "Vena cava",
+      "Pulmonary artery",
+      "Aorta"
+    ],
+    "answer": "Pulmonary artery",
+    "difficulty": "Hard",
+    "type": "Application",
+    "topic": "Transport",
+    "explanation": "The pulmonary artery takes deoxygenated blood from the right ventricle to the lungs. The pulmonary vein carries oxygenated blood, and the vena cava carries deoxygenated blood towards the heart, not away."
+  },
+  {
+    "id": "40b53f01b769883dda5908365ab1dbb2",
+    "question": "In which tissue are sugars transported from the leaves to the roots of a plant?",
+    "options": [
+      "Phloem",
+      "Xylem",
+      "Cambium",
+      "Epidermis"
+    ],
+    "answer": "Phloem",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Transport",
+    "explanation": "Phloem carries sucrose in both directions (translocation). Xylem carries water and mineral salts upward from the roots."
+  },
+  {
+    "id": "423b23e11ee6e17b6b57670f145855d5",
+    "question": "Under which conditions would a plant lose water by transpiration fastest?",
+    "options": [
+      "Warm, humid and still",
+      "Warm, dry and windy",
+      "Cool, humid and still",
+      "Cool, dry and still"
+    ],
+    "answer": "Warm, dry and windy",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Transport",
+    "explanation": "Warmth speeds evaporation, dry air keeps a steep water vapour gradient and wind removes humid air from around the leaf. Humid air reduces the gradient, so warm and humid is slower."
+  },
+  {
+    "id": "2121f38f0c44675c27e9215360a292ef",
+    "question": "Which gas is given out by aerobic respiration?",
+    "options": [
+      "Nitrogen",
+      "Oxygen",
+      "Hydrogen",
+      "Carbon dioxide"
+    ],
+    "answer": "Carbon dioxide",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Respiration",
+    "explanation": "Glucose + oxygen → carbon dioxide + water (+ energy). Oxygen is used up in respiration, not given out; plants give out oxygen in photosynthesis."
+  },
+  {
+    "id": "68fc1be63b0b50d42f8c5be2a0e10871",
+    "question": "What are the products of anaerobic respiration in yeast?",
+    "options": [
+      "Water and carbon dioxide",
+      "Lactic acid and carbon dioxide",
+      "Ethanol and carbon dioxide",
+      "Lactic acid only"
+    ],
+    "answer": "Ethanol and carbon dioxide",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Respiration",
+    "explanation": "Yeast ferments glucose into ethanol and carbon dioxide, which is used in brewing and baking. Lactic acid is the product of anaerobic respiration in human muscle."
+  },
+  {
+    "id": "74be77fa039adeaa763b57bdd0c72d58",
+    "question": "After a 400 m race, an athlete keeps breathing deeply for several minutes. Why?",
+    "options": [
+      "The lungs need to cool down",
+      "The muscles need to make more lactic acid",
+      "Extra oxygen is needed to break down the lactic acid built up in the muscles",
+      "Extra carbon dioxide must be taken in"
+    ],
+    "answer": "Extra oxygen is needed to break down the lactic acid built up in the muscles",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Respiration",
+    "explanation": "During hard exercise muscles respire anaerobically and build up an oxygen debt; deep breathing supplies oxygen to remove lactic acid. Carbon dioxide is breathed out, not taken in."
+  },
+  {
+    "id": "07752eb35558c0092da6ec9e54907df7",
+    "question": "Why does aerobic respiration release much more energy per glucose molecule than anaerobic respiration?",
+    "options": [
+      "Anaerobic respiration uses more glucose per minute",
+      "Anaerobic respiration produces oxygen, which wastes energy",
+      "In anaerobic respiration glucose is only partly broken down, so energy stays locked in lactic acid or ethanol",
+      "Aerobic respiration happens only in plant cells"
+    ],
+    "answer": "In anaerobic respiration glucose is only partly broken down, so energy stays locked in lactic acid or ethanol",
+    "difficulty": "Hard",
+    "type": "Conceptual",
+    "topic": "Respiration",
+    "explanation": "Aerobic respiration breaks glucose completely to CO₂ and water; anaerobic stops part-way, leaving energy in the products. Using more glucose is a result of the low yield, not the reason for it."
+  },
+  {
+    "id": "d6e5d08bd319b239cab3249f0cd6b7d8",
+    "question": "Germinating seeds take in 50 cm³ of oxygen and give out 35 cm³ of carbon dioxide in an hour. What is their respiratory quotient (RQ)?",
+    "options": [
+      "1.43",
+      "15",
+      "0.7",
+      "85"
+    ],
+    "answer": "0.7",
+    "difficulty": "Hard",
+    "type": "Calculation",
+    "topic": "Respiration",
+    "explanation": "RQ = CO₂ given out ÷ O₂ taken in = 35 ÷ 50 = 0.7, which suggests fat is being respired. 1.43 comes from dividing the wrong way round."
+  },
+  {
+    "id": "24c7b0923d2335b039e7eac281dcfd7e",
+    "question": "In which organ is urea made?",
+    "options": [
+      "Bladder",
+      "Pancreas",
+      "Kidney",
+      "Liver"
+    ],
+    "answer": "Liver",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Excretion",
+    "explanation": "The liver breaks down excess amino acids (deamination) and makes urea. The kidneys remove urea from the blood but do not make it."
+  },
+  {
+    "id": "8afd5d658109ab1b14e2ed7b304d8a1e",
+    "question": "What is the functional unit of the kidney?",
+    "options": [
+      "Nephron",
+      "Alveolus",
+      "Villus",
+      "Neurone"
+    ],
+    "answer": "Nephron",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Excretion",
+    "explanation": "Each kidney contains about a million nephrons that filter blood and form urine. A neurone is a nerve cell, which sounds similar but belongs to the nervous system."
+  },
+  {
+    "id": "9d92e6f10482c0e64344ebbeb94c4514",
+    "question": "Glucose is filtered out of the blood in the kidney, yet a healthy person's urine has no glucose. Why?",
+    "options": [
+      "Glucose molecules are too large to be filtered",
+      "Glucose is used up by the bladder wall",
+      "All the glucose is reabsorbed into the blood from the kidney tubule",
+      "Glucose is converted into urea in the kidney"
+    ],
+    "answer": "All the glucose is reabsorbed into the blood from the kidney tubule",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Excretion",
+    "explanation": "Glucose passes into the filtrate but is actively taken back into the blood along the tubule. The question says it is filtered, so 'too large to be filtered' cannot be right."
+  },
+  {
+    "id": "37a6f78dc943fce723016a512f0c2783",
+    "question": "On a hot day a student in Kano drinks very little water. How does the body respond?",
+    "options": [
+      "More ADH is released, so more dilute urine is made",
+      "Less ADH is released, so more dilute urine is made",
+      "More ADH is released, so the collecting ducts reabsorb more water and less, more concentrated urine is made",
+      "Less ADH is released, so the kidneys stop filtering blood"
+    ],
+    "answer": "More ADH is released, so the collecting ducts reabsorb more water and less, more concentrated urine is made",
+    "difficulty": "Hard",
+    "type": "Application",
+    "topic": "Excretion",
+    "explanation": "Dehydration triggers more ADH, which makes the collecting ducts more permeable so water returns to the blood. Less ADH happens when you drink a lot, giving large amounts of dilute urine."
+  },
+  {
+    "id": "8e304b68c157fe642bcb5a1ae1214408",
+    "question": "What type of joint is the knee?",
+    "options": [
+      "Fixed joint",
+      "Hinge joint",
+      "Pivot joint",
+      "Ball-and-socket joint"
+    ],
+    "answer": "Hinge joint",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Support and movement",
+    "explanation": "The knee bends mainly in one plane, like a door hinge. Ball-and-socket joints, such as the hip and shoulder, allow movement in many directions."
+  },
+  {
+    "id": "f0749a5e10753ab3235f4ba16b144c02",
+    "question": "Which structure attaches a muscle to a bone?",
+    "options": [
+      "Tendon",
+      "Cartilage",
+      "Synovial fluid",
+      "Ligament"
+    ],
+    "answer": "Tendon",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Support and movement",
+    "explanation": "Tendons are tough, non-stretchy cords that pull on bones when muscles contract. Ligaments join bone to bone."
+  },
+  {
+    "id": "9704a5b08bf1f8397cb1d3a3a9f0176c",
+    "question": "What happens when the biceps contracts?",
+    "options": [
+      "The triceps relaxes and the arm bends at the elbow",
+      "The triceps relaxes and the arm straightens",
+      "The triceps contracts too and the arm straightens",
+      "The triceps contracts and the arm bends"
+    ],
+    "answer": "The triceps relaxes and the arm bends at the elbow",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Support and movement",
+    "explanation": "Biceps and triceps are antagonistic: when one contracts the other relaxes; biceps contracting pulls the forearm up. The arm straightens when the triceps contracts instead."
+  },
+  {
+    "id": "43ae3debb314bc4f4793770f6e467a78",
+    "question": "Where does fertilisation normally take place in humans?",
+    "options": [
+      "Cervix",
+      "Ovary",
+      "Oviduct (fallopian tube)",
+      "Uterus"
+    ],
+    "answer": "Oviduct (fallopian tube)",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Reproduction",
+    "explanation": "Sperm meet the egg in the oviduct, and the embryo then moves down to implant in the uterus. The uterus is where the embryo grows, not where fertilisation usually happens."
+  },
+  {
+    "id": "7bb9949d5380e0509911ef2cf4bcad1f",
+    "question": "In a flowering plant, the male gametes are carried in the",
+    "options": [
+      "stigma",
+      "petals",
+      "ovules",
+      "pollen grains"
+    ],
+    "answer": "pollen grains",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Reproduction",
+    "explanation": "Pollen grains, made in the anthers, carry the male gametes. Ovules contain the female gametes."
+  },
+  {
+    "id": "be4eab9bd998264db105fc7577e35071",
+    "question": "Which is a function of the placenta?",
+    "options": [
+      "Mixing the mother's and the fetus's blood",
+      "Protecting the fetus from bumps with fluid",
+      "Producing sperm and eggs",
+      "Allowing food and oxygen to pass from the mother's blood to the fetus's blood without the bloods mixing"
+    ],
+    "answer": "Allowing food and oxygen to pass from the mother's blood to the fetus's blood without the bloods mixing",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Reproduction",
+    "explanation": "Substances diffuse across the thin placental barrier while the two blood supplies stay separate. Cushioning the fetus with fluid is the job of the amniotic fluid, not the placenta."
+  },
+  {
+    "id": "96d0f4c324783d3da9480e0be9137afb",
+    "question": "Which feature is typical of an insect-pollinated flower?",
+    "options": [
+      "Brightly coloured petals and nectar",
+      "Large amounts of light, smooth pollen",
+      "Small green petals or none at all",
+      "Long feathery stigmas hanging outside the flower"
+    ],
+    "answer": "Brightly coloured petals and nectar",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Reproduction",
+    "explanation": "Colour, scent and nectar attract insects. Feathery stigmas and light pollen are features of wind-pollinated flowers such as maize and grasses."
+  },
+  {
+    "id": "fe9e84e32419a7ba14496dccbfdbd0dc",
+    "question": "A human body cell has 46 chromosomes. How many chromosomes are in a human egg cell?",
+    "options": [
+      "92",
+      "23",
+      "46",
+      "22"
+    ],
+    "answer": "23",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Reproduction",
+    "explanation": "Gametes are made by meiosis and are haploid, with half the body cell number: 23. 46 is the number after fertilisation, when two gametes join."
+  },
+  {
+    "id": "a305d9bb1ad0491466398fbec6efc20f",
+    "question": "In pea plants, tall (T) is dominant to short (t). What proportion of offspring from Tt × Tt will be short?",
+    "options": [
+      "1/2",
+      "0",
+      "3/4",
+      "1/4"
+    ],
+    "answer": "1/4",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Genetics and evolution",
+    "explanation": "The cross gives TT, Tt, Tt and tt; only tt is short, so 1/4. 3/4 is the proportion that will be tall."
+  },
+  {
+    "id": "6a149050d82cbb39c8fc1a17fb13646e",
+    "question": "A heterozygous tall plant (Tt) is crossed with a short plant (tt). What ratio of tall to short offspring is expected?",
+    "options": [
+      "1 tall : 3 short",
+      "3 tall : 1 short",
+      "1 tall : 1 short",
+      "All tall"
+    ],
+    "answer": "1 tall : 1 short",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Genetics and evolution",
+    "explanation": "Tt × tt gives Tt, Tt, tt, tt, so half tall and half short. 3 : 1 is the ratio for a Tt × Tt cross, not this one."
+  },
+  {
+    "id": "1960a2e28d41dcbac94144a2349605d1",
+    "question": "A mother of blood group A (genotype IᴬIᴼ) and a father of blood group B (genotype IᴮIᴼ) have a child. What is the probability that the child is blood group O?",
+    "options": [
+      "1/2",
+      "1/4",
+      "0",
+      "3/4"
+    ],
+    "answer": "1/4",
+    "difficulty": "Hard",
+    "type": "Calculation",
+    "topic": "Genetics and evolution",
+    "explanation": "Each parent passes on Iᴼ with probability 1/2, so IᴼIᴼ has a chance of 1/2 × 1/2 = 1/4. 0 is tempting because neither parent is group O, but both carry the hidden Iᴼ allele."
+  },
+  {
+    "id": "b796dd3009c9fd87a2c125a1f0365f25",
+    "question": "Red-green colour blindness is caused by a recessive allele on the X chromosome. A man with normal vision and a carrier woman have a son. What is the probability that the son is colour-blind?",
+    "options": [
+      "1",
+      "0",
+      "1/2",
+      "1/4"
+    ],
+    "answer": "1/2",
+    "difficulty": "Hard",
+    "type": "Calculation",
+    "topic": "Genetics and evolution",
+    "explanation": "A son gets his Y from his father and one of his mother's two X chromosomes, so there is a 1/2 chance he gets the affected X. 1/4 is the chance for any child (son or daughter) before you know it is a son."
+  },
+  {
+    "id": "d9b50393bdaa22b6e8a9e2c6d7b375ea",
+    "question": "In DNA, adenine always pairs with",
+    "options": [
+      "thymine",
+      "cytosine",
+      "uracil",
+      "guanine"
+    ],
+    "answer": "thymine",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Genetics and evolution",
+    "explanation": "The base pairs in DNA are A–T and C–G. Uracil replaces thymine in RNA, not in DNA."
+  },
+  {
+    "id": "bd220d0a0d21e009a861d45925a8b263",
+    "question": "Which statement correctly describes meiosis?",
+    "options": [
+      "It produces two genetically identical cells with the full chromosome number",
+      "It is used for growth and repair of body tissues",
+      "It produces four genetically different cells, each with half the original chromosome number",
+      "It produces four genetically identical cells with the full chromosome number"
+    ],
+    "answer": "It produces four genetically different cells, each with half the original chromosome number",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Genetics and evolution",
+    "explanation": "Meiosis makes gametes: four haploid cells that differ genetically. Two identical cells with the full number is mitosis, which is used for growth and repair."
+  },
+  {
+    "id": "0d437078169faec55843ba58b8fd10a3",
+    "question": "Why do bacteria resistant to an antibiotic become more common when the antibiotic is used often?",
+    "options": [
+      "Resistant bacteria survive and reproduce, passing the resistance allele to their offspring",
+      "Bacteria learn to resist the antibiotic during their lifetime",
+      "Non-resistant bacteria change into resistant ones to survive",
+      "The antibiotic causes every bacterium to become resistant"
+    ],
+    "answer": "Resistant bacteria survive and reproduce, passing the resistance allele to their offspring",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Genetics and evolution",
+    "explanation": "This is natural selection: resistance comes from random mutations, and the antibiotic kills the others, leaving resistant bacteria to multiply. Bacteria cannot 'learn' or choose to change their genes."
+  },
+  {
+    "id": "e7149a77ba568ca39a74908f8fb2d60c",
+    "question": "In the food chain grass → grasshopper → lizard → hawk, which organism is the secondary consumer?",
+    "options": [
+      "Grasshopper",
+      "Lizard",
+      "Grass",
+      "Hawk"
+    ],
+    "answer": "Lizard",
+    "difficulty": "Easy",
+    "type": "Application",
+    "topic": "Ecology",
+    "explanation": "The grasshopper eats the producer (primary consumer), and the lizard eats the grasshopper (secondary consumer). The hawk is the tertiary consumer."
+  },
+  {
+    "id": "b076fbf38b0e2060a596b1de187837c6",
+    "question": "In the food chain grass → grasshopper → lizard, the grass holds 10 000 kJ of energy. If about 10% passes along each link, how much reaches the lizard?",
+    "options": [
+      "100 kJ",
+      "10 kJ",
+      "1000 kJ",
+      "9000 kJ"
+    ],
+    "answer": "100 kJ",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Ecology",
+    "explanation": "10% of 10 000 = 1000 kJ reaches the grasshopper, and 10% of 1000 = 100 kJ reaches the lizard. 1000 kJ stops one link too early."
+  },
+  {
+    "id": "114e121d7190df547bc61188535947a2",
+    "question": "Which organisms fix atmospheric nitrogen in the root nodules of beans and groundnuts?",
+    "options": [
+      "Nitrosomonas bacteria",
+      "Denitrifying bacteria",
+      "Rhizobium bacteria",
+      "Penicillium fungi"
+    ],
+    "answer": "Rhizobium bacteria",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Ecology",
+    "explanation": "Rhizobium lives in legume root nodules and turns nitrogen gas into ammonium compounds. Denitrifying bacteria do the opposite, returning nitrogen gas to the air."
+  },
+  {
+    "id": "7eda6ced385ac7444ed8d4c189fa20d9",
+    "question": "Students in Ontario count a wildflower in ten 1 m² quadrats placed randomly in a 500 m² meadow. The mean is 4 plants per quadrat. What is the estimated population?",
+    "options": [
+      "125",
+      "2000",
+      "500",
+      "40"
+    ],
+    "answer": "2000",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Ecology",
+    "explanation": "Mean density 4 per m² × 500 m² = 2000 plants. 40 is only the total counted in the ten quadrats, not the whole meadow."
+  },
+  {
+    "id": "fed06f4d45cf8176f1127c392a79333b",
+    "question": "40 snails are caught, marked and released. Later 50 snails are caught, of which 10 are marked. Estimate the population.",
+    "options": [
+      "2000",
+      "200",
+      "80",
+      "100"
+    ],
+    "answer": "200",
+    "difficulty": "Hard",
+    "type": "Calculation",
+    "topic": "Ecology",
+    "explanation": "Population = (first catch × second catch) ÷ marked recaptured = (40 × 50) ÷ 10 = 200. 2000 forgets to divide by the 10 marked snails."
+  },
+  {
+    "id": "b1c4fb09a259acda8982532bfa2e468e",
+    "question": "Fertiliser washes from farmland into a lake. Algae grow rapidly and later many fish die. What is the main cause of the fish deaths?",
+    "options": [
+      "The algae eat the fishes' food",
+      "The fertiliser is directly poisonous to fish",
+      "Bacteria decomposing dead algae use up the dissolved oxygen",
+      "The algae release carbon dioxide that poisons the fish"
+    ],
+    "answer": "Bacteria decomposing dead algae use up the dissolved oxygen",
+    "difficulty": "Hard",
+    "type": "Application",
+    "topic": "Ecology",
+    "explanation": "This is eutrophication: when the algae die, decomposing bacteria multiply and respire, using up oxygen so the fish suffocate. The fertiliser itself is not what kills them."
+  },
+  {
+    "id": "b882c96b02fcba259d148afbff1be63a",
+    "question": "In the binomial name Homo sapiens, what does the first word name?",
+    "options": [
+      "The family",
+      "The species",
+      "The kingdom",
+      "The genus"
+    ],
+    "answer": "The genus",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Classification",
+    "explanation": "The first word (capital letter) is the genus and the second (small letter) is the species. The species name only makes sense together with the genus."
+  },
+  {
+    "id": "aaf6400f78b144f8284667153007ac37",
+    "question": "Which features are shared by all arthropods?",
+    "options": [
+      "Jointed legs and an exoskeleton",
+      "Eight legs and two body parts",
+      "Feathers and a beak",
+      "A backbone and lungs"
+    ],
+    "answer": "Jointed legs and an exoskeleton",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Classification",
+    "explanation": "Insects, spiders, crustaceans and millipedes all have jointed legs and a hard exoskeleton. Eight legs and two body parts describe only the arachnids (spiders)."
+  },
+  {
+    "id": "000f9c953f483aa780e45c2dfd824b7f",
+    "question": "Which feature separates fungi from green plants?",
+    "options": [
+      "Fungi are prokaryotes with no nucleus",
+      "Fungi have no chlorophyll and feed by absorbing food they have digested outside their bodies",
+      "Fungi have no cell walls",
+      "Fungi reproduce only sexually"
+    ],
+    "answer": "Fungi have no chlorophyll and feed by absorbing food they have digested outside their bodies",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Classification",
+    "explanation": "Fungi cannot photosynthesise; they secrete enzymes and absorb the products (saprophytic feeding). Fungi do have cell walls, made of chitin rather than cellulose."
+  },
+  {
+    "id": "865a890d56fdc3145a0d9fe5678bcb60",
+    "question": "What is the correct order of a reflex arc?",
+    "options": [
+      "Effector → sensory neurone → relay neurone → motor neurone → receptor",
+      "Receptor → sensory neurone → relay neurone → motor neurone → effector",
+      "Receptor → motor neurone → relay neurone → sensory neurone → effector",
+      "Receptor → relay neurone → sensory neurone → motor neurone → effector"
+    ],
+    "answer": "Receptor → sensory neurone → relay neurone → motor neurone → effector",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Coordination",
+    "explanation": "The receptor detects the stimulus, the sensory neurone carries it to the spinal cord, the relay neurone passes it on, and the motor neurone takes it to the effector. Motor neurones carry impulses out to effectors, not in from receptors."
+  },
+  {
+    "id": "6e1f5b4d4852e7218a4193cf02854763",
+    "question": "Which hormone lowers the level of glucose in the blood?",
+    "options": [
+      "Glucagon",
+      "Thyroxine",
+      "Insulin",
+      "Adrenaline"
+    ],
+    "answer": "Insulin",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Coordination",
+    "explanation": "Insulin from the pancreas makes the liver and muscles take up glucose and store it as glycogen. Glucagon does the opposite, raising blood glucose."
+  },
+  {
+    "id": "eee3ce44933a40ca185882a215829cb4",
+    "question": "Which part of the eye controls how much light enters it?",
+    "options": [
+      "Retina",
+      "Cornea",
+      "Lens",
+      "Iris"
+    ],
+    "answer": "Iris",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Coordination",
+    "explanation": "The iris muscles change the size of the pupil. The lens focuses light but does not control the amount."
+  },
+  {
+    "id": "c41ba86a683fe0ff741fa726c8a095fe",
+    "question": "A shoot grows towards light coming from one side. What causes this?",
+    "options": [
+      "Auxin is destroyed on the shaded side, so those cells stop growing",
+      "Light kills the cells on the lit side",
+      "Auxin collects on the lit side and makes those cells elongate more",
+      "Auxin collects on the shaded side and makes those cells elongate more"
+    ],
+    "answer": "Auxin collects on the shaded side and makes those cells elongate more",
+    "difficulty": "Hard",
+    "type": "Conceptual",
+    "topic": "Coordination",
+    "explanation": "Auxin moves to the shaded side, where cells grow longer, so the shoot bends towards the light. If the lit side grew more, the shoot would bend away from light."
+  },
+  {
+    "id": "f640662f1d0f2ac701ea7bb9d29c5dc1",
+    "question": "Malaria, common in many parts of West Africa, is caused by a protoctist called Plasmodium. How is it spread?",
+    "options": [
+      "By breathing in droplets from coughs",
+      "By the bite of an infected female Anopheles mosquito",
+      "By the bite of a tsetse fly",
+      "By drinking contaminated water"
+    ],
+    "answer": "By the bite of an infected female Anopheles mosquito",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Disease and immunity",
+    "explanation": "The female Anopheles mosquito carries Plasmodium from person to person when it feeds on blood. The tsetse fly spreads sleeping sickness, not malaria."
+  },
+  {
+    "id": "4a998a361a84f1ee8be85ca8f90809a1",
+    "question": "How does a vaccine protect a person against a disease?",
+    "options": [
+      "It kills all bacteria in the body",
+      "It stimulates lymphocytes to make antibodies and memory cells against the pathogen",
+      "It contains ready-made antibodies that last for life",
+      "It makes the pathogen harmless after infection by poisoning it"
+    ],
+    "answer": "It stimulates lymphocytes to make antibodies and memory cells against the pathogen",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Disease and immunity",
+    "explanation": "A vaccine contains harmless antigens; the immune system responds and keeps memory cells for a fast response later. Ready-made antibodies give only short-term (passive) immunity and are not how vaccines work."
+  },
+  {
+    "id": "d33af69f0f0dc1c89c7b2d3164f2db77",
+    "question": "Why are antibiotics not used to treat the common cold?",
+    "options": [
+      "The cold virus is too large for antibiotics to reach",
+      "Antibiotics only work on fungi",
+      "Colds are caused by bacteria that are always resistant",
+      "Colds are caused by viruses, which antibiotics cannot kill"
+    ],
+    "answer": "Colds are caused by viruses, which antibiotics cannot kill",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Disease and immunity",
+    "explanation": "Antibiotics target structures in bacteria, such as their cell walls, which viruses do not have. Antibiotics work against bacteria, not fungi."
+  }
+]

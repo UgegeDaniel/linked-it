@@ -1,0 +1,827 @@
+[
+  {
+    "id": "21049bc66b05f6eff0436efae6ab84b2",
+    "question": "Which planet is closest to the Sun?",
+    "options": [
+      "Venus",
+      "Mars",
+      "Mercury",
+      "Earth"
+    ],
+    "answer": "Mercury",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "The earth and solar system",
+    "explanation": "Mercury is the first planet from the Sun. Venus is tempting because it is the second planet and comes nearer to Earth than any other planet, but it is further from the Sun than Mercury."
+  },
+  {
+    "id": "2af35669ec1c6096c283a8cf2726b065",
+    "question": "The Earth turns through 360° of longitude in 24 hours. Through how many degrees of longitude does it turn in one hour?",
+    "options": [
+      "15°",
+      "1°",
+      "24°",
+      "4°"
+    ],
+    "answer": "15°",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "The earth and solar system",
+    "explanation": "360° ÷ 24 hours = 15° per hour. 4 is the number of minutes the Earth takes to turn through 1°, not the degrees per hour."
+  },
+  {
+    "id": "e6ffc1fd3fd9496d7af22d51c5c7e798",
+    "question": "Town A is on longitude 30°W and Town B is on longitude 60°E. When the local time at Town A is 8:00 a.m., what is the local time at Town B?",
+    "options": [
+      "4:00 p.m.",
+      "2:00 p.m.",
+      "10:00 a.m.",
+      "2:00 a.m."
+    ],
+    "answer": "2:00 p.m.",
+    "difficulty": "Hard",
+    "type": "Calculation",
+    "topic": "The earth and solar system",
+    "explanation": "The towns are on opposite sides of 0°, so the difference is 30° + 60° = 90°, which is 90 ÷ 15 = 6 hours. B is east, so it is ahead: 8:00 a.m. + 6 h = 2:00 p.m. 10:00 a.m. comes from wrongly subtracting 30 from 60."
+  },
+  {
+    "id": "902449360b5d65be8c862b5f0c494dc1",
+    "question": "What is the main cause of the seasons on Earth?",
+    "options": [
+      "The changing distance between the Earth and the Sun",
+      "The phases of the Moon",
+      "The rotation of the Earth on its axis",
+      "The tilt of the Earth's axis as the Earth revolves around the Sun"
+    ],
+    "answer": "The tilt of the Earth's axis as the Earth revolves around the Sun",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "The earth and solar system",
+    "explanation": "Because the axis is tilted at about 23.5°, each hemisphere leans towards the Sun for part of the year and gets more direct sunlight. Distance is not the cause: the Earth is actually closest to the Sun in early January, during the northern winter."
+  },
+  {
+    "id": "0da33c2ff232d1a1758ca5b59112fe64",
+    "question": "On 21 December, which of these places has the longest period of daylight?",
+    "options": [
+      "London (51°N)",
+      "Cape Town (34°S)",
+      "Quito (0°, on the Equator)",
+      "Lagos (6°N)"
+    ],
+    "answer": "Cape Town (34°S)",
+    "difficulty": "Hard",
+    "type": "Application",
+    "topic": "The earth and solar system",
+    "explanation": "On 21 December the Southern Hemisphere is tilted towards the Sun, so places further south have longer days, and Cape Town is the only southern place listed. Quito on the Equator has about 12 hours of daylight all year, while London has its shortest days then."
+  },
+  {
+    "id": "61f78510594b1ff6994b690ec8430937",
+    "question": "Granite is an example of which type of rock?",
+    "options": [
+      "Metamorphic",
+      "Igneous",
+      "Organic",
+      "Sedimentary"
+    ],
+    "answer": "Igneous",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Rocks and landforms",
+    "explanation": "Granite forms when magma cools slowly deep underground, so it is an intrusive igneous rock. It is not sedimentary because it was not built up from layers of particles."
+  },
+  {
+    "id": "da0f6b2941b557070508b8ddc7668cca",
+    "question": "Marble is a metamorphic rock formed when which rock is changed by heat and pressure?",
+    "options": [
+      "Granite",
+      "Basalt",
+      "Sandstone",
+      "Limestone"
+    ],
+    "answer": "Limestone",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Rocks and landforms",
+    "explanation": "Heat and pressure recrystallise limestone into marble. Sandstone is changed into quartzite, not marble."
+  },
+  {
+    "id": "1482aa38a18e1072124a9716b7060ac6",
+    "question": "Basalt and granite are both igneous rocks, but basalt has much smaller crystals. Why?",
+    "options": [
+      "It was changed by heat and pressure",
+      "It formed from layers of sediment pressed together",
+      "It cooled quickly at or near the Earth's surface",
+      "It cooled slowly deep underground"
+    ],
+    "answer": "It cooled quickly at or near the Earth's surface",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Rocks and landforms",
+    "explanation": "Lava that cools quickly gives crystals little time to grow, so they stay small. Slow cooling deep underground is what gives granite its large crystals."
+  },
+  {
+    "id": "940e9606ca6fb6caae8a88542da10e04",
+    "question": "A long, narrow strip of land that has sunk down between two roughly parallel faults is called a:",
+    "options": [
+      "fold mountain",
+      "block mountain",
+      "rift valley",
+      "plateau"
+    ],
+    "answer": "rift valley",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Rocks and landforms",
+    "explanation": "When the land between two faults drops down, a rift valley (graben) forms, as in the East African Rift. A block mountain (horst) is the opposite: land pushed up between two faults."
+  },
+  {
+    "id": "4423660a5a7fdf51b9211716b657ead0",
+    "question": "What is the main difference between weathering and erosion?",
+    "options": [
+      "Weathering breaks rock down where it is; erosion wears it away and carries the material off",
+      "Weathering happens only in deserts; erosion happens only on coasts",
+      "Weathering moves rock downhill; erosion breaks rock down where it is",
+      "Weathering is always caused by living things; erosion is always caused by water"
+    ],
+    "answer": "Weathering breaks rock down where it is; erosion wears it away and carries the material off",
+    "difficulty": "Easy",
+    "type": "Conceptual",
+    "topic": "Weathering and erosion",
+    "explanation": "Weathering is the breakdown of rock in place, with no movement. Erosion involves an agent such as a river, waves, ice or wind removing the material; the last option has the two the wrong way round."
+  },
+  {
+    "id": "88ff8e23662929fd1a1b2f63370977e5",
+    "question": "In a hot desert, rocks heat up strongly by day and cool quickly at night, so their outer layers peel off like the skin of an onion. This process is called:",
+    "options": [
+      "freeze-thaw weathering",
+      "carbonation",
+      "abrasion",
+      "exfoliation"
+    ],
+    "answer": "exfoliation",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Weathering and erosion",
+    "explanation": "Repeated expansion and contraction of the outer layers causes them to peel away, which is exfoliation (onion-skin weathering). Freeze-thaw needs water freezing in cracks, which is rare in hot deserts."
+  },
+  {
+    "id": "02addd594838b9d99076909b0f1d649e",
+    "question": "Which type of weathering most affects limestone in a humid region?",
+    "options": [
+      "Oxidation",
+      "Carbonation",
+      "Freeze-thaw weathering",
+      "Exfoliation"
+    ],
+    "answer": "Carbonation",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Weathering and erosion",
+    "explanation": "Rainwater absorbs carbon dioxide to form weak carbonic acid, which dissolves the calcium carbonate in limestone. Oxidation is chemical weathering too, but it mainly attacks rocks containing iron."
+  },
+  {
+    "id": "cf84ff24eced5c8c18d155af06112247",
+    "question": "Freeze-thaw weathering is most active in places where:",
+    "options": [
+      "the temperature stays below -20°C all year",
+      "heavy rain falls all year at about 25°C",
+      "the temperature stays above 30°C all year",
+      "the temperature often rises above and falls below 0°C"
+    ],
+    "answer": "the temperature often rises above and falls below 0°C",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Weathering and erosion",
+    "explanation": "Water must repeatedly freeze (expanding and widening cracks) and then thaw, so the temperature has to keep crossing 0°C. Where it stays far below freezing the water stays frozen and the cycle does not repeat."
+  },
+  {
+    "id": "78f30b3566b25d9d0a8c79b13b7c8191",
+    "question": "The place where a river begins is called its:",
+    "options": [
+      "source",
+      "mouth",
+      "confluence",
+      "tributary"
+    ],
+    "answer": "source",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Rivers",
+    "explanation": "The source is where a river starts, often in hills or a spring. The mouth is where it ends, at the sea or a lake."
+  },
+  {
+    "id": "5af9a451368905602014241c089e7845",
+    "question": "In which part of a river's course are steep V-shaped valleys, waterfalls and rapids most typical?",
+    "options": [
+      "The estuary",
+      "The middle course",
+      "The upper course",
+      "The lower course"
+    ],
+    "answer": "The upper course",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Rivers",
+    "explanation": "In the upper course the river is high above sea level and mainly erodes downwards, cutting V-shaped valleys over bands of hard and soft rock. The lower course has gentle gradients with flood plains and deposition instead."
+  },
+  {
+    "id": "7608fbbd0442f4acc2961883825fc239",
+    "question": "Where on a river meander does most erosion take place?",
+    "options": [
+      "Equally on both banks",
+      "On the inner bank, where the water flows slowest",
+      "On the slip-off slope",
+      "On the outer bank, where the water flows fastest"
+    ],
+    "answer": "On the outer bank, where the water flows fastest",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Rivers",
+    "explanation": "The fastest, deepest water swings to the outside of the bend and erodes it into a river cliff. The inner bank has slow water, so deposition builds the slip-off slope there."
+  },
+  {
+    "id": "b0493844ee98bd06e13d37b05b099a2d",
+    "question": "Which process of river transport rolls the largest boulders along the river bed?",
+    "options": [
+      "Solution",
+      "Saltation",
+      "Suspension",
+      "Traction"
+    ],
+    "answer": "Traction",
+    "difficulty": "Hard",
+    "type": "Recall",
+    "topic": "Rivers",
+    "explanation": "Traction is the rolling and dragging of the heaviest load along the bed. Saltation is the bouncing of smaller pebbles and sand, which is the most tempting mix-up."
+  },
+  {
+    "id": "6c05ec4c638e3d2e1a6f8e27f8ec3179",
+    "question": "The River Niger forms a large delta before it flows into the:",
+    "options": [
+      "Mediterranean Sea",
+      "Gulf of Guinea",
+      "Red Sea",
+      "Lake Chad"
+    ],
+    "answer": "Gulf of Guinea",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Rivers",
+    "explanation": "The Niger flows through Nigeria and builds its delta on the Gulf of Guinea, part of the Atlantic Ocean. Lake Chad is fed by other rivers such as the Chari, not the Niger."
+  },
+  {
+    "id": "eab5980d233f303e09bde916c8f8ba28",
+    "question": "Longshore drift moves sand and shingle along a beach mainly because:",
+    "options": [
+      "rivers deposit sand at their mouths",
+      "waves approach the shore at an angle",
+      "the tide rises and falls twice a day",
+      "the wind blows directly offshore"
+    ],
+    "answer": "waves approach the shore at an angle",
+    "difficulty": "Easy",
+    "type": "Conceptual",
+    "topic": "Coasts",
+    "explanation": "The swash carries material up the beach at the angle of the waves, and the backwash pulls it straight back down, so it zigzags along the shore. Tides move water up and down the beach but do not by themselves push material sideways."
+  },
+  {
+    "id": "07e14f358a2a2d1010b571965b62dad0",
+    "question": "Which order shows the stages of erosion of a headland, from first to last?",
+    "options": [
+      "Stump, stack, arch, cave, crack",
+      "Cave, stack, arch, stump, crack",
+      "Crack, cave, arch, stack, stump",
+      "Arch, cave, stump, stack, crack"
+    ],
+    "answer": "Crack, cave, arch, stack, stump",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Coasts",
+    "explanation": "Waves widen a crack into a cave, the cave breaks through to form an arch, the arch roof collapses to leave a stack, and the stack is worn down to a stump. A stack can only form after an arch has collapsed."
+  },
+  {
+    "id": "3e0868c8c0ef83176933706ac41de394",
+    "question": "Which coastal defence is a low wooden or rock barrier built at right angles to the beach to trap sand moved by longshore drift?",
+    "options": [
+      "A groyne",
+      "Beach nourishment",
+      "A sea wall",
+      "Rock armour"
+    ],
+    "answer": "A groyne",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Coasts",
+    "explanation": "Groynes run out across the beach and catch sand drifting along the shore, making the beach wider. A sea wall runs along the coast to reflect wave energy, not across the beach."
+  },
+  {
+    "id": "e7283a0f60a10111ce063167deba302e",
+    "question": "Which description best fits constructive waves?",
+    "options": [
+      "Low, gentle waves with a strong swash and a weak backwash that build up beaches",
+      "High, steep waves with a weak swash and a strong backwash that remove sand",
+      "Waves that move material along the coast but never deposit it",
+      "Waves that only form during storms and erode cliffs"
+    ],
+    "answer": "Low, gentle waves with a strong swash and a weak backwash that build up beaches",
+    "difficulty": "Hard",
+    "type": "Conceptual",
+    "topic": "Coasts",
+    "explanation": "Constructive waves push material up the beach (strong swash) and do not drag much back (weak backwash), so beaches grow. High waves with a strong backwash are destructive waves."
+  },
+  {
+    "id": "c4e52b4c1a2b4b2dd9ed8ecf01a3a997",
+    "question": "A weather station records these daily temperatures for one week: 24, 26, 25, 27, 23, 26, 24 °C. What is the mean daily temperature?",
+    "options": [
+      "4 °C",
+      "25 °C",
+      "24 °C",
+      "26 °C"
+    ],
+    "answer": "25 °C",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Weather and climate",
+    "explanation": "The total is 175 °C, and 175 ÷ 7 = 25 °C. 4 °C is the range (27 − 23), not the mean."
+  },
+  {
+    "id": "4f4ae594336d2d459c582c1c68f556ff",
+    "question": "Air temperature falls by about 6.5 °C for every 1,000 m of height. If it is 30 °C at sea level, what is the approximate temperature at the top of a 2,000 m mountain?",
+    "options": [
+      "13 °C",
+      "43 °C",
+      "17 °C",
+      "23.5 °C"
+    ],
+    "answer": "17 °C",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Weather and climate",
+    "explanation": "2,000 m is two lots of 1,000 m, so the fall is 2 × 6.5 = 13 °C, and 30 − 13 = 17 °C. 13 °C is just the size of the fall, not the temperature at the top."
+  },
+  {
+    "id": "c70a3a0f6aad0f9fd0d1a9f116588498",
+    "question": "The harmattan, which blows over West Africa from about November to March, is best described as:",
+    "options": [
+      "a moist south-west wind from the Atlantic Ocean",
+      "a cold wind blowing from Europe",
+      "a dry, dusty north-east trade wind from the Sahara",
+      "a local sea breeze that blows each afternoon"
+    ],
+    "answer": "a dry, dusty north-east trade wind from the Sahara",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Weather and climate",
+    "explanation": "The harmattan crosses the Sahara, so it is dry and carries dust. The moist south-west wind from the Atlantic is the one that brings the rainy season."
+  },
+  {
+    "id": "cb2f6721dda8688a83cc9aed1cfbafdf",
+    "question": "Relief (orographic) rainfall occurs when:",
+    "options": [
+      "moist air sinks and warms as it moves downhill",
+      "moist air is forced to rise over high ground, cools and condenses",
+      "a mass of warm air meets a mass of cold air along a front",
+      "the ground is heated strongly, causing air to rise in the afternoon"
+    ],
+    "answer": "moist air is forced to rise over high ground, cools and condenses",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Weather and climate",
+    "explanation": "Relief rain is caused by hills or mountains forcing air upwards. Strong heating of the ground causing rising air describes convectional rainfall instead."
+  },
+  {
+    "id": "6be92d8837dbf4a98f6b243470d03640",
+    "question": "Why does the leeward side of a mountain range usually receive much less rain than the windward side?",
+    "options": [
+      "Air sinking down the leeward side warms up, so its water vapour does not condense",
+      "The leeward side is always closer to the sea",
+      "Forests on the leeward side absorb the rain before it is measured",
+      "Air rises faster on the leeward side"
+    ],
+    "answer": "Air sinking down the leeward side warms up, so its water vapour does not condense",
+    "difficulty": "Hard",
+    "type": "Conceptual",
+    "topic": "Weather and climate",
+    "explanation": "The air has already lost much of its moisture rising over the windward side, and as it descends it warms, so clouds and rain rarely form; this is a rain shadow. Air is rising on the windward side, not the leeward side."
+  },
+  {
+    "id": "1d3e5c25452291321f8d06690a26cc56",
+    "question": "Which climate type has high temperatures all year and rain in every month, with no real dry season?",
+    "options": [
+      "Equatorial",
+      "Tundra",
+      "Hot desert",
+      "Mediterranean"
+    ],
+    "answer": "Equatorial",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Weather and climate",
+    "explanation": "Places near the Equator get strong sun and rising air all year, giving heat and frequent convectional rain. A Mediterranean climate has a clear dry summer."
+  },
+  {
+    "id": "ff0e7e7e9ef7349893ae2efec49a5f20",
+    "question": "Which vegetation belt of West Africa is mainly tall grass with scattered trees such as baobab and shea?",
+    "options": [
+      "Mangrove swamp",
+      "Montane forest",
+      "Savanna",
+      "Tropical rainforest"
+    ],
+    "answer": "Savanna",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Vegetation and soils",
+    "explanation": "The savanna has a long dry season, so grasses dominate and trees are scattered and drought-resistant. Rainforest has dense, tall trees and no long dry season."
+  },
+  {
+    "id": "fe65a57a8976aa72319c7adab6afe22e",
+    "question": "Soils under tropical rainforest are often poor in nutrients. What is the main reason?",
+    "options": [
+      "Temperatures are too low for dead leaves to decay",
+      "Heavy rain leaches nutrients down, and most nutrients are held in the plants themselves",
+      "Very few plants drop leaves onto the ground",
+      "The soil is frozen for part of the year"
+    ],
+    "answer": "Heavy rain leaches nutrients down, and most nutrients are held in the plants themselves",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Vegetation and soils",
+    "explanation": "Constant heavy rain washes nutrients out of the soil, and the fast-growing plants quickly take back nutrients from rotting leaves. Decay is actually very fast in the hot, wet climate, so low temperatures are not the reason."
+  },
+  {
+    "id": "5802018e057ef79a8434f1731af5bdd1",
+    "question": "Mangrove forests are mostly found:",
+    "options": [
+      "on dry savanna plains far from the sea",
+      "in the middle of hot deserts",
+      "along tidal coasts and river estuaries with salty or brackish water",
+      "on the tops of high mountains"
+    ],
+    "answer": "along tidal coasts and river estuaries with salty or brackish water",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Vegetation and soils",
+    "explanation": "Mangroves are adapted to salty, waterlogged mud flooded by tides, as in the Niger Delta. They cannot survive in dry inland areas."
+  },
+  {
+    "id": "902bb17db2b7dab888d109c08d894c1c",
+    "question": "How are desert plants such as cacti adapted to survive long periods of drought?",
+    "options": [
+      "They store water in fleshy stems and have spines instead of broad leaves to reduce water loss",
+      "They shed all their roots during the dry season",
+      "They grow large, thin leaves to collect more rainwater",
+      "They absorb water from the soil through their spines"
+    ],
+    "answer": "They store water in fleshy stems and have spines instead of broad leaves to reduce water loss",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Vegetation and soils",
+    "explanation": "Thick stems store water and spines have very little surface for water to evaporate from. Large thin leaves would lose a great deal of water, which is the opposite of what a desert plant needs."
+  },
+  {
+    "id": "13a247e01214029ce1d284757245a4c6",
+    "question": "A country has a birth rate of 38 per 1,000 and a death rate of 12 per 1,000. What is its rate of natural increase?",
+    "options": [
+      "26% per year",
+      "0.26% per year",
+      "5.0% per year",
+      "2.6% per year"
+    ],
+    "answer": "2.6% per year",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Population",
+    "explanation": "Natural increase = 38 − 12 = 26 per 1,000, which is 2.6 per 100, or 2.6%. 5.0% comes from adding the two rates instead of subtracting."
+  },
+  {
+    "id": "464ed5d441030a9594616dad83e818cb",
+    "question": "A population pyramid with a very wide base that narrows quickly towards the top usually shows:",
+    "options": [
+      "an ageing population with many elderly people",
+      "a high birth rate and a low life expectancy",
+      "a population that is not changing at all",
+      "a low birth rate and a long life expectancy"
+    ],
+    "answer": "a high birth rate and a low life expectancy",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Population",
+    "explanation": "A wide base means many children are being born, and a narrow top means few people live to old age. An ageing population gives a pyramid with a narrow base and a wide top."
+  },
+  {
+    "id": "2916d84baab1a0037ae71d92b5fd6a6b",
+    "question": "A district has 450,000 people living in an area of 1,500 km². What is its population density?",
+    "options": [
+      "30 people per km²",
+      "3,000 people per km²",
+      "0.003 people per km²",
+      "300 people per km²"
+    ],
+    "answer": "300 people per km²",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Population",
+    "explanation": "Density = people ÷ area = 450,000 ÷ 1,500 = 300 people per km². 0.003 comes from dividing the area by the population, the wrong way round."
+  },
+  {
+    "id": "52d602704642eb6496dd5d8a1944b92a",
+    "question": "In stage 2 of the demographic transition model, population grows rapidly mainly because:",
+    "options": [
+      "birth rates fall sharply while death rates stay high",
+      "both birth and death rates are high and keep changing",
+      "both birth and death rates are low",
+      "death rates fall sharply while birth rates stay high"
+    ],
+    "answer": "death rates fall sharply while birth rates stay high",
+    "difficulty": "Hard",
+    "type": "Conceptual",
+    "topic": "Population",
+    "explanation": "Better food, clean water and medicine cut deaths, but families still have many children, so the gap between births and deaths widens. Both rates being low describes stage 4, when growth is slow."
+  },
+  {
+    "id": "86931772263cef29fb5105d41f69918e",
+    "question": "A settlement pattern in which farmhouses are spread out across the countryside, far from one another, is described as:",
+    "options": [
+      "radial",
+      "dispersed",
+      "linear",
+      "nucleated"
+    ],
+    "answer": "dispersed",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Settlement",
+    "explanation": "Dispersed means scattered, with buildings far apart. Nucleated is the opposite: buildings grouped closely around a centre."
+  },
+  {
+    "id": "8913bcb7e74bcb8b37b14f5f00a29fae",
+    "question": "A town grew up at a shallow point where people could cross a river on foot, and a bridge was built there later. Which site factor explains its location?",
+    "options": [
+      "A wet-point site in a dry region",
+      "A gap in a line of hills",
+      "A defensive hilltop site",
+      "A fording or bridging point"
+    ],
+    "answer": "A fording or bridging point",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Settlement",
+    "explanation": "Routes meet where a river is easiest to cross, so trade and settlement grow there. A wet-point site is about getting a water supply in a dry area, not about crossing a river."
+  },
+  {
+    "id": "73941c34cacaf9cd002236dc0c423a95",
+    "question": "Which of these is a primary economic activity?",
+    "options": [
+      "Teaching",
+      "Banking",
+      "Fishing",
+      "Car manufacturing"
+    ],
+    "answer": "Fishing",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Economic activities",
+    "explanation": "Primary activities take raw materials directly from nature, as fishing does. Car manufacturing turns materials into products, so it is secondary."
+  },
+  {
+    "id": "f2c9755731783e4ea59a1fc9886cde61",
+    "question": "Cocoa grown in the forest belt is a leading export crop of which pair of West African countries?",
+    "options": [
+      "Mauritania and Burkina Faso",
+      "Senegal and The Gambia",
+      "Niger and Mali",
+      "Côte d'Ivoire and Ghana"
+    ],
+    "answer": "Côte d'Ivoire and Ghana",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Economic activities",
+    "explanation": "Cocoa needs a hot, wet forest climate, which southern Côte d'Ivoire and Ghana have. Senegal and The Gambia are known for groundnuts, which suit drier savanna lands."
+  },
+  {
+    "id": "97459a4a468ce64ba92695ebaca736dd",
+    "question": "Why were several large UK iron and steel works, such as Port Talbot in Wales, built on the coast?",
+    "options": [
+      "Coastal areas have no other industries competing for workers",
+      "Imported iron ore and coal could be unloaded directly from ships",
+      "Coastal land is always more fertile",
+      "Sea air helps the steel to cool without rusting"
+    ],
+    "answer": "Imported iron ore and coal could be unloaded directly from ships",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Economic activities",
+    "explanation": "Once local ore ran low, steelworks relied on imported raw materials, which are heavy and costly to move inland, so coastal sites saved transport costs. Soil fertility has nothing to do with locating heavy industry."
+  },
+  {
+    "id": "4fde082330243818097510a98e594729",
+    "question": "On a map with a scale of 1:50,000, 1 cm on the map represents what distance on the ground?",
+    "options": [
+      "5 km",
+      "50 km",
+      "0.5 km",
+      "50 m"
+    ],
+    "answer": "0.5 km",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Map reading",
+    "explanation": "1 cm represents 50,000 cm, which is 500 m or 0.5 km. 5 km would need a scale of 1:500,000."
+  },
+  {
+    "id": "8c0af718d94068b78dba9ad686b41841",
+    "question": "Two villages are 8 cm apart on a map with a scale of 1:25,000. What is the real distance between them?",
+    "options": [
+      "2 km",
+      "0.2 km",
+      "20 km",
+      "3.125 km"
+    ],
+    "answer": "2 km",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Map reading",
+    "explanation": "8 × 25,000 = 200,000 cm = 2,000 m = 2 km. 20 km comes from slipping one place when converting centimetres to kilometres."
+  },
+  {
+    "id": "05b1e7c28b01664d6c0266f473e28305",
+    "question": "The bearing of village B from village A is 070°. What is the bearing of village A from village B?",
+    "options": [
+      "110°",
+      "250°",
+      "160°",
+      "290°"
+    ],
+    "answer": "250°",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Map reading",
+    "explanation": "A back bearing differs by 180°, so 070° + 180° = 250°. 110° is 180° − 70°, which is a common slip."
+  },
+  {
+    "id": "17816bbebac546a8b2c1b550b47e0f48",
+    "question": "On a map, contour lines drawn very close together show:",
+    "options": [
+      "a lake",
+      "flat land",
+      "a gentle slope",
+      "a steep slope"
+    ],
+    "answer": "a steep slope",
+    "difficulty": "Easy",
+    "type": "Conceptual",
+    "topic": "Map reading",
+    "explanation": "Close contours mean the height changes a lot over a short distance, so the land is steep. Widely spaced contours show a gentle slope."
+  },
+  {
+    "id": "ba49fd9655e3de5894d2d208329a2baf",
+    "question": "Two points are 4 cm apart on a 1:50,000 map. Point A is at 350 m above sea level and point B is at 150 m. What is the average gradient between them?",
+    "options": [
+      "1 in 20",
+      "1 in 5",
+      "1 in 100",
+      "1 in 10"
+    ],
+    "answer": "1 in 10",
+    "difficulty": "Hard",
+    "type": "Calculation",
+    "topic": "Map reading",
+    "explanation": "Horizontal distance = 4 × 50,000 cm = 2,000 m, and the vertical drop = 350 − 150 = 200 m, so the gradient is 200 : 2,000 = 1 in 10. 1 in 20 comes from a slip such as halving the drop to 100 m or doubling the distance to 4,000 m."
+  },
+  {
+    "id": "5593b11c7f8dd9345f4b581835c4edf4",
+    "question": "On a contour map, a set of V-shaped contours whose points face towards higher ground (upstream) shows:",
+    "options": [
+      "a river valley",
+      "a plateau",
+      "a spur",
+      "a ridge"
+    ],
+    "answer": "a river valley",
+    "difficulty": "Hard",
+    "type": "Application",
+    "topic": "Map reading",
+    "explanation": "In a valley the contours bend back upstream, so the V points towards higher land. In a spur the V points the other way, downhill towards lower ground."
+  },
+  {
+    "id": "fb655134ebbdab26f74f28d91c987732",
+    "question": "What is the highest mountain in the British Isles?",
+    "options": [
+      "Scafell Pike",
+      "Carrauntoohil",
+      "Snowdon (Yr Wyddfa)",
+      "Ben Nevis"
+    ],
+    "answer": "Ben Nevis",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Regional geography",
+    "explanation": "Ben Nevis in the Scottish Highlands is about 1,345 m high. Snowdon is the highest in Wales, at about 1,085 m, so it is lower."
+  },
+  {
+    "id": "a2465088d6e8e2c371972c953559fb81",
+    "question": "Lake Volta in Ghana is best described as:",
+    "options": [
+      "a lake in a rift valley",
+      "an ox-bow lake left by the River Niger",
+      "a man-made lake formed behind the Akosombo Dam",
+      "a crater lake in an old volcano"
+    ],
+    "answer": "a man-made lake formed behind the Akosombo Dam",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Regional geography",
+    "explanation": "The Akosombo Dam, completed in the 1960s for hydro-electric power, flooded the Volta valley to create one of the largest artificial lakes in the world. It was not formed by volcanic or tectonic activity."
+  },
+  {
+    "id": "f4ee8b9692e7b89add3b322c10f97725",
+    "question": "The Sahel is best described as:",
+    "options": [
+      "a coastal belt of mangrove swamps",
+      "a semi-arid belt between the Sahara Desert and the savanna",
+      "the tropical rainforest zone of the Congo Basin",
+      "a mountain range in northern Nigeria"
+    ],
+    "answer": "a semi-arid belt between the Sahara Desert and the savanna",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Regional geography",
+    "explanation": "The Sahel stretches across Africa just south of the Sahara and has a short, unreliable rainy season. It is far from the coast, so it has no mangroves."
+  },
+  {
+    "id": "82fb0ccd470a01661553731a898e524d",
+    "question": "Which upland in northern England is often called the 'backbone of England'?",
+    "options": [
+      "The Grampian Mountains",
+      "The Cambrian Mountains",
+      "The Chiltern Hills",
+      "The Pennines"
+    ],
+    "answer": "The Pennines",
+    "difficulty": "Hard",
+    "type": "Recall",
+    "topic": "Regional geography",
+    "explanation": "The Pennines run north to south through northern England, like a spine. The Grampians are in Scotland and the Cambrian Mountains are in Wales."
+  },
+  {
+    "id": "cf4a0f71d1addc8725ec461425cfa4c3",
+    "question": "The point on the Earth's surface directly above the focus of an earthquake is called the:",
+    "options": [
+      "crater",
+      "fault line",
+      "epicentre",
+      "focus"
+    ],
+    "answer": "epicentre",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Environmental hazards",
+    "explanation": "The focus is where the earthquake starts underground; the epicentre is the point on the surface directly above it, where shaking is usually strongest."
+  },
+  {
+    "id": "f0a2961f04b643a61b5b0820e5eca389",
+    "question": "Most of the world's earthquakes and volcanoes are found:",
+    "options": [
+      "only near the Equator",
+      "in the centres of tectonic plates",
+      "along the boundaries of tectonic plates",
+      "mainly in desert regions"
+    ],
+    "answer": "along the boundaries of tectonic plates",
+    "difficulty": "Easy",
+    "type": "Conceptual",
+    "topic": "Environmental hazards",
+    "explanation": "Plates moving apart, together or past each other build up stress and let magma rise, so activity is concentrated at their edges, as around the Pacific 'Ring of Fire'. A few hotspots exist mid-plate, but they are the exception."
+  },
+  {
+    "id": "834dd16e144c54968ec8a7cba17e5415",
+    "question": "Which human activity makes desertification in the Sahel worse?",
+    "options": [
+      "Building small stone lines to trap rainwater",
+      "Planting belts of trees as windbreaks",
+      "Contour ploughing on slopes",
+      "Overgrazing by cattle and goats"
+    ],
+    "answer": "Overgrazing by cattle and goats",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Environmental hazards",
+    "explanation": "Overgrazing strips the plant cover, leaving soil bare to be blown or washed away. Tree belts, contour ploughing and stone lines are all ways of fighting desertification."
+  },
+  {
+    "id": "20b1d8b6759b940ab313e8844ded52f3",
+    "question": "Where an oceanic plate meets a continental plate at a destructive boundary, why does the oceanic plate sink beneath the continental plate?",
+    "options": [
+      "It is moving more slowly",
+      "It is denser",
+      "It is made of granite",
+      "It is thicker"
+    ],
+    "answer": "It is denser",
+    "difficulty": "Hard",
+    "type": "Conceptual",
+    "topic": "Environmental hazards",
+    "explanation": "Oceanic crust is made mostly of basalt, which is denser than the granite-rich continental crust, so it sinks (subducts). Continental crust is in fact thicker, so 'it is thicker' is wrong."
+  }
+]

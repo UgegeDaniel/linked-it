@@ -36,7 +36,7 @@ describe('learner journey', () => {
 
   function newUser(email: string) {
     const id = store.newId();
-    store.users.insert({ id, googleId: `g-${email}`, email, name: 'Test Learner', pictureUrl: null, role: 'learner', ageBand: null, onboardedAt: null, createdAt: new Date(), dateOfBirth: null });
+    store.users.insert({ id, googleId: `g-${email}`, email, name: 'Test Learner', pictureUrl: null, role: 'learner', ageBand: null, onboardedAt: null, createdAt: new Date(), dateOfBirth: null, sessionEpoch: 0 });
     const cookie = `sid=${app.signCookie(id)}`;
     const call = (method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE', path: string, payload?: object) =>
       app.inject({ method, url: path, headers: { cookie }, ...(payload ? { payload } : {}) });
@@ -268,7 +268,7 @@ describe('learner journey', () => {
     expect((await u.call('GET', '/api/me')).json().appearance).toEqual({ theme: 'forest', mode: 'dark' });
   });
 
-  it('keeps an adult’s date of birth and shows their age, but not a younger person’s', async () => {
+  it('keeps the date of birth, shows the age, and lets a later date replace an earlier one', async () => {
     const u = await onboarded('age@example.test');
     expect(store.users.rows.find((x) => x.id === u.id)!.dateOfBirth).toBe('1990-05-01');
     const today = new Date();
@@ -280,12 +280,12 @@ describe('learner journey', () => {
     const dob = new Date();
     dob.setUTCFullYear(dob.getUTCFullYear() - 16);
     await teen.call('POST', '/api/onboarding/age', { dateOfBirth: dob.toISOString().slice(0, 10) });
-    expect(store.users.rows.find((x) => x.id === teen.id)?.dateOfBirth ?? null).toBeNull();
+    expect(store.users.rows.find((x) => x.id === teen.id)).toMatchObject({ dateOfBirth: dob.toISOString().slice(0, 10), ageBand: 'student' });
 
     const changed = newUser('changed-dob@example.test');
     await changed.call('POST', '/api/onboarding/age', { dateOfBirth: '1990-05-01' });
     await changed.call('POST', '/api/onboarding/age', { dateOfBirth: dob.toISOString().slice(0, 10) });
-    expect(store.users.rows.find((x) => x.id === changed.id)).toMatchObject({ dateOfBirth: null, ageBand: null });
+    expect(store.users.rows.find((x) => x.id === changed.id)).toMatchObject({ dateOfBirth: dob.toISOString().slice(0, 10), ageBand: 'student' });
 
     for (const bad of ['2000-02-31', '0001-01-01']) {
       expect((await changed.call('POST', '/api/onboarding/age', { dateOfBirth: bad })).statusCode).toBe(400);

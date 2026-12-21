@@ -10,39 +10,75 @@ import { OAuth2Client } from 'google-auth-library';
 import { z } from 'zod';
 import type { Config } from './config.js';
 import { registerLearnerRoutes } from './learner-routes.js';
+import { mailerFor, type Mailer } from './mailer.js';
 import { ProjectError } from './project-service.js';
 import { QuizError } from './quiz-service.js';
+import { registerStudentRoutes } from './student-routes.js';
+import { applyDueRequests, TutorError } from './tutor-service.js';
+import { registerTutorRoutes } from './tutor-routes.js';
 
 import { SESSION_COOKIE } from './session.js';
 const STATE_COOKIE = 'oauth_state';
 const SESSION_MAX_AGE = 60 * 60 * 24 * 30; // 30 days, in seconds
 
-export function buildApp(config: Config, store: Store) {
-  const app = Fastify({ logger: config.NODE_ENV !== 'test' });
+/** "/consent/<token>" and "/parent/<token>" with the token hidden, for logs: each link is a permission. */
+export const hideConsentLink = (url: string) => url.replace(/\/(consent|parent)\/[^/?#]+/, '/$1/[hidden]');
+
+/** `mailer` defaults to Gmail when configured (see mailer.ts); tests pass their own. */
+export function buildApp(config: Config, store: Store, mailer?: Mailer | null) {
+  // Parent approval links (/api/consent/:token) are longer than Fastify's default 100-character limit.
+  const app = Fastify({
+    // Request logs leave out approval links: each one would approve a child's account.
+    logger: config.NODE_ENV !== 'test' && {
+      serializers: {
+        req: (req: { method: string; url: string; ip?: string }) => ({ method: req.method, url: hideConsentLink(req.url), remoteAddress: req.ip }),
+      },
+    },
+    maxParamLength: 400,
+  });
+  const sender = mailer === undefined ? mailerFor(config, (msg) => app.log.info(msg)) : mailer;
+  if (!sender) app.log.warn('Email is not set up (SMTP_USER, SMTP_PASS): parents cannot be asked to approve student accounts');
   const secure = config.NODE_ENV === 'production';
   const google = new OAuth2Client(config.GOOGLE_CLIENT_ID, config.GOOGLE_CLIENT_SECRET, config.GOOGLE_REDIRECT_URI);
 
   app.register(cookie, { secret: config.SESSION_SECRET });
-  app.register(rateLimit, { max: 100, timeWindow: '1 minute' });
+  app.register(rateLimit, {
+    max: 100,
+    timeWindow: '1 minute',
+    // Behind Fly's proxy every request comes from the proxy; Fly passes the visitor's address in this header.
+    keyGenerator: (req) => (typeof req.headers['fly-client-ip'] === 'string' ? req.headers['fly-client-ip'] : req.ip),
+  });
 
   const cookieOpts = { path: '/', httpOnly: true, sameSite: 'lax' as const, secure, signed: true };
 
-  function sessionUserId(req: FastifyRequest): string | null {
+  /** The session cookie holds "userId:epoch"; cookies from before sign-out raised the epoch no longer match. */
+  function session(req: FastifyRequest): { id: string; epoch: number } | null {
     const raw = req.cookies[SESSION_COOKIE];
     if (!raw) return null;
     const res = req.unsignCookie(raw);
-    return res.valid ? res.value : null;
+    if (!res.valid || !res.value) return null;
+    const [id, epoch = '0'] = res.value.split(':');
+    return id && /^\d+$/.test(epoch) ? { id, epoch: Number(epoch) } : null;
   }
 
   async function requireUser(req: FastifyRequest, reply: FastifyReply) {
-    const id = sessionUserId(req);
-    const user = id ? store.users.rows.find((u) => u.id === id) : undefined;
+    const s = session(req);
+    const user = s ? store.users.rows.find((u) => u.id === s.id && u.sessionEpoch === s.epoch) : undefined;
     if (!user) {
       reply.code(401).send({ error: 'Not signed in' });
       return null;
     }
     return user;
   }
+
+  // Change requests left 48 hours apply before any API call reads them, however long the server slept.
+  // At most once a minute: a minute late is fine for a 48-hour rule.
+  let lastDueCheck = 0;
+  app.addHook('preHandler', async (req) => {
+    if (!req.url.startsWith('/api/') || Date.now() - lastDueCheck < 60_000) return;
+    lastDueCheck = Date.now();
+    applyDueRequests(store, new Date());
+  });
 
   app.get('/health', async () => ({ ok: true, app: config.APP_NAME }));
 
@@ -93,16 +129,24 @@ export function buildApp(config: Config, store: Store) {
         ageBand: null,
         onboardedAt: null,
         dateOfBirth: null,
+        sessionEpoch: 0,
         createdAt: new Date(),
       };
       store.users.insert(user);
     }
 
-    reply.setCookie(SESSION_COOKIE, user.id, { ...cookieOpts, maxAge: SESSION_MAX_AGE });
+    reply.setCookie(SESSION_COOKIE, `${user.id}:${user.sessionEpoch}`, { ...cookieOpts, maxAge: SESSION_MAX_AGE });
     return reply.redirect(user.onboardedAt ? `${config.APP_URL}/` : `${config.APP_URL}/welcome`);
   });
 
-  app.post('/auth/logout', async (_req, reply) => {
+  // Signs this account out everywhere: every session cookie made before now stops working.
+  app.post('/auth/logout', async (req, reply) => {
+    const s = session(req);
+    const user = s ? store.users.rows.find((u) => u.id === s.id && u.sessionEpoch === s.epoch) : undefined;
+    if (user) {
+      user.sessionEpoch += 1;
+      store.users.save(user);
+    }
     reply.clearCookie(SESSION_COOKIE, { path: '/' });
     return { ok: true };
   });
@@ -118,10 +162,19 @@ export function buildApp(config: Config, store: Store) {
     // Age on the learner's own calendar day; null for accounts made before the date of birth was kept.
     const today = new Date(`${localDateKey(new Date(), settings?.timeZone ?? 'Africa/Lagos')}T00:00:00Z`);
     const age = user.dateOfBirth ? ageOn(new Date(`${user.dateOfBirth}T00:00:00Z`), today) : null;
-    return { id, email, name, pictureUrl, role, ageBand, onboarded: onboardedAt !== null, joinedAt: createdAt.toISOString(), age, appearance };
+    // Students' sign-up stage: details to fill in, waiting for a parent, or open.
+    const studentRow = store.students.rows.find((s) => s.userId === id);
+    const student =
+      ageBand === 'student' && role !== 'tutor'
+        ? { stage: onboardedAt ? 'open' : studentRow?.consentNeeded && studentRow.consentSentAt ? 'waiting' : 'details' }
+        : null;
+    const { dateOfBirth } = user;
+    return { id, email, name, pictureUrl, role, ageBand, onboarded: onboardedAt !== null, joinedAt: createdAt.toISOString(), age, dateOfBirth, student, appearance };
   });
 
   registerLearnerRoutes(app, store, requireUser);
+  registerStudentRoutes(app, store, config, sender, requireUser);
+  registerTutorRoutes(app, store, config, sender, requireUser);
 
   // --- Built web app (production image) ---
   if (config.WEB_DIST && existsSync(config.WEB_DIST)) {
@@ -136,7 +189,7 @@ export function buildApp(config: Config, store: Store) {
 
   app.setErrorHandler((err: FastifyError, req, reply) => {
     if (err instanceof z.ZodError) return reply.code(400).send({ error: 'Invalid request', issues: err.issues });
-    if (err instanceof QuizError || err instanceof ProjectError) return reply.code(err.status).send({ error: err.code });
+    if (err instanceof QuizError || err instanceof ProjectError || err instanceof TutorError) return reply.code(err.status).send({ error: err.code });
     req.log.error(err);
     return reply.code(err.statusCode ?? 500).send({ error: err.statusCode ? err.message : 'Something went wrong' });
   });

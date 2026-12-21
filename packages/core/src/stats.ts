@@ -1,3 +1,5 @@
+import { addDays } from './project.js';
+
 /** The calendar day ('YYYY-MM-DD') of `at` in the learner's time zone. */
 export function localDateKey(at: Date, timeZone: string): string {
   const parts = new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(at);
@@ -5,23 +7,35 @@ export function localDateKey(at: Date, timeZone: string): string {
   return `${get('year')}-${get('month')}-${get('day')}`;
 }
 
-function addDays(key: string, days: number): string {
-  const d = new Date(`${key}T00:00:00Z`);
-  d.setUTCDate(d.getUTCDate() + days);
-  return d.toISOString().slice(0, 10);
+/** Every day from `from` to `to`, both included; empty if `from` is after `to`. */
+export function daysFrom(from: string, to: string): string[] {
+  const out: string[] = [];
+  for (let d = from; d <= to; d = addDays(d, 1)) out.push(d);
+  return out;
+}
+
+/** 'Thursday', for a 'YYYY-MM-DD' day. */
+export function weekdayName(key: string): string {
+  return new Date(`${key}T00:00:00Z`).toLocaleDateString('en-GB', { weekday: 'long', timeZone: 'UTC' });
 }
 
 /**
  * Days in a row with a finished daily quiz. Today counts once done; until then the streak
  * still stands if yesterday was done.
  */
-export function streakDays(doneDays: readonly string[], today: string): number {
+export function streakDays(doneDays: readonly string[], today: string, isTestDay: (day: string) => boolean = () => true): number {
   const done = new Set(doneDays);
-  let day = done.has(today) ? today : addDays(today, -1);
+  // Days without a test (weekends, on school days only) neither break the streak nor add to it.
+  const before = (day: string) => {
+    let d = addDays(day, -1);
+    for (let i = 0; i < 7 && !isTestDay(d) && !done.has(d); i++) d = addDays(d, -1);
+    return d;
+  };
+  let day = done.has(today) ? today : before(today);
   let count = 0;
   while (done.has(day)) {
     count += 1;
-    day = addDays(day, -1);
+    day = before(day);
   }
   return count;
 }

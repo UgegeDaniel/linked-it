@@ -1,0 +1,827 @@
+[
+  {
+    "id": "e3a3a4582b96c5b7d83b3150cf7abe7f",
+    "question": "Read the stanza: \"Snow settles on the sleeping town, / soft as a secret, slow and white; / each streetlamp wears a paper crown / and hums its small song to the night.\" What is the rhyme scheme of the stanza?",
+    "options": [
+      "abcb",
+      "aabb",
+      "abba",
+      "abab"
+    ],
+    "answer": "abab",
+    "difficulty": "Easy",
+    "type": "Application",
+    "topic": "Poetry: analysis of devices",
+    "explanation": "'Town' rhymes with 'crown' (lines 1 and 3) and 'white' with 'night' (lines 2 and 4), giving alternate rhyme, abab. aabb would need neighbouring lines to rhyme."
+  },
+  {
+    "id": "1f61592829cb1c6eaa09ff2faeda1920",
+    "question": "Read the stanza: \"Snow settles on the sleeping town, / soft as a secret, slow and white; / each streetlamp wears a paper crown / and hums its small song to the night.\" The repeated 's' sounds in \"soft as a secret, slow\" are an example of",
+    "options": [
+      "sibilance",
+      "plosive alliteration",
+      "enjambment",
+      "caesura"
+    ],
+    "answer": "sibilance",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Poetry: analysis of devices",
+    "explanation": "Sibilance is the repetition of soft hissing 's' sounds, here suggesting the hush of falling snow. Plosive alliteration repeats hard sounds like 'b', 'p' or 't'."
+  },
+  {
+    "id": "fb4c4dc65ed4847d085aa5b3bee5f8c1",
+    "question": "Read the stanza: \"Snow settles on the sleeping town, / soft as a secret, slow and white; / each streetlamp wears a paper crown / and hums its small song to the night.\" What atmosphere does the imagery mainly create?",
+    "options": [
+      "chaotic and energetic",
+      "calm, gentle and almost magical",
+      "bitter and grieving",
+      "threatening and dangerous"
+    ],
+    "answer": "calm, gentle and almost magical",
+    "difficulty": "Medium",
+    "type": "Comprehension",
+    "topic": "Poetry: analysis of devices",
+    "explanation": "Sleeping, softness, secret, crowns and humming all suggest quiet wonder. Nothing in the stanza suggests threat; even the night is sung to."
+  },
+  {
+    "id": "0d1d958d029222085040b90775af17d5",
+    "question": "Read the stanza: \"I built my house of careful brick, / of rules, of locks, of keeping still. / Then you arrived, a laughing stick / of fire, and walked in through the sill.\" The phrase \"a laughing stick / of fire\", used to describe 'you', is",
+    "options": [
+      "pathetic fallacy",
+      "a metaphor",
+      "a simile",
+      "synecdoche"
+    ],
+    "answer": "a metaphor",
+    "difficulty": "Easy",
+    "type": "Application",
+    "topic": "Poetry: analysis of devices",
+    "explanation": "The person is called a stick of fire directly, without 'like' or 'as', so it is a metaphor. A simile would say 'like a stick of fire'."
+  },
+  {
+    "id": "5d64bb6c08f9389e19c3270f02904c3d",
+    "question": "Read the stanza: \"I built my house of careful brick, / of rules, of locks, of keeping still. / Then you arrived, a laughing stick / of fire, and walked in through the sill.\" The contrast between the first two lines and the last two is best described as",
+    "options": [
+      "peace giving way to grief",
+      "order and control disrupted by energy and passion",
+      "poverty set against wealth",
+      "childhood set against old age"
+    ],
+    "answer": "order and control disrupted by energy and passion",
+    "difficulty": "Medium",
+    "type": "Comprehension",
+    "topic": "Poetry: analysis of devices",
+    "explanation": "Bricks, rules and locks show a controlled life; the laughing fire that walks in brings energy and passion. Nothing suggests death or grief."
+  },
+  {
+    "id": "e04eaf5d1f03541d289b3ff566d7e313",
+    "question": "Read the stanza: \"I built my house of careful brick, / of rules, of locks, of keeping still. / Then you arrived, a laughing stick / of fire, and walked in through the sill.\" What is the main effect of the line \"of rules, of locks, of keeping still\"?",
+    "options": [
+      "The repeated 'of' builds a list that stresses how restricted the speaker's life was",
+      "It is an oxymoron that shows the speaker's confusion",
+      "It uses onomatopoeia to imitate the sound of building",
+      "It is a rhetorical question that involves the reader"
+    ],
+    "answer": "The repeated 'of' builds a list that stresses how restricted the speaker's life was",
+    "difficulty": "Hard",
+    "type": "Application",
+    "topic": "Poetry: analysis of devices",
+    "explanation": "Repeating 'of' piles up the limits on the speaker's life, emphasising control. There is no question in the line, so it cannot be a rhetorical question."
+  },
+  {
+    "id": "b7634822161c0c78665e3a4cdbf0dcda",
+    "question": "Read the stanza: \"I built my house of careful brick, / of rules, of locks, of keeping still. / Then you arrived, a laughing stick / of fire, and walked in through the sill.\" The way the phrase \"a laughing stick\" runs on into \"of fire\" in the next line is an example of",
+    "options": [
+      "caesura",
+      "enjambment",
+      "an end-stopped line",
+      "a volta"
+    ],
+    "answer": "enjambment",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Poetry: analysis of devices",
+    "explanation": "The sense continues across the line break without a pause, which is enjambment. A caesura is a pause within a line, not a run-on between lines."
+  },
+  {
+    "id": "f2d178f4c97eaada268d564cbe8746a9",
+    "question": "Read: \"The day they buried him, the sky / refused to weep; it stared, hard blue.\" Giving the weather human feelings that mirror or contrast a human situation is called",
+    "options": [
+      "zeugma",
+      "hyperbole",
+      "pathetic fallacy",
+      "bathos"
+    ],
+    "answer": "pathetic fallacy",
+    "difficulty": "Easy",
+    "type": "Conceptual",
+    "topic": "Poetry: analysis of devices",
+    "explanation": "Pathetic fallacy gives nature human emotions; here the sky 'refuses to weep', sharpening the mourners' grief. Bathos is a sudden drop from the serious to the silly."
+  },
+  {
+    "id": "8c8d1ac72a3064fbb24bf08a175547af",
+    "question": "A Petrarchan (Italian) sonnet is divided into",
+    "options": [
+      "two sestets and a couplet",
+      "four tercets and a couplet",
+      "an octave and a sestet",
+      "three quatrains and a couplet"
+    ],
+    "answer": "an octave and a sestet",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Poetry: form and metre",
+    "explanation": "The Petrarchan sonnet has eight lines (octave) followed by six (sestet). Three quatrains and a couplet is the Shakespearean pattern."
+  },
+  {
+    "id": "7fdf61f11596f14ca1b62b489d909419",
+    "question": "The point in a sonnet where the argument or mood changes direction is called the",
+    "options": [
+      "volta",
+      "envoi",
+      "caesura",
+      "refrain"
+    ],
+    "answer": "volta",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Poetry: form and metre",
+    "explanation": "'Volta' is Italian for 'turn'. A caesura is just a pause within a line, not a change in the argument."
+  },
+  {
+    "id": "1a46d107247821e925da13747cda101b",
+    "question": "A poem spoken by one character to a silent listener, revealing the speaker's personality, as in Robert Browning's 'My Last Duchess', is",
+    "options": [
+      "a dramatic monologue",
+      "an ode",
+      "an elegy",
+      "a ballad"
+    ],
+    "answer": "a dramatic monologue",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Poetry: form and metre",
+    "explanation": "In a dramatic monologue the speaker unintentionally reveals their character, as the Duke does. An ode is a formal poem of praise addressed to its subject."
+  },
+  {
+    "id": "98b0dedf4199693e69c813c32a764e8e",
+    "question": "A pause in the middle of a line of poetry, often marked by punctuation, is",
+    "options": [
+      "enjambment",
+      "a caesura",
+      "a refrain",
+      "a couplet"
+    ],
+    "answer": "a caesura",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Poetry: form and metre",
+    "explanation": "A caesura is a mid-line break. Enjambment is the opposite: running on without a pause at the end of a line."
+  },
+  {
+    "id": "d420ef524720a9301e42718e168bcb1b",
+    "question": "How many syllables are there in a regular line of iambic pentameter?",
+    "options": [
+      "5",
+      "12",
+      "10",
+      "8"
+    ],
+    "answer": "10",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Poetry: form and metre",
+    "explanation": "Pentameter has five feet, and each iamb has two syllables: 5 × 2 = 10. Five is the number of feet, not syllables."
+  },
+  {
+    "id": "65a29d6b8c0a8fffaa91b61b2db4caad",
+    "question": "Pairs of rhyming lines of iambic pentameter, as used widely by Alexander Pope, are called",
+    "options": [
+      "heroic couplets",
+      "free verse",
+      "blank verse",
+      "ballad stanzas"
+    ],
+    "answer": "heroic couplets",
+    "difficulty": "Hard",
+    "type": "Recall",
+    "topic": "Poetry: form and metre",
+    "explanation": "Heroic couplets are rhymed pairs of iambic pentameter. Blank verse uses the same metre but does not rhyme."
+  },
+  {
+    "id": "60ebbf9e66af1a34306405b5853c9e5a",
+    "question": "A nineteen-line poem of five tercets and a final quatrain, built on two repeating refrains, is a",
+    "options": [
+      "limerick",
+      "sonnet",
+      "villanelle",
+      "sestina"
+    ],
+    "answer": "villanelle",
+    "difficulty": "Hard",
+    "type": "Recall",
+    "topic": "Poetry: form and metre",
+    "explanation": "That fixed form with two refrains is the villanelle. A sestina has thirty-nine lines and repeats end-words rather than whole lines."
+  },
+  {
+    "id": "d95e8fb32aa4908b43a0d34280a8a3cd",
+    "question": "In Macbeth, who first tells Macbeth that he 'shalt be king hereafter'?",
+    "options": [
+      "King Duncan",
+      "Lady Macbeth",
+      "Banquo",
+      "the three witches"
+    ],
+    "answer": "the three witches",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Shakespeare",
+    "explanation": "The witches greet Macbeth on the heath with this prophecy in Act 1. Banquo hears it, but he is not the one who makes it."
+  },
+  {
+    "id": "3fb6bc293babfa232b4eaa9532709c96",
+    "question": "Why is Macbeth's confidence shattered when he finally meets Macduff in battle?",
+    "options": [
+      "Macduff is wearing King Duncan's crown",
+      "Macduff reveals he was 'untimely ripped' from his mother's womb",
+      "Macduff reveals he is Banquo's son",
+      "Macduff shows that Lady Macbeth has betrayed him"
+    ],
+    "answer": "Macduff reveals he was 'untimely ripped' from his mother's womb",
+    "difficulty": "Medium",
+    "type": "Comprehension",
+    "topic": "Shakespeare",
+    "explanation": "Macbeth trusted that 'none of woman born' could harm him, but Macduff was born by an early surgical delivery. Banquo's son is Fleance, not Macduff."
+  },
+  {
+    "id": "e256c25753e9afcff88f45c10a4c7e6c",
+    "question": "The Prologue of Romeo and Juliet is written in the form of",
+    "options": [
+      "a ballad",
+      "a sonnet",
+      "a villanelle",
+      "prose"
+    ],
+    "answer": "a sonnet",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Shakespeare",
+    "explanation": "The Prologue is fourteen lines of rhymed iambic pentameter ending in a couplet: a Shakespearean sonnet. It rhymes and has regular metre, so it is not prose."
+  },
+  {
+    "id": "d61d45668e79cf5434b4942dab2e473f",
+    "question": "In Romeo and Juliet, which character dies crying \"A plague o' both your houses!\"?",
+    "options": [
+      "Friar Laurence",
+      "Mercutio",
+      "Benvolio",
+      "Tybalt"
+    ],
+    "answer": "Mercutio",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Shakespeare",
+    "explanation": "Mercutio, wounded by Tybalt, curses both feuding families. Tybalt dies soon after, killed by Romeo, but he does not speak this line."
+  },
+  {
+    "id": "cd8db4ecc7b3778476527a24db58e7a3",
+    "question": "In The Tempest, what is the name of Prospero's spirit servant?",
+    "options": [
+      "Puck",
+      "Ferdinand",
+      "Ariel",
+      "Caliban"
+    ],
+    "answer": "Ariel",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Shakespeare",
+    "explanation": "Ariel is the airy spirit who carries out Prospero's magic. Caliban is also his servant, but he is earthly, not a spirit; Puck belongs to A Midsummer Night's Dream."
+  },
+  {
+    "id": "494af60083b9f3d4f72c9daf9f11d590",
+    "question": "In King Lear, which daughter refuses to flatter her father with exaggerated declarations of love?",
+    "options": [
+      "Regan",
+      "Cordelia",
+      "Ophelia",
+      "Goneril"
+    ],
+    "answer": "Cordelia",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Shakespeare",
+    "explanation": "Cordelia says she loves him according to her duty, 'no more nor less', and is banished. Goneril and Regan flatter him and are rewarded; Ophelia is from Hamlet."
+  },
+  {
+    "id": "3a4efae5ac944592482f112732b01ddb",
+    "question": "In Much Ado About Nothing, which pair carry on a 'merry war' of witty insults before falling in love?",
+    "options": [
+      "Beatrice and Benedick",
+      "Hero and Claudio",
+      "Rosalind and Orlando",
+      "Viola and Orsino"
+    ],
+    "answer": "Beatrice and Benedick",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Shakespeare",
+    "explanation": "Beatrice and Benedick trade insults until their friends trick them into admitting love. Hero and Claudio are the play's other, more conventional, couple."
+  },
+  {
+    "id": "20a9022ca17d5c1b84c5f9892a854f39",
+    "question": "In Twelfth Night, Viola disguises herself as a young man named",
+    "options": [
+      "Ganymede",
+      "Balthasar",
+      "Cesario",
+      "Sebastian"
+    ],
+    "answer": "Cesario",
+    "difficulty": "Hard",
+    "type": "Recall",
+    "topic": "Shakespeare",
+    "explanation": "Viola calls herself Cesario. Sebastian is her twin brother, and Ganymede is Rosalind's disguise in As You Like It."
+  },
+  {
+    "id": "7b1ecceee6f2e9e67ff9e85145ccd1a5",
+    "question": "The witches' chant \"Fair is foul, and foul is fair\" mainly introduces which theme of Macbeth?",
+    "options": [
+      "romantic love",
+      "the joys of kingship",
+      "loyalty between friends",
+      "appearance versus reality"
+    ],
+    "answer": "appearance versus reality",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Shakespeare",
+    "explanation": "The line warns that things are not what they seem, and characters hide evil behind fair faces throughout the play. Loyalty matters in the play, but it is not what this paradox introduces."
+  },
+  {
+    "id": "4b7d7380e7967bfccc94a516dc949d42",
+    "question": "Which novel opens with the line \"It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife\"?",
+    "options": [
+      "Emma",
+      "Jane Eyre",
+      "Pride and Prejudice",
+      "Great Expectations"
+    ],
+    "answer": "Pride and Prejudice",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "19th-century novel: Austen",
+    "explanation": "This famous ironic opening belongs to Jane Austen's Pride and Prejudice (1813). Emma is also by Austen, which makes it the tempting wrong answer."
+  },
+  {
+    "id": "3272eb1cdf5272b4ad3cde618178e886",
+    "question": "In Pride and Prejudice, whom does Elizabeth Bennet eventually marry?",
+    "options": [
+      "Mr Bingley",
+      "Mr Wickham",
+      "Mr Darcy",
+      "Mr Collins"
+    ],
+    "answer": "Mr Darcy",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "19th-century novel: Austen",
+    "explanation": "Elizabeth marries Mr Darcy once both have overcome their pride and prejudice. Mr Bingley marries her sister Jane."
+  },
+  {
+    "id": "22be5a2c46052317cdec555af534be23",
+    "question": "In Pride and Prejudice, which Bennet sister elopes with Mr Wickham?",
+    "options": [
+      "Jane",
+      "Mary",
+      "Lydia",
+      "Kitty"
+    ],
+    "answer": "Lydia",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "19th-century novel: Austen",
+    "explanation": "Lydia, the youngest, runs off with Wickham, threatening the family's reputation. Kitty is her close companion but does not elope."
+  },
+  {
+    "id": "15efdc82012d324554d3538b4ba23859",
+    "question": "After Elizabeth refuses his proposal, Mr Collins marries",
+    "options": [
+      "Georgiana Darcy",
+      "Charlotte Lucas",
+      "Jane Bennet",
+      "Lydia Bennet"
+    ],
+    "answer": "Charlotte Lucas",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "19th-century novel: Austen",
+    "explanation": "Charlotte accepts him for the security of a home. Jane marries Mr Bingley, not Mr Collins."
+  },
+  {
+    "id": "4117194e4bfc08a30bf96302c05a23ad",
+    "question": "Austen often blends the narrator's voice with a character's thoughts without using quotation marks. This technique is called",
+    "options": [
+      "free indirect discourse",
+      "dramatic monologue",
+      "stream of consciousness",
+      "direct address"
+    ],
+    "answer": "free indirect discourse",
+    "difficulty": "Hard",
+    "type": "Recall",
+    "topic": "19th-century novel: Austen",
+    "explanation": "Free indirect discourse lets the narrator slip into a character's way of thinking. Stream of consciousness is a later, Modernist technique that presents raw, unordered thoughts."
+  },
+  {
+    "id": "eefa72bbd76deef462f197a4a711deb2",
+    "question": "In A Christmas Carol, what is the name of Scrooge's dead business partner?",
+    "options": [
+      "Fred",
+      "Jacob Marley",
+      "Mr Fezziwig",
+      "Bob Cratchit"
+    ],
+    "answer": "Jacob Marley",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "19th-century novel: Dickens",
+    "explanation": "Marley's ghost appears in chains to warn Scrooge. Bob Cratchit is Scrooge's clerk, who is very much alive."
+  },
+  {
+    "id": "4c7e8c7ec01b2ee53e59e3378df57152",
+    "question": "In A Christmas Carol, how many spirits does Marley's ghost tell Scrooge will visit him?",
+    "options": [
+      "two",
+      "three",
+      "four",
+      "five"
+    ],
+    "answer": "three",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "19th-century novel: Dickens",
+    "explanation": "Marley announces three spirits: Christmas Past, Present and Yet to Come. Four is tempting if you count Marley too, but he is not one of the three he foretells."
+  },
+  {
+    "id": "f74a8d84522075c49e16a1e3af4b50ec",
+    "question": "In A Christmas Carol, Scrooge asks \"Are there no prisons? ... And the Union workhouses?\" when asked to give to the poor. This shows his belief that",
+    "options": [
+      "prisons and workhouses should be closed",
+      "the poor deserve generous gifts at Christmas",
+      "he should personally run a workhouse",
+      "the poor should be handled by harsh institutions, not charity"
+    ],
+    "answer": "the poor should be handled by harsh institutions, not charity",
+    "difficulty": "Medium",
+    "type": "Comprehension",
+    "topic": "19th-century novel: Dickens",
+    "explanation": "Scrooge thinks his taxes for prisons and workhouses are enough, so he refuses charity. Dickens uses this to criticise such cold attitudes; Scrooge is not calling for workhouses to close."
+  },
+  {
+    "id": "fc989b8b94aae8db6c6b0b7854d83d1f",
+    "question": "In Great Expectations, who turns out to be Pip's secret benefactor?",
+    "options": [
+      "Miss Havisham",
+      "Mr Jaggers",
+      "Joe Gargery",
+      "Abel Magwitch"
+    ],
+    "answer": "Abel Magwitch",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "19th-century novel: Dickens",
+    "explanation": "The convict Magwitch, whom Pip helped as a child, funds his rise. Pip wrongly believes it is Miss Havisham, which is why she is the tempting answer."
+  },
+  {
+    "id": "0ce531a01f15a03b0c6fb46547ece7f1",
+    "question": "In Great Expectations, what do Miss Havisham's stopped clocks and rotting wedding cake symbolise?",
+    "options": [
+      "her love for Pip",
+      "her great wealth",
+      "the progress of Victorian industry",
+      "her refusal to move on from the moment she was jilted"
+    ],
+    "answer": "her refusal to move on from the moment she was jilted",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "19th-century novel: Dickens",
+    "explanation": "She stopped every clock at the time she was abandoned and has lived frozen in that moment. The decay shows the opposite of wealth being enjoyed."
+  },
+  {
+    "id": "7b9b40dc21e3e8426017f0e28ffe2224",
+    "question": "In A Christmas Carol, the two wretched children called Ignorance and Want are revealed from under the robe of",
+    "options": [
+      "the Ghost of Christmas Yet to Come",
+      "the Ghost of Christmas Past",
+      "Marley's Ghost",
+      "the Ghost of Christmas Present"
+    ],
+    "answer": "the Ghost of Christmas Present",
+    "difficulty": "Hard",
+    "type": "Recall",
+    "topic": "19th-century novel: Dickens",
+    "explanation": "The Ghost of Christmas Present shows them near the end of his visit and warns Scrooge to beware 'this boy', Ignorance. The Ghost of Christmas Yet to Come does not speak at all."
+  },
+  {
+    "id": "f5f451089a7f2e2e8f5a1400a5b5a930",
+    "question": "Who wrote Wuthering Heights?",
+    "options": [
+      "Mary Shelley",
+      "Emily Brontë",
+      "Anne Brontë",
+      "Charlotte Brontë"
+    ],
+    "answer": "Emily Brontë",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "19th-century novel: the Brontës",
+    "explanation": "Emily Brontë published Wuthering Heights in 1847. Charlotte wrote Jane Eyre, published the same year, which is why the sisters are often confused."
+  },
+  {
+    "id": "dc8b30e3ae081b0b801cd81e1db70014",
+    "question": "In Jane Eyre, Mr Rochester's secret wife, kept locked in the attic at Thornfield, is",
+    "options": [
+      "Grace Poole",
+      "Adèle Varens",
+      "Bertha Mason",
+      "Blanche Ingram"
+    ],
+    "answer": "Bertha Mason",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "19th-century novel: the Brontës",
+    "explanation": "Bertha Mason is the wife Rochester hides. Grace Poole is the servant who guards her, and Jane at first blames Grace for the strange noises."
+  },
+  {
+    "id": "7ac773458d39871cc60dfef2a99b439a",
+    "question": "Most of the story of Wuthering Heights is told to Mr Lockwood by",
+    "options": [
+      "Joseph",
+      "Nelly Dean",
+      "Heathcliff",
+      "Catherine Earnshaw"
+    ],
+    "answer": "Nelly Dean",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "19th-century novel: the Brontës",
+    "explanation": "The housekeeper Nelly Dean narrates most of the history to Lockwood, the tenant. Heathcliff is the centre of the story but not its main narrator."
+  },
+  {
+    "id": "c1f2c0a110d0a8ad48e8de5f7392f18d",
+    "question": "As a child, Jane Eyre is locked in the 'red-room' on the orders of",
+    "options": [
+      "Mrs Fairfax",
+      "Mr Brocklehurst",
+      "Mrs Reed",
+      "Bertha Mason"
+    ],
+    "answer": "Mrs Reed",
+    "difficulty": "Hard",
+    "type": "Recall",
+    "topic": "19th-century novel: the Brontës",
+    "explanation": "Her cruel aunt Mrs Reed punishes her at Gateshead. Mr Brocklehurst is the harsh head of Lowood School, where Jane goes later."
+  },
+  {
+    "id": "da4ade0b46f6e760ae71cdd943626388",
+    "question": "In Wuthering Heights, who says of Heathcliff, \"Whatever our souls are made of, his and mine are the same\"?",
+    "options": [
+      "Catherine Earnshaw",
+      "Nelly Dean",
+      "Isabella Linton",
+      "Cathy Linton"
+    ],
+    "answer": "Catherine Earnshaw",
+    "difficulty": "Hard",
+    "type": "Recall",
+    "topic": "19th-century novel: the Brontës",
+    "explanation": "Catherine says this to Nelly while explaining why she still loves Heathcliff. Isabella marries Heathcliff but is quickly disillusioned with him."
+  },
+  {
+    "id": "ace400e16759f98db1dce44d892d9941",
+    "question": "In Mary Shelley's novel, the name 'Frankenstein' belongs to",
+    "options": [
+      "the town where the story is set",
+      "the creature",
+      "the scientist who makes the creature",
+      "the ship's captain"
+    ],
+    "answer": "the scientist who makes the creature",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Gothic fiction: Shelley and Stevenson",
+    "explanation": "Victor Frankenstein is the scientist; the creature is never given a name. Many people wrongly call the creature 'Frankenstein'."
+  },
+  {
+    "id": "aa8dcfd52ebe1953392b58c6e073394d",
+    "question": "Frankenstein opens with letters written by",
+    "options": [
+      "Elizabeth Lavenza",
+      "Victor's father",
+      "Robert Walton, an Arctic explorer",
+      "the creature"
+    ],
+    "answer": "Robert Walton, an Arctic explorer",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Gothic fiction: Shelley and Stevenson",
+    "explanation": "Walton writes to his sister about meeting Victor on the ice, which frames the whole story. The creature tells his own story later, in the middle of the novel."
+  },
+  {
+    "id": "be8ccbeff81cf1ed54d7404b08659d55",
+    "question": "In Strange Case of Dr Jekyll and Mr Hyde, the events are mainly followed through the eyes of",
+    "options": [
+      "Poole, the butler",
+      "Mr Utterson, a lawyer",
+      "Dr Lanyon",
+      "Mr Hyde"
+    ],
+    "answer": "Mr Utterson, a lawyer",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Gothic fiction: Shelley and Stevenson",
+    "explanation": "Utterson investigates the mystery, and most of the story follows him. Dr Lanyon's narrative is only one late chapter."
+  },
+  {
+    "id": "b76aef28963048a39faff1abe1197314",
+    "question": "Which theme is central to Strange Case of Dr Jekyll and Mr Hyde?",
+    "options": [
+      "the importance of a good marriage",
+      "romantic love overcoming class barriers",
+      "the joy of country life",
+      "the duality of human nature, good and evil within one person"
+    ],
+    "answer": "the duality of human nature, good and evil within one person",
+    "difficulty": "Easy",
+    "type": "Conceptual",
+    "topic": "Gothic fiction: Shelley and Stevenson",
+    "explanation": "Jekyll and Hyde are two sides of one man, so the novella explores the good and evil in everyone. Love and marriage are central to Austen, not to Stevenson's novella."
+  },
+  {
+    "id": "0739aa001e7603f54c346e4208946396",
+    "question": "Which is a typical feature of Gothic fiction?",
+    "options": [
+      "gloomy settings, the supernatural and terror",
+      "strict rhyming stanzas",
+      "comic misunderstandings at a ball",
+      "realistic scenes of everyday village life"
+    ],
+    "answer": "gloomy settings, the supernatural and terror",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Gothic fiction: Shelley and Stevenson",
+    "explanation": "Gothic fiction uses dark castles, mysteries and horror to create fear. Balls and village gossip belong to novels of manners such as Austen's."
+  },
+  {
+    "id": "c867eabca1507ef5ddebbc3e7ffb9eb8",
+    "question": "What is the subtitle of Mary Shelley's Frankenstein?",
+    "options": [
+      "The Modern Icarus",
+      "The New Adam",
+      "The Pale Creator",
+      "The Modern Prometheus"
+    ],
+    "answer": "The Modern Prometheus",
+    "difficulty": "Hard",
+    "type": "Recall",
+    "topic": "Gothic fiction: Shelley and Stevenson",
+    "explanation": "Prometheus, in Greek myth, made humans and stole fire from the gods, mirroring Victor's overreaching. Icarus is tempting because he also overreached, but he is not in the subtitle."
+  },
+  {
+    "id": "0c9445c9f26a702bfa9b0ef03bb37a41",
+    "question": "Romanticism placed special value on",
+    "options": [
+      "reason, order and strict rules",
+      "city life and industry",
+      "court manners and wit",
+      "emotion, imagination and nature"
+    ],
+    "answer": "emotion, imagination and nature",
+    "difficulty": "Easy",
+    "type": "Conceptual",
+    "topic": "Literary movements",
+    "explanation": "Romantic writers prized feeling, imagination and the natural world. Reason and strict rules are what they reacted against, as these were valued in the earlier Neoclassical (Augustan) age."
+  },
+  {
+    "id": "8755ad2d6e25b60a6e9bc0fdc603e387",
+    "question": "Lyrical Ballads (1798), often seen as the start of English Romantic poetry, was written by",
+    "options": [
+      "Tennyson and Browning",
+      "Keats and Shelley",
+      "Wordsworth and Coleridge",
+      "Pope and Swift"
+    ],
+    "answer": "Wordsworth and Coleridge",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Literary movements",
+    "explanation": "William Wordsworth and Samuel Taylor Coleridge published it together. Keats and Shelley are also Romantics, but they belong to the later generation."
+  },
+  {
+    "id": "ace461f440af9c27ee67cd3ef0c20258",
+    "question": "Charles Dickens and the Brontë sisters are usually described as writers of which period?",
+    "options": [
+      "Restoration",
+      "Elizabethan",
+      "Victorian",
+      "Modernist"
+    ],
+    "answer": "Victorian",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Literary movements",
+    "explanation": "Their major novels appeared during Queen Victoria's reign (1837–1901). The Elizabethan period was Shakespeare's time, centuries earlier."
+  },
+  {
+    "id": "ef9cb96187d0b10f96d0dc7664a5145e",
+    "question": "Stream of consciousness, associated with Virginia Woolf and James Joyce, is mainly a technique of",
+    "options": [
+      "the Gothic",
+      "Modernism",
+      "Romanticism",
+      "the Augustan age"
+    ],
+    "answer": "Modernism",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Literary movements",
+    "explanation": "Modernist writers of the early twentieth century tried to show the flow of thoughts directly. Romanticism came about a century earlier and did not use this technique."
+  },
+  {
+    "id": "a4725516906c601a6039bce3f14e0bd5",
+    "question": "A Jacobean audience would find Duncan's murder in Macbeth especially shocking because many believed that",
+    "options": [
+      "kings were elected by Parliament each year",
+      "Scotland had no laws against murder",
+      "kings were appointed by God (the Divine Right of Kings)",
+      "witches were respected royal advisers"
+    ],
+    "answer": "kings were appointed by God (the Divine Right of Kings)",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Context",
+    "explanation": "Killing a God-appointed king was seen as a crime against God and the natural order. Kings were not elected by Parliament, so that option is false."
+  },
+  {
+    "id": "be39eb35d7c9d57f6b6565ec65c9c3aa",
+    "question": "In Pride and Prejudice, Mrs Bennet worries about her daughters' futures mainly because",
+    "options": [
+      "the family has lost all its money in a bank failure",
+      "Mr Bennet plans to sell the house",
+      "the family estate is entailed to Mr Collins, so the daughters cannot inherit it",
+      "the law forbade women from marrying before twenty-five"
+    ],
+    "answer": "the family estate is entailed to Mr Collins, so the daughters cannot inherit it",
+    "difficulty": "Hard",
+    "type": "Conceptual",
+    "topic": "Context",
+    "explanation": "The entail passes Longbourn to the nearest male relative, so the girls need good marriages. There is no bank failure in the novel; the problem is the inheritance law."
+  },
+  {
+    "id": "9f68563bd64c3b81c1e52426233e854a",
+    "question": "Which historical development is most often reflected in Victorian novels about poverty, such as those by Dickens?",
+    "options": [
+      "the space race",
+      "rapid industrialisation and crowded, poor cities",
+      "the Wars of the Roses",
+      "the Norman Conquest"
+    ],
+    "answer": "rapid industrialisation and crowded, poor cities",
+    "difficulty": "Easy",
+    "type": "Conceptual",
+    "topic": "Context",
+    "explanation": "Factories and fast-growing cities created the poverty Dickens wrote about. The Wars of the Roses happened in the fifteenth century, long before."
+  },
+  {
+    "id": "68edb752ad75263b820fad3780d2a729",
+    "question": "A narrator whose account the reader has reason to doubt, because of bias, ignorance or dishonesty, is called",
+    "options": [
+      "an epistolary narrator",
+      "an unreliable narrator",
+      "an intrusive narrator",
+      "an omniscient narrator"
+    ],
+    "answer": "an unreliable narrator",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Narrative technique",
+    "explanation": "An unreliable narrator cannot be fully trusted. An omniscient narrator is all-knowing, which is close to the opposite."
+  },
+  {
+    "id": "a649e9c86cb2f3de4106ca8eef4d701e",
+    "question": "Frankenstein and Wuthering Heights both place the main story inside an outer story told by another narrator. This structure is called",
+    "options": [
+      "an in medias res opening",
+      "a frame narrative",
+      "a subplot",
+      "a flashback"
+    ],
+    "answer": "a frame narrative",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Narrative technique",
+    "explanation": "Walton's letters and Lockwood's diary are outer 'frames' around the central stories. A flashback is a single jump back in time, not a story-within-a-story structure."
+  }
+]

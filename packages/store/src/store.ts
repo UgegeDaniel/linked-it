@@ -13,12 +13,15 @@ export interface User {
   email: string;
   name: string;
   pictureUrl: string | null;
-  role: 'learner' | 'admin';
+  /** An admin is also the default tutor: the tutor of every student who hasn't added their own. */
+  role: 'learner' | 'admin' | 'tutor';
   ageBand: AgeBand | null;
   onboardedAt: Date | null;
   createdAt: Date;
-  /** 'YYYY-MM-DD'. Kept only for adults who signed up after it began being saved. */
+  /** 'YYYY-MM-DD'. Kept for adults and students who signed up after it began being saved. */
   dateOfBirth: string | null;
+  /** Raised at sign-out: session cookies carry the number they were made with, so older ones stop working. */
+  sessionEpoch: number;
 }
 
 export interface Settings {
@@ -30,6 +33,10 @@ export interface Settings {
   timeZone: string;
   theme: ThemeId;
   mode: ThemeMode;
+  /** Students: subjects with twice the share of the daily test ("more practice in"). */
+  focusSubjectIds: string[];
+  /** Students: a test every day, or on school days (Monday to Friday) only. */
+  testDays: 'every' | 'school';
 }
 
 export const THEME_IDS = ['ember', 'royal', 'bordeaux', 'graphite', 'forest'] as const;
@@ -40,7 +47,8 @@ export type ThemeMode = (typeof THEME_MODES)[number];
 export interface Quiz {
   id: string;
   userId: string;
-  kind: 'daily' | 'practice';
+  /** daily: the day's test; practice: an adult's missed questions again; extra: a student's own extra test. */
+  kind: 'daily' | 'practice' | 'extra';
   /** The learner's calendar day, 'YYYY-MM-DD'. */
   forDate: string;
   durationSeconds: number;
@@ -49,6 +57,12 @@ export interface Quiz {
   startedAt: Date | null;
   submittedAt: Date | null;
   correct: number | null;
+  /**
+   * When the quiz became final: no more answers are taken and its score can be shown. Set when the
+   * learner submits it, or for one the server closed at its deadline, when answers made offline arrive,
+   * the results are opened or the offline window ends.
+   */
+  finalAt: Date | null;
 }
 
 export interface Answer {
@@ -61,6 +75,73 @@ export interface Answer {
   answerKey: string | null;
   correct: boolean | null;
   answeredAt: Date | null;
+}
+
+/** A student's sign-up (S2–S5): exams, and the parent who approves under-18s. One per student. */
+export interface Student {
+  userId: string;
+  firstName: string;
+  country: string;
+  examIds: string[];
+  parentName: string | null;
+  parentEmail: string | null;
+  parentPhone: string | null;
+  /** True for under-18s: the account stays closed until the parent approves. */
+  consentNeeded: boolean;
+  /** Changes with every approval email, so only the latest link works. */
+  consentNonce: string | null;
+  consentSentAt: Date | null;
+  /** Approval emails sent, to limit resends. */
+  consentSends: number;
+  approvedAt: Date | null;
+  createdAt: Date;
+  /** The tutor they added with a code; null means the default tutor (an admin). */
+  tutorId: string | null;
+}
+
+/** A tutor's sign-up (T1). Verification is not checked yet: every tutor is verified at sign-up. */
+export interface Tutor {
+  userId: string;
+  fullName: string;
+  phone: string | null;
+  subjectIds: string[];
+  examIds: string[];
+  /** What students type to add this tutor (S10). Unique. */
+  code: string;
+  verifiedAt: Date | null;
+  createdAt: Date;
+}
+
+/**
+ * A change to a student's daily test, asked for by the student (S9: their tutor decides, or it applies
+ * on its own after 48 hours) or made by their parent (P3: it applies at once).
+ */
+export interface ChangeRequest {
+  id: string;
+  studentId: string;
+  from: 'student' | 'parent';
+  questionsPerDay: number;
+  focusSubjectIds: string[];
+  /** The student's "why" or the parent's note to the tutor. */
+  reason: string;
+  status: 'pending' | 'approved' | 'declined' | 'auto' | 'applied' | 'cancelled' | 'superseded';
+  createdAt: Date;
+  decidedAt: Date | null;
+  /** Who decided: the tutor's user ID; empty when it applied on its own or came from a parent. */
+  decidedBy: string | null;
+  /** What was applied, which a tutor may have adjusted. */
+  applied: { questionsPerDay: number; focusSubjectIds: string[]; testDays: 'every' | 'school' } | null;
+}
+
+/**
+ * Approval emails sent and refused, kept apart from accounts so deleting one doesn't reset the limits.
+ * `key` is a keyed hash of the address or Google account, never the address itself.
+ */
+export interface EmailLogEntry {
+  /** tutor-added: the parent was told about a new tutor (keyed by the student), at most once a day. */
+  kind: 'sent-to' | 'sent-by' | 'declined' | 'tutor-added';
+  key: string;
+  at: Date;
 }
 
 export interface WaitlistEntry {
@@ -87,6 +168,11 @@ export interface Question {
   explanation: string;
   /** The study note for this question, from the Study Notes tab ('' if none). */
   note: string;
+  /**
+   * The past paper it comes from, as "WAEC 2019", from the Repo tab's optional Exam and Year columns;
+   * '' for original questions. Only fill these for real past questions the app may use.
+   */
+  source: string;
 }
 
 /** A project from the Projects tab. */
@@ -149,25 +235,37 @@ interface TableSpec<T> {
 export const APP_TABS = {
   users: {
     name: 'App Users',
-    header: ['UserID', 'GoogleID', 'Email', 'Name', 'PictureURL', 'Role', 'AgeBand', 'OnboardedAt', 'CreatedAt', 'DateOfBirth'],
-    toRow: (u) => [u.id, u.googleId, u.email, u.name, str(u.pictureUrl), u.role, str(u.ageBand), date(u.onboardedAt), date(u.createdAt), str(u.dateOfBirth)],
+    header: ['UserID', 'GoogleID', 'Email', 'Name', 'PictureURL', 'Role', 'AgeBand', 'OnboardedAt', 'CreatedAt', 'DateOfBirth', 'SessionEpoch'],
+    toRow: (u) => [u.id, u.googleId, u.email, u.name, str(u.pictureUrl), u.role, str(u.ageBand), date(u.onboardedAt), date(u.createdAt), str(u.dateOfBirth), String(u.sessionEpoch)],
     fromRow: (c) => ({
       id: c('UserID'),
       googleId: c('GoogleID'),
       email: c('Email'),
       name: c('Name'),
       pictureUrl: c('PictureURL') || null,
-      role: c('Role') === 'admin' ? 'admin' : 'learner',
+      role: oneOf(['learner', 'admin', 'tutor'] as const, c('Role'), 'learner'),
       ageBand: (c('AgeBand') || null) as AgeBand | null,
       onboardedAt: parseDate(c('OnboardedAt')),
       createdAt: parseDate(c('CreatedAt')) ?? new Date(0),
       dateOfBirth: /^\d{4}-\d{2}-\d{2}$/.test(c('DateOfBirth')) ? c('DateOfBirth') : null,
+      sessionEpoch: parseInt10(c('SessionEpoch')) ?? 0,
     }),
   } satisfies TableSpec<User>,
   settings: {
     name: 'App Settings',
-    header: ['UserID', 'QuestionsPerDay', 'SubjectIDs', 'MorningReminder', 'EveningNudge', 'TimeZone', 'Theme', 'Mode'],
-    toRow: (s) => [s.userId, String(s.questionsPerDay), s.subjectIds.join(','), bool(s.morningReminder), bool(s.eveningNudge), s.timeZone, s.theme, s.mode],
+    header: ['UserID', 'QuestionsPerDay', 'SubjectIDs', 'MorningReminder', 'EveningNudge', 'TimeZone', 'Theme', 'Mode', 'FocusSubjectIDs', 'TestDays'],
+    toRow: (s) => [
+      s.userId,
+      String(s.questionsPerDay),
+      s.subjectIds.join(','),
+      bool(s.morningReminder),
+      bool(s.eveningNudge),
+      s.timeZone,
+      s.theme,
+      s.mode,
+      s.focusSubjectIds.join(','),
+      s.testDays,
+    ],
     fromRow: (c) => ({
       userId: c('UserID'),
       questionsPerDay: parseInt10(c('QuestionsPerDay')) ?? 10,
@@ -177,16 +275,30 @@ export const APP_TABS = {
       timeZone: c('TimeZone') || 'Africa/Lagos',
       theme: oneOf(THEME_IDS, c('Theme'), 'ember'),
       mode: oneOf(THEME_MODES, c('Mode'), 'light'),
+      focusSubjectIds: c('FocusSubjectIDs').split(',').filter(Boolean),
+      testDays: oneOf(['every', 'school'] as const, c('TestDays'), 'every'),
     }),
   } satisfies TableSpec<Settings>,
   quizzes: {
     name: 'App Quizzes',
-    header: ['QuizID', 'UserID', 'Kind', 'ForDate', 'DurationSeconds', 'Total', 'CreatedAt', 'StartedAt', 'SubmittedAt', 'Correct'],
-    toRow: (q) => [q.id, q.userId, q.kind, q.forDate, String(q.durationSeconds), String(q.total), date(q.createdAt), date(q.startedAt), date(q.submittedAt), int(q.correct)],
+    header: ['QuizID', 'UserID', 'Kind', 'ForDate', 'DurationSeconds', 'Total', 'CreatedAt', 'StartedAt', 'SubmittedAt', 'Correct', 'FinalAt'],
+    toRow: (q) => [
+      q.id,
+      q.userId,
+      q.kind,
+      q.forDate,
+      String(q.durationSeconds),
+      String(q.total),
+      date(q.createdAt),
+      date(q.startedAt),
+      date(q.submittedAt),
+      int(q.correct),
+      date(q.finalAt),
+    ],
     fromRow: (c) => ({
       id: c('QuizID'),
       userId: c('UserID'),
-      kind: c('Kind') === 'practice' ? 'practice' : 'daily',
+      kind: oneOf(['daily', 'practice', 'extra'] as const, c('Kind'), 'daily'),
       forDate: c('ForDate'),
       durationSeconds: parseInt10(c('DurationSeconds')) ?? 0,
       total: parseInt10(c('Total')) ?? 0,
@@ -194,6 +306,7 @@ export const APP_TABS = {
       startedAt: parseDate(c('StartedAt')),
       submittedAt: parseDate(c('SubmittedAt')),
       correct: parseInt10(c('Correct')),
+      finalAt: parseDate(c('FinalAt')),
     }),
   } satisfies TableSpec<Quiz>,
   answers: {
@@ -241,6 +354,108 @@ export const APP_TABS = {
       createdAt: parseDate(c('CreatedAt')) ?? new Date(0),
     }),
   } satisfies TableSpec<LearnerProject>,
+  students: {
+    name: 'App Students',
+    header: [
+      'UserID',
+      'FirstName',
+      'Country',
+      'Exams',
+      'ParentName',
+      'ParentEmail',
+      'ParentPhone',
+      'ConsentNeeded',
+      'ConsentNonce',
+      'ConsentSentAt',
+      'ConsentSends',
+      'ApprovedAt',
+      'CreatedAt',
+      'TutorID',
+    ],
+    toRow: (s) => [
+      s.userId,
+      s.firstName,
+      s.country,
+      s.examIds.join(','),
+      str(s.parentName),
+      str(s.parentEmail),
+      str(s.parentPhone),
+      bool(s.consentNeeded),
+      str(s.consentNonce),
+      date(s.consentSentAt),
+      String(s.consentSends),
+      date(s.approvedAt),
+      date(s.createdAt),
+      str(s.tutorId),
+    ],
+    fromRow: (c) => ({
+      userId: c('UserID'),
+      firstName: c('FirstName'),
+      country: c('Country'),
+      examIds: c('Exams').split(',').filter(Boolean),
+      parentName: c('ParentName') || null,
+      parentEmail: c('ParentEmail') || null,
+      parentPhone: c('ParentPhone') || null,
+      consentNeeded: parseBool(c('ConsentNeeded')) ?? true,
+      consentNonce: c('ConsentNonce') || null,
+      consentSentAt: parseDate(c('ConsentSentAt')),
+      consentSends: parseInt10(c('ConsentSends')) ?? 0,
+      approvedAt: parseDate(c('ApprovedAt')),
+      createdAt: parseDate(c('CreatedAt')) ?? new Date(0),
+      tutorId: c('TutorID') || null,
+    }),
+  } satisfies TableSpec<Student>,
+  tutors: {
+    name: 'App Tutors',
+    header: ['UserID', 'FullName', 'Phone', 'SubjectIDs', 'ExamIDs', 'Code', 'VerifiedAt', 'CreatedAt'],
+    toRow: (t) => [t.userId, t.fullName, str(t.phone), t.subjectIds.join(','), t.examIds.join(','), t.code, date(t.verifiedAt), date(t.createdAt)],
+    fromRow: (c) => ({
+      userId: c('UserID'),
+      fullName: c('FullName'),
+      phone: c('Phone') || null,
+      subjectIds: c('SubjectIDs').split(',').filter(Boolean),
+      examIds: c('ExamIDs').split(',').filter(Boolean),
+      code: c('Code'),
+      verifiedAt: parseDate(c('VerifiedAt')),
+      createdAt: parseDate(c('CreatedAt')) ?? new Date(0),
+    }),
+  } satisfies TableSpec<Tutor>,
+  requests: {
+    name: 'App Requests',
+    header: ['ID', 'StudentID', 'From', 'QuestionsPerDay', 'FocusSubjectIDs', 'Reason', 'Status', 'CreatedAt', 'DecidedAt', 'DecidedBy', 'Applied'],
+    toRow: (r) => [
+      r.id,
+      r.studentId,
+      r.from,
+      String(r.questionsPerDay),
+      r.focusSubjectIds.join(','),
+      r.reason,
+      r.status,
+      date(r.createdAt),
+      date(r.decidedAt),
+      str(r.decidedBy),
+      r.applied ? JSON.stringify(r.applied) : '',
+    ],
+    fromRow: (c) => ({
+      id: c('ID'),
+      studentId: c('StudentID'),
+      from: oneOf(['student', 'parent'] as const, c('From'), 'student'),
+      questionsPerDay: parseInt10(c('QuestionsPerDay')) ?? 0,
+      focusSubjectIds: c('FocusSubjectIDs').split(',').filter(Boolean),
+      reason: c('Reason'),
+      status: oneOf(['pending', 'approved', 'declined', 'auto', 'applied', 'cancelled', 'superseded'] as const, c('Status'), 'cancelled'),
+      createdAt: parseDate(c('CreatedAt')) ?? new Date(0),
+      decidedAt: parseDate(c('DecidedAt')),
+      decidedBy: c('DecidedBy') || null,
+      applied: parseJson<ChangeRequest['applied']>(c('Applied'), null),
+    }),
+  } satisfies TableSpec<ChangeRequest>,
+  emailLog: {
+    name: 'App Email Log',
+    header: ['Kind', 'Key', 'At'],
+    toRow: (e) => [e.kind, e.key, date(e.at)],
+    fromRow: (c) => ({ kind: c('Kind') as EmailLogEntry['kind'], key: c('Key'), at: parseDate(c('At')) ?? new Date(0) }),
+  } satisfies TableSpec<EmailLogEntry>,
   waitlist: {
     name: 'App Waitlist',
     header: ['Email', 'JoinedOn'],
@@ -371,6 +586,15 @@ const SHORT_NAMES: Record<string, string> = {
   'full stack web development': 'Web Dev',
   'credit risk analysis': 'Credit Risk',
   'credit risk': 'Credit Risk',
+  // Students' exam subjects: the same short names as EXAM_SUBJECTS in @linkedit/core.
+  'english language': 'English',
+  mathematics: 'Maths',
+  'literature in english': 'Literature',
+  'further mathematics': 'Further Maths',
+  'civic education': 'Civic Ed',
+  'agricultural science': 'Agric Science',
+  'english literature': 'Literature',
+  'computer science': 'Computing',
 };
 
 export function slug(s: string): string {
@@ -482,6 +706,7 @@ export function parseContent(repo: string[][], notes: string[][]): Content {
       answerKey: answer.key,
       explanation: get(r, 'Explanation'),
       note: noteByPrompt.get(prompt) ?? '',
+      source: /^\d{4}$/.test(get(r, 'Year')) && get(r, 'Exam') ? `${get(r, 'Exam')} ${get(r, 'Year')}` : '',
     });
   });
 
@@ -507,6 +732,10 @@ export class Store {
   readonly quizzes: Table<Quiz>;
   readonly answers: Table<Answer>;
   readonly projects: Table<LearnerProject>;
+  readonly students: Table<Student>;
+  readonly tutors: Table<Tutor>;
+  readonly requests: Table<ChangeRequest>;
+  readonly emailLog: Table<EmailLogEntry>;
   readonly waitlist: Table<WaitlistEntry>;
   content: Content = { subjects: [], questions: [], projects: [], skipped: [] };
 
@@ -528,8 +757,23 @@ export class Store {
     this.quizzes = new Table(APP_TABS.quizzes, client, schedule);
     this.answers = new Table(APP_TABS.answers, client, schedule);
     this.projects = new Table(APP_TABS.projects, client, schedule);
+    this.students = new Table(APP_TABS.students, client, schedule);
+    this.tutors = new Table(APP_TABS.tutors, client, schedule);
+    this.requests = new Table(APP_TABS.requests, client, schedule);
+    this.emailLog = new Table(APP_TABS.emailLog, client, schedule);
     this.waitlist = new Table(APP_TABS.waitlist, client, schedule);
-    this.tables = [this.users, this.settings, this.quizzes, this.answers, this.projects, this.waitlist] as Table<unknown>[];
+    this.tables = [
+      this.users,
+      this.settings,
+      this.quizzes,
+      this.answers,
+      this.projects,
+      this.students,
+      this.tutors,
+      this.requests,
+      this.emailLog,
+      this.waitlist,
+    ] as Table<unknown>[];
   }
 
   /** Queues one sync of every table. Changes made in the same tick share it. */
@@ -605,15 +849,30 @@ export class Store {
   }
 
   private async loadAppTabs() {
-    const specs = [APP_TABS.users, APP_TABS.settings, APP_TABS.quizzes, APP_TABS.answers, APP_TABS.projects, APP_TABS.waitlist];
+    const specs = [
+      APP_TABS.users,
+      APP_TABS.settings,
+      APP_TABS.quizzes,
+      APP_TABS.answers,
+      APP_TABS.projects,
+      APP_TABS.students,
+      APP_TABS.tutors,
+      APP_TABS.requests,
+      APP_TABS.emailLog,
+      APP_TABS.waitlist,
+    ];
     const raws = await Promise.all(specs.map((t) => this.client.read(t.name)));
     for (const [i, spec] of specs.entries()) await this.upgradeHeader(spec, raws[i]!);
-    const [u, s, q, a, p, w] = raws;
+    const [u, s, q, a, p, st, tu, rq, e, w] = raws;
     this.users.load(u!);
     this.settings.load(s!);
     this.quizzes.load(q!);
     this.answers.load(a!);
     this.projects.load(p!);
+    this.students.load(st!);
+    this.tutors.load(tu!);
+    this.requests.load(rq!);
+    this.emailLog.load(e!);
     this.waitlist.load(w!);
   }
 

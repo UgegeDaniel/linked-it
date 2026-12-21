@@ -1,0 +1,827 @@
+[
+  {
+    "id": "8cf509128d16cf0715daf40025d7c55d",
+    "question": "An atom of chlorine-37 has atomic number 17. How many neutrons does it have?",
+    "options": [
+      "37",
+      "17",
+      "20",
+      "54"
+    ],
+    "answer": "20",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Atomic structure",
+    "explanation": "Neutrons = mass number − atomic number = 37 − 17 = 20. 17 is the number of protons, not neutrons."
+  },
+  {
+    "id": "b2886fd40302bd5c9b1ea571b88ae67e",
+    "question": "What is the electron arrangement of a sodium atom (atomic number 11)?",
+    "options": [
+      "2, 7, 2",
+      "2, 8, 1",
+      "2, 9",
+      "8, 2, 1"
+    ],
+    "answer": "2, 8, 1",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Atomic structure",
+    "explanation": "The first shell holds 2 electrons, the second holds 8, so the 11th electron goes into the third shell: 2, 8, 1. 2, 9 is wrong because the second shell can hold only 8."
+  },
+  {
+    "id": "e385f40ff03691d36dea628d5dddeb76",
+    "question": "Isotopes of the same element have different numbers of which particle?",
+    "options": [
+      "Neutrons",
+      "Protons",
+      "Atomic number",
+      "Electrons in the neutral atom"
+    ],
+    "answer": "Neutrons",
+    "difficulty": "Easy",
+    "type": "Conceptual",
+    "topic": "Atomic structure",
+    "explanation": "Isotopes have the same number of protons (so the same element) but different numbers of neutrons, giving different mass numbers. A different number of protons would make a different element."
+  },
+  {
+    "id": "499f86248debefae94544bd8d566aba6",
+    "question": "Chlorine is 75% chlorine-35 and 25% chlorine-37. What is its relative atomic mass?",
+    "options": [
+      "36.5",
+      "35.0",
+      "36.0",
+      "35.5"
+    ],
+    "answer": "35.5",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Atomic structure",
+    "explanation": "(75 × 35 + 25 × 37) ÷ 100 = (2625 + 925) ÷ 100 = 35.5. 36.0 is the simple average of 35 and 37, which ignores the fact that chlorine-35 is three times as common."
+  },
+  {
+    "id": "0a53f41f34356a8eb0c72e99b111eca7",
+    "question": "Iron has atomic number 26. How many electrons are in an Fe³⁺ ion?",
+    "options": [
+      "26",
+      "23",
+      "20",
+      "29"
+    ],
+    "answer": "23",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Atomic structure",
+    "explanation": "A 3+ ion has lost 3 electrons, so 26 − 3 = 23. 29 comes from adding electrons, which would make a negative ion."
+  },
+  {
+    "id": "186dbba405c68b54f479c4413e347963",
+    "question": "Going across Period 3 from sodium to chlorine, what happens to atomic radius?",
+    "options": [
+      "It increases",
+      "It decreases",
+      "It increases and then decreases",
+      "It stays the same"
+    ],
+    "answer": "It decreases",
+    "difficulty": "Easy",
+    "type": "Conceptual",
+    "topic": "Periodic table",
+    "explanation": "Across a period the number of protons rises while electrons go into the same shell, so the stronger nuclear pull draws them closer and the atom gets smaller. Radius increases down a group, not across a period."
+  },
+  {
+    "id": "7e5a436003cc0d23a224e7a57ad3786d",
+    "question": "An element has the electron arrangement 2, 8, 7. Where is it in the Periodic Table?",
+    "options": [
+      "Group 15 (V), Period 3",
+      "Group 17 (VII), Period 3",
+      "Group 17 (VII), Period 2",
+      "Group 1 (I), Period 3"
+    ],
+    "answer": "Group 17 (VII), Period 3",
+    "difficulty": "Easy",
+    "type": "Application",
+    "topic": "Periodic table",
+    "explanation": "Three occupied shells means Period 3, and 7 outer electrons means Group 17 (VII); this is chlorine. Period 2 would need only two shells."
+  },
+  {
+    "id": "38d9b7f6c9fa41cbf5403d972fbc263a",
+    "question": "Which of these metals reacts most vigorously with cold water?",
+    "options": [
+      "Sodium",
+      "Magnesium",
+      "Lithium",
+      "Potassium"
+    ],
+    "answer": "Potassium",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Periodic table",
+    "explanation": "Group 1 metals get more reactive down the group because the outer electron is further from the nucleus and lost more easily; potassium is lowest of these. Sodium is reactive too, but less so than potassium."
+  },
+  {
+    "id": "a629e32bd97eb515a79396f3a54d4b7a",
+    "question": "The first ionisation energy of aluminium is lower than that of magnesium. What is the best explanation?",
+    "options": [
+      "Aluminium has fewer protons than magnesium",
+      "Aluminium atoms are much smaller than magnesium atoms",
+      "Aluminium's outer electron is in a 3p subshell, which is higher in energy than the 3s subshell",
+      "Magnesium has a completely full outer shell"
+    ],
+    "answer": "Aluminium's outer electron is in a 3p subshell, which is higher in energy than the 3s subshell",
+    "difficulty": "Hard",
+    "type": "Conceptual",
+    "topic": "Periodic table",
+    "explanation": "The electron removed from Al is in 3p, which is higher in energy and slightly shielded by the 3s electrons, so it is easier to remove. Magnesium's third shell is not full; only its 3s subshell is full."
+  },
+  {
+    "id": "f9e3b7837cb20f9542452d26e7a2f8a9",
+    "question": "Which pair of substances reacts in a displacement reaction?",
+    "options": [
+      "Bromine water and potassium chloride solution",
+      "Iodine solution and potassium chloride solution",
+      "Iodine solution and potassium bromide solution",
+      "Chlorine water and potassium bromide solution"
+    ],
+    "answer": "Chlorine water and potassium bromide solution",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Periodic table",
+    "explanation": "A more reactive halogen displaces a less reactive one from its salt; chlorine is more reactive than bromine, so it forms bromine. Bromine cannot displace chlorine, because chlorine is more reactive."
+  },
+  {
+    "id": "c42dd4c39ee050a786a326125b7a5075",
+    "question": "What type of bonding is present in sodium chloride?",
+    "options": [
+      "Hydrogen bonding",
+      "Metallic",
+      "Ionic",
+      "Covalent"
+    ],
+    "answer": "Ionic",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Chemical bonding",
+    "explanation": "Sodium transfers an electron to chlorine, forming Na⁺ and Cl⁻ ions held by electrostatic attraction (ionic bonding). Covalent bonding involves sharing electrons, which happens mainly between non-metals."
+  },
+  {
+    "id": "aad306d23a3b708940e2a88e1a6ca26c",
+    "question": "What is the shape of a methane (CH₄) molecule?",
+    "options": [
+      "Square planar",
+      "Linear",
+      "Trigonal planar",
+      "Tetrahedral"
+    ],
+    "answer": "Tetrahedral",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Chemical bonding",
+    "explanation": "Four bonding pairs around carbon repel each other equally and spread out to 109.5°, giving a tetrahedron. Square planar would put them only 90° apart, which is not as far apart as possible."
+  },
+  {
+    "id": "9fd09b59636cbba3d5d615927e5cb472",
+    "question": "Which substance has hydrogen bonds between its molecules?",
+    "options": [
+      "H₂O",
+      "H₂S",
+      "H₂",
+      "CH₄"
+    ],
+    "answer": "H₂O",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Chemical bonding",
+    "explanation": "Hydrogen bonds form when H is bonded to a very electronegative small atom (N, O or F); water has O–H bonds. H₂S looks similar, but sulfur is not electronegative enough."
+  },
+  {
+    "id": "034d33c61fbd2dacb6e0087aae9e45cc",
+    "question": "Why does graphite conduct electricity while diamond does not?",
+    "options": [
+      "Diamond's electrons are all delocalised but held too tightly",
+      "Graphite's layers are held by strong covalent bonds",
+      "Graphite contains ions that move when it melts",
+      "Each carbon in graphite has one delocalised electron that can move along the layers"
+    ],
+    "answer": "Each carbon in graphite has one delocalised electron that can move along the layers",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Chemical bonding",
+    "explanation": "In graphite each carbon uses 3 electrons in bonds, leaving one free to move and carry charge. Graphite has no ions, so the ion explanation is wrong; in diamond all 4 electrons are used in bonds."
+  },
+  {
+    "id": "0ed490efdb13c7a3bf50e2c8ae147d4b",
+    "question": "The H–O–H bond angle in water is about 104.5°, smaller than the 109.5° in methane. Why?",
+    "options": [
+      "The hydrogen atoms in water attract each other",
+      "The two lone pairs on oxygen repel more strongly than bonding pairs and push the bonds closer",
+      "Oxygen is a smaller atom than carbon",
+      "Water has only two electron pairs around oxygen"
+    ],
+    "answer": "The two lone pairs on oxygen repel more strongly than bonding pairs and push the bonds closer",
+    "difficulty": "Hard",
+    "type": "Conceptual",
+    "topic": "Chemical bonding",
+    "explanation": "Oxygen has four electron pairs (two bonding, two lone); lone pairs repel more, squeezing the bond angle to 104.5°. Water does not have only two pairs; if it did it would be linear (180°)."
+  },
+  {
+    "id": "e0380b325c3ff34330d42a320a25db91",
+    "question": "How many moles are in 4.4 g of carbon dioxide? (C = 12, O = 16)",
+    "options": [
+      "0.44 mol",
+      "0.1 mol",
+      "0.2 mol",
+      "1.0 mol"
+    ],
+    "answer": "0.1 mol",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Stoichiometry: the mole",
+    "explanation": "Molar mass of CO₂ = 12 + 2 × 16 = 44 g/mol, so moles = 4.4 ÷ 44 = 0.1 mol. 0.2 mol comes from using 22 g/mol, forgetting there are two oxygen atoms."
+  },
+  {
+    "id": "ef4c63509d988c6898ead8afee323f15",
+    "question": "What mass of sodium hydroxide is needed to make 250 cm³ of 0.200 mol/dm³ solution? (Na = 23, O = 16, H = 1)",
+    "options": [
+      "0.05 g",
+      "8.0 g",
+      "2.0 g",
+      "5.0 g"
+    ],
+    "answer": "2.0 g",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Stoichiometry: the mole",
+    "explanation": "Moles = 0.200 × 0.250 = 0.0500 mol; mass = 0.0500 × 40 = 2.0 g. 8.0 g is the mass for a full 1 dm³, forgetting to convert 250 cm³ to 0.250 dm³."
+  },
+  {
+    "id": "3ebcef70c8158167f9e6be11169940eb",
+    "question": "For 2H₂ + O₂ → 2H₂O, what mass of water forms when 8 g of hydrogen burns completely? (H = 1, O = 16)",
+    "options": [
+      "144 g",
+      "36 g",
+      "64 g",
+      "72 g"
+    ],
+    "answer": "72 g",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Stoichiometry: the mole",
+    "explanation": "8 g H₂ = 4 mol; 2 mol H₂ gives 2 mol H₂O, so 4 mol gives 4 mol H₂O = 4 × 18 = 72 g. 36 g comes from halving the moles by misreading the 2 : 2 ratio."
+  },
+  {
+    "id": "626a59aa67c5d2479414b6e9d9735d7c",
+    "question": "A compound contains 40.0% carbon, 6.7% hydrogen and 53.3% oxygen by mass. What is its empirical formula? (C = 12, H = 1, O = 16)",
+    "options": [
+      "C₂H₄O",
+      "CHO",
+      "CH₂O",
+      "CH₄O"
+    ],
+    "answer": "CH₂O",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Stoichiometry: the mole",
+    "explanation": "Moles: C 40 ÷ 12 = 3.33, H 6.7 ÷ 1 = 6.7, O 53.3 ÷ 16 = 3.33; ratio 1 : 2 : 1, so CH₂O. CHO forgets to divide each mass by its own relative atomic mass."
+  },
+  {
+    "id": "5eaf80499381b08b9e3cad261fb75653",
+    "question": "In a titration in a school lab in Accra, 25.0 cm³ of sodium hydroxide solution is neutralised by 20.0 cm³ of 0.125 mol/dm³ hydrochloric acid. What is the concentration of the sodium hydroxide?",
+    "options": [
+      "0.156 mol/dm³",
+      "0.080 mol/dm³",
+      "0.100 mol/dm³",
+      "0.125 mol/dm³"
+    ],
+    "answer": "0.100 mol/dm³",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Stoichiometry: the mole",
+    "explanation": "Moles HCl = 0.125 × 0.0200 = 0.00250; NaOH reacts 1 : 1, so its concentration = 0.00250 ÷ 0.0250 = 0.100 mol/dm³. 0.156 comes from swapping the two volumes."
+  },
+  {
+    "id": "5d1423749ac0a3c575b08e910bff07eb",
+    "question": "10 g of calcium carbonate reacts with excess hydrochloric acid. What volume of carbon dioxide forms at s.t.p.? (Ca = 40, C = 12, O = 16; molar volume = 22.4 dm³)",
+    "options": [
+      "2.24 dm³",
+      "22.4 dm³",
+      "4.48 dm³",
+      "1.12 dm³"
+    ],
+    "answer": "2.24 dm³",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Stoichiometry: the mole",
+    "explanation": "CaCO₃ = 100 g/mol, so 10 g = 0.1 mol, giving 0.1 mol CO₂ = 0.1 × 22.4 = 2.24 dm³. 22.4 dm³ is the volume of a whole mole, not 0.1 mol."
+  },
+  {
+    "id": "5919a1ec4e0fb0d641f04c8aa9ff17f9",
+    "question": "For 2Al + 3Cl₂ → 2AlCl₃, 2.7 g of aluminium is heated with 7.1 g of chlorine. What is the greatest mass of aluminium chloride that can form? (Al = 27, Cl = 35.5)",
+    "options": [
+      "6.7 g",
+      "9.8 g",
+      "8.9 g",
+      "13.35 g"
+    ],
+    "answer": "8.9 g",
+    "difficulty": "Hard",
+    "type": "Calculation",
+    "topic": "Stoichiometry: the mole",
+    "explanation": "Al = 0.1 mol and Cl₂ = 0.1 mol; 0.1 mol Al would need 0.15 mol Cl₂, so chlorine is limiting and gives 0.1 × 2/3 = 0.0667 mol AlCl₃ × 133.5 = 8.9 g. 9.8 g just adds the two starting masses, but some aluminium is left over unreacted."
+  },
+  {
+    "id": "003f357fdd88412d49a2ecf0f71e8da4",
+    "question": "A gas occupies 200 cm³ at 100 kPa. At constant temperature it is compressed to 50 cm³. What is its new pressure?",
+    "options": [
+      "250 kPa",
+      "150 kPa",
+      "25 kPa",
+      "400 kPa"
+    ],
+    "answer": "400 kPa",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "States of matter and gas laws",
+    "explanation": "Boyle's law: p₁V₁ = p₂V₂, so p₂ = 100 × 200 ÷ 50 = 400 kPa. 25 kPa comes from dividing the wrong way; squeezing a gas raises its pressure."
+  },
+  {
+    "id": "d68eec28ee07d37257f8b9de3f350ff2",
+    "question": "A gas has a volume of 300 cm³ at 27 °C. At constant pressure it is heated to 127 °C. What is its new volume?",
+    "options": [
+      "225 cm³",
+      "1411 cm³",
+      "400 cm³",
+      "327 cm³"
+    ],
+    "answer": "400 cm³",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "States of matter and gas laws",
+    "explanation": "Use kelvin: 300 K and 400 K, so V₂ = 300 × 400 ÷ 300 = 400 cm³. 1411 cm³ comes from using °C, which is wrong because gas laws need absolute temperature."
+  },
+  {
+    "id": "b0ef00445a8a769a7d84d8ff0f710206",
+    "question": "By Graham's law, how many times faster does hydrogen (H₂) diffuse than oxygen (O₂)? (H = 1, O = 16)",
+    "options": [
+      "2 times",
+      "4 times",
+      "8 times",
+      "16 times"
+    ],
+    "answer": "4 times",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "States of matter and gas laws",
+    "explanation": "Rate ∝ 1/√M, so the ratio = √(32 ÷ 2) = √16 = 4. 16 times forgets to take the square root."
+  },
+  {
+    "id": "58ca81569685291874449d64d78ccd8c",
+    "question": "While ice is melting at 0 °C, its temperature stays constant even though heat is supplied. Why?",
+    "options": [
+      "The particles stop moving while they melt",
+      "The energy is used to overcome the forces between the particles",
+      "The particles become smaller",
+      "The heat escapes as fast as it is supplied"
+    ],
+    "answer": "The energy is used to overcome the forces between the particles",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "States of matter and gas laws",
+    "explanation": "During a change of state, energy goes into breaking the attractions between particles, not into making them move faster, so temperature stays the same. Particles never stop moving, so that option is wrong."
+  },
+  {
+    "id": "53a05f9a5cec56d39b63984c5157fd74",
+    "question": "What volume does 0.5 mol of an ideal gas occupy at s.t.p.? (molar volume = 22.4 dm³)",
+    "options": [
+      "5.6 dm³",
+      "22.4 dm³",
+      "11.2 dm³",
+      "44.8 dm³"
+    ],
+    "answer": "11.2 dm³",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "States of matter and gas laws",
+    "explanation": "Volume = moles × molar volume = 0.5 × 22.4 = 11.2 dm³. 44.8 dm³ comes from dividing 22.4 by 0.5 instead of multiplying."
+  },
+  {
+    "id": "da8b284c315bbee8c85d7a8a74007115",
+    "question": "A solution has a hydrogen ion concentration of 0.001 mol/dm³. What is its pH?",
+    "options": [
+      "−3",
+      "11",
+      "3",
+      "0.001"
+    ],
+    "answer": "3",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Acids, bases and salts",
+    "explanation": "pH = −log[H⁺] = −log(10⁻³) = 3. 11 would mean an alkaline solution, but a high H⁺ concentration means the solution is acidic, so its pH is below 7."
+  },
+  {
+    "id": "52c24e76faf0200dff9cd522fe7fcee1",
+    "question": "Which of these is a strong acid?",
+    "options": [
+      "Ethanoic acid",
+      "Carbonic acid",
+      "Citric acid",
+      "Nitric acid"
+    ],
+    "answer": "Nitric acid",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Acids, bases and salts",
+    "explanation": "Nitric acid ionises completely in water, which makes it strong. Ethanoic acid (in vinegar) is a weak acid because only a small fraction of its molecules ionise."
+  },
+  {
+    "id": "efd98c5a7e8a5bd83b5e18f1b002c247",
+    "question": "What are the products when sulfuric acid is neutralised by sodium hydroxide?",
+    "options": [
+      "Sodium sulfate and hydrogen",
+      "Sodium sulfate and water",
+      "Sodium sulfite and water",
+      "Sodium oxide and sulfur dioxide"
+    ],
+    "answer": "Sodium sulfate and water",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Acids, bases and salts",
+    "explanation": "Acid + alkali → salt + water: H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O. Hydrogen is formed when an acid reacts with a metal, not with an alkali."
+  },
+  {
+    "id": "a11de09a368b451de15d29c4e2140812",
+    "question": "Which observation confirms that a gas is carbon dioxide?",
+    "options": [
+      "It burns with a squeaky pop",
+      "It turns damp red litmus blue",
+      "It relights a glowing splint",
+      "It turns limewater milky"
+    ],
+    "answer": "It turns limewater milky",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Acids, bases and salts",
+    "explanation": "CO₂ reacts with limewater to form insoluble calcium carbonate, which makes it milky. Relighting a glowing splint is the test for oxygen."
+  },
+  {
+    "id": "76ea11801441bbcf93254b73fcb6beef",
+    "question": "Which is the best way to prepare a pure, dry sample of insoluble barium sulfate?",
+    "options": [
+      "Evaporate a solution of barium sulfate to dryness",
+      "Add excess barium carbonate to dilute sulfuric acid, filter, then crystallise the filtrate",
+      "Heat barium metal strongly with sulfur",
+      "Mix barium chloride solution with sodium sulfate solution, then filter, wash and dry the precipitate"
+    ],
+    "answer": "Mix barium chloride solution with sodium sulfate solution, then filter, wash and dry the precipitate",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Acids, bases and salts",
+    "explanation": "Insoluble salts are made by precipitation: mixing two solutions that contain the right ions. The barium carbonate method fails because the barium sulfate is the insoluble product, so it stays with the residue, not in the filtrate."
+  },
+  {
+    "id": "13cdc45a9dbc3415fa4d1b6d61d8d31c",
+    "question": "What is the pH of 0.010 mol/dm³ sodium hydroxide solution at 25 °C?",
+    "options": [
+      "10",
+      "12",
+      "14",
+      "2"
+    ],
+    "answer": "12",
+    "difficulty": "Hard",
+    "type": "Calculation",
+    "topic": "Acids, bases and salts",
+    "explanation": "[OH⁻] = 10⁻² mol/dm³, so pOH = 2 and pH = 14 − 2 = 12. pH 2 is what you get if you forget to subtract from 14, but an alkali must have a pH above 7."
+  },
+  {
+    "id": "24649bedc4dea9b6128ade0a49eba234",
+    "question": "What is the oxidation number of manganese in KMnO₄?",
+    "options": [
+      "−7",
+      "+5",
+      "+7",
+      "+6"
+    ],
+    "answer": "+7",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Redox and electrochemistry",
+    "explanation": "K is +1 and each O is −2 (total −8), so Mn + 1 − 8 = 0 gives Mn = +7. −7 has the wrong sign; manganese must balance the negative oxygens."
+  },
+  {
+    "id": "bd58b38cc19e9744b8ac5638e3a7e042",
+    "question": "In the reaction Zn + Cu²⁺ → Zn²⁺ + Cu, which species is oxidised?",
+    "options": [
+      "Copper atoms",
+      "Copper(II) ions",
+      "Zinc ions",
+      "Zinc atoms"
+    ],
+    "answer": "Zinc atoms",
+    "difficulty": "Easy",
+    "type": "Conceptual",
+    "topic": "Redox and electrochemistry",
+    "explanation": "Oxidation is loss of electrons; zinc atoms lose 2 electrons to become Zn²⁺. Copper(II) ions gain electrons, so they are reduced."
+  },
+  {
+    "id": "e761760b3eb8f1d45a3a9cb39bf3d5a3",
+    "question": "Molten sodium chloride is electrolysed using inert electrodes. What forms at the cathode?",
+    "options": [
+      "Chlorine gas",
+      "Sodium metal",
+      "Oxygen gas",
+      "Hydrogen gas"
+    ],
+    "answer": "Sodium metal",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Redox and electrochemistry",
+    "explanation": "Positive Na⁺ ions move to the negative cathode and gain electrons to form sodium. Hydrogen only forms when water is present, and molten salt has no water."
+  },
+  {
+    "id": "81a6bfb3fecaee198257b5578b681b7b",
+    "question": "Concentrated sodium chloride solution (brine) is electrolysed with inert electrodes. What are the main products at the cathode and anode?",
+    "options": [
+      "Sodium at the cathode and oxygen at the anode",
+      "Sodium at the cathode and chlorine at the anode",
+      "Hydrogen at the cathode and oxygen at the anode",
+      "Hydrogen at the cathode and chlorine at the anode"
+    ],
+    "answer": "Hydrogen at the cathode and chlorine at the anode",
+    "difficulty": "Hard",
+    "type": "Application",
+    "topic": "Redox and electrochemistry",
+    "explanation": "Water's H⁺ is discharged more easily than Na⁺, giving hydrogen; with concentrated chloride ions, chlorine forms at the anode. Sodium only forms from molten salt, where there is no water."
+  },
+  {
+    "id": "fc6e39ecf58ae3206b575fe4cda2c29a",
+    "question": "A charge of 9650 C is passed through copper(II) sulfate solution. What mass of copper is deposited? (Cu = 64; 1 faraday = 96 500 C)",
+    "options": [
+      "1.6 g",
+      "3.2 g",
+      "32 g",
+      "6.4 g"
+    ],
+    "answer": "3.2 g",
+    "difficulty": "Hard",
+    "type": "Calculation",
+    "topic": "Redox and electrochemistry",
+    "explanation": "9650 C = 0.1 mol of electrons; Cu²⁺ + 2e⁻ → Cu, so 0.05 mol Cu = 0.05 × 64 = 3.2 g. 6.4 g forgets that each copper ion needs two electrons."
+  },
+  {
+    "id": "b2a573e84d5bece912c27638e28a0b1b",
+    "question": "Raising the temperature speeds up a reaction mainly because",
+    "options": [
+      "the concentration of the reactants increases",
+      "the particles become larger and collide more",
+      "the activation energy becomes lower",
+      "more particles have energy equal to or greater than the activation energy"
+    ],
+    "answer": "more particles have energy equal to or greater than the activation energy",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Rates and equilibrium",
+    "explanation": "Hotter particles move faster, so a bigger fraction of collisions have enough energy to react. Lowering the activation energy is what a catalyst does, not heating."
+  },
+  {
+    "id": "956703e50e565a024adf22cf688fffe8",
+    "question": "How does a catalyst increase the rate of a reaction?",
+    "options": [
+      "It provides an alternative route with a lower activation energy",
+      "It increases the energy of the reactant particles",
+      "It shifts the equilibrium towards the products",
+      "It is used up and gives the reactants extra energy"
+    ],
+    "answer": "It provides an alternative route with a lower activation energy",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Rates and equilibrium",
+    "explanation": "A catalyst offers a different pathway needing less energy and is not used up. It does not change the position of equilibrium; it only helps equilibrium be reached faster."
+  },
+  {
+    "id": "64dc147e3625fba6377b99572006840c",
+    "question": "Powdered marble reacts faster with dilute hydrochloric acid than the same mass of marble lumps. Why?",
+    "options": [
+      "The lumps are a different compound",
+      "The powder has a higher activation energy",
+      "The powder has a larger surface area, so there are more frequent collisions",
+      "The powder contains more calcium carbonate"
+    ],
+    "answer": "The powder has a larger surface area, so there are more frequent collisions",
+    "difficulty": "Easy",
+    "type": "Conceptual",
+    "topic": "Rates and equilibrium",
+    "explanation": "Breaking marble into powder exposes more particles to the acid, increasing collision frequency. The mass, and so the amount of calcium carbonate, is the same in both."
+  },
+  {
+    "id": "f28248ff5dc4c2b2e5eac8be99f0c7b9",
+    "question": "For N₂(g) + 3H₂(g) ⇌ 2NH₃(g), what happens to the position of equilibrium if the pressure is increased?",
+    "options": [
+      "It shifts towards nitrogen and hydrogen, because the forward reaction is exothermic",
+      "It shifts towards nitrogen and hydrogen, because there are more molecules on the left",
+      "It shifts towards ammonia, because there are fewer gas molecules on the right",
+      "It does not move, because pressure only affects the rate"
+    ],
+    "answer": "It shifts towards ammonia, because there are fewer gas molecules on the right",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Rates and equilibrium",
+    "explanation": "There are 4 gas molecules on the left and 2 on the right, so higher pressure favours the side with fewer molecules: ammonia. Pressure does change the equilibrium position here because the numbers of gas molecules differ."
+  },
+  {
+    "id": "ab114997c3dc05ff6e594c378350ba28",
+    "question": "For 2SO₂(g) + O₂(g) ⇌ 2SO₃(g), ΔH = −197 kJ/mol. What is the effect of raising the temperature?",
+    "options": [
+      "The equilibrium yield of SO₃ rises and equilibrium is reached faster",
+      "The yield is unchanged; only the rate increases",
+      "The equilibrium yield of SO₃ falls, but equilibrium is reached faster",
+      "The equilibrium yield of SO₃ falls and equilibrium is reached more slowly"
+    ],
+    "answer": "The equilibrium yield of SO₃ falls, but equilibrium is reached faster",
+    "difficulty": "Hard",
+    "type": "Application",
+    "topic": "Rates and equilibrium",
+    "explanation": "The forward reaction is exothermic, so heating favours the backward reaction and lowers the yield, while higher temperature always speeds up the rate. A higher yield would need a lower temperature, which is why industry uses a compromise temperature."
+  },
+  {
+    "id": "063330de35eff0c297f049b59fe3a069",
+    "question": "Which of these processes is endothermic?",
+    "options": [
+      "Burning methane",
+      "Thermal decomposition of calcium carbonate",
+      "Neutralising an acid with an alkali",
+      "Respiration in cells"
+    ],
+    "answer": "Thermal decomposition of calcium carbonate",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Energetics",
+    "explanation": "Breaking down CaCO₃ into CaO and CO₂ needs a continuous supply of heat, so it is endothermic. Burning methane gives out heat, so it is exothermic."
+  },
+  {
+    "id": "0f44f048ec78f9aac98f844d2dc92b2e",
+    "question": "Use the bond energies H–H = 436, Cl–Cl = 242 and H–Cl = 431 kJ/mol to find ΔH for H₂ + Cl₂ → 2HCl.",
+    "options": [
+      "+247 kJ/mol",
+      "−184 kJ/mol",
+      "+184 kJ/mol",
+      "−431 kJ/mol"
+    ],
+    "answer": "−184 kJ/mol",
+    "difficulty": "Hard",
+    "type": "Calculation",
+    "topic": "Energetics",
+    "explanation": "Energy in to break bonds = 436 + 242 = 678; energy out making 2 H–Cl = 862; ΔH = 678 − 862 = −184 kJ/mol. +184 has the wrong sign: more energy is released than taken in, so the reaction is exothermic."
+  },
+  {
+    "id": "84b90579bf9976433bd3f9d5ac41ef07",
+    "question": "Burning a fuel heats 50 g of water from 25 °C to 35 °C. How much heat did the water gain? (specific heat capacity of water = 4.2 J/g °C)",
+    "options": [
+      "210 J",
+      "2100 J",
+      "7350 J",
+      "21 000 J"
+    ],
+    "answer": "2100 J",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Energetics",
+    "explanation": "Q = mcΔT = 50 × 4.2 × 10 = 2100 J. 7350 J comes from using the final temperature (35 °C) instead of the temperature change."
+  },
+  {
+    "id": "27063a893684e004c865c908c572ed86",
+    "question": "What is the general formula of the alkanes?",
+    "options": [
+      "CₙH₂ₙ₊₁OH",
+      "CₙH₂ₙ₊₂",
+      "CₙH₂ₙ",
+      "CₙH₂ₙ₋₂"
+    ],
+    "answer": "CₙH₂ₙ₊₂",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Organic chemistry",
+    "explanation": "Alkanes are saturated, e.g. methane CH₄ and ethane C₂H₆, which fit CₙH₂ₙ₊₂. CₙH₂ₙ is the formula of the alkenes."
+  },
+  {
+    "id": "5a532d927001d6d28704f00cd0217066",
+    "question": "What is the IUPAC name of CH₃CH₂CH₂OH?",
+    "options": [
+      "Propanal",
+      "Propan-1-ol",
+      "Propan-2-ol",
+      "Propanoic acid"
+    ],
+    "answer": "Propan-1-ol",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Organic chemistry",
+    "explanation": "It has three carbons (prop-) and an –OH group on carbon 1, so it is propan-1-ol. Propan-2-ol has the –OH on the middle carbon: CH₃CH(OH)CH₃."
+  },
+  {
+    "id": "f774455ed734a1b9794996cdf561a457",
+    "question": "Bromine water is shaken separately with ethane and with ethene. What is seen?",
+    "options": [
+      "Ethane decolourises the bromine water; ethene does not",
+      "Ethene decolourises the bromine water; ethane does not",
+      "Neither changes the colour of the bromine water",
+      "Both decolourise the bromine water"
+    ],
+    "answer": "Ethene decolourises the bromine water; ethane does not",
+    "difficulty": "Easy",
+    "type": "Application",
+    "topic": "Organic chemistry",
+    "explanation": "Ethene has a C=C double bond that adds bromine, so the orange colour disappears. Ethane is saturated, so it does not react with bromine water in these conditions."
+  },
+  {
+    "id": "367e815fdafe5af2cfaa3e030e85f3bf",
+    "question": "Ethanol is warmed with ethanoic acid and a few drops of concentrated sulfuric acid. What type of compound is formed?",
+    "options": [
+      "An alkene",
+      "A soap",
+      "An ester",
+      "An aldehyde"
+    ],
+    "answer": "An ester",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Organic chemistry",
+    "explanation": "An alcohol and a carboxylic acid react (esterification) to give the sweet-smelling ester ethyl ethanoate and water. An alkene would come from dehydrating ethanol on its own."
+  },
+  {
+    "id": "1ee52a8df1453f5e3c90d5a5205895ac",
+    "question": "How many structural isomers have the formula C₅H₁₂?",
+    "options": [
+      "5",
+      "3",
+      "2",
+      "4"
+    ],
+    "answer": "3",
+    "difficulty": "Hard",
+    "type": "Application",
+    "topic": "Organic chemistry",
+    "explanation": "They are pentane, 2-methylbutane and 2,2-dimethylpropane. Drawing '3-methylbutane' does not give a new isomer; it is the same as 2-methylbutane numbered from the other end."
+  },
+  {
+    "id": "75392b1192947b5938cb05b8a2163a5b",
+    "question": "Poly(ethene) is made from ethene molecules by which process?",
+    "options": [
+      "Fermentation",
+      "Condensation polymerisation",
+      "Cracking",
+      "Addition polymerisation"
+    ],
+    "answer": "Addition polymerisation",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Organic chemistry",
+    "explanation": "The C=C double bonds open and ethene molecules join with nothing else formed, which is addition polymerisation. Condensation polymerisation gives off a small molecule such as water at each link."
+  },
+  {
+    "id": "1cae6d90271bf861a04fd95f3747cb5f",
+    "question": "How many moles of oxygen are needed to burn 1 mole of propane (C₃H₈) completely?",
+    "options": [
+      "10",
+      "7",
+      "5",
+      "3.5"
+    ],
+    "answer": "5",
+    "difficulty": "Hard",
+    "type": "Calculation",
+    "topic": "Organic chemistry",
+    "explanation": "C₃H₈ + 5O₂ → 3CO₂ + 4H₂O: 3 CO₂ need 6 O atoms and 4 H₂O need 4, total 10 O atoms = 5 O₂. 10 is the number of oxygen atoms, not O₂ molecules."
+  },
+  {
+    "id": "e84f53e1547ce88a180197e982f162cc",
+    "question": "Which catalyst is used in the Haber process for making ammonia?",
+    "options": [
+      "Nickel",
+      "Vanadium(V) oxide",
+      "Iron",
+      "Platinum"
+    ],
+    "answer": "Iron",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Industrial chemistry",
+    "explanation": "Finely divided iron speeds up the reaction of nitrogen with hydrogen. Vanadium(V) oxide is the catalyst in the Contact process for sulfuric acid."
+  },
+  {
+    "id": "a64153bec2264c5a5919f7b553e4d10b",
+    "question": "Why are long-chain hydrocarbons from crude oil cracked at refineries?",
+    "options": [
+      "To remove sulfur so the fuel burns cleanly",
+      "To join small molecules into longer ones",
+      "To make smaller, more useful molecules such as petrol and alkenes",
+      "To separate the oil into fractions by boiling point"
+    ],
+    "answer": "To make smaller, more useful molecules such as petrol and alkenes",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Industrial chemistry",
+    "explanation": "Cracking breaks large molecules into shorter alkanes for fuel and alkenes for making plastics, matching supply to demand. Separating by boiling point is fractional distillation, a different step."
+  }
+]
