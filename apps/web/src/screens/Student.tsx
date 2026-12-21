@@ -725,7 +725,8 @@ export function Consent({ token }: { token: string }) {
         </ul>
       </div>
       <p className="small muted" style={{ margin: 0, lineHeight: 1.5 }}>
-        We keep {r.firstName}’s name, email, date of birth, exams, subjects and test answers, and your name, email and phone for the Saturday report. No
+        We keep {r.firstName}’s name, email, date of birth, exams, subjects and test answers, the time, device and rough location (city) of each sign-in for 90
+        days, and your name, email and phone for the Saturday report. No
         adverts, no public profile, no posting to social media. To close {r.firstName}’s account at any time, reply to the email we sent you.
       </p>
       {error && (

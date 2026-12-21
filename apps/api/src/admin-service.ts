@@ -147,10 +147,13 @@ export function editUser(store: Store, admin: User, user: User, body: AdminEdit,
     const today = new Date(`${localDateKey(now, ZONE)}T00:00:00Z`);
     if (Number.isNaN(dob.getTime()) || dob.toISOString().slice(0, 10) !== body.dateOfBirth) return 'invalid_date';
     if (dob.getTime() > today.getTime()) return 'age_group_change';
-    // A tutor has no age group on file, but signed up as an adult.
-    const expected = user.ageBand ?? (tutor ? 'adult' : null);
+    // Compared with the date on file as of today, so someone who has turned 18 or 21 since signing up
+    // can still have a typo fixed. With no date on file: the group they signed up in (tutors as adults).
+    const old = user.dateOfBirth ? new Date(`${user.dateOfBirth}T00:00:00Z`) : null;
+    const expected = old ? ageBand(old, today) : (user.ageBand ?? (tutor ? 'adult' : null));
     if (!expected || ageBand(dob, today) !== expected) return 'age_group_change';
-    if (student && needsParentApproval(dob, today) !== student.consentNeeded) return 'age_group_change';
+    const neededApproval = old ? needsParentApproval(old, today) : student?.consentNeeded;
+    if (student && needsParentApproval(dob, today) !== neededApproval) return 'age_group_change';
   }
   if ((body.firstName !== undefined || body.parentEmail !== undefined) && !isStudent) return 'students_only';
   if ((body.questionsPerDay !== undefined || body.subjectIds !== undefined) && (!isAdult || !settings)) return 'adults_only';

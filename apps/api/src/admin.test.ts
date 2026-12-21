@@ -2,6 +2,7 @@ import { MemorySheetClient, Store, type User } from '@linkedit/store';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { buildApp } from './app.js';
 import { loadConfig } from './config.js';
+import { defaultTutor } from './tutor-service.js';
 
 const REPO_HEADER = ['Question', 'Option A', 'Option B', 'Option C', 'Option D', 'Correct Answer', 'Subject', 'Explanation', 'Topic', 'QuestionID', 'Status'];
 const question = (n: number) => [`Q${n}?`, 'A', 'B', 'C', 'D', 'A', 'Data Analysis', 'Because.', 'SQL', `q${n}`, 'Active'];
@@ -308,6 +309,34 @@ describe('admin', () => {
       await edit(a, t.user.id, { name: 'Mrs Tee' });
       expect(t.user.name).toBe('Mrs Tee');
       expect(store.tutors.rows.find((x) => x.userId === t.user.id)!.fullName).toBe('Mrs Tee');
+    });
+
+    it('lets a tutor made admin keep their own students', async () => {
+      const a = admin();
+      const t = tutor('Tee');
+      const kid = student('Kid', 16);
+      store.students.rows.find((x) => x.userId === kid.user.id)!.tutorId = t.user.id;
+      expect((await edit(a, t.user.id, { admin: true })).statusCode).toBe(200);
+      const home = (await t.call('GET', '/api/tutor/home')).json();
+      expect(home.students.map((x: { id: string }) => x.id)).toContain(kid.user.id);
+    });
+
+    it('keeps the admin set in the sheet as the default tutor when someone older is made admin', async () => {
+      const friend = person('Friend', { createdAt: new Date(Date.now() - 30 * DAY) });
+      const a = admin();
+      expect(defaultTutor(store)?.id).toBe(a.user.id);
+      expect((await edit(a, friend.user.id, { admin: true })).statusCode).toBe(200);
+      expect(defaultTutor(store)?.id).toBe(a.user.id);
+    });
+
+    it('corrects the date of birth of a student who has turned 18 since signing up', async () => {
+      const a = admin();
+      const s = student('Grown', 19, { consentNeeded: true });
+      const d = new Date(`${s.user.dateOfBirth}T00:00:00Z`);
+      d.setUTCDate(d.getUTCDate() - 3);
+      const fixed = d.toISOString().slice(0, 10);
+      expect((await edit(a, s.user.id, { dateOfBirth: fixed })).statusCode).toBe(200);
+      expect((await edit(a, s.user.id, { dateOfBirth: bornAgo(17) })).json()).toEqual({ error: 'age_group_change' });
     });
 
     it('deletes an account with everything it owns, and logs who it was', async () => {

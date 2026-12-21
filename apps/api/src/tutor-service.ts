@@ -35,9 +35,15 @@ export class TutorError extends Error {
   }
 }
 
-/** The default tutor: an admin, who tutors every student without their own. The first admin if there are several. */
+/**
+ * The default tutor: an admin, who tutors every student without their own. With several, the first one
+ * made admin in the sheet by hand, so granting admin from the admin view never changes whose name
+ * students see or who gets their parents' emails.
+ */
 export function defaultTutor(store: Store): User | null {
-  return store.users.rows.find((u) => u.role === 'admin') ?? null;
+  const admins = store.users.rows.filter((u) => u.role === 'admin');
+  const granted = new Set(store.adminLog.rows.filter((e) => e.action === 'edit' && e.details.includes('"role":')).map((e) => e.userId));
+  return admins.find((u) => !granted.has(u.id)) ?? admins[0] ?? null;
 }
 
 export function tutorRow(store: Store, userId: string): Tutor | undefined {
@@ -67,7 +73,8 @@ export function isTutor(user: User): boolean {
 export function studentsOf(store: Store, tutor: User): User[] {
   const mine = new Set(
     store.students.rows
-      .filter((s) => (tutor.role === 'admin' ? s.tutorId === null || !tutorRow(store, s.tutorId) : s.tutorId === tutor.id))
+      // Their own students, and for an admin also every student with no tutor of their own.
+      .filter((s) => s.tutorId === tutor.id || (tutor.role === 'admin' && (s.tutorId === null || !tutorRow(store, s.tutorId))))
       .map((s) => s.userId),
   );
   return store.users.rows.filter((u) => mine.has(u.id) && u.ageBand === 'student' && u.onboardedAt);

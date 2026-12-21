@@ -121,7 +121,9 @@ export function AdminUsersScreen() {
             </div>
             <span className="small muted">{u.email}</span>
             <span className="small">Signed up {day(u.createdAt)}</span>
-            <span className="small">Last sign-in: {when(u.lastSignInAt)}</span>
+            <span className="small">
+              Last sign-in: {when(u.lastSignInAt)}. Last active: {when(u.lastSeenAt)}
+            </span>
             {u.lastDevice && <span className="small muted">{where(u.lastDevice, u.lastPlace)}</span>}
           </Link>
         ))}
@@ -135,6 +137,7 @@ export function AdminUsersScreen() {
 export function AdminUserScreen({ id }: { id: string }) {
   const data = useLoad(() => Promise.all([api.adminUser(id), api.subjects()]), [id]);
   const [saved, setSaved] = useState<AdminUser | null>(null);
+  const [justSaved, setJustSaved] = useState(false);
   if (data.status === 'loading') return <Loading />;
   if (data.status === 'error') return <Failed onRetry={data.reload} />;
   const [loaded, subjects] = data.data;
@@ -146,7 +149,16 @@ export function AdminUserScreen({ id }: { id: string }) {
         <Details u={u} />
         <ProgressSummary progress={u.progress} />
         <SignIns u={u} />
-        <EditForm key={JSON.stringify(u)} u={u} subjects={subjects} onSaved={setSaved} />
+        <EditForm
+          key={JSON.stringify(u)}
+          u={u}
+          subjects={subjects}
+          justSaved={justSaved}
+          onSaved={(next) => {
+            setSaved(next);
+            setJustSaved(true);
+          }}
+        />
         {!u.isSelf && <DeleteAccount u={u} />}
       </div>
       <TabBar current="/admin" tutor />
@@ -244,7 +256,7 @@ function SignIns({ u }: { u: AdminUser }) {
   );
 }
 
-function EditForm({ u, subjects, onSaved }: { u: AdminUser; subjects: Subject[]; onSaved: (u: AdminUser) => void }) {
+function EditForm({ u, subjects, justSaved, onSaved }: { u: AdminUser; subjects: Subject[]; justSaved: boolean; onSaved: (u: AdminUser) => void }) {
   const adult = u.ageBand === 'adult' && u.settings !== null;
   const [admin, setAdmin] = useState(u.role === 'admin');
   const [name, setName] = useState(u.name);
@@ -254,7 +266,6 @@ function EditForm({ u, subjects, onSaved }: { u: AdminUser; subjects: Subject[];
   const [perDay, setPerDay] = useState(u.settings?.questionsPerDay ?? 3);
   const [picked, setPicked] = useState<string[]>(u.settings?.subjectIds ?? []);
   const [error, setError] = useState<string | null>(null);
-  const [done, setDone] = useState(false);
   const [busy, setBusy] = useState(false);
 
   const body: AdminEdit = {};
@@ -274,7 +285,6 @@ function EditForm({ u, subjects, onSaved }: { u: AdminUser; subjects: Subject[];
     setError(null);
     try {
       onSaved(await api.adminEditUser(u.id, body));
-      setDone(true);
     } catch (err) {
       setError(errorText(err));
     } finally {
@@ -312,10 +322,12 @@ function EditForm({ u, subjects, onSaved }: { u: AdminUser; subjects: Subject[];
               <span className="small muted">Changing it cancels the approval link already sent. They can send a new one from their waiting screen.</span>
             )}
           </div>
-          {u.student.tutorIsDefault ? (
+          {u.student.tutorIsDefault && u.onboardedAt ? (
             <Link to={`/students/${u.id}`} className="link-btn">
               Change their daily test
             </Link>
+          ) : !u.onboardedAt ? (
+            <p className="small muted">Their daily test can be changed once they finish sign-up.</p>
           ) : (
             <p className="small muted">Their tutor, {u.student.tutorName}, sets their daily test.</p>
           )}
@@ -345,7 +357,7 @@ function EditForm({ u, subjects, onSaved }: { u: AdminUser; subjects: Subject[];
       <p className="small error" role="alert" style={{ margin: 0 }}>
         {error}
       </p>
-      {done && !changed && (
+      {justSaved && !changed && (
         <p className="small muted" role="status" style={{ margin: 0 }}>
           Saved.
         </p>
