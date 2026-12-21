@@ -102,6 +102,13 @@ describe('redirectFor: tutors (phase 5)', () => {
     expect(redirectFor(null, '/parent/abc.def')).toBeNull();
     expect(redirectFor(me(), '/onboarding/tutor')).toBeNull();
   });
+  it('opens the full report and stop links for anyone', () => {
+    for (const path of ['/report/abc.def', '/stop/abc.def']) {
+      expect(redirectFor(null, path)).toBeNull();
+      expect(redirectFor(me(), path)).toBeNull();
+      expect(redirectFor(me({ onboarded: true, ageBand: 'adult' }), path)).toBeNull();
+    }
+  });
 });
 
 describe('match', () => {

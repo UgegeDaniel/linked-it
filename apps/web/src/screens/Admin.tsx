@@ -85,6 +85,12 @@ export function AdminOverviewScreen() {
           <Stat value={o.testsAll} label="Tests, all time" />
           <Stat value={o.averageScore7d === null ? '–' : `${o.averageScore7d}%`} label="Average score, last 7 days" />
         </div>
+        <h2 className="label">Emails, last 7 days</h2>
+        <div className="stats three">
+          <Stat value={o.emails7d.report} label="Saturday reports" />
+          <Stat value={o.emails7d.morning} label="Morning reminders" />
+          <Stat value={o.emails7d.evening} label="Evening nudges" />
+        </div>
         <Link to="/admin/users" className="btn btn-primary">
           See all users
         </Link>
