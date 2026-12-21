@@ -18,6 +18,8 @@ const schema = z.object({
   /** Gmail address and app password for sending email (parent approval). Without them, emails are printed in development. */
   SMTP_USER: z.string().email().optional(),
   SMTP_PASS: z.string().min(1).optional(),
+  /** 'on' sends the Saturday report and reminders every 5 minutes (the live server only). Off, an admin can still send what's due from the admin page. */
+  SCHEDULED_EMAILS: z.enum(['on', 'off']).default('off'),
 });
 
 export type Config = z.infer<typeof schema>;

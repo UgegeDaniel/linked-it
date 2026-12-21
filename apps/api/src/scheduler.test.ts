@@ -140,6 +140,14 @@ describe('scheduled emails', () => {
       expect(logs.join('\n')).not.toContain('ada@example.test');
     });
 
+    it('never sends twice when the timer and the admin button run at once', async () => {
+      const ada = addUser(store, 'Ada Obi');
+      addSettings(store, ada.id);
+      const [a, b] = await Promise.all([run(THURSDAY('07:01')), run(THURSDAY('07:01'))]);
+      expect(a.sent + b.sent).toBe(1);
+      expect(mailer.sent).toHaveLength(1);
+    });
+
     it('keeps sending to everyone else when one record is broken', async () => {
       const bad = addUser(store, 'Bola Ade');
       addSettings(store, bad.id, { timeZone: 'Not/AZone' });

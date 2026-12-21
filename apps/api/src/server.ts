@@ -45,9 +45,9 @@ await store.open().catch((err: Error) =>
   fail(`could not open the Google Sheet ${config.SHEET_ID}: ${err.message}. Check the sheet is shared with the service account as Editor.`),
 );
 const app = buildApp(config, store);
-// The Saturday report and reminders go out only through real Gmail: never from the console mailer in development.
+// The Saturday report and reminders go out on their own only where SCHEDULED_EMAILS=on (the live server), and only through real Gmail.
 const stopScheduler =
-  config.SMTP_USER && config.SMTP_PASS
+  config.SCHEDULED_EMAILS === 'on' && config.SMTP_USER && config.SMTP_PASS
     ? startScheduler({ store, config, mailer: mailerFor(config, (msg) => app.log.info(msg))!, log: (msg) => app.log.info(msg) })
     : () => {};
 app.log.info(`Sheet loaded: ${store.content.questions.length} active questions, ${store.users.rows.length} accounts`);

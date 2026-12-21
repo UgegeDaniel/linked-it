@@ -502,6 +502,7 @@ export const api = {
     call<{ test: TestSetup; tutorName: string }>('POST', `/api/parent/${encodeURIComponent(token)}`, body),
   report: (token: string) => call<{ report: WeeklyReport | null; history: ReportWeek[] }>('GET', `/api/report/${encodeURIComponent(token)}`),
   stopInfo: (token: string) => call<StopInfo>('GET', `/api/stop/${encodeURIComponent(token)}`),
+  runDueEmails: () => call<{ sent: number; failed: number }>('POST', '/api/admin/emails/run', {}),
   stop: (token: string) => call<{ ok: true }>('POST', `/api/stop/${encodeURIComponent(token)}`, {}),
   logout: () => fetch('/auth/logout', { method: 'POST', credentials: 'include' }),
 };

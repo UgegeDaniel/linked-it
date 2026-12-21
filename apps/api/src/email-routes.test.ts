@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { buildApp } from './app.js';
 import { loadConfig } from './config.js';
 import { reportLinkToken, stopToken } from './email-links.js';
+import { MemoryMailer } from './mailer.js';
 import { emailKey } from './parent-link.js';
 import { addSettings, addStudent, addTest, addUser, REPO } from './test-fixtures.js';
 
@@ -68,6 +69,31 @@ describe('email links', () => {
       expect((await call('GET', '/api/stop/not-a-real-token')).json()).toEqual({ error: 'invalid_link' });
       expect((await call('POST', `/api/stop/${stopToken('y'.repeat(32), 'morning', 'u1')}`)).statusCode).toBe(404);
       expect((await call('GET', `/api/stop/${stopToken(secret, 'morning', 'gone')}`)).statusCode).toBe(404);
+    });
+  });
+
+  describe('sending due emails now', () => {
+    const signedIn = (id: string) => ({ cookie: `sid=${app.signCookie(id)}` });
+
+    it('lets an admin run the check once, and nobody else', async () => {
+      const mailer = new MemoryMailer();
+      app = buildApp(config, store, mailer);
+      await app.ready();
+      vi.setSystemTime(new Date('2026-12-17T06:05:00Z')); // Thursday 07:05 in Lagos
+      const admin = addUser(store, 'Ada Obi', { role: 'admin' });
+      const ada = addUser(store, 'Bola Ade');
+      addSettings(store, ada.id);
+      expect((await app.inject({ method: 'POST', url: '/api/admin/emails/run', headers: signedIn(ada.id) })).statusCode).toBe(403);
+      const res = await app.inject({ method: 'POST', url: '/api/admin/emails/run', headers: signedIn(admin.id) });
+      expect(res.json()).toEqual({ sent: 1, failed: 0 });
+      expect(mailer.sent.map((e) => e.to)).toEqual(['bola@example.test']);
+    });
+
+    it('says so when there is no way to send email', async () => {
+      const admin = addUser(store, 'Ada Obi', { role: 'admin' });
+      const res = await app.inject({ method: 'POST', url: '/api/admin/emails/run', headers: signedIn(admin.id) });
+      expect(res.statusCode).toBe(503);
+      expect(res.json()).toEqual({ error: 'no_mailer' });
     });
   });
 

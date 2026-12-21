@@ -183,7 +183,7 @@ export function buildApp(config: Config, store: Store, mailer?: Mailer | null) {
   registerLearnerRoutes(app, store, requireUser);
   registerStudentRoutes(app, store, config, sender, requireUser);
   registerTutorRoutes(app, store, config, sender, requireUser);
-  registerAdminRoutes(app, store, requireUser);
+  registerAdminRoutes(app, store, requireUser, { config, mailer: sender });
   registerEmailRoutes(app, store, config);
 
   // --- Built web app (production image) ---

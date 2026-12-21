@@ -60,6 +60,36 @@ function Stat({ value, label }: { value: string | number; label: string }) {
   );
 }
 
+/** Sends the scheduled emails that are due right now, as the live server's timer does every 5 minutes. */
+function SendDueEmails() {
+  const [busy, setBusy] = useState(false);
+  const [result, setResult] = useState<string | null>(null);
+
+  async function send() {
+    setBusy(true);
+    setResult(null);
+    try {
+      const { sent, failed } = await api.runDueEmails();
+      setResult(sent || failed ? `Sent ${sent}${failed ? `, ${failed} failed` : ''}. The counts above update when you reopen this page.` : 'Nothing is due right now.');
+    } catch (err) {
+      setResult(err instanceof ApiError && err.status === 503 ? 'Email isn’t set up on this server.' : 'That didn’t work. Try again.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+      <button type="button" className="btn btn-outline" disabled={busy} onClick={() => void send()}>
+        {busy ? 'Sending…' : 'Send due emails now'}
+      </button>
+      <span className="small muted">
+        {result ?? 'Morning reminders go out 7:00–10:00, evening ones 19:00–21:00 and reports on Saturday 9:00–21:00, in each person’s time.'}
+      </span>
+    </div>
+  );
+}
+
 /** The app at a glance: who has signed up, who uses it and how tests are going. */
 export function AdminOverviewScreen() {
   const data = useLoad(() => api.adminOverview());
@@ -91,6 +121,7 @@ export function AdminOverviewScreen() {
           <Stat value={o.emails7d.morning} label="Morning reminders" />
           <Stat value={o.emails7d.evening} label="Evening nudges" />
         </div>
+        <SendDueEmails />
         <Link to="/admin/users" className="btn btn-primary">
           See all users
         </Link>

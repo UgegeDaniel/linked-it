@@ -154,7 +154,20 @@ function prune(store: Store, now: Date) {
   if (store.sends.rows.some(old)) store.sends.remove(old);
 }
 
+/** Stores with a run under way: the timer and the admin's button never run at the same time, so nothing goes twice. */
+const running = new WeakSet<Store>();
+
 export async function runDueEmails(deps: SchedulerDeps, now: Date): Promise<{ sent: number; failed: number }> {
+  if (running.has(deps.store)) return { sent: 0, failed: 0 };
+  running.add(deps.store);
+  try {
+    return await sendDue(deps, now);
+  } finally {
+    running.delete(deps.store);
+  }
+}
+
+async function sendDue(deps: SchedulerDeps, now: Date): Promise<{ sent: number; failed: number }> {
   const { store, mailer, log } = deps;
   prune(store, now);
   const day = now.toISOString().slice(0, 10);
