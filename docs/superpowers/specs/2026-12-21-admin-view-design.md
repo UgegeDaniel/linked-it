@@ -17,7 +17,8 @@ first admin). Admins are also the default tutor today, so the admin keeps the tu
    in the last 7 days, people active today and in the last 7 days, tests taken (submitted quizzes, all
    kinds) in the last 7 days and in all, and the average score of submitted tests in the last 7 days.
 2. **Users**: a searchable list (name or email) of every account, newest sign-up first. Each row: name,
-   email, type, signed up, last sign-in, last active. A user with no record yet shows "Not yet".
+   email, type, signed up, last sign-in (with its device and place), last active. A user with no record
+   yet shows "Not yet".
 3. **One user's page**:
    - Details: name, email, type, role, age band, date of birth, signed up, last sign-in, last active, onboarded.
      Students also show the parent's email, approval status, exams and tutor.
@@ -28,6 +29,7 @@ first admin). Admins are also the default tutor today, so the admin keeps the tu
    - Progress: the same figures the person sees themselves. Adults: the existing progress figures
      (`progress()`). Students: the student history figures (`studentHistory()`). Tutors and admins with no
      learning of their own show no progress section.
+   - **Sign-ins**: their last 20 sign-ins, newest first: when, device and approximate place.
    - **Delete**: a confirm modal where the admin types the person's name; uses the existing
      `deleteAccount`.
 
@@ -69,6 +71,24 @@ Two new trailing columns on App Users, appended by the existing header upgrade:
 
 Both start empty: there is no record of earlier sign-ins.
 
+A new **App Sign-ins** tab, one row per successful Google sign-in: ID, UserID, At, Device, Place.
+
+- **Device** is worked out from the browser's description of itself (User-Agent), e.g. "Android phone,
+  Chrome", "iPhone, Safari", "Windows computer, Edge". On Chromium browsers the app also asks for the
+  phone model (the `Sec-CH-UA-Model` client hint, requested with `Accept-CH`), giving e.g. "Tecno Spark 10,
+  Chrome". iPhones never give their model. Stored as the short text, not the raw User-Agent.
+- **Place** is the approximate city and country from the network, e.g. "Lagos, Nigeria" (owner's
+  decision: no GPS, no permission prompt). Mobile data and VPNs can show the operator's city. Only the
+  city and country are stored; the IP address is never stored. Requests reach Fly through Vercel's proxy,
+  so the source is Vercel's geolocation headers if they reach Fly (`x-vercel-ip-city`,
+  `x-vercel-ip-country`), else an offline IP-to-city database on the server from the forwarded client
+  address. The builder confirms which works before relying on it; "Unknown" when neither does. No IP is
+  sent to any outside service.
+- Rows older than 90 days are removed; deleting an account removes its rows.
+- Privacy: this is personal data, much of it about minors. The app's privacy wording must say that sign-in
+  time, device and approximate place are kept for 90 days for account security and support. Flagged for
+  the owner's review.
+
 ## Approaches considered
 
 - **Inside the existing app with new `/api/admin/*` routes and screens (chosen).** Reuses sign-in,
@@ -79,6 +99,7 @@ Both start empty: there is no record of earlier sign-ins.
 
 ## Non-goals
 
+- Exact (GPS) location.
 - Viewing answers or individual questions.
 - Sending emails or messages from the admin view.
 - Showing the admin log in the app.
