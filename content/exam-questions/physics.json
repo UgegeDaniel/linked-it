@@ -1,0 +1,827 @@
+[
+  {
+    "id": "fe406a76e9b9d20b3764c876afd2aa83",
+    "question": "The newton (N) can be written in SI base units as:",
+    "options": [
+      "kg m s⁻¹",
+      "kg m² s⁻²",
+      "kg m⁻¹ s⁻²",
+      "kg m s⁻²"
+    ],
+    "answer": "kg m s⁻²",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Measurement and units",
+    "explanation": "F = ma, so 1 N = 1 kg × 1 m s⁻² = 1 kg m s⁻². kg m² s⁻² is the joule (energy), not the newton."
+  },
+  {
+    "id": "41614dc031af172b195c1bf0eca67ab4",
+    "question": "Which of these is a vector quantity?",
+    "options": [
+      "Energy",
+      "Mass",
+      "Velocity",
+      "Speed"
+    ],
+    "answer": "Velocity",
+    "difficulty": "Easy",
+    "type": "Conceptual",
+    "topic": "Measurement and units",
+    "explanation": "A vector has both size and direction, and velocity is speed in a stated direction. Speed has size only, so it is a scalar."
+  },
+  {
+    "id": "4251d45c6cdece6bd5a09aa31db2002a",
+    "question": "Which instrument is best for measuring the diameter of a thin wire about 0.5 mm thick?",
+    "options": [
+      "Micrometer screw gauge",
+      "Metre rule",
+      "Measuring tape",
+      "Vernier calipers"
+    ],
+    "answer": "Micrometer screw gauge",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Measurement and units",
+    "explanation": "A micrometer screw gauge reads to 0.01 mm, fine enough for a thin wire. Vernier calipers read only to about 0.1 mm, which is too coarse for 0.5 mm."
+  },
+  {
+    "id": "9930750247f1f1c3261e2ee9afe4b55a",
+    "question": "What are the dimensions of power, using M for mass, L for length and T for time?",
+    "options": [
+      "ML²T⁻³",
+      "MLT⁻²",
+      "ML²T⁻¹",
+      "ML²T⁻²"
+    ],
+    "answer": "ML²T⁻³",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Measurement and units",
+    "explanation": "Power = work ÷ time; work (force × distance) is ML²T⁻², and dividing by time gives ML²T⁻³. ML²T⁻² is energy, before dividing by time."
+  },
+  {
+    "id": "510fbbaf46dce6fe393c9a34d109027b",
+    "question": "A car starts from rest and reaches 30 m/s in 6 s. What is its average acceleration?",
+    "options": [
+      "0.2 m/s²",
+      "36 m/s²",
+      "5 m/s²",
+      "180 m/s²"
+    ],
+    "answer": "5 m/s²",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Motion: kinematics",
+    "explanation": "a = change in velocity ÷ time = 30 ÷ 6 = 5 m/s². 0.2 m/s² divides time by velocity, the wrong way round."
+  },
+  {
+    "id": "9d337842a12b12f732ce067ba746b123",
+    "question": "A car moving at 20 m/s brakes uniformly and stops in 4 s. How far does it travel while braking?",
+    "options": [
+      "20 m",
+      "80 m",
+      "40 m",
+      "5 m"
+    ],
+    "answer": "40 m",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Motion: kinematics",
+    "explanation": "With uniform deceleration the average speed is (20 + 0) ÷ 2 = 10 m/s, so distance = 10 × 4 = 40 m. 80 m wrongly assumes it kept going at 20 m/s for all 4 s."
+  },
+  {
+    "id": "0600846a32712e4b109f2f11c99df259",
+    "question": "A stone is dropped from rest and falls freely for 3 s. How far does it fall? (Take g = 10 m/s² and ignore air resistance.)",
+    "options": [
+      "30 m",
+      "15 m",
+      "90 m",
+      "45 m"
+    ],
+    "answer": "45 m",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Motion: kinematics",
+    "explanation": "s = ½gt² = ½ × 10 × 3² = 45 m. 30 m is the speed after 3 s (in m/s), not the distance fallen."
+  },
+  {
+    "id": "8bc2f149756fe83ead63b1de85c17340",
+    "question": "Standing passengers jerk forward when a moving bus brakes suddenly. Which idea best explains this?",
+    "options": [
+      "A forward push from the brakes",
+      "The pull of gravity",
+      "Newton's third law",
+      "Inertia (Newton's first law)"
+    ],
+    "answer": "Inertia (Newton's first law)",
+    "difficulty": "Easy",
+    "type": "Conceptual",
+    "topic": "Motion: Newton's laws",
+    "explanation": "The passengers' bodies tend to keep moving at the bus's old speed when the bus slows, which is inertia. The brakes push the bus backwards, not the passengers forwards."
+  },
+  {
+    "id": "690fa80445134454c6d1fe42b07d18a1",
+    "question": "A 60 kg person stands on a weighing scale in a lift that is accelerating upwards at 2 m/s². What does the scale read? (Take g = 10 m/s².)",
+    "options": [
+      "600 N",
+      "720 N",
+      "120 N",
+      "480 N"
+    ],
+    "answer": "720 N",
+    "difficulty": "Hard",
+    "type": "Application",
+    "topic": "Motion: Newton's laws",
+    "explanation": "The scale must supply weight plus the extra force to accelerate the person: R = m(g + a) = 60 × 12 = 720 N. 480 N is m(g − a), which is the reading when accelerating downwards."
+  },
+  {
+    "id": "807b33f97e7ca81582ff19b00a7a4e3f",
+    "question": "A 0.5 kg ball hits a wall at 8 m/s and bounces straight back at 6 m/s. What is the size of its change in momentum?",
+    "options": [
+      "7 kg m/s",
+      "4 kg m/s",
+      "1 kg m/s",
+      "3 kg m/s"
+    ],
+    "answer": "7 kg m/s",
+    "difficulty": "Hard",
+    "type": "Calculation",
+    "topic": "Motion: momentum",
+    "explanation": "Taking towards the wall as positive, Δp = 0.5 × (−6) − 0.5 × 8 = −7 kg m/s, so the size is 7 kg m/s. 1 kg m/s forgets that the direction reverses, so the velocities must be added, not subtracted."
+  },
+  {
+    "id": "a1600c77148e50b5055aa64d47cb94dd",
+    "question": "A 10 kg box is pulled along a level floor by a horizontal force of 50 N. The friction force is 20 N. What is the box's acceleration?",
+    "options": [
+      "5 m/s²",
+      "2 m/s²",
+      "7 m/s²",
+      "3 m/s²"
+    ],
+    "answer": "3 m/s²",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Motion: Newton's laws",
+    "explanation": "Net force = 50 − 20 = 30 N, so a = F ÷ m = 30 ÷ 10 = 3 m/s². 5 m/s² ignores friction."
+  },
+  {
+    "id": "6538a998a549836ee7c755de3eb7ced1",
+    "question": "A ball rolls off a horizontal table 0.8 m high with a speed of 3 m/s. How far from the foot of the table does it land? (Take g = 10 m/s² and ignore air resistance.)",
+    "options": [
+      "2.4 m",
+      "0.24 m",
+      "0.4 m",
+      "1.2 m"
+    ],
+    "answer": "1.2 m",
+    "difficulty": "Hard",
+    "type": "Application",
+    "topic": "Motion: projectiles",
+    "explanation": "Fall time: 0.8 = ½ × 10 × t² gives t² = 0.16, so t = 0.4 s; horizontal distance = 3 × 0.4 = 1.2 m. 0.4 is the time in seconds, not the distance."
+  },
+  {
+    "id": "dd32cb6f01a35968fa354960d044ebf9",
+    "question": "A 2 kg mass moves in a circle of radius 2 m at a steady speed of 4 m/s. What is the centripetal force on it?",
+    "options": [
+      "16 N",
+      "8 N",
+      "4 N",
+      "32 N"
+    ],
+    "answer": "16 N",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Motion: circular motion",
+    "explanation": "F = mv² ÷ r = 2 × 16 ÷ 2 = 16 N. 8 N divides by r² instead of r; only the speed is squared in this formula."
+  },
+  {
+    "id": "ea4ad1057d272f4f0150cbfbac63e587",
+    "question": "What is the kinetic energy of a 2 kg ball moving at 5 m/s?",
+    "options": [
+      "10 J",
+      "50 J",
+      "5 J",
+      "25 J"
+    ],
+    "answer": "25 J",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Energy, work and power",
+    "explanation": "KE = ½mv² = ½ × 2 × 25 = 25 J. 50 J forgets the ½."
+  },
+  {
+    "id": "08a0cca332c8431a9b6bd6c31e3874ee",
+    "question": "How much work is done lifting a 5 kg box vertically through 3 m? (Take g = 10 m/s².)",
+    "options": [
+      "1.5 J",
+      "150 J",
+      "50 J",
+      "15 J"
+    ],
+    "answer": "150 J",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Energy, work and power",
+    "explanation": "Work = force × distance = weight × height = (5 × 10) × 3 = 150 J. 15 J multiplies mass by height and forgets g, so it uses mass instead of weight."
+  },
+  {
+    "id": "fe09eb6ba2d822489a38bd16e8d67fe6",
+    "question": "A machine does 600 J of work in 30 s. What is its power?",
+    "options": [
+      "0.05 W",
+      "630 W",
+      "20 W",
+      "18,000 W"
+    ],
+    "answer": "20 W",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Energy, work and power",
+    "explanation": "Power = work ÷ time = 600 ÷ 30 = 20 W. 18,000 W multiplies instead of dividing."
+  },
+  {
+    "id": "9922814d5fc211856d9024429ec18c70",
+    "question": "A ball is dropped from a height of 20 m. Ignoring air resistance, how fast is it moving just before it hits the ground? (Take g = 10 m/s².)",
+    "options": [
+      "200 m/s",
+      "40 m/s",
+      "10 m/s",
+      "20 m/s"
+    ],
+    "answer": "20 m/s",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Energy, work and power",
+    "explanation": "PE lost = KE gained: mgh = ½mv², so v = √(2gh) = √400 = 20 m/s. 200 m/s is just g × h with no square root; the speed is the square root of 2gh."
+  },
+  {
+    "id": "c03c56024f173e93bb8378bec2387e88",
+    "question": "A pulley system has a velocity ratio of 5 and a mechanical advantage of 4. What is its efficiency?",
+    "options": [
+      "80%",
+      "9%",
+      "20%",
+      "125%"
+    ],
+    "answer": "80%",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Energy, work and power",
+    "explanation": "Efficiency = MA ÷ VR × 100% = 4 ÷ 5 × 100% = 80%. 125% divides the wrong way; no real machine can be more than 100% efficient."
+  },
+  {
+    "id": "bbd7d2d8fd966553c3433b92667544c3",
+    "question": "An electric motor lifts a 200 kg load through a height of 15 m in 20 s. What useful power does it develop? (Take g = 10 m/s².)",
+    "options": [
+      "1500 W",
+      "150 W",
+      "3000 W",
+      "30,000 W"
+    ],
+    "answer": "1500 W",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Energy, work and power",
+    "explanation": "Work = mgh = 200 × 10 × 15 = 30,000 J, and power = 30,000 ÷ 20 = 1500 W. 30,000 W is the work in joules, before dividing by the time."
+  },
+  {
+    "id": "1319a17729e49c6a16e17b59c906986b",
+    "question": "A sound wave has a frequency of 500 Hz and a wavelength of 0.68 m. What is its speed?",
+    "options": [
+      "340 m/s",
+      "735 m/s",
+      "500 m/s",
+      "0.00136 m/s"
+    ],
+    "answer": "340 m/s",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Waves and sound",
+    "explanation": "v = fλ = 500 × 0.68 = 340 m/s. 735 m/s comes from dividing 500 by 0.68 instead of multiplying."
+  },
+  {
+    "id": "d1b2ad0b2302220cfbd4f44bbbe1192e",
+    "question": "Which of these cannot travel through a vacuum?",
+    "options": [
+      "Light",
+      "Sound",
+      "X-rays",
+      "Radio waves"
+    ],
+    "answer": "Sound",
+    "difficulty": "Easy",
+    "type": "Conceptual",
+    "topic": "Waves and sound",
+    "explanation": "Sound is a mechanical wave and needs particles to vibrate, so it cannot cross empty space. Light, radio waves and X-rays are electromagnetic waves, which can."
+  },
+  {
+    "id": "5b4eb1e40af230b2c47b8004c5af60d5",
+    "question": "A student stands 170 m from a tall cliff, claps once and hears the echo 1.0 s later. What is the speed of sound from this result?",
+    "options": [
+      "680 m/s",
+      "85 m/s",
+      "340 m/s",
+      "170 m/s"
+    ],
+    "answer": "340 m/s",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Waves and sound",
+    "explanation": "The sound travels to the cliff and back, 2 × 170 = 340 m, in 1.0 s, so v = 340 m/s. 170 m/s counts only the trip to the cliff."
+  },
+  {
+    "id": "fbb23470854fd2bcb9ff7c81dadf9e16",
+    "question": "Which of these is a longitudinal wave?",
+    "options": [
+      "Light",
+      "Ripples on water",
+      "A wave on a stretched string",
+      "Sound travelling through air"
+    ],
+    "answer": "Sound travelling through air",
+    "difficulty": "Easy",
+    "type": "Conceptual",
+    "topic": "Waves and sound",
+    "explanation": "In sound the air particles vibrate back and forth along the direction the wave travels, which makes it longitudinal. A wave on a string is transverse: the string moves at right angles to the wave."
+  },
+  {
+    "id": "33b0741c6f035cc3ebda4ea13012691b",
+    "question": "A pipe 0.25 m long is closed at one end. If the speed of sound is 340 m/s, what is the frequency of its fundamental note? (Ignore end correction.)",
+    "options": [
+      "1360 Hz",
+      "340 Hz",
+      "170 Hz",
+      "680 Hz"
+    ],
+    "answer": "340 Hz",
+    "difficulty": "Hard",
+    "type": "Calculation",
+    "topic": "Waves and sound",
+    "explanation": "For a pipe closed at one end the fundamental wavelength is 4L = 1.0 m, so f = v ÷ 4L = 340 Hz. 680 Hz uses λ = 2L, which is for a pipe open at both ends."
+  },
+  {
+    "id": "99ae1449168225a91add302963617a14",
+    "question": "A ray of light strikes a plane mirror making an angle of 30° with the mirror surface. What is the angle of reflection?",
+    "options": [
+      "60°",
+      "90°",
+      "120°",
+      "30°"
+    ],
+    "answer": "60°",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Light: reflection",
+    "explanation": "Angles are measured from the normal, so the angle of incidence is 90° − 30° = 60°, and the angle of reflection equals it: 60°. 30° is the angle with the mirror, not with the normal."
+  },
+  {
+    "id": "6750b256eb03a47e3afbc4c1f57b0e33",
+    "question": "Light passes from air into glass. The angle of incidence is 60° and the angle of refraction is 30°. What is the refractive index of the glass?",
+    "options": [
+      "2.00",
+      "1.50",
+      "0.58",
+      "√3 (about 1.73)"
+    ],
+    "answer": "√3 (about 1.73)",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Light: refraction",
+    "explanation": "n = sin i ÷ sin r = sin 60° ÷ sin 30° = (√3/2) ÷ (1/2) = √3 ≈ 1.73. 2.00 divides the angles themselves (60 ÷ 30), but Snell's law uses their sines."
+  },
+  {
+    "id": "ee58802660605a5dddb4006ea0fb7cbc",
+    "question": "Glass has a refractive index of 1.5. What is its critical angle, to one decimal place?",
+    "options": [
+      "48.2°",
+      "33.7°",
+      "56.3°",
+      "41.8°"
+    ],
+    "answer": "41.8°",
+    "difficulty": "Hard",
+    "type": "Calculation",
+    "topic": "Light: refraction",
+    "explanation": "sin c = 1 ÷ n = 1 ÷ 1.5 = 0.667, so c = sin⁻¹(0.667) ≈ 41.8°. 48.2° is cos⁻¹(0.667), which uses cosine instead of sine."
+  },
+  {
+    "id": "1c52f008e0d748f82e04826a535a8587",
+    "question": "An object is placed 30 cm from a converging lens of focal length 10 cm. Using 1/f = 1/u + 1/v with real distances positive, how far from the lens is the image?",
+    "options": [
+      "40 cm",
+      "20 cm",
+      "15 cm",
+      "7.5 cm"
+    ],
+    "answer": "15 cm",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Light: lenses",
+    "explanation": "1/v = 1/10 − 1/30 = 2/30, so v = 15 cm. 7.5 cm comes from adding 1/10 and 1/30 instead of subtracting."
+  },
+  {
+    "id": "9eaa130369cedc5710075f742ae05b2d",
+    "question": "Which colour of visible light has the longest wavelength?",
+    "options": [
+      "Red",
+      "Violet",
+      "Green",
+      "Blue"
+    ],
+    "answer": "Red",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Light: the spectrum",
+    "explanation": "Red light has the longest wavelength (and lowest frequency) in the visible spectrum. Violet is at the other end, with the shortest wavelength."
+  },
+  {
+    "id": "a233c15984183661563a9a0fce4c35ed",
+    "question": "The speed of light in air is 3.0 × 10⁸ m/s. What is its speed in glass of refractive index 1.5?",
+    "options": [
+      "4.5 × 10⁸ m/s",
+      "2.0 × 10⁸ m/s",
+      "3.0 × 10⁸ m/s",
+      "1.5 × 10⁸ m/s"
+    ],
+    "answer": "2.0 × 10⁸ m/s",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Light: refraction",
+    "explanation": "n = c ÷ v, so v = 3.0 × 10⁸ ÷ 1.5 = 2.0 × 10⁸ m/s. 4.5 × 10⁸ m/s multiplies by n, but light slows down in glass."
+  },
+  {
+    "id": "50d8b57ce35ccf02ce322879fc94c24b",
+    "question": "Which describes the image formed by a plane mirror?",
+    "options": [
+      "Real, upright and diminished",
+      "Virtual, inverted and magnified",
+      "Virtual, upright and the same size as the object",
+      "Real, inverted and the same size"
+    ],
+    "answer": "Virtual, upright and the same size as the object",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Light: reflection",
+    "explanation": "A plane mirror gives an upright, same-size image that appears behind the mirror, so it is virtual. It cannot be real because no light actually meets behind the mirror, so it cannot be caught on a screen."
+  },
+  {
+    "id": "0899b85c71b1b97763cebee9d671f11a",
+    "question": "Convert 27 °C to kelvin.",
+    "options": [
+      "300 K",
+      "246 K",
+      "327 K",
+      "27 K"
+    ],
+    "answer": "300 K",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Heat: temperature",
+    "explanation": "T(K) = θ(°C) + 273 = 27 + 273 = 300 K. 246 K subtracts 27 from 273 instead of adding."
+  },
+  {
+    "id": "a337c9558edc0e78fa20c1d4959cc3ef",
+    "question": "How much heat energy is needed to raise the temperature of 2 kg of water by 10 °C? (Specific heat capacity of water = 4200 J/(kg K).)",
+    "options": [
+      "21,000 J",
+      "8,400 J",
+      "84,000 J",
+      "42,000 J"
+    ],
+    "answer": "84,000 J",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Heat: specific heat capacity",
+    "explanation": "Q = mcΔθ = 2 × 4200 × 10 = 84,000 J. 42,000 J forgets that there are 2 kg of water."
+  },
+  {
+    "id": "e7667d0f453c1ba0dc7874d64ef400b7",
+    "question": "A gas occupies 200 cm³ at a pressure of 100 kPa. It is compressed to 50 cm³ at constant temperature. What is its new pressure?",
+    "options": [
+      "200 kPa",
+      "400 kPa",
+      "25 kPa",
+      "250 kPa"
+    ],
+    "answer": "400 kPa",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Heat: gas laws",
+    "explanation": "Boyle's law: p₁V₁ = p₂V₂, so p₂ = 100 × 200 ÷ 50 = 400 kPa. 25 kPa would mean squeezing the gas lowers its pressure, which is backwards."
+  },
+  {
+    "id": "e2d957250f53c4c22ff7eaa16b38ad44",
+    "question": "A gas has a volume of 300 cm³ at 27 °C. It is heated to 127 °C at constant pressure. What is its new volume?",
+    "options": [
+      "225 cm³",
+      "1411 cm³",
+      "400 cm³",
+      "327 cm³"
+    ],
+    "answer": "400 cm³",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Heat: gas laws",
+    "explanation": "Charles's law needs kelvin: V₂ = 300 × (127 + 273) ÷ (27 + 273) = 300 × 400 ÷ 300 = 400 cm³. 1411 cm³ uses the Celsius temperatures directly, which is not allowed."
+  },
+  {
+    "id": "4a1fdbc14113918053fd168f30aeafb4",
+    "question": "How much energy is needed to melt 0.5 kg of ice already at 0 °C? (Specific latent heat of fusion of ice = 3.34 × 10⁵ J/kg.)",
+    "options": [
+      "3.34 × 10⁵ J",
+      "1.67 × 10⁵ J",
+      "1.67 × 10⁴ J",
+      "6.68 × 10⁵ J"
+    ],
+    "answer": "1.67 × 10⁵ J",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Heat: latent heat",
+    "explanation": "Q = mL = 0.5 × 3.34 × 10⁵ = 1.67 × 10⁵ J. 6.68 × 10⁵ J divides by 0.5 instead of multiplying."
+  },
+  {
+    "id": "755bdc44cfd1121fb99fe10f58c5b876",
+    "question": "0.2 kg of water at 80 °C is mixed with 0.3 kg of water at 20 °C. Assuming no heat is lost, what is the final temperature?",
+    "options": [
+      "44 °C",
+      "50 °C",
+      "40 °C",
+      "56 °C"
+    ],
+    "answer": "44 °C",
+    "difficulty": "Hard",
+    "type": "Application",
+    "topic": "Heat: specific heat capacity",
+    "explanation": "Heat lost = heat gained: 0.2 × (80 − T) = 0.3 × (T − 20), so 16 − 0.2T = 0.3T − 6 and T = 22 ÷ 0.5 = 44 °C. 50 °C is the simple average, which ignores that there is more cold water than hot."
+  },
+  {
+    "id": "6b7e62491b22f0836c897d39d82d4b04",
+    "question": "A potential difference of 12 V is applied across a 4 Ω resistor. What current flows?",
+    "options": [
+      "48 A",
+      "0.33 A",
+      "16 A",
+      "3 A"
+    ],
+    "answer": "3 A",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Electricity: current and resistance",
+    "explanation": "Ohm's law: I = V ÷ R = 12 ÷ 4 = 3 A. 48 A multiplies V by R instead of dividing."
+  },
+  {
+    "id": "3030883365347fada7481a919e46e9ce",
+    "question": "What is the combined resistance of a 6 Ω resistor and a 3 Ω resistor connected in parallel?",
+    "options": [
+      "2 Ω",
+      "4.5 Ω",
+      "18 Ω",
+      "9 Ω"
+    ],
+    "answer": "2 Ω",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Electricity: circuits",
+    "explanation": "1/R = 1/6 + 1/3 = 1/6 + 2/6 = 1/2, so R = 2 Ω. 9 Ω is the series total; in parallel the combined resistance is always smaller than the smallest resistor."
+  },
+  {
+    "id": "e7caa07405909ce09f64d66262a8fe4e",
+    "question": "Resistors of 2 Ω, 3 Ω and 5 Ω are connected in series to a 20 V supply with no internal resistance. What current flows?",
+    "options": [
+      "2 A",
+      "10 A",
+      "20 A",
+      "0.5 A"
+    ],
+    "answer": "2 A",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Electricity: circuits",
+    "explanation": "In series the resistances add: 2 + 3 + 5 = 10 Ω, so I = 20 ÷ 10 = 2 A. 10 A divides by the 2 Ω resistor alone."
+  },
+  {
+    "id": "b6bde54840fa2dcf046f7b64ad113c60",
+    "question": "A lamp draws a current of 0.5 A from a 240 V supply. What is its power?",
+    "options": [
+      "120 W",
+      "0.002 W",
+      "480 W",
+      "240.5 W"
+    ],
+    "answer": "120 W",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Electricity: power and energy",
+    "explanation": "P = IV = 0.5 × 240 = 120 W. 480 W divides 240 by 0.5 instead of multiplying."
+  },
+  {
+    "id": "8116dff269219f6224d410b8cdef2836",
+    "question": "A 2 kW heater and a 500 W fan are both switched on for 3 hours. Electricity costs ₦50 per kWh. What is the total cost?",
+    "options": [
+      "₦300",
+      "₦125",
+      "₦75,150",
+      "₦375"
+    ],
+    "answer": "₦375",
+    "difficulty": "Hard",
+    "type": "Application",
+    "topic": "Electricity: power and energy",
+    "explanation": "Total power = 2 + 0.5 = 2.5 kW; energy = 2.5 × 3 = 7.5 kWh; cost = 7.5 × ₦50 = ₦375. ₦300 counts only the heater."
+  },
+  {
+    "id": "056e213378e9bd9a664a27bbd85561bd",
+    "question": "A current of 2 A flows through a wire for 5 minutes. How much charge passes?",
+    "options": [
+      "150 C",
+      "600 C",
+      "2.5 C",
+      "10 C"
+    ],
+    "answer": "600 C",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Electricity: current and resistance",
+    "explanation": "Q = It, with time in seconds: 2 × (5 × 60) = 600 C. 10 C uses 5 minutes as 5 seconds."
+  },
+  {
+    "id": "8237d791ec21fceef1da3c8b31e5643c",
+    "question": "A cell of e.m.f. 12 V and internal resistance 1 Ω is connected to a 5 Ω resistor. What is the terminal potential difference?",
+    "options": [
+      "12 V",
+      "10 V",
+      "2 V",
+      "8 V"
+    ],
+    "answer": "10 V",
+    "difficulty": "Hard",
+    "type": "Calculation",
+    "topic": "Electricity: circuits",
+    "explanation": "I = E ÷ (R + r) = 12 ÷ 6 = 2 A, and the terminal p.d. is V = IR = 2 × 5 = 10 V. 12 V is the e.m.f.; some voltage (2 V) is lost inside the cell."
+  },
+  {
+    "id": "6e0fffd95211b2adb3280dddea0315c8",
+    "question": "A wire's length is doubled and its cross-sectional area is halved, with the material unchanged. Its resistance becomes:",
+    "options": [
+      "half as large",
+      "4 times as large",
+      "the same",
+      "2 times as large"
+    ],
+    "answer": "4 times as large",
+    "difficulty": "Hard",
+    "type": "Conceptual",
+    "topic": "Electricity: current and resistance",
+    "explanation": "R = ρL ÷ A: doubling L doubles R, and halving A doubles it again, so R becomes 4 times as large. 'The same' wrongly assumes the two changes cancel out, but both make resistance bigger."
+  },
+  {
+    "id": "85f209157bbabd4d51654d8d9640b1be",
+    "question": "A straight wire 0.5 m long carries a current of 4 A at right angles to a uniform magnetic field of 0.2 T. What force acts on the wire?",
+    "options": [
+      "1.6 N",
+      "0.1 N",
+      "0.4 N",
+      "10 N"
+    ],
+    "answer": "0.4 N",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Magnetism and electromagnetism",
+    "explanation": "F = BIL = 0.2 × 4 × 0.5 = 0.4 N. 10 N divides by B instead of multiplying."
+  },
+  {
+    "id": "9ebef5693e827a5f5144bd237d110c84",
+    "question": "A transformer has 200 turns on its primary coil and 1000 turns on its secondary coil. If 240 V a.c. is applied to the primary, what is the secondary voltage (assume an ideal transformer)?",
+    "options": [
+      "4800 V",
+      "1200 V",
+      "240 V",
+      "48 V"
+    ],
+    "answer": "1200 V",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Magnetism and electromagnetism",
+    "explanation": "Vs ÷ Vp = Ns ÷ Np, so Vs = 240 × 1000 ÷ 200 = 1200 V; more secondary turns means a step-up. 48 V uses the turns ratio upside down."
+  },
+  {
+    "id": "1c94f108af1c827dfa59e63ac9a11f4d",
+    "question": "Which device changes mechanical (kinetic) energy into electrical energy?",
+    "options": [
+      "A transformer",
+      "An electric bell",
+      "An a.c. generator",
+      "An electric motor"
+    ],
+    "answer": "An a.c. generator",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Magnetism and electromagnetism",
+    "explanation": "A generator turns a coil in a magnetic field to induce a current, changing kinetic energy into electrical energy. A motor does the opposite: it changes electrical energy into kinetic energy."
+  },
+  {
+    "id": "dcf267a418c070685c3397af3dc5a826",
+    "question": "Lenz's law states that the direction of an induced current is such that it:",
+    "options": [
+      "adds to the change that produces it",
+      "opposes the change that produces it",
+      "is parallel to the magnetic field",
+      "always flows clockwise"
+    ],
+    "answer": "opposes the change that produces it",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Magnetism and electromagnetism",
+    "explanation": "The induced current always opposes the change causing it, which is how energy is conserved. If it added to the change, you would get energy for nothing."
+  },
+  {
+    "id": "1254dd557a6ffb8918ed534afd1b4bfb",
+    "question": "A uranium nucleus has mass number 238 and atomic number 92. How many neutrons does it contain?",
+    "options": [
+      "92",
+      "238",
+      "330",
+      "146"
+    ],
+    "answer": "146",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Atomic and nuclear physics",
+    "explanation": "Neutrons = mass number − atomic number = 238 − 92 = 146. 92 is the number of protons."
+  },
+  {
+    "id": "be22501730b1f4505e7ce390b683083b",
+    "question": "An alpha particle consists of:",
+    "options": [
+      "2 protons and 2 electrons",
+      "2 protons and 2 neutrons",
+      "1 electron",
+      "1 proton and 1 neutron"
+    ],
+    "answer": "2 protons and 2 neutrons",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Atomic and nuclear physics",
+    "explanation": "An alpha particle is a helium nucleus: 2 protons and 2 neutrons, with no electrons. A single fast electron is a beta particle."
+  },
+  {
+    "id": "973fef29d492a5c90a41a011271319e4",
+    "question": "A radioactive sample has a mass of 80 g and a half-life of 5 days. How much of it remains undecayed after 15 days?",
+    "options": [
+      "26.7 g",
+      "40 g",
+      "10 g",
+      "20 g"
+    ],
+    "answer": "10 g",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Atomic and nuclear physics",
+    "explanation": "15 days is 3 half-lives: 80 → 40 → 20 → 10 g. 26.7 g wrongly divides 80 by 3; radioactive decay halves each time instead."
+  },
+  {
+    "id": "8f2a8bff30d05af2c23bf6b4fb6bba8b",
+    "question": "A lead nucleus with mass number 214 and atomic number 82 emits one beta particle (β⁻). What are the mass number and atomic number of the new nucleus?",
+    "options": [
+      "Mass number 210, atomic number 80",
+      "Mass number 214, atomic number 83",
+      "Mass number 214, atomic number 81",
+      "Mass number 213, atomic number 82"
+    ],
+    "answer": "Mass number 214, atomic number 83",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Atomic and nuclear physics",
+    "explanation": "In β⁻ decay a neutron turns into a proton and an electron, so the atomic number rises by 1 and the mass number stays the same: 214, 83. Mass number 210, atomic number 80 is what alpha decay would give."
+  },
+  {
+    "id": "1511de3bd664112337e859096af9cb2e",
+    "question": "Light of frequency 5.0 × 10¹⁴ Hz falls on a metal. What is the energy of each photon? (Planck's constant h = 6.6 × 10⁻³⁴ J s.)",
+    "options": [
+      "3.3 × 10⁻¹⁹ J",
+      "1.3 × 10⁻⁴⁸ J",
+      "3.3 × 10⁻²⁰ J",
+      "7.6 × 10⁴⁷ J"
+    ],
+    "answer": "3.3 × 10⁻¹⁹ J",
+    "difficulty": "Hard",
+    "type": "Calculation",
+    "topic": "Atomic and nuclear physics",
+    "explanation": "E = hf = 6.6 × 10⁻³⁴ × 5.0 × 10¹⁴ = 33 × 10⁻²⁰ = 3.3 × 10⁻¹⁹ J. 3.3 × 10⁻²⁰ J slips a power of ten when tidying 33 × 10⁻²⁰ into standard form."
+  },
+  {
+    "id": "505f067334e5d00c186701a94fa0749a",
+    "question": "Photons of energy 3.5 eV fall on a metal whose work function is 2.0 eV. What is the maximum kinetic energy of the emitted electrons?",
+    "options": [
+      "1.5 eV",
+      "5.5 eV",
+      "2.0 eV",
+      "3.5 eV"
+    ],
+    "answer": "1.5 eV",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Atomic and nuclear physics",
+    "explanation": "Einstein's photoelectric equation: KEmax = hf − φ = 3.5 − 2.0 = 1.5 eV. 5.5 eV adds the work function, but it is energy the electron must spend to escape."
+  }
+]

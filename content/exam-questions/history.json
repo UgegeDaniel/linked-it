@@ -1,0 +1,827 @@
+[
+  {
+    "id": "5e6af5bf2979a532c813a67c4a3705ff",
+    "question": "In which year was the Battle of Hastings fought?",
+    "options": [
+      "1415",
+      "1066",
+      "1086",
+      "1215"
+    ],
+    "answer": "1066",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Medieval Britain",
+    "explanation": "William of Normandy defeated King Harold at Hastings in 1066 and became king of England. 1086 is the year the Domesday Book was completed, which is easy to confuse."
+  },
+  {
+    "id": "5ce201f1252546f9cdc165fcd476f215",
+    "question": "Magna Carta was sealed in 1215 by which English king?",
+    "options": [
+      "Edward I",
+      "John",
+      "Henry II",
+      "Richard I"
+    ],
+    "answer": "John",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Medieval Britain",
+    "explanation": "Rebel barons forced King John to agree to Magna Carta at Runnymede in 1215. Richard I was John's brother and had died in 1199."
+  },
+  {
+    "id": "f4effe441c46d3e7db0f3f37aab7c37b",
+    "question": "The Domesday Book, completed in 1086, was mainly:",
+    "options": [
+      "a chronicle telling the story of the Norman Conquest",
+      "a survey of land and property in England, so William I knew what was owned and could be taxed",
+      "a list of knights who went on the Crusades",
+      "a code of laws for the Church in England"
+    ],
+    "answer": "a survey of land and property in England, so William I knew what was owned and could be taxed",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Medieval Britain",
+    "explanation": "William's officials recorded who held land, and its resources and value, across most of England. The story of the Conquest is told in sources such as the Bayeux Tapestry, not the Domesday Book."
+  },
+  {
+    "id": "4ebcef7b5d921555ff1f960988f3bcff",
+    "question": "Which long-term change in England is most closely linked to the Black Death of 1348–50?",
+    "options": [
+      "The Hundred Years War came to an end",
+      "A rapid rise in population that caused famine",
+      "Labour shortages let surviving peasants demand higher wages, weakening serfdom",
+      "The feudal system became stronger than ever"
+    ],
+    "answer": "Labour shortages let surviving peasants demand higher wages, weakening serfdom",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Medieval Britain",
+    "explanation": "The plague killed perhaps a third or more of the population, so workers were scarce and could bargain for better pay and freedom. The population fell sharply rather than rising."
+  },
+  {
+    "id": "1c958ca6b7e1047acd1fab598f9820da",
+    "question": "Henry VIII broke away from the Roman Catholic Church mainly because the Pope refused to:",
+    "options": [
+      "crown his son Edward as king",
+      "let him invade France",
+      "give him lands in Ireland",
+      "annul his marriage to Catherine of Aragon"
+    ],
+    "answer": "annul his marriage to Catherine of Aragon",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Tudor and Stuart Britain",
+    "explanation": "Henry wanted a male heir and to marry Anne Boleyn, so he needed the marriage cancelled. When the Pope refused, Henry made himself Supreme Head of the Church of England in 1534."
+  },
+  {
+    "id": "36c386b060892c1d9087feaaa86cac6d",
+    "question": "The Spanish Armada sailed against England in 1588 during the reign of:",
+    "options": [
+      "Mary I",
+      "Elizabeth I",
+      "Henry VIII",
+      "James I"
+    ],
+    "answer": "Elizabeth I",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Tudor and Stuart Britain",
+    "explanation": "Philip II of Spain sent the Armada against Elizabeth I, partly because of English support for Protestant rebels and attacks on Spanish ships. Mary I had died in 1558 and had been married to Philip."
+  },
+  {
+    "id": "c3b6a3ffdafab3df87a14da49b7da706",
+    "question": "The English Civil War (1642–1651) was fought mainly between:",
+    "options": [
+      "supporters of King Charles I (Royalists) and supporters of Parliament (Parliamentarians)",
+      "England and France",
+      "the houses of York and Lancaster",
+      "Catholic and Protestant armies from Ireland only"
+    ],
+    "answer": "supporters of King Charles I (Royalists) and supporters of Parliament (Parliamentarians)",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Tudor and Stuart Britain",
+    "explanation": "Arguments over money, religion and royal power led to war between Charles I and Parliament, which Parliament won. York against Lancaster was the Wars of the Roses in the 1400s."
+  },
+  {
+    "id": "5a8c8aacaf67b0e641d83b4e07bff7dd",
+    "question": "Why are the Glorious Revolution of 1688 and the Bill of Rights of 1689 seen as important?",
+    "options": [
+      "They restored the absolute power of the monarch",
+      "They abolished the monarchy and created a republic",
+      "They limited the monarch's power and confirmed the authority of Parliament",
+      "They united England and Scotland into one kingdom"
+    ],
+    "answer": "They limited the monarch's power and confirmed the authority of Parliament",
+    "difficulty": "Hard",
+    "type": "Conceptual",
+    "topic": "Tudor and Stuart Britain",
+    "explanation": "William III and Mary II accepted that the Crown could not, for example, raise taxes or keep a standing army in peacetime without Parliament's consent. The union with Scotland came later, in the Acts of Union of 1707."
+  },
+  {
+    "id": "4c62cb06dd2a29be7321b125bbd02914",
+    "question": "James Watt is best known for:",
+    "options": [
+      "inventing the flying shuttle",
+      "improving the steam engine by adding a separate condenser",
+      "inventing the spinning jenny",
+      "building the locomotive 'Rocket'"
+    ],
+    "answer": "improving the steam engine by adding a separate condenser",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "The Industrial Revolution",
+    "explanation": "Watt's separate condenser made steam engines far more efficient, so they could power factories. The 'Rocket' was built by George and Robert Stephenson."
+  },
+  {
+    "id": "2f28ce15768bf84177417fb95e60ef48",
+    "question": "Which was a key reason why the Industrial Revolution began in Britain?",
+    "options": [
+      "Britain had banned overseas trade",
+      "Britain had the largest population in the world",
+      "Britain had no colonies to distract it",
+      "Britain had plentiful coal and iron ore, and money to invest from trade"
+    ],
+    "answer": "Britain had plentiful coal and iron ore, and money to invest from trade",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "The Industrial Revolution",
+    "explanation": "Coal powered steam engines and iron built machines, while profits from trade and empire paid for new factories. Britain's population was much smaller than China's or India's, so size was not the reason."
+  },
+  {
+    "id": "588996be334289d5108f2b12fe39044e",
+    "question": "The Factory Act of 1833 is significant because it:",
+    "options": [
+      "limited child labour in textile mills and appointed factory inspectors",
+      "made trade unions legal",
+      "abolished slavery in the British Empire",
+      "gave all factory workers the vote"
+    ],
+    "answer": "limited child labour in textile mills and appointed factory inspectors",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "The Industrial Revolution",
+    "explanation": "It banned children under 9 from textile mills, limited the hours of older children and created inspectors to enforce this. Slavery was abolished by a different law passed the same year, the Slavery Abolition Act."
+  },
+  {
+    "id": "d16adde9feb23b4506025819a0a2bde5",
+    "question": "In 1854, which investigation helped show that cholera spreads through contaminated water?",
+    "options": [
+      "Louis Pasteur's work on germ theory",
+      "John Snow's study of the Broad Street water pump in London",
+      "Alexander Fleming's discovery of penicillin",
+      "Edward Jenner's smallpox vaccination"
+    ],
+    "answer": "John Snow's study of the Broad Street water pump in London",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "The Industrial Revolution",
+    "explanation": "Snow mapped cholera deaths and found they clustered around one pump; when its handle was removed, cases fell. Pasteur's germ theory came in the 1860s, after Snow's work."
+  },
+  {
+    "id": "6d22a7dfdb4d206e19dade694600ed27",
+    "question": "In 1957, which British colony became the first in West Africa to gain independence?",
+    "options": [
+      "Ghana (the Gold Coast)",
+      "Kenya",
+      "Sierra Leone",
+      "Nigeria"
+    ],
+    "answer": "Ghana (the Gold Coast)",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Empire and decolonisation",
+    "explanation": "The Gold Coast became independent as Ghana on 6 March 1957, often described as the first colony in sub-Saharan Africa to do so. Nigeria followed in 1960, Sierra Leone in 1961 and Kenya in 1963."
+  },
+  {
+    "id": "6f0cab681f5436116aa75e197518db54",
+    "question": "In which year did Nigeria gain independence from Britain?",
+    "options": [
+      "1963",
+      "1960",
+      "1914",
+      "1957"
+    ],
+    "answer": "1960",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Empire and decolonisation",
+    "explanation": "Nigeria became independent on 1 October 1960. 1963 is when it became a republic, and 1914 is when Northern and Southern Nigeria were amalgamated."
+  },
+  {
+    "id": "d97090f08cb76bc164bdace1e077e797",
+    "question": "Indirect rule, used by the British in Northern Nigeria, meant governing:",
+    "options": [
+      "through elected local councils",
+      "only through British officials at every level",
+      "through military officers in every town",
+      "through existing traditional rulers such as the emirs"
+    ],
+    "answer": "through existing traditional rulers such as the emirs",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Empire and decolonisation",
+    "explanation": "Lugard used the emirs' existing systems of tax and justice, under British supervision, which was cheaper than sending many officials. Using British officials at every level would be direct rule."
+  },
+  {
+    "id": "c7fef0afc4ed353b08ff71cdf827c824",
+    "question": "What did the Berlin Conference of 1884–85 do?",
+    "options": [
+      "It set rules for European powers claiming territory in Africa",
+      "It granted independence to African colonies",
+      "It ended the Atlantic slave trade",
+      "It created the League of Nations"
+    ],
+    "answer": "It set rules for European powers claiming territory in Africa",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Empire and decolonisation",
+    "explanation": "European powers agreed how claims to African land would be recognised, speeding up the 'Scramble for Africa'; no Africans were invited. Independence came much later, mostly from the 1950s onwards."
+  },
+  {
+    "id": "711746e7c25b3111d55f198bdbf6a8f0",
+    "question": "Kwame Nkrumah is best known as:",
+    "options": [
+      "the first president of Senegal",
+      "the first president of Kenya",
+      "the leader of Ghana's independence movement and its first prime minister and president",
+      "the first president of Nigeria"
+    ],
+    "answer": "the leader of Ghana's independence movement and its first prime minister and president",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Empire and decolonisation",
+    "explanation": "Nkrumah led the Gold Coast to independence as Ghana in 1957. Nigeria's first president was Nnamdi Azikiwe."
+  },
+  {
+    "id": "cd1eaf635e79bdccf105528eebbd8323",
+    "question": "What did the British Act of Parliament passed in 1807 abolish?",
+    "options": [
+      "The Corn Laws",
+      "Serfdom in England",
+      "The slave trade in the British Empire",
+      "Slavery itself throughout the British Empire"
+    ],
+    "answer": "The slave trade in the British Empire",
+    "difficulty": "Hard",
+    "type": "Recall",
+    "topic": "Empire and decolonisation",
+    "explanation": "The 1807 Act banned British ships from carrying enslaved Africans, but people already enslaved stayed in slavery. Slavery itself was abolished by the Slavery Abolition Act of 1833."
+  },
+  {
+    "id": "94a34977c1337be8f79040bb8d4a532e",
+    "question": "The assassination that set off the crisis leading to the First World War in 1914 was of:",
+    "options": [
+      "Tsar Nicholas II of Russia",
+      "Kaiser Wilhelm II of Germany",
+      "Otto von Bismarck",
+      "Archduke Franz Ferdinand of Austria-Hungary"
+    ],
+    "answer": "Archduke Franz Ferdinand of Austria-Hungary",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "The First World War",
+    "explanation": "Franz Ferdinand, heir to the Austro-Hungarian throne, was shot in Sarajevo on 28 June 1914. Kaiser Wilhelm II survived the war and abdicated in 1918."
+  },
+  {
+    "id": "611a9dfb2ddcb958cfb9c55752b6d5c4",
+    "question": "Historians often sum up the long-term causes of the First World War as 'MAIN'. What does the 'A' stand for?",
+    "options": [
+      "Assassination",
+      "Alliances",
+      "Appeasement",
+      "Armistice"
+    ],
+    "answer": "Alliances",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "The First World War",
+    "explanation": "MAIN stands for Militarism, Alliances, Imperialism and Nationalism. The assassination was the short-term trigger, not one of the long-term causes."
+  },
+  {
+    "id": "505037679a25b1c64ec7ffc737be551a",
+    "question": "The Battle of the Somme (1916) is remembered especially for:",
+    "options": [
+      "the surrender of the Russian army",
+      "huge losses, including about 57,000 British casualties on its first day",
+      "ending the First World War",
+      "the first use of atomic weapons"
+    ],
+    "answer": "huge losses, including about 57,000 British casualties on its first day",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "The First World War",
+    "explanation": "1 July 1916 is still the bloodiest day in British military history, and the battle gained only a few miles. The war ended with the armistice of November 1918, not at the Somme."
+  },
+  {
+    "id": "db94956bd4ca019fc25bb1f9e34e290e",
+    "question": "The Treaty of Versailles (1919) included a 'war guilt' clause. What did it do?",
+    "options": [
+      "It created the United Nations",
+      "It made Germany accept blame for the war, which justified reparations",
+      "It split the cost of the war equally between all countries",
+      "It blamed Austria-Hungary alone for the war"
+    ],
+    "answer": "It made Germany accept blame for the war, which justified reparations",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "The First World War",
+    "explanation": "Article 231 made Germany accept responsibility for the war's loss and damage, which was the basis for reparations payments. The United Nations was not created until 1945."
+  },
+  {
+    "id": "f4caffb8fa9722e3215068d8c8e50cf3",
+    "question": "Which reasons helped bring the USA into the First World War in 1917?",
+    "options": [
+      "The Russian Revolution",
+      "Germany's unrestricted submarine warfare and the Zimmermann Telegram",
+      "The Japanese attack on Pearl Harbor",
+      "Germany's invasion of Poland"
+    ],
+    "answer": "Germany's unrestricted submarine warfare and the Zimmermann Telegram",
+    "difficulty": "Hard",
+    "type": "Conceptual",
+    "topic": "The First World War",
+    "explanation": "U-boats sank American ships, and the Zimmermann Telegram revealed a German offer to help Mexico regain US land. Pearl Harbor brought the USA into the Second World War in 1941."
+  },
+  {
+    "id": "e1cf4af3cf905c80b4739676e258c0c4",
+    "question": "The Second World War began in Europe in September 1939 when Germany invaded:",
+    "options": [
+      "France",
+      "Poland",
+      "Belgium",
+      "the Soviet Union"
+    ],
+    "answer": "Poland",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "The Second World War",
+    "explanation": "Germany invaded Poland on 1 September 1939, and Britain and France declared war two days later. Germany did not invade the Soviet Union until June 1941."
+  },
+  {
+    "id": "ce6cb2ad32da9cb2112f6fb4768107c8",
+    "question": "The Japanese attack on Pearl Harbor in December 1941 brought which country into the Second World War?",
+    "options": [
+      "Britain",
+      "Australia",
+      "The United States",
+      "Canada"
+    ],
+    "answer": "The United States",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "The Second World War",
+    "explanation": "The attack on the US naval base in Hawaii led the USA to declare war on Japan, and Germany then declared war on the USA. Canada, Australia and Britain had been at war since 1939."
+  },
+  {
+    "id": "78ba9fa8534e11e113a0c1e3cc6ba99c",
+    "question": "In the 1930s, 'appeasement' referred to:",
+    "options": [
+      "the Soviet Union's alliance with Britain",
+      "British and French policy of giving in to some of Hitler's demands to avoid war",
+      "the Allied plan to invade Normandy",
+      "the USA's policy of lending weapons to Britain"
+    ],
+    "answer": "British and French policy of giving in to some of Hitler's demands to avoid war",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "The Second World War",
+    "explanation": "The best-known example is the Munich Agreement of 1938, which let Germany take the Sudetenland. Lending weapons to Britain was Lend-Lease, a US policy from 1941."
+  },
+  {
+    "id": "a936a8d2cdfa101e9c59367a409a25bf",
+    "question": "D-Day, on 6 June 1944, was:",
+    "options": [
+      "the atomic bombing of Hiroshima",
+      "the day Germany surrendered",
+      "the start of the Battle of Britain",
+      "the Allied invasion of Normandy in northern France"
+    ],
+    "answer": "the Allied invasion of Normandy in northern France",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "The Second World War",
+    "explanation": "American, British, Canadian and other Allied troops landed on five Normandy beaches to open a western front. Germany did not surrender until May 1945."
+  },
+  {
+    "id": "59e5b0528a3b8f8a6299623e4fff84ca",
+    "question": "Why was the Nazi-Soviet Pact of August 1939 important?",
+    "options": [
+      "It made the Soviet Union declare war on Germany",
+      "It ended the Second World War in Europe",
+      "It let Hitler invade Poland without fearing a war with the Soviet Union",
+      "It created the NATO alliance"
+    ],
+    "answer": "It let Hitler invade Poland without fearing a war with the Soviet Union",
+    "difficulty": "Hard",
+    "type": "Conceptual",
+    "topic": "The Second World War",
+    "explanation": "Germany and the USSR promised not to attack each other and secretly agreed to divide Poland, so Hitler invaded Poland on 1 September, nine days later. The USSR fought Germany only after Germany invaded it in 1941."
+  },
+  {
+    "id": "bfdeedfd6706b66cac4182fe95515814",
+    "question": "The Berlin Wall was built in 1961. In which year did it fall?",
+    "options": [
+      "1975",
+      "1991",
+      "1989",
+      "1945"
+    ],
+    "answer": "1989",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "The Cold War",
+    "explanation": "East Germany opened the border crossings on 9 November 1989 and crowds began tearing down the wall. 1991 is when the Soviet Union itself broke up."
+  },
+  {
+    "id": "145f6044fbd5eef8bd190fcece6813f7",
+    "question": "The Truman Doctrine of 1947 committed the United States to:",
+    "options": [
+      "beating the Soviet Union to the Moon",
+      "supporting countries resisting communism, a policy known as containment",
+      "rebuilding the economy of Japan only",
+      "withdrawing all US troops from Europe"
+    ],
+    "answer": "supporting countries resisting communism, a policy known as containment",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "The Cold War",
+    "explanation": "Truman promised aid to 'free peoples', starting with Greece and Turkey, to stop communism spreading. The race to the Moon came in the 1960s."
+  },
+  {
+    "id": "5745c155b2c538118556f4a84a6fbc17",
+    "question": "The Marshall Plan was:",
+    "options": [
+      "a Soviet aid programme for Eastern Europe",
+      "a military alliance of Western countries",
+      "a US programme of economic aid to help rebuild Europe after the Second World War",
+      "a plan to divide Germany into zones"
+    ],
+    "answer": "a US programme of economic aid to help rebuild Europe after the Second World War",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "The Cold War",
+    "explanation": "Billions of dollars went to rebuild Western European economies and make communism less attractive. The Western military alliance was NATO, formed in 1949."
+  },
+  {
+    "id": "1ad2b5a0c525d0ffa9ddee0e6d05e19d",
+    "question": "How did the Cuban Missile Crisis of October 1962 end?",
+    "options": [
+      "The USA and USSR signed the treaty that created NATO",
+      "The USSR agreed to remove its missiles from Cuba, and the USA promised not to invade Cuba",
+      "The USA invaded Cuba and removed Fidel Castro",
+      "Cuba launched missiles at Florida"
+    ],
+    "answer": "The USSR agreed to remove its missiles from Cuba, and the USA promised not to invade Cuba",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "The Cold War",
+    "explanation": "Khrushchev withdrew the missiles; Kennedy publicly promised not to invade Cuba and secretly agreed to remove US missiles from Turkey. The US-backed invasion of Cuba, at the Bay of Pigs, had failed in 1961, before the crisis."
+  },
+  {
+    "id": "89dfb2d83c0bbac43cad7888b99a1ee0",
+    "question": "How did the Berlin Blockade of 1948–49 end?",
+    "options": [
+      "The USA invaded East Germany",
+      "West Berlin was handed over to the Soviet Union",
+      "The Western Allies supplied West Berlin by air until Stalin lifted the blockade",
+      "The Western Allies built the Berlin Wall"
+    ],
+    "answer": "The Western Allies supplied West Berlin by air until Stalin lifted the blockade",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "The Cold War",
+    "explanation": "The Berlin Airlift flew in food and fuel for about 11 months, and Stalin lifted the blockade in May 1949. The Berlin Wall was built later, in 1961, and by East Germany, not the West."
+  },
+  {
+    "id": "2ffa7188932dd498b2458424feedd5cf",
+    "question": "The Declaration of Independence was adopted by the Continental Congress on:",
+    "options": [
+      "3 September 1783",
+      "19 April 1775",
+      "17 September 1787",
+      "4 July 1776"
+    ],
+    "answer": "4 July 1776",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "The American Revolution and Constitution",
+    "explanation": "Congress adopted the Declaration on 4 July 1776, now Independence Day. 17 September 1787 is when the Constitution was signed."
+  },
+  {
+    "id": "e14edf70a2d3c7c07e819f075440cb66",
+    "question": "The colonists' slogan 'No taxation without representation' protested that:",
+    "options": [
+      "they had no king to rule them",
+      "they were taxed by a British Parliament in which they had no elected members",
+      "their own assemblies taxed them too heavily",
+      "they paid no taxes at all"
+    ],
+    "answer": "they were taxed by a British Parliament in which they had no elected members",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "The American Revolution and Constitution",
+    "explanation": "Taxes such as the Stamp Act were passed in London, where the colonies elected no MPs. The colonists accepted taxes voted by their own assemblies, so that was not the complaint."
+  },
+  {
+    "id": "aef40ca92f57d1853d40856e27affd59",
+    "question": "What are the first ten amendments to the US Constitution called?",
+    "options": [
+      "The Articles of Confederation",
+      "The Declaration of Independence",
+      "The Bill of Rights",
+      "The Federalist Papers"
+    ],
+    "answer": "The Bill of Rights",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "The American Revolution and Constitution",
+    "explanation": "The Bill of Rights, ratified in 1791, protects freedoms such as speech, religion and a fair trial. The Articles of Confederation were the earlier plan of government that the Constitution replaced."
+  },
+  {
+    "id": "2e37b140e602a860548b27d112ec95f8",
+    "question": "Which principle of the US Constitution divides government power between a legislative, an executive and a judicial branch?",
+    "options": [
+      "Judicial review",
+      "Separation of powers",
+      "Popular sovereignty",
+      "Federalism"
+    ],
+    "answer": "Separation of powers",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "The American Revolution and Constitution",
+    "explanation": "Separation of powers splits government into Congress, the President and the courts. Federalism is different: it divides power between the national government and the states."
+  },
+  {
+    "id": "5d2ba8bfd8d4e2dd57d1c731a2fbd1cb",
+    "question": "What was a major weakness of the national government under the Articles of Confederation (1781–1789)?",
+    "options": [
+      "It could not collect taxes directly",
+      "It could force citizens to join the army",
+      "Its Supreme Court regularly overruled the states",
+      "It had a president with too much power"
+    ],
+    "answer": "It could not collect taxes directly",
+    "difficulty": "Hard",
+    "type": "Conceptual",
+    "topic": "The American Revolution and Constitution",
+    "explanation": "Congress could only ask the states for money, so it was often unable to pay debts or an army. The Articles had no chief executive and no national supreme court at all, so the first two options cannot be right."
+  },
+  {
+    "id": "3bd752044b9b903287a0a00776f62800",
+    "question": "What did the Great (Connecticut) Compromise of 1787 settle?",
+    "options": [
+      "Whether a Bill of Rights should be added",
+      "Where the national capital would be built",
+      "How enslaved people would be counted when working out population",
+      "Representation in Congress: equal votes per state in the Senate and representation by population in the House"
+    ],
+    "answer": "Representation in Congress: equal votes per state in the Senate and representation by population in the House",
+    "difficulty": "Hard",
+    "type": "Recall",
+    "topic": "The American Revolution and Constitution",
+    "explanation": "It combined the small states' wish for equal representation with the large states' wish for representation by population. Counting enslaved people was settled by a separate deal, the Three-Fifths Compromise."
+  },
+  {
+    "id": "7d4c81c6e9775c96abf7612fc4d7453d",
+    "question": "Who was President of the United States during the Civil War?",
+    "options": [
+      "George Washington",
+      "Andrew Jackson",
+      "Abraham Lincoln",
+      "Ulysses S. Grant"
+    ],
+    "answer": "Abraham Lincoln",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "The US Civil War and Reconstruction",
+    "explanation": "Lincoln was president from 1861 until he was assassinated in April 1865. Grant was the leading Union general and became president later, in 1869."
+  },
+  {
+    "id": "00e2ad01b7789ca63d31752cda0ee315",
+    "question": "The Emancipation Proclamation of 1863 declared free:",
+    "options": [
+      "only enslaved people who joined the Union army",
+      "enslaved people in the Confederate states that were in rebellion",
+      "all enslaved people everywhere in the United States",
+      "only enslaved people in the border states loyal to the Union"
+    ],
+    "answer": "enslaved people in the Confederate states that were in rebellion",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "The US Civil War and Reconstruction",
+    "explanation": "Lincoln's proclamation applied only to areas in rebellion, as a war measure. Slavery was ended everywhere in the USA by the 13th Amendment in 1865."
+  },
+  {
+    "id": "1daa1899131a4b22fb7e7ebf2c4cc516",
+    "question": "Which amendment to the US Constitution, ratified in 1865, abolished slavery?",
+    "options": [
+      "The 15th Amendment",
+      "The 14th Amendment",
+      "The 13th Amendment",
+      "The 19th Amendment"
+    ],
+    "answer": "The 13th Amendment",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "The US Civil War and Reconstruction",
+    "explanation": "The 13th Amendment abolished slavery. The 14th (1868) gave citizenship and equal protection, and the 15th (1870) protected the vote from racial discrimination."
+  },
+  {
+    "id": "b2c80d12fc95f941ac9efa9c7c5770d6",
+    "question": "The 'Black Codes' passed by Southern states after 1865 were:",
+    "options": [
+      "laws that restricted the freedom and rights of formerly enslaved African Americans",
+      "amendments to the US Constitution",
+      "military orders issued by the Union army",
+      "laws that gave land to formerly enslaved people"
+    ],
+    "answer": "laws that restricted the freedom and rights of formerly enslaved African Americans",
+    "difficulty": "Hard",
+    "type": "Recall",
+    "topic": "The US Civil War and Reconstruction",
+    "explanation": "The codes limited where Black Americans could work, live and travel, keeping them in near-slavery. Giving land to freed people is the opposite of what the codes did; Congress responded to the codes with the Civil Rights Act of 1866 and the 14th Amendment."
+  },
+  {
+    "id": "4a3d1d6ebc943581d6f12827eb7e976d",
+    "question": "Rosa Parks' arrest in December 1955 for refusing to give up her bus seat led to:",
+    "options": [
+      "the Little Rock school crisis",
+      "the Brown v. Board of Education ruling",
+      "the March on Washington",
+      "the Montgomery Bus Boycott"
+    ],
+    "answer": "the Montgomery Bus Boycott",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "The civil rights movement",
+    "explanation": "Black residents of Montgomery, Alabama, refused to ride the buses for over a year until bus segregation was ended. Brown v. Board came earlier, in 1954."
+  },
+  {
+    "id": "96d1f881d4b234b3104d4884da9ebd59",
+    "question": "What did the US Supreme Court rule in Brown v. Board of Education (1954)?",
+    "options": [
+      "Literacy tests for voters were illegal",
+      "Segregation on interstate buses was illegal",
+      "'Separate but equal' facilities were constitutional",
+      "Racial segregation in public schools was unconstitutional"
+    ],
+    "answer": "Racial segregation in public schools was unconstitutional",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "The civil rights movement",
+    "explanation": "The Court said separate schools were 'inherently unequal'. 'Separate but equal' was the earlier 1896 ruling in Plessy v. Ferguson, which Brown overturned for schools."
+  },
+  {
+    "id": "4cecea9a71d10f248a9e04573118822e",
+    "question": "Where did Martin Luther King Jr. give his 'I Have a Dream' speech?",
+    "options": [
+      "At the March on Washington in 1963",
+      "At the Selma to Montgomery march in 1965",
+      "In Memphis in 1968",
+      "During the Montgomery Bus Boycott in 1955"
+    ],
+    "answer": "At the March on Washington in 1963",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "The civil rights movement",
+    "explanation": "King spoke at the Lincoln Memorial on 28 August 1963 to about 250,000 people. Memphis in 1968 is where he gave his last speech, the day before he was killed."
+  },
+  {
+    "id": "c0d77779af5f36e0e156ba554871ff8b",
+    "question": "What did the US Voting Rights Act of 1965 mainly do?",
+    "options": [
+      "It ended segregation in public schools",
+      "It abolished slavery",
+      "It banned practices such as literacy tests that kept Black Americans from voting",
+      "It gave women the right to vote"
+    ],
+    "answer": "It banned practices such as literacy tests that kept Black Americans from voting",
+    "difficulty": "Hard",
+    "type": "Recall",
+    "topic": "The civil rights movement",
+    "explanation": "The Act outlawed discriminatory voting tests and let federal officials oversee registration in areas with a history of discrimination. Women gained the vote in 1920, through the 19th Amendment."
+  },
+  {
+    "id": "9ca073d5156da3e8dda74a91b276de96",
+    "question": "In which year did Canadian Confederation take place?",
+    "options": [
+      "1931",
+      "1982",
+      "1776",
+      "1867"
+    ],
+    "answer": "1867",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Canadian history",
+    "explanation": "The British North America Act created the Dominion of Canada on 1 July 1867. 1982 is when the constitution was patriated with the Charter of Rights and Freedoms."
+  },
+  {
+    "id": "440ffee02fd8df0db377a571a9d6d1aa",
+    "question": "Which four provinces formed Canada at Confederation in 1867?",
+    "options": [
+      "Ontario, Quebec, Alberta and Saskatchewan",
+      "Ontario, Quebec, Manitoba and British Columbia",
+      "Ontario, Quebec, Nova Scotia and New Brunswick",
+      "Quebec, Nova Scotia, Prince Edward Island and Newfoundland"
+    ],
+    "answer": "Ontario, Quebec, Nova Scotia and New Brunswick",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Canadian history",
+    "explanation": "These four provinces were the founders. Manitoba joined in 1870, British Columbia in 1871, Prince Edward Island in 1873 and Newfoundland only in 1949."
+  },
+  {
+    "id": "4f3d9f9f9d5479eb012528cef7b691d9",
+    "question": "Who was Canada's first Prime Minister?",
+    "options": [
+      "Sir Wilfrid Laurier",
+      "Sir John A. Macdonald",
+      "George-Étienne Cartier",
+      "Pierre Trudeau"
+    ],
+    "answer": "Sir John A. Macdonald",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Canadian history",
+    "explanation": "Macdonald led the push for Confederation and became Prime Minister in 1867. Cartier was also a Father of Confederation but never Prime Minister."
+  },
+  {
+    "id": "665d307ba55ebdddc0b5ab9f5f11270f",
+    "question": "Why is the Battle of Vimy Ridge (April 1917) significant in Canadian history?",
+    "options": [
+      "It was Canada's first defeat in the Second World War",
+      "It was the battle that won Canada its full independence from Britain",
+      "All four Canadian divisions attacked together for the first time and won, and it became a symbol of national identity",
+      "It was the last battle of the First World War"
+    ],
+    "answer": "All four Canadian divisions attacked together for the first time and won, and it became a symbol of national identity",
+    "difficulty": "Hard",
+    "type": "Conceptual",
+    "topic": "Canadian history",
+    "explanation": "Capturing the ridge earned Canada great respect and is often called a 'birth of a nation' moment. It did not bring legal independence; that grew gradually, through steps such as the Statute of Westminster in 1931."
+  },
+  {
+    "id": "7827040320418d27977c7a36ffd7dae2",
+    "question": "Which of these is a primary source for a study of the First World War?",
+    "options": [
+      "A diary kept by a nurse in France in 1916",
+      "A documentary film made in 1995",
+      "An encyclopedia article about the war",
+      "A history textbook published in 2010"
+    ],
+    "answer": "A diary kept by a nurse in France in 1916",
+    "difficulty": "Easy",
+    "type": "Conceptual",
+    "topic": "Historical skills",
+    "explanation": "A primary source is created at the time by someone involved, like a wartime diary. The textbook, documentary and encyclopedia were made later, so they are secondary sources."
+  },
+  {
+    "id": "e30b10db433659b8e4511986f480f14d",
+    "question": "A historian is using a British government poster from 1940 that shows cheerful families 'carrying on' during the Blitz. Why should it be used carefully as evidence of how people really felt?",
+    "options": [
+      "Posters were not seen by the public in 1940",
+      "It was made long after the war ended",
+      "It is propaganda designed to keep up morale, so it may not show people's true feelings",
+      "It is a secondary source written by a historian"
+    ],
+    "answer": "It is propaganda designed to keep up morale, so it may not show people's true feelings",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Historical skills",
+    "explanation": "The poster's purpose was to persuade, so it shows what the government wanted people to feel. It is still a primary source from the time, so calling it secondary is wrong."
+  },
+  {
+    "id": "f0b7ff5d08cd6d6248b82d175d2a4aa9",
+    "question": "A soldier's letter home from 1916 says that morale 'could not be higher'. Army officers read and censored soldiers' letters. What is the best judgement about this source?",
+    "options": [
+      "Censorship may have stopped him writing honestly, so it may not show true morale",
+      "It must be accurate because the writer was an eyewitness",
+      "It proves that all soldiers had high morale in 1916",
+      "It is a secondary source, so it has no value"
+    ],
+    "answer": "Censorship may have stopped him writing honestly, so it may not show true morale",
+    "difficulty": "Hard",
+    "type": "Application",
+    "topic": "Historical skills",
+    "explanation": "Knowing letters were read, he might hide bad news, and he might also want to reassure his family. Being an eyewitness does not guarantee accuracy, and one letter cannot prove what every soldier felt."
+  },
+  {
+    "id": "9961563ca88dec053e8ebef785ca2c04",
+    "question": "Which of these events happened earliest?",
+    "options": [
+      "The defeat of the Spanish Armada",
+      "The Glorious Revolution",
+      "The sealing of Magna Carta",
+      "The Battle of Waterloo"
+    ],
+    "answer": "The sealing of Magna Carta",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Historical skills",
+    "explanation": "Magna Carta dates from 1215; the Armada was 1588, the Glorious Revolution 1688 and Waterloo 1815. Putting events in order is called chronology."
+  }
+]

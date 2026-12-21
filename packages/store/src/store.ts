@@ -42,7 +42,8 @@ export type ThemeMode = (typeof THEME_MODES)[number];
 export interface Quiz {
   id: string;
   userId: string;
-  kind: 'daily' | 'practice';
+  /** daily: the day's test; practice: an adult's missed questions again; extra: a student's own extra test. */
+  kind: 'daily' | 'practice' | 'extra';
   /** The learner's calendar day, 'YYYY-MM-DD'. */
   forDate: string;
   durationSeconds: number;
@@ -51,6 +52,12 @@ export interface Quiz {
   startedAt: Date | null;
   submittedAt: Date | null;
   correct: number | null;
+  /**
+   * When the quiz became final: no more answers are taken and its score can be shown. Set when the
+   * learner submits it, or for one the server closed at its deadline, when answers made offline arrive,
+   * the results are opened or the offline window ends.
+   */
+  finalAt: Date | null;
 }
 
 export interface Answer {
@@ -214,12 +221,24 @@ export const APP_TABS = {
   } satisfies TableSpec<Settings>,
   quizzes: {
     name: 'App Quizzes',
-    header: ['QuizID', 'UserID', 'Kind', 'ForDate', 'DurationSeconds', 'Total', 'CreatedAt', 'StartedAt', 'SubmittedAt', 'Correct'],
-    toRow: (q) => [q.id, q.userId, q.kind, q.forDate, String(q.durationSeconds), String(q.total), date(q.createdAt), date(q.startedAt), date(q.submittedAt), int(q.correct)],
+    header: ['QuizID', 'UserID', 'Kind', 'ForDate', 'DurationSeconds', 'Total', 'CreatedAt', 'StartedAt', 'SubmittedAt', 'Correct', 'FinalAt'],
+    toRow: (q) => [
+      q.id,
+      q.userId,
+      q.kind,
+      q.forDate,
+      String(q.durationSeconds),
+      String(q.total),
+      date(q.createdAt),
+      date(q.startedAt),
+      date(q.submittedAt),
+      int(q.correct),
+      date(q.finalAt),
+    ],
     fromRow: (c) => ({
       id: c('QuizID'),
       userId: c('UserID'),
-      kind: c('Kind') === 'practice' ? 'practice' : 'daily',
+      kind: oneOf(['daily', 'practice', 'extra'] as const, c('Kind'), 'daily'),
       forDate: c('ForDate'),
       durationSeconds: parseInt10(c('DurationSeconds')) ?? 0,
       total: parseInt10(c('Total')) ?? 0,
@@ -227,6 +246,7 @@ export const APP_TABS = {
       startedAt: parseDate(c('StartedAt')),
       submittedAt: parseDate(c('SubmittedAt')),
       correct: parseInt10(c('Correct')),
+      finalAt: parseDate(c('FinalAt')),
     }),
   } satisfies TableSpec<Quiz>,
   answers: {
@@ -458,6 +478,15 @@ const SHORT_NAMES: Record<string, string> = {
   'full stack web development': 'Web Dev',
   'credit risk analysis': 'Credit Risk',
   'credit risk': 'Credit Risk',
+  // Students' exam subjects: the same short names as EXAM_SUBJECTS in @linkedit/core.
+  'english language': 'English',
+  mathematics: 'Maths',
+  'literature in english': 'Literature',
+  'further mathematics': 'Further Maths',
+  'civic education': 'Civic Ed',
+  'agricultural science': 'Agric Science',
+  'english literature': 'Literature',
+  'computer science': 'Computing',
 };
 
 export function slug(s: string): string {

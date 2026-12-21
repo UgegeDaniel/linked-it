@@ -1,0 +1,827 @@
+[
+  {
+    "id": "462daebc7aca39be22c7814a1b44459e",
+    "question": "Which soil particles are the smallest?",
+    "options": [
+      "Sand",
+      "Silt",
+      "Gravel",
+      "Clay"
+    ],
+    "answer": "Clay",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Soil science",
+    "explanation": "Clay particles are less than 0.002 mm across, smaller than silt and much smaller than sand. Silt is fine, but its particles are still larger than clay."
+  },
+  {
+    "id": "0ef606e901dfd9a145dfb1b2425e3df0",
+    "question": "The breaking up of rocks by heating in the day and cooling at night is an example of",
+    "options": [
+      "physical weathering",
+      "chemical weathering",
+      "leaching",
+      "biological weathering"
+    ],
+    "answer": "physical weathering",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Soil science",
+    "explanation": "Repeated expansion and contraction cracks rock without changing what it is made of, so it is physical (mechanical) weathering. Chemical weathering changes the minerals themselves, for example by reacting with water."
+  },
+  {
+    "id": "f42b6dd8bb8416f7d04ff26f3826a705",
+    "question": "Which major nutrient is mainly responsible for leafy growth and the dark green colour of plants?",
+    "options": [
+      "Phosphorus",
+      "Calcium",
+      "Potassium",
+      "Nitrogen"
+    ],
+    "answer": "Nitrogen",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Soil science",
+    "explanation": "Nitrogen is needed to make proteins and chlorophyll, so it promotes leafy, green growth. Phosphorus mainly helps root development and seed formation."
+  },
+  {
+    "id": "dfa0d73af41d4e6802dea5ce73128751",
+    "question": "Clay and humus hold plant nutrients such as K⁺ and Ca²⁺ much better than sand does. Why?",
+    "options": [
+      "They are always acidic, which stores nutrients",
+      "Their tiny particles carry negative charges that attract and hold positively charged nutrient ions",
+      "They have large pores that trap the nutrients",
+      "They contain nitrogen-fixing bacteria that make the nutrients"
+    ],
+    "answer": "Their tiny particles carry negative charges that attract and hold positively charged nutrient ions",
+    "difficulty": "Hard",
+    "type": "Conceptual",
+    "topic": "Soil science",
+    "explanation": "Clay and humus colloids are negatively charged and have a huge surface area, so they hold cations (high cation exchange capacity). Sand has large pores, which actually let nutrients wash away."
+  },
+  {
+    "id": "bbfadee7a8bb73f919b9f46ebb270807",
+    "question": "A farmer's soil test shows a pH of 4.5. What is the best way to correct this?",
+    "options": [
+      "Irrigate the soil heavily",
+      "Apply agricultural lime",
+      "Apply ammonium sulfate fertiliser",
+      "Add sulfur to the soil"
+    ],
+    "answer": "Apply agricultural lime",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Soil science",
+    "explanation": "pH 4.5 is very acidic; lime (calcium carbonate) neutralises the acidity. Ammonium sulfate makes soil even more acidic."
+  },
+  {
+    "id": "e05f9f27c215d5bc13e11ea7c0dfad62",
+    "question": "What is leaching?",
+    "options": [
+      "The removal of topsoil by wind",
+      "The breakdown of organic matter into humus",
+      "The washing of soluble nutrients down below the root zone by water",
+      "The movement of water up through the soil by capillarity"
+    ],
+    "answer": "The washing of soluble nutrients down below the root zone by water",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Soil science",
+    "explanation": "Heavy rain carries dissolved nutrients down beyond the reach of roots, which is common in humid tropical soils. Removal of topsoil by wind is erosion, not leaching."
+  },
+  {
+    "id": "0cae079329508e82c8a76896af0d8aca",
+    "question": "How many kilograms of nitrogen are in a 50 kg bag of NPK 15-15-15 fertiliser?",
+    "options": [
+      "3.3 kg",
+      "15 kg",
+      "45 kg",
+      "7.5 kg"
+    ],
+    "answer": "7.5 kg",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Soil science",
+    "explanation": "The first number means 15% nitrogen, and 15% of 50 kg = 7.5 kg. 15 kg treats the 15 as kilograms instead of a percentage."
+  },
+  {
+    "id": "106fcc7024f7f085136497e7f1a5923d",
+    "question": "A farmer needs to supply 60 kg of nitrogen per hectare using urea, which contains 46% nitrogen. About how much urea is needed per hectare?",
+    "options": [
+      "60 kg",
+      "About 130 kg",
+      "About 28 kg",
+      "About 106 kg"
+    ],
+    "answer": "About 130 kg",
+    "difficulty": "Hard",
+    "type": "Calculation",
+    "topic": "Soil science",
+    "explanation": "Urea needed = 60 ÷ 0.46 ≈ 130 kg. 28 kg comes from multiplying 60 by 0.46, which gives far too little nitrogen."
+  },
+  {
+    "id": "a6eb0cf00a06fb43ee29b355ba868543",
+    "question": "Cassava is usually propagated by",
+    "options": [
+      "tubers",
+      "stem cuttings",
+      "seeds",
+      "suckers"
+    ],
+    "answer": "stem cuttings",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Crop production",
+    "explanation": "Farmers plant pieces of mature cassava stem, which root and grow quickly. Tubers are used for yam, not cassava."
+  },
+  {
+    "id": "2b01e3883f64afa7bf64de81a1232a8b",
+    "question": "Which of these crops is a legume?",
+    "options": [
+      "Sorghum",
+      "Maize",
+      "Cowpea",
+      "Cassava"
+    ],
+    "answer": "Cowpea",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Crop production",
+    "explanation": "Cowpea is a legume with root nodules that fix nitrogen. Maize and sorghum are cereals (grasses)."
+  },
+  {
+    "id": "99ec5ccc7686dff331f1fcdebe016f2f",
+    "question": "Which crop is grown mainly for a beverage?",
+    "options": [
+      "Cocoa",
+      "Groundnut",
+      "Rubber",
+      "Cotton"
+    ],
+    "answer": "Cocoa",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Crop production",
+    "explanation": "Cocoa beans are processed into cocoa powder and chocolate drinks. Groundnut is grown mainly for oil and food, not as a beverage."
+  },
+  {
+    "id": "708f2093b5caf12f5865bad38f88cf5d",
+    "question": "What is the main purpose of crop rotation?",
+    "options": [
+      "To grow only one crop so it is easy to harvest",
+      "To maintain soil fertility and reduce the build-up of pests and diseases",
+      "To make all crops ripen at the same time",
+      "To increase soil erosion so new soil is exposed"
+    ],
+    "answer": "To maintain soil fertility and reduce the build-up of pests and diseases",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Crop production",
+    "explanation": "Different crops use different nutrients and host different pests, so rotating them keeps soil healthy and breaks pest cycles. Growing only one crop is monocropping, which rotation is designed to avoid."
+  },
+  {
+    "id": "deabeac23813960880bfab285a58c41c",
+    "question": "Maize is planted at a spacing of 75 cm × 25 cm, one plant per stand. How many plants are needed for 1 hectare (10 000 m²)?",
+    "options": [
+      "53 333",
+      "13 333",
+      "40 000",
+      "5 333"
+    ],
+    "answer": "53 333",
+    "difficulty": "Hard",
+    "type": "Calculation",
+    "topic": "Crop production",
+    "explanation": "Each plant takes 0.75 m × 0.25 m = 0.1875 m², and 10 000 ÷ 0.1875 ≈ 53 333. 13 333 divides by 0.75 only, forgetting the 25 cm spacing within the row."
+  },
+  {
+    "id": "6db73cf9b25b01a60b1b2ad2e219be5d",
+    "question": "Why are excess seedlings removed (thinned) a few weeks after sowing?",
+    "options": [
+      "To make the soil more acidic",
+      "To provide planting material for another farm",
+      "To reduce competition for light, water and nutrients",
+      "To encourage pests to leave the farm"
+    ],
+    "answer": "To reduce competition for light, water and nutrients",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Crop production",
+    "explanation": "Thinning leaves the strongest seedlings with enough space and resources to grow well. Its aim is better growth, not producing extra planting material."
+  },
+  {
+    "id": "f885a036d966573a82d3bc8dcb56c9c3",
+    "question": "In a germination test, 45 out of 50 seeds germinate. What is the germination percentage?",
+    "options": [
+      "45%",
+      "95%",
+      "10%",
+      "90%"
+    ],
+    "answer": "90%",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Crop production",
+    "explanation": "Germination % = 45 ÷ 50 × 100 = 90%. 10% is the percentage that failed to germinate."
+  },
+  {
+    "id": "3a634b36606d08d98532620c63c11d2a",
+    "question": "What is a main benefit of mulching a crop?",
+    "options": [
+      "It removes nutrients from the soil",
+      "It speeds up soil erosion",
+      "It increases soil temperature to kill roots",
+      "It conserves soil moisture and suppresses weeds"
+    ],
+    "answer": "It conserves soil moisture and suppresses weeds",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Crop production",
+    "explanation": "A mulch layer of dry grass or leaves reduces evaporation, smothers weeds and protects soil from heavy rain. It reduces erosion rather than speeding it up."
+  },
+  {
+    "id": "db802d50d2b45ddd139e2aa84281b0a0",
+    "question": "Which of these animals is a ruminant?",
+    "options": [
+      "Chicken",
+      "Goat",
+      "Pig",
+      "Rabbit"
+    ],
+    "answer": "Goat",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Animal production",
+    "explanation": "Goats have a four-chambered stomach and chew the cud. Rabbits digest fibre in an enlarged caecum and are not true ruminants."
+  },
+  {
+    "id": "5fcc615f4352f1cad979be332bc13215",
+    "question": "In which part of a ruminant's stomach does most microbial digestion of cellulose take place?",
+    "options": [
+      "Rumen",
+      "Reticulum",
+      "Abomasum",
+      "Omasum"
+    ],
+    "answer": "Rumen",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Animal production",
+    "explanation": "The rumen is the large fermentation chamber where microbes break down cellulose. The abomasum is the 'true stomach' that secretes digestive juices like ours."
+  },
+  {
+    "id": "45a0c185975ff40b63ec9e979c3e393a",
+    "question": "What is the average gestation period of a sow (pig)?",
+    "options": [
+      "About 31 days",
+      "About 150 days",
+      "About 114 days",
+      "About 283 days"
+    ],
+    "answer": "About 114 days",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Animal production",
+    "explanation": "Sows farrow about 114 days (3 months, 3 weeks, 3 days) after mating. About 150 days is the gestation period of goats and sheep."
+  },
+  {
+    "id": "c555feffc398a887892cdde79bb0dec0",
+    "question": "Which cattle breed is native to West Africa and tolerant of trypanosomiasis?",
+    "options": [
+      "Hereford",
+      "Friesian",
+      "Jersey",
+      "N'Dama"
+    ],
+    "answer": "N'Dama",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Animal production",
+    "explanation": "N'Dama cattle are trypanotolerant and suited to humid West African zones. Friesian and Jersey are exotic dairy breeds that suffer badly from the disease."
+  },
+  {
+    "id": "53c5ef71d31550200485d49afa7856cb",
+    "question": "How long does it take a fertilised chicken egg to hatch?",
+    "options": [
+      "14 days",
+      "28 days",
+      "35 days",
+      "21 days"
+    ],
+    "answer": "21 days",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Animal production",
+    "explanation": "Chicken eggs hatch after about 21 days of incubation. 28 days is the incubation period of duck eggs."
+  },
+  {
+    "id": "9765bbc85d38483142213775587c0063",
+    "question": "Which feed ingredient is the best source of protein for livestock?",
+    "options": [
+      "Cassava peels",
+      "Groundnut cake",
+      "Rice bran",
+      "Maize grain"
+    ],
+    "answer": "Groundnut cake",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Animal production",
+    "explanation": "Groundnut cake, left after oil is pressed out, is rich in protein. Maize is mainly an energy (carbohydrate) feed."
+  },
+  {
+    "id": "5d1775158f6f477d2b7ea3e8d72e598a",
+    "question": "Using the Pearson square, a farmer mixes maize (9% crude protein) and soybean meal (44% crude protein) to make a 20% crude protein feed. What is the mix?",
+    "options": [
+      "About 69% maize and 31% soybean meal",
+      "About 31% maize and 69% soybean meal",
+      "About 45% maize and 55% soybean meal",
+      "50% maize and 50% soybean meal"
+    ],
+    "answer": "About 69% maize and 31% soybean meal",
+    "difficulty": "Hard",
+    "type": "Calculation",
+    "topic": "Animal production",
+    "explanation": "Parts of maize = 44 − 20 = 24, parts of soybean = 20 − 9 = 11; 24 ÷ 35 ≈ 69% maize. Swapping the parts gives 31% maize, which would make a feed far too rich in protein."
+  },
+  {
+    "id": "1d947aa89bca56ffa284fd1d2eb01c59",
+    "question": "Why are some male animals castrated?",
+    "options": [
+      "To make them docile and improve meat quality",
+      "To increase their fertility",
+      "To protect them from all diseases",
+      "To make them produce more milk"
+    ],
+    "answer": "To make them docile and improve meat quality",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Animal production",
+    "explanation": "Removing the testes makes males calmer, easier to manage and fatten, and improves the meat. Castration stops fertility rather than increasing it."
+  },
+  {
+    "id": "3f65bf20d090c25d140e166eeec4e8e1",
+    "question": "Which implement is used to make ridges for crops such as yam and cassava?",
+    "options": [
+      "Harrow",
+      "Planter",
+      "Ridger",
+      "Sprayer"
+    ],
+    "answer": "Ridger",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Farm machinery and tools",
+    "explanation": "A ridger throws soil to both sides to form ridges. A harrow breaks clods into a fine tilth but does not make ridges."
+  },
+  {
+    "id": "c851972ce0bf58713d7d5f5d09bd752c",
+    "question": "Which implement is used after ploughing to break soil clods into a fine tilth?",
+    "options": [
+      "Ridger",
+      "Harrow",
+      "Combine harvester",
+      "Plough"
+    ],
+    "answer": "Harrow",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Farm machinery and tools",
+    "explanation": "Harrowing is secondary tillage that breaks clods and levels the soil. The plough does primary tillage, the first deep turning of the soil."
+  },
+  {
+    "id": "619897c7e13b6d66ff35d6e35a8d1419",
+    "question": "Why are the moving parts of farm machines greased regularly?",
+    "options": [
+      "To stop the machine from moving",
+      "To reduce friction and wear",
+      "To keep the machine cool by adding water",
+      "To increase the speed of the engine"
+    ],
+    "answer": "To reduce friction and wear",
+    "difficulty": "Easy",
+    "type": "Conceptual",
+    "topic": "Farm machinery and tools",
+    "explanation": "Grease forms a slippery layer between parts so they rub less and last longer. It does not directly make the engine faster."
+  },
+  {
+    "id": "26b38ebb303f901e53459b8ebd96cf37",
+    "question": "What is the correct order of the strokes in a four-stroke engine?",
+    "options": [
+      "Power, intake, compression, exhaust",
+      "Intake, compression, power, exhaust",
+      "Intake, power, compression, exhaust",
+      "Compression, intake, exhaust, power"
+    ],
+    "answer": "Intake, compression, power, exhaust",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Farm machinery and tools",
+    "explanation": "Air (or fuel-air mixture) is drawn in, squeezed, burned to push the piston, then pushed out. Power cannot come before compression because the mixture must be squeezed first."
+  },
+  {
+    "id": "e421a261e9ea9fcb03bb1bc0f23073d3",
+    "question": "Most tractors have diesel engines. How is the fuel ignited in a diesel engine?",
+    "options": [
+      "By a spark from a spark plug",
+      "By a flame from the battery",
+      "By the heat of air that has been strongly compressed",
+      "By friction from the moving piston rings"
+    ],
+    "answer": "By the heat of air that has been strongly compressed",
+    "difficulty": "Hard",
+    "type": "Conceptual",
+    "topic": "Farm machinery and tools",
+    "explanation": "Diesel engines compress air so much that it becomes hot enough to ignite the injected fuel. Spark plugs are used in petrol engines, not diesel engines."
+  },
+  {
+    "id": "83f16b16f57f14de1462576010607d8a",
+    "question": "Which factor of production earns rent as its reward?",
+    "options": [
+      "Labour",
+      "Land",
+      "Entrepreneurship",
+      "Capital"
+    ],
+    "answer": "Land",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Agricultural economics",
+    "explanation": "Land earns rent, labour earns wages, capital earns interest and the entrepreneur earns profit. Wages are the reward for labour, not land."
+  },
+  {
+    "id": "998cc45191f9c8876c539958072f9fba",
+    "question": "A poultry farmer near Ibadan sells 200 crates of eggs at ₦3,000 per crate. The total cost of production is ₦450,000. What is the profit?",
+    "options": [
+      "₦1,050,000",
+      "₦150,000",
+      "₦600,000",
+      "₦2,250"
+    ],
+    "answer": "₦150,000",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Agricultural economics",
+    "explanation": "Revenue = 200 × ₦3,000 = ₦600,000; profit = ₦600,000 − ₦450,000 = ₦150,000. ₦600,000 is the total revenue before costs are taken away."
+  },
+  {
+    "id": "3765ca7d8ffe6f6eecef1ad11933ffeb",
+    "question": "On 1 hectare, output with 1, 2, 3 and 4 workers is 10, 25, 35 and 40 bags. With which worker do diminishing marginal returns begin?",
+    "options": [
+      "The fourth worker",
+      "The third worker",
+      "The first worker",
+      "The second worker"
+    ],
+    "answer": "The third worker",
+    "difficulty": "Hard",
+    "type": "Calculation",
+    "topic": "Agricultural economics",
+    "explanation": "Extra output per worker is 10, 15, 10 and 5 bags; it first falls when the third worker is added. The fourth worker adds even less, but the fall has already started with the third."
+  },
+  {
+    "id": "ff27ef4e4d9ee0334191d0243c4f2c16",
+    "question": "A tractor costs ₦1,200,000, lasts 5 years and has a scrap value of ₦200,000. What is its yearly depreciation by the straight-line method?",
+    "options": [
+      "₦200,000",
+      "₦280,000",
+      "₦1,000,000",
+      "₦240,000"
+    ],
+    "answer": "₦200,000",
+    "difficulty": "Hard",
+    "type": "Calculation",
+    "topic": "Agricultural economics",
+    "explanation": "Depreciation = (cost − scrap value) ÷ life = (₦1,200,000 − ₦200,000) ÷ 5 = ₦200,000 per year. ₦240,000 ignores the scrap value."
+  },
+  {
+    "id": "64609a1b3fa1586ced237db180073d5b",
+    "question": "A farmer has fixed costs of ₦100,000. Each bag of produce sells for ₦500 and costs ₦300 in variable costs. How many bags must be sold to break even?",
+    "options": [
+      "333 bags",
+      "500 bags",
+      "200 bags",
+      "125 bags"
+    ],
+    "answer": "500 bags",
+    "difficulty": "Hard",
+    "type": "Calculation",
+    "topic": "Agricultural economics",
+    "explanation": "Each bag contributes ₦500 − ₦300 = ₦200 towards fixed costs, so ₦100,000 ÷ ₦200 = 500 bags. 200 bags divides by the selling price and ignores variable costs."
+  },
+  {
+    "id": "3a7555a2a667adc7b9f79107bc987634",
+    "question": "Esusu (ajo), where members contribute money regularly and take turns to collect it, is an example of",
+    "options": [
+      "a government subsidy",
+      "a commercial bank loan",
+      "an insurance policy",
+      "an informal source of farm credit"
+    ],
+    "answer": "an informal source of farm credit",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Agricultural economics",
+    "explanation": "Esusu is a traditional rotating savings and credit group, so it is informal credit. A commercial bank loan is a formal source with documents and collateral."
+  },
+  {
+    "id": "e0d06746d4b5679bd43eead5a3f57d4b",
+    "question": "Which farm record lists the tools, machines and buildings owned by a farm and their values?",
+    "options": [
+      "Inventory record",
+      "Sales record",
+      "Labour record",
+      "Production record"
+    ],
+    "answer": "Inventory record",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Agricultural economics",
+    "explanation": "An inventory is a list of all farm assets and their values at a point in time. A production record shows output, such as eggs laid or bags harvested."
+  },
+  {
+    "id": "662d306c05b6e6b362711a17f542076a",
+    "question": "What is the main role of agricultural extension?",
+    "options": [
+      "To lend money to farmers",
+      "To buy all farmers' produce at fixed prices",
+      "To carry new research findings and improved practices to farmers",
+      "To make laws on land ownership"
+    ],
+    "answer": "To carry new research findings and improved practices to farmers",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Agricultural extension",
+    "explanation": "Extension workers link research institutes and farmers, teaching new methods and feeding farmers' problems back. Lending money is the job of credit institutions."
+  },
+  {
+    "id": "e857fb79f470fc948bb70cad3a4e4e61",
+    "question": "Which group of farmers is the last to adopt a new farming practice?",
+    "options": [
+      "Innovators",
+      "Early majority",
+      "Early adopters",
+      "Laggards"
+    ],
+    "answer": "Laggards",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Agricultural extension",
+    "explanation": "Laggards are the most cautious and adopt last, if at all. Innovators are the first to try new ideas."
+  },
+  {
+    "id": "08aa2a730629a2a548f83c24847df72d",
+    "question": "An extension agent plants an improved maize variety beside a local one on a farmer's plot so that villagers can compare the yields. Which method is this?",
+    "options": [
+      "Method demonstration",
+      "Result demonstration",
+      "Radio broadcast",
+      "Farm visit"
+    ],
+    "answer": "Result demonstration",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Agricultural extension",
+    "explanation": "A result demonstration shows the outcome of a practice, here the higher yield. A method demonstration shows how to do something, step by step."
+  },
+  {
+    "id": "04ea69e85777b93bbafa2255ff2d5a06",
+    "question": "Which pest commonly damages stored maize and beans?",
+    "options": [
+      "Weevil",
+      "Tsetse fly",
+      "Liver fluke",
+      "Tick"
+    ],
+    "answer": "Weevil",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Pests and diseases",
+    "explanation": "Weevils bore into stored grains and legumes, leaving holes and powder. Tsetse flies attack animals, not stored grain."
+  },
+  {
+    "id": "5de05aada8ce63aaa59fe91a0359dd2c",
+    "question": "Cassava mosaic disease is spread from plant to plant by",
+    "options": [
+      "termites",
+      "weevils",
+      "whiteflies",
+      "grasshoppers"
+    ],
+    "answer": "whiteflies",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Pests and diseases",
+    "explanation": "Whiteflies carry the virus when they feed on sap, and infected cuttings also spread it. Grasshoppers chew leaves but are not the vector of this virus."
+  },
+  {
+    "id": "2fc89c9903f97eee0ca558ad4f161db6",
+    "question": "Newcastle disease is a",
+    "options": [
+      "viral disease of pigs",
+      "viral disease of poultry",
+      "bacterial disease of cattle",
+      "fungal disease of poultry"
+    ],
+    "answer": "viral disease of poultry",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Pests and diseases",
+    "explanation": "Newcastle disease is caused by a virus and kills many chickens; it is prevented by vaccination. It does not affect cattle or pigs."
+  },
+  {
+    "id": "26d6dfb387e0956a74930fd5ea3f9bc4",
+    "question": "Trypanosomiasis in cattle is transmitted by the",
+    "options": [
+      "housefly",
+      "tsetse fly",
+      "Anopheles mosquito",
+      "tick"
+    ],
+    "answer": "tsetse fly",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Pests and diseases",
+    "explanation": "Tsetse flies carry the trypanosome parasite from animal to animal. The Anopheles mosquito spreads malaria, not trypanosomiasis."
+  },
+  {
+    "id": "79f063e35aa3fb0fc6ae6979f4642388",
+    "question": "Releasing ladybird beetles to feed on aphids in a vegetable farm is an example of",
+    "options": [
+      "physical control",
+      "cultural control",
+      "chemical control",
+      "biological control"
+    ],
+    "answer": "biological control",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Pests and diseases",
+    "explanation": "Using a living natural enemy to reduce a pest is biological control. Chemical control would use a pesticide spray."
+  },
+  {
+    "id": "3fd2075f24ad988eea778253ceeffb89",
+    "question": "A pesticide label says to mix 40 mL in a 10 L knapsack sprayer. How much pesticide is needed for 3 full knapsacks?",
+    "options": [
+      "120 mL",
+      "400 mL",
+      "43 mL",
+      "13.3 mL"
+    ],
+    "answer": "120 mL",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Pests and diseases",
+    "explanation": "3 × 40 mL = 120 mL. 43 mL adds 3 instead of multiplying by 3."
+  },
+  {
+    "id": "a6f198193911eafd13e93dae29707d8d",
+    "question": "The liver fluke of cattle and sheep needs an intermediate host to complete its life cycle. What is it?",
+    "options": [
+      "A water snail",
+      "A tsetse fly",
+      "A tick",
+      "A mosquito"
+    ],
+    "answer": "A water snail",
+    "difficulty": "Hard",
+    "type": "Recall",
+    "topic": "Pests and diseases",
+    "explanation": "Fluke larvae develop inside freshwater snails before encysting on grass that animals eat, so draining wet pastures helps control it. Ticks spread other diseases but play no part in the fluke's life cycle."
+  },
+  {
+    "id": "af4545aa4959953b14e8bd5f486550fd",
+    "question": "Planting trees on land that has not carried forest before is called",
+    "options": [
+      "deforestation",
+      "afforestation",
+      "reforestation",
+      "agroforestry"
+    ],
+    "answer": "afforestation",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Forestry",
+    "explanation": "Afforestation creates new forest where there was none. Reforestation is replanting where forest has been cut down."
+  },
+  {
+    "id": "603a933eb2c4981c8706aba447d24f02",
+    "question": "In the taungya system, farmers",
+    "options": [
+      "clear forest permanently for cattle ranching",
+      "keep fish in ponds inside forest reserves",
+      "grow food crops between young forest trees while caring for the trees",
+      "harvest only mature trees and leave the land bare"
+    ],
+    "answer": "grow food crops between young forest trees while caring for the trees",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Forestry",
+    "explanation": "Taungya lets farmers use forest land for food crops while they tend newly planted trees until the canopy closes. It aims to establish forest, not to clear it permanently."
+  },
+  {
+    "id": "b9a04042d4d1fc6401ab10ee7cda6aad",
+    "question": "Which of these is a valuable hardwood timber tree of the West African forest?",
+    "options": [
+      "Elephant grass",
+      "Sugarcane",
+      "Iroko",
+      "Guinea grass"
+    ],
+    "answer": "Iroko",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Forestry",
+    "explanation": "Iroko is a large forest tree prized for strong, durable timber. The other options are grasses, which do not produce timber."
+  },
+  {
+    "id": "d170ef752a81d8ce60e8a663dcb4350b",
+    "question": "Clarias, widely farmed in ponds in Nigeria, is a type of",
+    "options": [
+      "shrimp",
+      "crab",
+      "catfish",
+      "tilapia"
+    ],
+    "answer": "catfish",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Fisheries",
+    "explanation": "Clarias is the African catfish, with whisker-like barbels. Tilapia is a different farmed fish."
+  },
+  {
+    "id": "ceef6e06f7d3530f54f524e0dd854cfe",
+    "question": "Why do fish farmers apply fertiliser to fish ponds?",
+    "options": [
+      "To make the water clearer",
+      "To kill harmful fish in the pond",
+      "To reduce the oxygen in the water",
+      "To encourage the growth of plankton, which the fish feed on"
+    ],
+    "answer": "To encourage the growth of plankton, which the fish feed on",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Fisheries",
+    "explanation": "Fertiliser feeds plankton, a natural food for fish. Making the water clearer is not the aim; a plankton-rich pond is greenish."
+  },
+  {
+    "id": "3b819664fd5470ac9363301eaa8ed0dd",
+    "question": "A fish pond measures 20 m by 15 m. The recommended stocking rate is 3 fingerlings per square metre. How many fingerlings should be stocked?",
+    "options": [
+      "900",
+      "38",
+      "300",
+      "105"
+    ],
+    "answer": "900",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Fisheries",
+    "explanation": "Area = 20 × 15 = 300 m², and 300 × 3 = 900 fingerlings. 300 is the area, not the number of fish."
+  },
+  {
+    "id": "3017b31a0f6d0ecc0d20f75af2763e15",
+    "question": "In shifting cultivation, the farmer",
+    "options": [
+      "abandons a plot when its fertility falls and moves to new land",
+      "grows the same crop on the same plot every year",
+      "keeps crops and livestock on the same farm",
+      "grows crops in water without soil"
+    ],
+    "answer": "abandons a plot when its fertility falls and moves to new land",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Farming systems and land use",
+    "explanation": "Shifting cultivators clear new land and leave the old plot to regain fertility naturally. Growing crops with livestock is mixed farming."
+  },
+  {
+    "id": "8987fe8782d8ca41a26a1fdaac194579",
+    "question": "Which irrigation method uses water most efficiently?",
+    "options": [
+      "Furrow irrigation",
+      "Drip (trickle) irrigation",
+      "Flood irrigation",
+      "Basin irrigation"
+    ],
+    "answer": "Drip (trickle) irrigation",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Farming systems and land use",
+    "explanation": "Drip irrigation delivers small amounts of water straight to the roots, so little is lost to evaporation and runoff. Flooding wastes a lot of water."
+  },
+  {
+    "id": "c6104161927d7de494781b6a765030f9",
+    "question": "Under Nigeria's Land Use Act of 1978, land in each state is vested in",
+    "options": [
+      "the President",
+      "the traditional rulers",
+      "the family heads",
+      "the Governor of the state"
+    ],
+    "answer": "the Governor of the state",
+    "difficulty": "Hard",
+    "type": "Recall",
+    "topic": "Farming systems and land use",
+    "explanation": "Section 1 of the Act vests all land in each state in the Governor, who holds it in trust for the people. Before the Act, land was often controlled by families and traditional rulers, which is why that option is tempting."
+  }
+]

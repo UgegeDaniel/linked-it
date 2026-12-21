@@ -1,0 +1,827 @@
+[
+  {
+    "id": "1359c99c42d66494739976c23184b3af",
+    "question": "The value of the next best alternative given up when a choice is made is called the",
+    "options": [
+      "money cost",
+      "marginal cost",
+      "opportunity cost",
+      "real income"
+    ],
+    "answer": "opportunity cost",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Basic concepts: scarcity and choice",
+    "explanation": "Opportunity cost is what you sacrifice by choosing one thing over the next best option. Money cost is only the price paid, which may not show what was given up."
+  },
+  {
+    "id": "b49244b6aad202e68d6e7195c0069977",
+    "question": "The basic economic problem exists because",
+    "options": [
+      "human wants are unlimited while resources are scarce",
+      "governments collect taxes from citizens",
+      "money is always in short supply",
+      "prices of goods keep rising"
+    ],
+    "answer": "human wants are unlimited while resources are scarce",
+    "difficulty": "Easy",
+    "type": "Conceptual",
+    "topic": "Basic concepts: scarcity and choice",
+    "explanation": "Scarcity means limited resources cannot satisfy all our unlimited wants, so we must choose. A shortage of money is not the root problem, because printing more money does not create more goods."
+  },
+  {
+    "id": "c4ed549a0085098d1ff018be6140dd9f",
+    "question": "Which of the following is a factor of production?",
+    "options": [
+      "Land",
+      "Money",
+      "Price",
+      "Profit"
+    ],
+    "answer": "Land",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Basic concepts: scarcity and choice",
+    "explanation": "The factors of production are land, labour, capital and entrepreneurship. Money is not a factor itself; it is used to buy factors such as capital goods."
+  },
+  {
+    "id": "ee8771204700276b445bc1e357c6dc05",
+    "question": "Which of the following is a normative statement?",
+    "options": [
+      "Unemployment rose to 6% last year.",
+      "The government ought to raise the minimum wage.",
+      "A rise in price usually reduces the quantity demanded.",
+      "A tax on petrol raises its price at the pump."
+    ],
+    "answer": "The government ought to raise the minimum wage.",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Basic concepts: scarcity and choice",
+    "explanation": "A normative statement gives an opinion about what should be, signalled by words like 'ought'. 'Unemployment rose to 6%' is positive because it can be checked against data."
+  },
+  {
+    "id": "ca3c2294846a3920738d39288ab299af",
+    "question": "On a production possibility curve, a point inside the curve shows that",
+    "options": [
+      "some resources are unemployed or used inefficiently",
+      "resources are used fully and efficiently",
+      "the economy has experienced economic growth",
+      "the output is unattainable with current resources"
+    ],
+    "answer": "some resources are unemployed or used inefficiently",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Basic concepts: scarcity and choice",
+    "explanation": "Points inside the curve mean the economy could produce more of both goods, so resources are idle or wasted. Unattainable output lies outside the curve, not inside it."
+  },
+  {
+    "id": "1f447b2ca7026bb55600a322a8dfa33b",
+    "question": "A change in the price of a good, other things being equal, causes",
+    "options": [
+      "a movement along its demand curve",
+      "a shift of its demand curve to the left",
+      "a change in consumers' tastes",
+      "a shift of its demand curve to the right"
+    ],
+    "answer": "a movement along its demand curve",
+    "difficulty": "Easy",
+    "type": "Conceptual",
+    "topic": "Demand and supply",
+    "explanation": "A good's own price changes the quantity demanded, which is a movement along the curve. Shifts are caused by other factors such as income, tastes or prices of related goods."
+  },
+  {
+    "id": "c14ccbd409a11da19565cd99e20e62e2",
+    "question": "Which of the following would shift the demand curve for bread in a town to the right?",
+    "options": [
+      "A fall in the price of bread",
+      "A rise in the price of flour",
+      "A fall in the price of a close substitute for bread",
+      "An increase in the population of the town"
+    ],
+    "answer": "An increase in the population of the town",
+    "difficulty": "Easy",
+    "type": "Application",
+    "topic": "Demand and supply",
+    "explanation": "More people means more buyers at every price, so demand shifts right. A fall in the price of bread only moves along the curve, and a cheaper substitute would shift demand left."
+  },
+  {
+    "id": "6cb56656523bb8d693fe3037a7af21ab",
+    "question": "The demand and supply functions for a good are Qd = 100 − 4P and Qs = 20 + 4P. What is the equilibrium price?",
+    "options": [
+      "10",
+      "8",
+      "15",
+      "60"
+    ],
+    "answer": "10",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Demand and supply",
+    "explanation": "Set Qd = Qs: 100 − 4P = 20 + 4P, so 8P = 80 and P = 10. 60 is the equilibrium quantity (100 − 40), not the price."
+  },
+  {
+    "id": "2e2782cb1c8dde9823b876e4400194f2",
+    "question": "If a government fixes a maximum price for a good below the equilibrium price, the most likely result is",
+    "options": [
+      "an increase in the quantity supplied",
+      "a surplus of the good",
+      "a shortage and the growth of a black market",
+      "a rise in the price to a new equilibrium"
+    ],
+    "answer": "a shortage and the growth of a black market",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Demand and supply",
+    "explanation": "Below equilibrium, buyers want more than sellers offer, so a shortage appears and some goods are sold illegally at higher prices. A surplus happens with a minimum price set above equilibrium."
+  },
+  {
+    "id": "b528777b27d2c11df2f74c5a5226bcfa",
+    "question": "Demand for a good increases and, at the same time, its supply increases. Which of the following is certain to happen?",
+    "options": [
+      "The equilibrium quantity rises",
+      "The equilibrium price falls",
+      "The equilibrium price rises",
+      "The equilibrium quantity falls"
+    ],
+    "answer": "The equilibrium quantity rises",
+    "difficulty": "Hard",
+    "type": "Conceptual",
+    "topic": "Demand and supply",
+    "explanation": "Both shifts push quantity up, so quantity must rise. The price effect depends on which shift is bigger: more demand pushes price up but more supply pushes it down, so the price change is uncertain."
+  },
+  {
+    "id": "08cf6f27ef8ef7a6457c6909409ff75f",
+    "question": "The demand for a good is Qd = 50 − 2P and its supply is Qs = 3P − 10. If the government sets a minimum price of 15, what is the size of the surplus?",
+    "options": [
+      "26 units",
+      "20 units",
+      "15 units",
+      "35 units"
+    ],
+    "answer": "15 units",
+    "difficulty": "Hard",
+    "type": "Calculation",
+    "topic": "Demand and supply",
+    "explanation": "At P = 15, Qd = 50 − 30 = 20 and Qs = 45 − 10 = 35, so the surplus is 35 − 20 = 15 units. 26 is the equilibrium quantity at P = 12, which the minimum price has replaced."
+  },
+  {
+    "id": "67aed3d3ea3acf18face135890ac8a0f",
+    "question": "When the price elasticity of demand for a good is greater than 1, demand is said to be",
+    "options": [
+      "perfectly inelastic",
+      "elastic",
+      "inelastic",
+      "unitary elastic"
+    ],
+    "answer": "elastic",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Elasticity",
+    "explanation": "A value above 1 means quantity demanded changes by a bigger percentage than price, which is elastic demand. Inelastic demand has a value between 0 and 1."
+  },
+  {
+    "id": "e45ff6abd0c6544d9a2cf8490bea46cf",
+    "question": "When the price of a good rises from ₦50 to ₦60, the quantity demanded falls from 200 units to 150 units. What is the price elasticity of demand (ignore the minus sign)?",
+    "options": [
+      "1.25",
+      "0.8",
+      "0.25",
+      "2.5"
+    ],
+    "answer": "1.25",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Elasticity",
+    "explanation": "Quantity falls by 50/200 = 25% and price rises by 10/50 = 20%, so PED = 25 ÷ 20 = 1.25. 0.8 comes from dividing the wrong way round (20 ÷ 25)."
+  },
+  {
+    "id": "dc1a3ea5a7a1561b6f3fe2528b576106",
+    "question": "If the demand for a good is price inelastic, a rise in its price will",
+    "options": [
+      "reduce the seller's total revenue",
+      "leave the seller's total revenue unchanged",
+      "reduce the quantity demanded to zero",
+      "increase the seller's total revenue"
+    ],
+    "answer": "increase the seller's total revenue",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Elasticity",
+    "explanation": "With inelastic demand, quantity falls by a smaller percentage than the price rises, so total revenue goes up. Revenue stays unchanged only when demand is unitary elastic."
+  },
+  {
+    "id": "27df3a6102cfbf561397f527586acc84",
+    "question": "When consumers' incomes rise by 10%, the quantity demanded of a good falls by 5%. The good is",
+    "options": [
+      "an inferior good",
+      "a complementary good",
+      "a luxury good",
+      "a normal necessity"
+    ],
+    "answer": "an inferior good",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Elasticity",
+    "explanation": "Income elasticity = −5% ÷ 10% = −0.5. A negative value means people buy less as they get richer, so the good is inferior. A normal necessity would have a small positive value."
+  },
+  {
+    "id": "915ec3305ed955dd45d51fd8aca26c89",
+    "question": "A 20% rise in the price of tea causes a 10% rise in the quantity of coffee demanded. What is the cross elasticity of demand, and how are the goods related?",
+    "options": [
+      "+0.5; they are substitutes",
+      "−0.5; they are complements",
+      "+2; they are substitutes",
+      "+0.5; they are complements"
+    ],
+    "answer": "+0.5; they are substitutes",
+    "difficulty": "Hard",
+    "type": "Calculation",
+    "topic": "Elasticity",
+    "explanation": "Cross elasticity = +10% ÷ +20% = +0.5. A positive value means the goods are substitutes: dearer tea pushes people to coffee. +2 comes from dividing 20 by 10, the wrong way round."
+  },
+  {
+    "id": "01c86959841ef78a74b8dfb590b44960",
+    "question": "Which of the following is likely to have the most price-inelastic demand?",
+    "options": [
+      "One particular brand of soft drink",
+      "Table salt",
+      "Foreign holidays",
+      "Designer clothes"
+    ],
+    "answer": "Table salt",
+    "difficulty": "Easy",
+    "type": "Application",
+    "topic": "Elasticity",
+    "explanation": "Salt is a necessity with no close substitutes and takes a tiny share of income, so people buy about the same amount whatever the price. A single brand of soft drink has many close substitutes, making its demand elastic."
+  },
+  {
+    "id": "d3e60d1e8e60dce41dc9e9e4678a0ce3",
+    "question": "Total cost divided by the quantity of output gives",
+    "options": [
+      "average total cost",
+      "marginal cost",
+      "average revenue",
+      "total variable cost"
+    ],
+    "answer": "average total cost",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Production and costs",
+    "explanation": "Average total cost is the cost per unit: TC ÷ Q. Marginal cost is the extra cost of producing one more unit, not the cost per unit."
+  },
+  {
+    "id": "4704a279a392bad9c87a3a5824d75074",
+    "question": "A firm's total cost of producing 10 units is ₦500 and its total cost of producing 11 units is ₦560. What is the marginal cost of the 11th unit?",
+    "options": [
+      "₦1,060",
+      "₦56",
+      "₦60",
+      "₦50.91"
+    ],
+    "answer": "₦60",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Production and costs",
+    "explanation": "Marginal cost is the change in total cost: ₦560 − ₦500 = ₦60. ₦50.91 is the average total cost at 11 units (560 ÷ 11), not the marginal cost."
+  },
+  {
+    "id": "14b3ac7e0f62e4948a2adf39961557d0",
+    "question": "The law of diminishing returns applies when",
+    "options": [
+      "a firm leaves the industry",
+      "all factors of production are increased in the same proportion",
+      "more units of a variable factor are added to a fixed factor",
+      "the price of the product falls"
+    ],
+    "answer": "more units of a variable factor are added to a fixed factor",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Production and costs",
+    "explanation": "Diminishing returns is a short-run idea: adding more workers to a fixed amount of land or machinery eventually adds less and less extra output. Increasing all factors together is about returns to scale, a long-run idea."
+  },
+  {
+    "id": "4c0a4d0f8b70328891bb09255b3ab649",
+    "question": "Which of the following is a fixed cost for a bakery in the short run?",
+    "options": [
+      "Fuel for the ovens",
+      "Rent on the shop",
+      "Flour used to make bread",
+      "Wages of casual workers paid per hour"
+    ],
+    "answer": "Rent on the shop",
+    "difficulty": "Easy",
+    "type": "Application",
+    "topic": "Production and costs",
+    "explanation": "Rent must be paid whatever the number of loaves baked, so it is fixed. Flour, fuel and hourly wages rise as more bread is made, so they are variable costs."
+  },
+  {
+    "id": "6e51024ad6c3b52b7068a139d37155b1",
+    "question": "Economies of scale refer to",
+    "options": [
+      "an increase in a firm's fixed costs",
+      "a rise in the price of a firm's product",
+      "the fall in long-run average cost as a firm increases its scale of output",
+      "the rise in marginal cost as output increases"
+    ],
+    "answer": "the fall in long-run average cost as a firm increases its scale of output",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Production and costs",
+    "explanation": "Economies of scale are cost advantages from growing bigger, such as bulk buying, which lower the average cost per unit in the long run. A rising marginal cost is linked to diminishing returns, not economies of scale."
+  },
+  {
+    "id": "181c0c5b05b8cea0c99deea2f51ad29e",
+    "question": "A firm has fixed costs of £2,000 and an average variable cost of £30 per unit. What is its average total cost when it produces 100 units?",
+    "options": [
+      "£50",
+      "£20",
+      "£30",
+      "£5,000"
+    ],
+    "answer": "£50",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Production and costs",
+    "explanation": "Total cost = £2,000 + (£30 × 100) = £5,000, so ATC = £5,000 ÷ 100 = £50. £5,000 is the total cost, not the cost per unit."
+  },
+  {
+    "id": "bb883897a52c351394861892bb627637",
+    "question": "The reward for entrepreneurship as a factor of production is",
+    "options": [
+      "wages",
+      "interest",
+      "profit",
+      "rent"
+    ],
+    "answer": "profit",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Production and costs",
+    "explanation": "The entrepreneur bears the risk of the business and earns profit. Rent is the reward for land, wages for labour and interest for capital."
+  },
+  {
+    "id": "895719d6e110cb6463e4a660ccfce3f0",
+    "question": "A market with only one seller of a product that has no close substitutes is called",
+    "options": [
+      "perfect competition",
+      "monopsony",
+      "monopoly",
+      "oligopoly"
+    ],
+    "answer": "monopoly",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Market structures",
+    "explanation": "'Mono' means one, so a monopoly has a single seller. A monopsony has a single buyer, not a single seller."
+  },
+  {
+    "id": "7c0fd3b195c64d105420f6fd4d809895",
+    "question": "In perfect competition, the demand curve facing an individual firm is",
+    "options": [
+      "upward sloping",
+      "downward sloping",
+      "perfectly inelastic (vertical)",
+      "perfectly elastic (horizontal)"
+    ],
+    "answer": "perfectly elastic (horizontal)",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Market structures",
+    "explanation": "Each firm is a price taker and can sell any amount at the market price, so its demand curve is horizontal. The market (industry) demand curve slopes downward, but the single firm's does not."
+  },
+  {
+    "id": "5281124fb6c465272f9dd4508f9f5c60",
+    "question": "A profit-maximising firm produces the output at which",
+    "options": [
+      "marginal cost equals marginal revenue",
+      "average cost equals average revenue",
+      "total revenue is at its maximum",
+      "average cost is at its minimum"
+    ],
+    "answer": "marginal cost equals marginal revenue",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Market structures",
+    "explanation": "Profit is greatest where the extra revenue from one more unit just equals its extra cost (MC = MR). Maximum total revenue ignores costs, so it is not the same as maximum profit."
+  },
+  {
+    "id": "290d0513a975de6153b515a5c82d037f",
+    "question": "In the long run, firms in monopolistic competition earn",
+    "options": [
+      "continuous losses",
+      "supernormal profit",
+      "normal profit only",
+      "monopoly profit protected by barriers to entry"
+    ],
+    "answer": "normal profit only",
+    "difficulty": "Hard",
+    "type": "Conceptual",
+    "topic": "Market structures",
+    "explanation": "Entry is free, so any supernormal profit attracts new firms that take away customers until only normal profit is left. Supernormal profit can last in the long run only where barriers to entry exist, as in monopoly."
+  },
+  {
+    "id": "0c79d369d0778d9c7eee7e0254763839",
+    "question": "A firm sells 200 units at $25 each. Its average total cost is $20 per unit. What is its supernormal (abnormal) profit?",
+    "options": [
+      "$1,000",
+      "$5",
+      "$4,000",
+      "$5,000"
+    ],
+    "answer": "$1,000",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Market structures",
+    "explanation": "Profit per unit is $25 − $20 = $5, so total profit is $5 × 200 = $1,000. $5,000 is total revenue, not profit."
+  },
+  {
+    "id": "0f7b3e2be4d7cadb675152a39e5553e7",
+    "question": "Gross Domestic Product (GDP) measures the total value of",
+    "options": [
+      "final goods and services produced within a country in a year",
+      "all goods exported by a country in a year",
+      "goods and services produced by a country's citizens anywhere in the world",
+      "all government spending in a year"
+    ],
+    "answer": "final goods and services produced within a country in a year",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "National income",
+    "explanation": "GDP counts output produced inside a country's borders, whoever produces it. Output by citizens wherever they live is closer to GNP (GNI)."
+  },
+  {
+    "id": "e6c52f566c3b9e00cbe2ab76648df00f",
+    "question": "A country's GDP is ₦500 billion and its net factor income from abroad is −₦20 billion. What is its GNP?",
+    "options": [
+      "₦20 billion",
+      "₦480 billion",
+      "₦520 billion",
+      "₦500 billion"
+    ],
+    "answer": "₦480 billion",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "National income",
+    "explanation": "GNP = GDP + net factor income from abroad = 500 + (−20) = ₦480 billion. ₦520 billion comes from adding 20 instead of subtracting it."
+  },
+  {
+    "id": "7605f5fd3dfc0e2d427c6a79062a6dfa",
+    "question": "In a simple economy, C = 200 + 0.8Y and investment I = 100. What is the equilibrium level of national income Y?",
+    "options": [
+      "1,200",
+      "300",
+      "375",
+      "1,500"
+    ],
+    "answer": "1,500",
+    "difficulty": "Hard",
+    "type": "Calculation",
+    "topic": "National income",
+    "explanation": "At equilibrium Y = C + I = 200 + 0.8Y + 100, so 0.2Y = 300 and Y = 1,500. 300 is only the autonomous spending (200 + 100), before the multiplier works."
+  },
+  {
+    "id": "b640f93d456432acb0827fca5d063f85",
+    "question": "If the marginal propensity to consume (MPC) is 0.75, what is the value of the investment multiplier?",
+    "options": [
+      "1.33",
+      "7.5",
+      "0.25",
+      "4"
+    ],
+    "answer": "4",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "National income",
+    "explanation": "Multiplier = 1 ÷ (1 − MPC) = 1 ÷ 0.25 = 4. 1.33 comes from 1 ÷ 0.75, which wrongly uses the MPC instead of the MPS."
+  },
+  {
+    "id": "a6b2c067aa182b9ea38968d191626cfa",
+    "question": "Which of the following is a transfer payment?",
+    "options": [
+      "A teacher's salary",
+      "Rent received for land",
+      "An old-age pension",
+      "A firm's profit"
+    ],
+    "answer": "An old-age pension",
+    "difficulty": "Easy",
+    "type": "Conceptual",
+    "topic": "National income",
+    "explanation": "A pension is paid without any current good or service being produced in return, so it is a transfer payment and is left out of national income. A teacher's salary pays for a service produced now."
+  },
+  {
+    "id": "b1a4cc77d5c72922912c1c29e86f0386",
+    "question": "Which function of money removes the need for a double coincidence of wants?",
+    "options": [
+      "Store of value",
+      "Medium of exchange",
+      "Standard of deferred payment",
+      "Unit of account"
+    ],
+    "answer": "Medium of exchange",
+    "difficulty": "Easy",
+    "type": "Conceptual",
+    "topic": "Money and banking",
+    "explanation": "Because everyone accepts money in exchange, you no longer need to find someone who wants exactly what you have, as in barter. Store of value is about keeping wealth for later, not about trading."
+  },
+  {
+    "id": "cc7a64253dccead2036ba4db36ab7fb4",
+    "question": "Which of the following is a function of a central bank?",
+    "options": [
+      "Granting personal loans to households",
+      "Buying shares in private firms to make profit",
+      "Acting as lender of last resort to commercial banks",
+      "Operating current accounts for members of the public"
+    ],
+    "answer": "Acting as lender of last resort to commercial banks",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Money and banking",
+    "explanation": "The central bank is the bankers' bank and lends to commercial banks in a crisis. Personal loans and current accounts for the public are services of commercial banks."
+  },
+  {
+    "id": "5064f3ac9a92a1d0dadb5a9deb2be0ce",
+    "question": "A customer deposits $10,000 in a bank. If all banks keep a cash reserve ratio of 20% and lend out the rest, what is the maximum total of deposits that can result in the banking system?",
+    "options": [
+      "$2,000",
+      "$40,000",
+      "$8,000",
+      "$50,000"
+    ],
+    "answer": "$50,000",
+    "difficulty": "Hard",
+    "type": "Calculation",
+    "topic": "Money and banking",
+    "explanation": "The credit multiplier is 1 ÷ 0.2 = 5, so total deposits can reach $10,000 × 5 = $50,000. $40,000 is only the new credit created, which leaves out the original $10,000 deposit."
+  },
+  {
+    "id": "730acf3c2d2931ac155f281ae335eff4",
+    "question": "A bank account from which money can be withdrawn on demand by cheque is a",
+    "options": [
+      "fixed deposit account",
+      "loan account",
+      "current account",
+      "savings account"
+    ],
+    "answer": "current account",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Money and banking",
+    "explanation": "A current account is for day-to-day payments and allows withdrawal by cheque at any time. A fixed deposit account locks money in for an agreed period."
+  },
+  {
+    "id": "7f4b213f94c5a85b420a3275e95a4478",
+    "question": "Inflation is best defined as",
+    "options": [
+      "a persistent rise in the general level of prices",
+      "a persistent fall in the general level of prices",
+      "a rise in the price of one particular good",
+      "an increase in a country's total output"
+    ],
+    "answer": "a persistent rise in the general level of prices",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Inflation",
+    "explanation": "Inflation is a sustained increase in the overall price level, which reduces what money can buy. A rise in one good's price alone is a relative price change, not inflation; a general fall is deflation."
+  },
+  {
+    "id": "4c1a5270ac6c27de4ebab2864c5b8639",
+    "question": "A consumer price index rises from 120 to 132 in one year. What is the rate of inflation?",
+    "options": [
+      "9.1%",
+      "32%",
+      "12%",
+      "10%"
+    ],
+    "answer": "10%",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Inflation",
+    "explanation": "Inflation = (132 − 120) ÷ 120 × 100 = 10%. 12% is just the change in index points, not the percentage change."
+  },
+  {
+    "id": "fc85cde2c4134b70ee3db9847a5bd866",
+    "question": "Which group is most likely to lose from unexpected inflation?",
+    "options": [
+      "Workers whose wages rise faster than prices",
+      "People who have borrowed money at a fixed interest rate",
+      "Firms whose selling prices rise faster than their costs",
+      "Pensioners living on fixed incomes"
+    ],
+    "answer": "Pensioners living on fixed incomes",
+    "difficulty": "Hard",
+    "type": "Application",
+    "topic": "Inflation",
+    "explanation": "A fixed income buys less as prices rise, so pensioners lose. Borrowers gain, because they repay with money that is worth less than when they borrowed it."
+  },
+  {
+    "id": "eac54c6fac2eedb4dc76c5b1595a3d86",
+    "question": "A tax whose rate increases as income increases is called a",
+    "options": [
+      "indirect tax",
+      "regressive tax",
+      "proportional tax",
+      "progressive tax"
+    ],
+    "answer": "progressive tax",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Public finance",
+    "explanation": "A progressive tax takes a larger percentage from higher incomes. A proportional tax takes the same percentage from everyone."
+  },
+  {
+    "id": "31efba62d3597d2d6cf26f67b5ebe746",
+    "question": "A government budget deficit occurs when",
+    "options": [
+      "a country's imports exceed its exports",
+      "government expenditure exceeds government revenue",
+      "the government repays all of its debts",
+      "government revenue exceeds government expenditure"
+    ],
+    "answer": "government expenditure exceeds government revenue",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Public finance",
+    "explanation": "A deficit means the government spends more than it collects and must borrow the difference. Imports exceeding exports is a trade deficit, which is a different idea."
+  },
+  {
+    "id": "12805b82c5905e4ffd4df849f83845b9",
+    "question": "Income tax is charged at 0% on the first ₦30,000, 10% on the next ₦50,000 and 20% on all income above ₦80,000. How much tax does a person earning ₦100,000 pay?",
+    "options": [
+      "₦10,000",
+      "₦14,000",
+      "₦9,000",
+      "₦20,000"
+    ],
+    "answer": "₦9,000",
+    "difficulty": "Hard",
+    "type": "Calculation",
+    "topic": "Public finance",
+    "explanation": "Tax = 0 + 10% of ₦50,000 + 20% of ₦20,000 = ₦5,000 + ₦4,000 = ₦9,000. ₦20,000 wrongly charges 20% on the whole income."
+  },
+  {
+    "id": "b70d910e6799589a3e4c393c21927905",
+    "question": "The canon of taxation which states that the cost of collecting a tax should be small compared with the revenue it raises is the canon of",
+    "options": [
+      "equity",
+      "convenience",
+      "certainty",
+      "economy"
+    ],
+    "answer": "economy",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Public finance",
+    "explanation": "Adam Smith's canon of economy says a tax should be cheap to collect. Certainty is about the taxpayer knowing exactly what to pay and when."
+  },
+  {
+    "id": "05f51fefbbed8a8642f29b433e94f602",
+    "question": "According to the principle of comparative advantage, a country should specialise in producing goods in which it has the",
+    "options": [
+      "largest number of workers",
+      "highest opportunity cost",
+      "highest import costs",
+      "lowest opportunity cost"
+    ],
+    "answer": "lowest opportunity cost",
+    "difficulty": "Easy",
+    "type": "Conceptual",
+    "topic": "International trade",
+    "explanation": "Comparative advantage means producing something at a lower opportunity cost than other countries. A country gains by specialising there even if it is not the absolute best producer."
+  },
+  {
+    "id": "51b938583f30826da7aa5cf5527df214",
+    "question": "In one day, a worker in Country X can produce 10 metres of cloth or 5 bags of wheat. A worker in Country Y can produce 6 metres of cloth or 6 bags of wheat. Which statement is correct?",
+    "options": [
+      "X should produce both goods because it has an absolute advantage in cloth",
+      "X should specialise in wheat and Y in cloth",
+      "X should specialise in cloth and Y in wheat",
+      "There can be no gains from trade between X and Y"
+    ],
+    "answer": "X should specialise in cloth and Y in wheat",
+    "difficulty": "Hard",
+    "type": "Calculation",
+    "topic": "International trade",
+    "explanation": "In X, 1 bag of wheat costs 2 metres of cloth; in Y it costs only 1 metre, so Y has the comparative advantage in wheat and X in cloth. Absolute advantage alone does not decide specialisation."
+  },
+  {
+    "id": "5e3efff7efc70fa6bf1afbeb6eeb940b",
+    "question": "A tariff is",
+    "options": [
+      "a tax on imported goods",
+      "a total ban on trade with a country",
+      "a payment by the government to exporters",
+      "a limit on the quantity of a good that may be imported"
+    ],
+    "answer": "a tax on imported goods",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "International trade",
+    "explanation": "A tariff (customs duty) raises the price of imports by taxing them. A limit on the quantity imported is a quota, not a tariff."
+  },
+  {
+    "id": "575ebd7e239c41abba2688d4c2d87bf4",
+    "question": "The terms of trade are measured as",
+    "options": [
+      "(index of import prices ÷ index of export prices) × 100",
+      "(index of export prices ÷ index of import prices) × 100",
+      "value of exports minus value of imports",
+      "volume of exports ÷ volume of imports"
+    ],
+    "answer": "(index of export prices ÷ index of import prices) × 100",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "International trade",
+    "explanation": "The terms of trade compare export prices with import prices; a rise means each unit of exports buys more imports. Exports minus imports is the balance of trade, a different measure."
+  },
+  {
+    "id": "d3658bd5ad9d34b4aa9da2e687b5a769",
+    "question": "A country's labour force (working population) consists of people of working age who are",
+    "options": [
+      "receiving government benefits",
+      "aged over 18 years",
+      "employed only",
+      "employed or actively looking for work"
+    ],
+    "answer": "employed or actively looking for work",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Population and labour",
+    "explanation": "The labour force includes everyone able and willing to work: the employed plus the unemployed who are seeking work. Counting only the employed would leave out the unemployed job seekers."
+  },
+  {
+    "id": "62de469d473a6e50776d08ba9e6e0327",
+    "question": "Optimum population is the size of population at which",
+    "options": [
+      "there is no unemployment at all",
+      "birth rate equals death rate",
+      "the population is at its largest",
+      "output per head is at its maximum"
+    ],
+    "answer": "output per head is at its maximum",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Population and labour",
+    "explanation": "Optimum population makes the best use of a country's resources, giving the highest output per person. Birth rate equalling death rate gives a stable population, which may be above or below the optimum."
+  },
+  {
+    "id": "fa99ca27a3e3cb4566de74301175a2ea",
+    "question": "Unemployment caused by long-term changes in the economy, such as the decline of an industry or new technology replacing workers' skills, is called",
+    "options": [
+      "structural unemployment",
+      "seasonal unemployment",
+      "frictional unemployment",
+      "cyclical unemployment"
+    ],
+    "answer": "structural unemployment",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Population and labour",
+    "explanation": "Structural unemployment comes from a lasting mismatch between workers' skills and the jobs available. Frictional unemployment is the short gap while people move between jobs."
+  },
+  {
+    "id": "ccfbb8f54128ad19b303246634da70bf",
+    "question": "A country has a labour force of 40 million, of whom 3 million are unemployed. What is the unemployment rate?",
+    "options": [
+      "7.5%",
+      "3%",
+      "92.5%",
+      "8.1%"
+    ],
+    "answer": "7.5%",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Population and labour",
+    "explanation": "Unemployment rate = unemployed ÷ labour force × 100 = 3 ÷ 40 × 100 = 7.5%. 8.1% comes from dividing by the 37 million employed instead of the whole labour force."
+  },
+  {
+    "id": "fa000e7a33c8d4426a0ef54e16a299bb",
+    "question": "Which of the following is the best measure of economic development rather than economic growth alone?",
+    "options": [
+      "Total GDP",
+      "The volume of exports",
+      "The size of the money supply",
+      "The Human Development Index (HDI)"
+    ],
+    "answer": "The Human Development Index (HDI)",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Economic development",
+    "explanation": "The HDI combines income per head with life expectancy and education, so it reflects living standards. Total GDP measures output only and says nothing about health or schooling."
+  },
+  {
+    "id": "65660ce8f4353577fbf01bd82576dd73",
+    "question": "A country's real GDP grows by 2% a year while its population grows by 3% a year. What happens to real GDP per head?",
+    "options": [
+      "It stays the same",
+      "It doubles",
+      "It falls",
+      "It rises"
+    ],
+    "answer": "It falls",
+    "difficulty": "Hard",
+    "type": "Application",
+    "topic": "Economic development",
+    "explanation": "Population grows faster than output, so each person's share of output shrinks by roughly 1% a year. It would rise only if GDP grew faster than population."
+  }
+]

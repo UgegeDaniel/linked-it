@@ -1,0 +1,827 @@
+[
+  {
+    "id": "bf4ab27525ee9152d83a41c16a32395c",
+    "question": "Choose the word that completes the sentence: « J'ai très mal à une ___, alors je prends rendez-vous chez le dentiste. »",
+    "options": [
+      "main",
+      "jambe",
+      "oreille",
+      "dent"
+    ],
+    "answer": "dent",
+    "difficulty": "Easy",
+    "type": "Application",
+    "topic": "Vocabulary in context",
+    "explanation": "Une dent is a tooth, and a dentist treats teeth. The other words (leg, ear, hand) are also feminine, so only the meaning tells you the answer."
+  },
+  {
+    "id": "43bfa7aa7f07d0b4a07e2eae34b28eff",
+    "question": "What does « la bibliothèque » mean in « Je vais à la bibliothèque pour emprunter des livres » ?",
+    "options": [
+      "the post office",
+      "the bookshop",
+      "the town hall",
+      "the library"
+    ],
+    "answer": "the library",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Vocabulary in context",
+    "explanation": "You borrow (emprunter) books from a library: la bibliothèque. A bookshop is la librairie, a common false friend."
+  },
+  {
+    "id": "5374c24260d038f9673a94c01cb0811c",
+    "question": "What does « Il pleut » mean?",
+    "options": [
+      "It is raining",
+      "It is windy",
+      "It is cold",
+      "It is snowing"
+    ],
+    "answer": "It is raining",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Vocabulary in context",
+    "explanation": "Il pleut comes from pleuvoir, to rain. It is snowing is il neige."
+  },
+  {
+    "id": "97056aaa3b2498655ee6afc09309ac44",
+    "question": "« Le train part à dix-sept heures quarante-cinq. » At what time does the train leave?",
+    "options": [
+      "5.45 pm",
+      "7.45 pm",
+      "4.45 pm",
+      "5.15 pm"
+    ],
+    "answer": "5.45 pm",
+    "difficulty": "Easy",
+    "type": "Comprehension",
+    "topic": "Vocabulary in context",
+    "explanation": "Dix-sept heures is 17:00, which is 5 pm, and quarante-cinq is 45 minutes. 7.45 pm confuses dix-sept (17) with dix-neuf (19)."
+  },
+  {
+    "id": "750c4a11b81c1a649fef972662945a0f",
+    "question": "What does « actuellement » mean in « Actuellement, ma sœur habite à Abidjan » ?",
+    "options": [
+      "eventually",
+      "accurately",
+      "actually",
+      "currently"
+    ],
+    "answer": "currently",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Vocabulary in context",
+    "explanation": "Actuellement means at the moment. It looks like 'actually', but that is en fait or en réalité in French."
+  },
+  {
+    "id": "11805002247f9f450141dcb923866c72",
+    "question": "Complete: « Nous ___ nos devoirs avant le dîner. » (finir)",
+    "options": [
+      "finirons",
+      "finons",
+      "finissez",
+      "finissons"
+    ],
+    "answer": "finissons",
+    "difficulty": "Easy",
+    "type": "Application",
+    "topic": "Grammar: present tense",
+    "explanation": "Regular -ir verbs add -iss- in the plural: nous finissons. Finissez is the vous form, and finirons is the future."
+  },
+  {
+    "id": "8b88cc6a48c76e3cf74a733aa7f783fb",
+    "question": "Complete: « Le samedi, ils ___ au marché. » (aller)",
+    "options": [
+      "allons",
+      "vas",
+      "vont",
+      "allent"
+    ],
+    "answer": "vont",
+    "difficulty": "Easy",
+    "type": "Application",
+    "topic": "Grammar: present tense",
+    "explanation": "Aller is irregular: ils vont. Allent looks like a regular -er ending but does not exist."
+  },
+  {
+    "id": "c2610ddc7c391afa75be77b97d6ae81b",
+    "question": "Complete: « Tu ___ le bus pour aller au lycée ? » (prendre)",
+    "options": [
+      "prends",
+      "prend",
+      "prenez",
+      "prennes"
+    ],
+    "answer": "prends",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Grammar: present tense",
+    "explanation": "Prendre with tu is tu prends, with an -s. Prend (no -s) is the il/elle form."
+  },
+  {
+    "id": "5422cc6f03126ff98cf0f3229d8255b3",
+    "question": "Complete: « Le mercredi, elles ___ du sport. » (faire)",
+    "options": [
+      "fassent",
+      "faisent",
+      "font",
+      "faites"
+    ],
+    "answer": "font",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Grammar: present tense",
+    "explanation": "Faire is irregular in the present: ils/elles font. Fassent is the subjunctive, which this sentence does not need."
+  },
+  {
+    "id": "e1250f15f33cdf1aa8c40cc28182b6e7",
+    "question": "Complete: « Hier, j'___ mangé une pizza avec mes amis. »",
+    "options": [
+      "suis",
+      "ai",
+      "a",
+      "es"
+    ],
+    "answer": "ai",
+    "difficulty": "Easy",
+    "type": "Application",
+    "topic": "Grammar: passé composé",
+    "explanation": "Manger takes avoir in the passé composé, and the je form is j'ai. Suis is être, which manger does not use."
+  },
+  {
+    "id": "f7d6d023e505afedf80c81711d225a97",
+    "question": "Which of these verbs uses être, not avoir, in the passé composé?",
+    "options": [
+      "arriver",
+      "manger",
+      "finir",
+      "prendre"
+    ],
+    "answer": "arriver",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Grammar: passé composé",
+    "explanation": "Arriver is one of the verbs of movement that take être: je suis arrivé(e). Manger, finir and prendre all take avoir."
+  },
+  {
+    "id": "279c92e3f5de4fe9c6d082165d1d1744",
+    "question": "Complete: « Elle ___ partie à huit heures ce matin. »",
+    "options": [
+      "ai",
+      "est",
+      "a",
+      "es"
+    ],
+    "answer": "est",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Grammar: passé composé",
+    "explanation": "Partir takes être, and the past participle partie agrees with elle. A would be right only for an avoir verb."
+  },
+  {
+    "id": "d294429d5aee20aaea27dd8798e7a401",
+    "question": "What is the past participle of « ouvrir » (to open)?",
+    "options": [
+      "ouvré",
+      "ouvert",
+      "ouvrit",
+      "ouvri"
+    ],
+    "answer": "ouvert",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Grammar: passé composé",
+    "explanation": "Ouvrir has an irregular past participle: j'ai ouvert la fenêtre. Ouvri follows the regular -ir pattern, but ouvrir does not."
+  },
+  {
+    "id": "82c2d57f71c617a6516a08455153636a",
+    "question": "Complete: « Ce matin, Marie s'est ___ à sept heures. » (se réveiller)",
+    "options": [
+      "réveillé",
+      "réveillés",
+      "réveillée",
+      "réveiller"
+    ],
+    "answer": "réveillée",
+    "difficulty": "Hard",
+    "type": "Application",
+    "topic": "Grammar: passé composé",
+    "explanation": "Reflexive verbs take être, so the participle agrees with Marie (feminine singular): réveillée. Réveillé without the extra -e is the masculine form."
+  },
+  {
+    "id": "7a66a2cc20142da7b3414bdf5adf4a98",
+    "question": "Choose the correct form: « Ce soir, elle ___ la poubelle. » (she took out the bin)",
+    "options": [
+      "a sortie",
+      "est sortie",
+      "a sorti",
+      "est sorti"
+    ],
+    "answer": "a sorti",
+    "difficulty": "Hard",
+    "type": "Application",
+    "topic": "Grammar: passé composé",
+    "explanation": "When sortir has a direct object (la poubelle), it takes avoir: elle a sorti la poubelle. Est sortie is right only without an object, as in elle est sortie (she went out)."
+  },
+  {
+    "id": "be1f9746556ebfb9f43617dfe57d18c6",
+    "question": "Which is the imperfect of « être » with « nous » ?",
+    "options": [
+      "nous sommes",
+      "nous serons",
+      "nous étions",
+      "nous étons"
+    ],
+    "answer": "nous étions",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Grammar: imperfect vs passé composé",
+    "explanation": "Être has the special imperfect stem ét-, plus the ending -ions: nous étions. Nous sommes is the present tense."
+  },
+  {
+    "id": "ca0def0fc279c9ea14a857582275b01b",
+    "question": "Complete: « Quand j'étais petit, je ___ au foot tous les jours. » (jouer)",
+    "options": [
+      "jouerai",
+      "jouais",
+      "joue",
+      "ai joué"
+    ],
+    "answer": "jouais",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Grammar: imperfect vs passé composé",
+    "explanation": "Tous les jours describes a repeated habit in the past, which needs the imperfect: je jouais. Ai joué would describe one finished action."
+  },
+  {
+    "id": "9b65987ab2a94cf73cb18a3eb66333af",
+    "question": "Which sentence means 'I used to live in Dakar'?",
+    "options": [
+      "J'habiterais à Dakar.",
+      "J'habite à Dakar.",
+      "J'habiterai à Dakar.",
+      "J'habitais à Dakar."
+    ],
+    "answer": "J'habitais à Dakar.",
+    "difficulty": "Medium",
+    "type": "Comprehension",
+    "topic": "Grammar: imperfect vs passé composé",
+    "explanation": "'Used to' describes an ongoing situation in the past, so French uses the imperfect: j'habitais. J'habite is the present tense, so it means 'I live in Dakar' now."
+  },
+  {
+    "id": "969cfe963b4d09ddf8232ce31afc96e3",
+    "question": "Complete: « Je regardais la télé quand le téléphone ___. » (sonner)",
+    "options": [
+      "sonnera",
+      "a sonné",
+      "sonnerait",
+      "sonne"
+    ],
+    "answer": "a sonné",
+    "difficulty": "Hard",
+    "type": "Application",
+    "topic": "Grammar: imperfect vs passé composé",
+    "explanation": "The imperfect (je regardais) sets the scene, and a sudden single event that interrupts it takes the passé composé: a sonné. Sonne is the present, which does not fit a story in the past."
+  },
+  {
+    "id": "14d0b5f0155ae712339c7c84cb8dc889",
+    "question": "What does « je voudrais » mean?",
+    "options": [
+      "I want",
+      "I will want",
+      "I wanted",
+      "I would like"
+    ],
+    "answer": "I would like",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Grammar: future and conditional",
+    "explanation": "Je voudrais is the conditional of vouloir and is the polite way to ask for something. I want is je veux."
+  },
+  {
+    "id": "2324133e7a261c3c1ba31ecf731be704",
+    "question": "Complete: « Demain, nous ___ à la plage. » (aller, future tense)",
+    "options": [
+      "irions",
+      "irons",
+      "allerons",
+      "iront"
+    ],
+    "answer": "irons",
+    "difficulty": "Easy",
+    "type": "Application",
+    "topic": "Grammar: future and conditional",
+    "explanation": "Aller has the irregular future stem ir-, plus -ons for nous: nous irons. Irions is the conditional, and iront is the ils form."
+  },
+  {
+    "id": "163a1a6009e3d684a0f919ad90b76172",
+    "question": "Complete: « L'année prochaine, j'___ seize ans. » (avoir)",
+    "options": [
+      "aurais",
+      "aurai",
+      "avrai",
+      "avoirai"
+    ],
+    "answer": "aurai",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Grammar: future and conditional",
+    "explanation": "Avoir has the irregular future stem aur-: j'aurai. Aurais is the conditional (I would have), which does not fit a plain fact about next year."
+  },
+  {
+    "id": "ca62462017634becf2b2b51cbe2fbffd",
+    "question": "Complete: « Si j'avais de l'argent, j'___ un vélo. » (acheter)",
+    "options": [
+      "achèterai",
+      "achèterais",
+      "achète",
+      "achetais"
+    ],
+    "answer": "achèterais",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Grammar: future and conditional",
+    "explanation": "Si + imperfect (avais) is followed by the conditional: j'achèterais. Achèterai is the future, which goes with si + present instead."
+  },
+  {
+    "id": "fa4f5f3eab4292f8d55e338bf83c41ba",
+    "question": "Complete: « Si tu viens demain, nous ___ au cinéma ensemble. » (aller)",
+    "options": [
+      "serions allés",
+      "irions",
+      "allions",
+      "irons"
+    ],
+    "answer": "irons",
+    "difficulty": "Hard",
+    "type": "Application",
+    "topic": "Grammar: future and conditional",
+    "explanation": "Si + present (viens) is followed by the future: nous irons. Irions (conditional) would need si + imperfect, as in si tu venais."
+  },
+  {
+    "id": "359aeb6fd389cd7ae6a39e771b604060",
+    "question": "Complete: « Il faut que tu ___ tes devoirs. » (faire)",
+    "options": [
+      "feras",
+      "faisais",
+      "fasses",
+      "fais"
+    ],
+    "answer": "fasses",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Grammar: subjunctive",
+    "explanation": "Il faut que is always followed by the subjunctive, and faire has the irregular subjunctive stem fass-: que tu fasses. Fais is the present indicative."
+  },
+  {
+    "id": "9dac60550edbb5924b5b7c86a48a6bd2",
+    "question": "Complete: « Je veux que vous ___ à ma fête. » (venir)",
+    "options": [
+      "venez",
+      "viendriez",
+      "veniez",
+      "viendrez"
+    ],
+    "answer": "veniez",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Grammar: subjunctive",
+    "explanation": "Vouloir que + a different subject needs the subjunctive: que vous veniez. Venez is the present indicative and is wrong after je veux que."
+  },
+  {
+    "id": "46904390254a1917e64ab59ec5e8af85",
+    "question": "Complete: « Je suis content que tu ___ là. » (être)",
+    "options": [
+      "sois",
+      "étais",
+      "seras",
+      "es"
+    ],
+    "answer": "sois",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Grammar: subjunctive",
+    "explanation": "Expressions of emotion such as être content que take the subjunctive: que tu sois. Es is the indicative."
+  },
+  {
+    "id": "ea078b3c7e71f2a872214d88177fd04a",
+    "question": "Complete: « Bien qu'il ___ fatigué, il continue à travailler. » (être)",
+    "options": [
+      "soit",
+      "est",
+      "était",
+      "sera"
+    ],
+    "answer": "soit",
+    "difficulty": "Hard",
+    "type": "Application",
+    "topic": "Grammar: subjunctive",
+    "explanation": "Bien que (although) is always followed by the subjunctive: qu'il soit. Est sounds natural in English-style thinking, but French grammar requires the subjunctive here."
+  },
+  {
+    "id": "19f6045cacc1443b071b91463689ba2f",
+    "question": "Which of these expressions is followed by the indicative, NOT the subjunctive?",
+    "options": [
+      "Bien que…",
+      "Je pense que…",
+      "Il faut que…",
+      "Je veux que…"
+    ],
+    "answer": "Je pense que…",
+    "difficulty": "Hard",
+    "type": "Conceptual",
+    "topic": "Grammar: subjunctive",
+    "explanation": "Je pense que states what you believe to be true, so it takes the indicative: je pense qu'il est là. Il faut que, je veux que and bien que all take the subjunctive."
+  },
+  {
+    "id": "15a8dcd713cff988763a22c9d4812d86",
+    "question": "Complete: « Ma sœur est très ___. » (intelligent)",
+    "options": [
+      "intelligents",
+      "intelligente",
+      "intelligentes",
+      "intelligent"
+    ],
+    "answer": "intelligente",
+    "difficulty": "Easy",
+    "type": "Application",
+    "topic": "Grammar: agreement",
+    "explanation": "Sœur is feminine singular, so add -e: intelligente. Intelligentes would be feminine plural."
+  },
+  {
+    "id": "8e68d0c333f99a3bd57ed60702777b79",
+    "question": "Complete: « J'ai acheté des chaussures ___. » (blanc)",
+    "options": [
+      "blanches",
+      "blancs",
+      "blanche",
+      "blanc"
+    ],
+    "answer": "blanches",
+    "difficulty": "Easy",
+    "type": "Application",
+    "topic": "Grammar: agreement",
+    "explanation": "Chaussures is feminine plural, and blanc has the irregular feminine blanche, so blanches. Blancs is the masculine plural."
+  },
+  {
+    "id": "61ae7cb0d1601357b30838bf54cc23d4",
+    "question": "Complete: « Ils habitent dans une ___ maison. » (beau)",
+    "options": [
+      "beau",
+      "beaux",
+      "bel",
+      "belle"
+    ],
+    "answer": "belle",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Grammar: agreement",
+    "explanation": "Maison is feminine, so beau becomes belle. Bel is only used before a masculine noun starting with a vowel sound, as in un bel arbre."
+  },
+  {
+    "id": "25499655b8bbcfa08539e2490d8bf117",
+    "question": "Complete: « Les lettres que j'ai ___ hier sont sur la table. » (écrire)",
+    "options": [
+      "écrites",
+      "écrits",
+      "écrit",
+      "écrite"
+    ],
+    "answer": "écrites",
+    "difficulty": "Hard",
+    "type": "Application",
+    "topic": "Grammar: agreement",
+    "explanation": "With avoir, the past participle agrees with a direct object that comes before it. Here que stands for les lettres (feminine plural), so écrites. Écrit would be right if the object came after the verb."
+  },
+  {
+    "id": "43b0cebe56afc02f3dbef7cd3c3eca0f",
+    "question": "Complete: « Le matin, je bois ___ lait. »",
+    "options": [
+      "de l'",
+      "de la",
+      "des",
+      "du"
+    ],
+    "answer": "du",
+    "difficulty": "Easy",
+    "type": "Application",
+    "topic": "Grammar: articles and partitives",
+    "explanation": "Lait is masculine and you drink some of it, so use the partitive du. De la is for feminine nouns, such as de la limonade."
+  },
+  {
+    "id": "acf16bfd44573015f5dd6150ded9fa92",
+    "question": "Complete: « Je ne mange pas ___ viande. »",
+    "options": [
+      "de",
+      "du",
+      "de la",
+      "des"
+    ],
+    "answer": "de",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Grammar: articles and partitives",
+    "explanation": "After a negative such as ne… pas, du, de la and des all become de (or d'). De la would be right in the positive sentence je mange de la viande."
+  },
+  {
+    "id": "be0be8ff7a5206cc00e5025508232194",
+    "question": "Complete: « J'aime ___ chocolat. »",
+    "options": [
+      "de",
+      "du",
+      "le",
+      "des"
+    ],
+    "answer": "le",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Grammar: articles and partitives",
+    "explanation": "After verbs of liking such as aimer, adorer and détester, French uses the definite article: j'aime le chocolat. Du means 'some' and is used with verbs like manger: je mange du chocolat."
+  },
+  {
+    "id": "65fb7a57e2a7c9debb12e9c7647e059f",
+    "question": "« Tu vois Sophie ce soir ? — Oui, je ___ vois. »",
+    "options": [
+      "y",
+      "la",
+      "le",
+      "lui"
+    ],
+    "answer": "la",
+    "difficulty": "Easy",
+    "type": "Application",
+    "topic": "Grammar: pronouns",
+    "explanation": "Sophie is the direct object of voir and is feminine, so she becomes la. Lui is an indirect object pronoun (à + person), which voir does not take."
+  },
+  {
+    "id": "41a795d51e1f090dfff359f64d1999ae",
+    "question": "« Tu vas à Paris ? — Oui, j'___ vais demain. »",
+    "options": [
+      "le",
+      "lui",
+      "y",
+      "en"
+    ],
+    "answer": "y",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Grammar: pronouns",
+    "explanation": "Y replaces a place introduced by à (or en, dans): j'y vais. En replaces de + noun, which is not the case here."
+  },
+  {
+    "id": "0ae94dd204a80125ee854522a9cb2509",
+    "question": "« Tu veux du pain ? — Oui, j'___ veux bien. »",
+    "options": [
+      "en",
+      "y",
+      "la",
+      "le"
+    ],
+    "answer": "en",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Grammar: pronouns",
+    "explanation": "En replaces a noun after du, de la or des (some): j'en veux. Le would mean 'the bread' in general, not 'some'."
+  },
+  {
+    "id": "0b7ce2e24a993e9bd61e5960da54a2a3",
+    "question": "« Il parle souvent à ses parents. » Which pronoun replaces « à ses parents » ? « Il ___ parle souvent. »",
+    "options": [
+      "les",
+      "lui",
+      "leur",
+      "leurs"
+    ],
+    "answer": "leur",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Grammar: pronouns",
+    "explanation": "Parler à + plural people takes the indirect object pronoun leur, which never adds an -s. Les is a direct object pronoun, but parler uses à."
+  },
+  {
+    "id": "be40f28129327c8981abd910051c84cf",
+    "question": "Replace both objects with pronouns: « Je donne le livre à Marc. »",
+    "options": [
+      "Je lui la donne.",
+      "Je le lui donne.",
+      "Je lui le donne.",
+      "Je le y donne."
+    ],
+    "answer": "Je le lui donne.",
+    "difficulty": "Hard",
+    "type": "Application",
+    "topic": "Grammar: pronouns",
+    "explanation": "Le livre → le and à Marc → lui, and le always comes before lui: je le lui donne. Je lui le donne has the right pronouns but in the wrong order."
+  },
+  {
+    "id": "4ab63e89aeefd5d23e6de9993e5fe882",
+    "question": "How do you say 'Give it to me!' (it = le livre, speaking to a friend)?",
+    "options": [
+      "Donne-moi-le !",
+      "Donne-le-moi !",
+      "Me le donne !",
+      "Donne-le-me !"
+    ],
+    "answer": "Donne-le-moi !",
+    "difficulty": "Hard",
+    "type": "Application",
+    "topic": "Grammar: pronouns",
+    "explanation": "In a positive command, pronouns go after the verb with the direct object first, and me becomes moi: donne-le-moi. Donne-moi-le puts them in the wrong order."
+  },
+  {
+    "id": "585c8c809cafad147b4c16a6d69345e2",
+    "question": "Which word completes « Il ne fume ___ » to mean 'He never smokes'?",
+    "options": [
+      "personne",
+      "rien",
+      "jamais",
+      "plus"
+    ],
+    "answer": "jamais",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Grammar: negation",
+    "explanation": "Ne… jamais means never. Ne… plus means 'no longer', so il ne fume plus means he has stopped smoking."
+  },
+  {
+    "id": "79fc31abcd971d177c5cda670ec6c25d",
+    "question": "How do you say 'I did not go' in French (speaker is male)?",
+    "options": [
+      "Je ne suis allé pas.",
+      "Je ne pas suis allé.",
+      "Je suis ne pas allé.",
+      "Je ne suis pas allé."
+    ],
+    "answer": "Je ne suis pas allé.",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Grammar: negation",
+    "explanation": "In the passé composé, ne… pas goes around the auxiliary verb (suis), not around the participle. Je ne suis allé pas puts pas in the wrong place."
+  },
+  {
+    "id": "7d9b046900a3049347161c8d3e8dc1d1",
+    "question": "« Le chat dort ___ la table. » Which word means 'under'?",
+    "options": [
+      "dans",
+      "sous",
+      "sur",
+      "devant"
+    ],
+    "answer": "sous",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Grammar: prepositions",
+    "explanation": "Sous means under. Sur means on, the most common mix-up because the two words look alike."
+  },
+  {
+    "id": "6587de461c82bdab9657ea5e069890de",
+    "question": "Complete: « Mon oncle habite ___ Canada. »",
+    "options": [
+      "aux",
+      "à",
+      "en",
+      "au"
+    ],
+    "answer": "au",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Grammar: prepositions",
+    "explanation": "Canada is a masculine country, so 'in' is au (à + le). En is used for feminine countries such as en France or en Côte d'Ivoire."
+  },
+  {
+    "id": "c7040563eb411edeb1017d84cc01aa23",
+    "question": "Read: « Je m'appelle Aminata et j'habite à Dakar avec mes parents et mon petit frère. Le week-end, j'aide ma mère au marché, où elle vend des tissus. Je préfère les mathématiques au français, mais mon rêve est de devenir journaliste. L'année prochaine, je passerai mon bac. »\nWhat does Aminata's mother sell?",
+    "options": [
+      "Books",
+      "Fish",
+      "Fruit",
+      "Fabrics"
+    ],
+    "answer": "Fabrics",
+    "difficulty": "Easy",
+    "type": "Comprehension",
+    "topic": "Comprehension",
+    "explanation": "Elle vend des tissus means she sells fabrics. Le marché might suggest food, but the text names tissus."
+  },
+  {
+    "id": "b4eb1913588fb4e0c0a0f488512c45c3",
+    "question": "Read: « Je m'appelle Aminata et j'habite à Dakar avec mes parents et mon petit frère. Le week-end, j'aide ma mère au marché, où elle vend des tissus. Je préfère les mathématiques au français, mais mon rêve est de devenir journaliste. L'année prochaine, je passerai mon bac. »\nWhich statement is true?",
+    "options": [
+      "Aminata prefers French to maths.",
+      "Aminata prefers maths to French.",
+      "Aminata has already passed her bac.",
+      "Aminata wants to become a maths teacher."
+    ],
+    "answer": "Aminata prefers maths to French.",
+    "difficulty": "Medium",
+    "type": "Comprehension",
+    "topic": "Comprehension",
+    "explanation": "Je préfère les mathématiques au français means she likes maths more than French. She will take her bac next year (je passerai is future), so she has not passed it yet."
+  },
+  {
+    "id": "a1236da2f16f1127e9d68a7f00f79da9",
+    "question": "Read: « À Montréal, l'hiver est long et froid. Pourtant, Julien adore cette saison : dès qu'il neige, il sort faire du ski de fond avec ses amis. Il n'aime pas le printemps, parce que la neige fond et les rues deviennent sales. »\nWhy does Julien not like spring?",
+    "options": [
+      "It is too cold to go out.",
+      "His friends go away.",
+      "The melting snow makes the streets dirty.",
+      "It rains every day."
+    ],
+    "answer": "The melting snow makes the streets dirty.",
+    "difficulty": "Medium",
+    "type": "Comprehension",
+    "topic": "Comprehension",
+    "explanation": "The text says la neige fond et les rues deviennent sales: the snow melts and the streets become dirty. Cold is mentioned, but about winter, which he loves."
+  },
+  {
+    "id": "bcea4bd3a2895c5648f2e4e3bbdaa7a3",
+    "question": "Read: « Salut Tom ! Désolée, je ne pourrai pas venir à ta fête samedi. Ma grand-mère arrive de Lyon et nous devons aller la chercher à la gare. On se voit lundi au lycée ? Bises, Chloé »\nWhy can Chloé not come to Tom's party?",
+    "options": [
+      "She has school on Saturday.",
+      "She is going on a trip to Lyon.",
+      "She has to collect her grandmother from the station.",
+      "She is ill."
+    ],
+    "answer": "She has to collect her grandmother from the station.",
+    "difficulty": "Medium",
+    "type": "Comprehension",
+    "topic": "Comprehension",
+    "explanation": "Nous devons aller la chercher à la gare means they must pick her grandmother up at the station. Lyon is where the grandmother is coming from, not where Chloé is going."
+  },
+  {
+    "id": "29b7cd7a8d2bbce2d6046e3e00a9065e",
+    "question": "Read: « À Montréal, l'hiver est long et froid. Pourtant, Julien adore cette saison : dès qu'il neige, il sort faire du ski de fond avec ses amis. Il n'aime pas le printemps, parce que la neige fond et les rues deviennent sales. »\nWhat does the word « Pourtant » tell the reader?",
+    "options": [
+      "Julien only goes skiing in spring.",
+      "Julien loves winter because it is short.",
+      "Julien loves winter even though it is long and cold.",
+      "Julien's friends do not like winter."
+    ],
+    "answer": "Julien loves winter even though it is long and cold.",
+    "difficulty": "Hard",
+    "type": "Comprehension",
+    "topic": "Comprehension",
+    "explanation": "Pourtant means 'however' or 'yet': it shows a contrast between the hard winter and Julien's love of it. The text says winter is long, so 'because it is short' contradicts it."
+  },
+  {
+    "id": "946306f8b3b1a426ccd912133abd52a9",
+    "question": "What is the capital city of Senegal, a French-speaking country in West Africa?",
+    "options": [
+      "Lomé",
+      "Dakar",
+      "Abidjan",
+      "Bamako"
+    ],
+    "answer": "Dakar",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Culture: francophone world",
+    "explanation": "Dakar is Senegal's capital, on the Atlantic coast. Bamako is the capital of Mali, and Lomé of Togo."
+  },
+  {
+    "id": "93619dfb4a03ac7fcc12614cf3d6f91f",
+    "question": "What is celebrated in France on 14 July (le 14 juillet)?",
+    "options": [
+      "All Saints' Day",
+      "The national day (Fête nationale, often called Bastille Day)",
+      "The end of the school year",
+      "Labour Day"
+    ],
+    "answer": "The national day (Fête nationale, often called Bastille Day)",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Culture: francophone world",
+    "explanation": "Le 14 juillet marks the storming of the Bastille in 1789 and is France's national day. Labour Day (la fête du Travail) is on 1 May."
+  },
+  {
+    "id": "06a42c94a0812364c830ec22d6e51d46",
+    "question": "In which Canadian province is French the only official language?",
+    "options": [
+      "Alberta",
+      "British Columbia",
+      "Quebec",
+      "Ontario"
+    ],
+    "answer": "Quebec",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Culture: francophone world",
+    "explanation": "Quebec's official language is French, and most people there speak it as their first language. Ontario has a large French-speaking community, but English is its main language."
+  },
+  {
+    "id": "c2fc4b71e4ac9e3ff1523f3421339cce",
+    "question": "Which international organisation brings together countries and governments that share the French language?",
+    "options": [
+      "La Francophonie (the OIF)",
+      "The Commonwealth",
+      "ECOWAS",
+      "The African Union"
+    ],
+    "answer": "La Francophonie (the OIF)",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Culture: francophone world",
+    "explanation": "The Organisation internationale de la Francophonie links French-speaking states, including many in West Africa. The Commonwealth links mostly English-speaking countries."
+  }
+]

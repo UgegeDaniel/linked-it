@@ -1,0 +1,827 @@
+[
+  {
+    "id": "ad1fcbcfe8da4d0c04669c48673e6eec",
+    "question": "Convert 101101 (base 2) to base 10.",
+    "options": [
+      "45",
+      "90",
+      "43",
+      "47"
+    ],
+    "answer": "45",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Number: number bases",
+    "explanation": "101101₂ = 32 + 8 + 4 + 1 = 45. 43 comes from adding 2 instead of 1 for the last digit; check each place value: 32, 16, 8, 4, 2, 1."
+  },
+  {
+    "id": "7ae0c2616b50579224ca8d76f84c976e",
+    "question": "Write 0.000357 in standard form.",
+    "options": [
+      "3.57 × 10⁻³",
+      "3.57 × 10⁴",
+      "3.57 × 10⁻⁴",
+      "35.7 × 10⁻⁵"
+    ],
+    "answer": "3.57 × 10⁻⁴",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Number: standard form",
+    "explanation": "Move the decimal point 4 places right to get 3.57, so the power is 10⁻⁴. 35.7 × 10⁻⁵ has the right value but is not standard form, because the first number must be between 1 and 10."
+  },
+  {
+    "id": "1aa5590a13be560cd1a9a7cd3b606f4a",
+    "question": "A trader buys a bag of rice for ₦12,000 and sells it for ₦15,000. What is the percentage profit?",
+    "options": [
+      "30%",
+      "25%",
+      "20%",
+      "3%"
+    ],
+    "answer": "25%",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Number: percentages",
+    "explanation": "Profit = ₦3,000, and percentage profit is worked on the cost price: 3,000 ÷ 12,000 × 100 = 25%. 20% comes from dividing by the selling price instead."
+  },
+  {
+    "id": "038a36d49b1ac2a113e16458a9b3fd41",
+    "question": "Find the simple interest on $2,500 invested at 4% per annum for 3 years.",
+    "options": [
+      "$100",
+      "$2,800",
+      "$312.16",
+      "$300"
+    ],
+    "answer": "$300",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Number: interest",
+    "explanation": "Simple interest = P × R × T ÷ 100 = 2,500 × 4 × 3 ÷ 100 = $300. $312.16 is the compound interest, and $2,800 is the total amount, not the interest."
+  },
+  {
+    "id": "86e3f1e7e57b6b98574c481a30131f80",
+    "question": "A jacket costs £80. Its price is increased by 10% and the new price is then reduced by 10%. What is the final price?",
+    "options": [
+      "£72.00",
+      "£88.00",
+      "£79.20",
+      "£80.00"
+    ],
+    "answer": "£79.20",
+    "difficulty": "Hard",
+    "type": "Application",
+    "topic": "Number: percentages",
+    "explanation": "£80 × 1.1 = £88, then £88 × 0.9 = £79.20. It is not back to £80 because the 10% decrease is taken from the bigger price £88, so it removes £8.80, not £8."
+  },
+  {
+    "id": "17d04232fbcf99a2fa574bec640ba086",
+    "question": "Find the LCM of 12, 18 and 30.",
+    "options": [
+      "90",
+      "6",
+      "360",
+      "180"
+    ],
+    "answer": "180",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Number: factors and multiples",
+    "explanation": "12 = 2² × 3, 18 = 2 × 3², 30 = 2 × 3 × 5; take the highest power of each prime: 2² × 3² × 5 = 180. 6 is the HCF, not the LCM."
+  },
+  {
+    "id": "65c0092a08dad99e3707e1d86bcc83f0",
+    "question": "Evaluate 8^(2/3).",
+    "options": [
+      "16",
+      "4",
+      "2",
+      "16/3"
+    ],
+    "answer": "4",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Indices, logarithms and surds",
+    "explanation": "Take the cube root first, then square: ∛8 = 2 and 2² = 4. 16/3 comes from multiplying 8 by 2/3, which is not how fractional powers work."
+  },
+  {
+    "id": "e808d9b01d0a79e745aa8e8500a22097",
+    "question": "Evaluate log₂ 32 − log₂ 4.",
+    "options": [
+      "5/2",
+      "28",
+      "8",
+      "3"
+    ],
+    "answer": "3",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Indices, logarithms and surds",
+    "explanation": "log₂ 32 − log₂ 4 = log₂(32 ÷ 4) = log₂ 8 = 3. 8 is the number inside the log, not the log itself."
+  },
+  {
+    "id": "cf4d9c4957305a271234e41c6cf352ac",
+    "question": "Simplify √50 + √18 − √8.",
+    "options": [
+      "4√2",
+      "√60",
+      "6√2",
+      "8√2"
+    ],
+    "answer": "6√2",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Indices, logarithms and surds",
+    "explanation": "√50 = 5√2, √18 = 3√2 and √8 = 2√2, so the total is 5√2 + 3√2 − 2√2 = 6√2. √60 is wrong because you cannot add or subtract the numbers under root signs."
+  },
+  {
+    "id": "e5b9d68d74c6954e3e0622842cb6acdd",
+    "question": "Solve 3^(x + 1) = 81.",
+    "options": [
+      "2",
+      "4",
+      "27",
+      "3"
+    ],
+    "answer": "3",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Indices, logarithms and surds",
+    "explanation": "81 = 3⁴, so x + 1 = 4 and x = 3. 4 is the value of x + 1, not of x."
+  },
+  {
+    "id": "cded59ac26e08c05c4482229f20e4880",
+    "question": "Given that log 2 = 0.3010 and log 3 = 0.4771, find log 12.",
+    "options": [
+      "0.2872",
+      "1.2552",
+      "1.0791",
+      "0.7781"
+    ],
+    "answer": "1.0791",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Indices, logarithms and surds",
+    "explanation": "12 = 2² × 3, so log 12 = 2(0.3010) + 0.4771 = 1.0791. 0.7781 is log 6 (only one 2), and 1.2552 is log 18."
+  },
+  {
+    "id": "386a50abe6cf92c225975619f98f5c03",
+    "question": "Solve log₃ x + log₃ (x − 2) = 1.",
+    "options": [
+      "x = 3 or x = −1",
+      "x = 3",
+      "x = 1",
+      "x = −1"
+    ],
+    "answer": "x = 3",
+    "difficulty": "Hard",
+    "type": "Calculation",
+    "topic": "Indices, logarithms and surds",
+    "explanation": "log₃[x(x − 2)] = 1 gives x² − 2x = 3, so (x − 3)(x + 1) = 0. x = −1 must be rejected because you cannot take the log of a negative number, so only x = 3 works."
+  },
+  {
+    "id": "2fd07d214e4c91ce09839d646b4dd9c5",
+    "question": "Factorise x² − 5x + 6.",
+    "options": [
+      "(x + 2)(x − 3)",
+      "(x + 2)(x + 3)",
+      "(x − 2)(x − 3)",
+      "(x − 1)(x − 6)"
+    ],
+    "answer": "(x − 2)(x − 3)",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Algebra: factorisation",
+    "explanation": "We need two numbers that multiply to +6 and add to −5: −2 and −3. (x − 1)(x − 6) multiplies to 6 but adds to −7."
+  },
+  {
+    "id": "7277212a798073965088b1244459f053",
+    "question": "Make r the subject of the formula V = πr²h.",
+    "options": [
+      "r = √V ÷ (πh)",
+      "r = V ÷ (πh)",
+      "r = √(Vπh)",
+      "r = √(V ÷ (πh))"
+    ],
+    "answer": "r = √(V ÷ (πh))",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Algebra: change of subject",
+    "explanation": "Divide both sides by πh to get r² = V ÷ (πh), then take the square root. V ÷ (πh) is r², not r."
+  },
+  {
+    "id": "9b98ec8054b6f6b4dc59a194a301f07b",
+    "question": "Simplify (x² − 9) ÷ (x² + x − 6).",
+    "options": [
+      "(x − 3)/(x − 2)",
+      "(x − 3)/(x + 2)",
+      "3/2",
+      "(x + 3)/(x − 2)"
+    ],
+    "answer": "(x − 3)/(x − 2)",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Algebra: algebraic fractions",
+    "explanation": "x² − 9 = (x − 3)(x + 3) and x² + x − 6 = (x + 3)(x − 2); cancel (x + 3) to get (x − 3)/(x − 2). Cancelling the x² terms to get 3/2 is not allowed, because x² is not a factor of the whole top and bottom."
+  },
+  {
+    "id": "7f5ee3906462dc729a62dde4d868fe39",
+    "question": "y varies inversely as x, and y = 6 when x = 4. Find y when x = 8.",
+    "options": [
+      "3",
+      "12",
+      "2",
+      "1.5"
+    ],
+    "answer": "3",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Algebra: variation",
+    "explanation": "y = k/x, so k = 6 × 4 = 24, and when x = 8, y = 24 ÷ 8 = 3. 12 would be the answer for direct variation, where y grows when x grows."
+  },
+  {
+    "id": "72201e04a68d6538fa9bb7fbfdfbb1a0",
+    "question": "Find the remainder when x³ − 2x² + 4 is divided by (x − 2).",
+    "options": [
+      "4",
+      "8",
+      "0",
+      "−12"
+    ],
+    "answer": "4",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Algebra: polynomials",
+    "explanation": "By the remainder theorem, put x = 2: 8 − 8 + 4 = 4. −12 comes from putting x = −2, which is the test for (x + 2), not (x − 2)."
+  },
+  {
+    "id": "d8e858e1ea10af6e6c0500f7b970e5b4",
+    "question": "If f(x) = 2x² − 3, find f(−2).",
+    "options": [
+      "−7",
+      "13",
+      "5",
+      "−11"
+    ],
+    "answer": "5",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Algebra: functions",
+    "explanation": "f(−2) = 2 × (−2)² − 3 = 2 × 4 − 3 = 5. −11 comes from treating (−2)² as −4; a negative number squared is positive."
+  },
+  {
+    "id": "f332aecce123baf66ce71bf75cb842eb",
+    "question": "Simplify 1/(x − 1) − 1/(x + 1).",
+    "options": [
+      "2/(x² − 1)",
+      "2x/(x² − 1)",
+      "−2/(x² − 1)",
+      "0"
+    ],
+    "answer": "2/(x² − 1)",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Algebra: algebraic fractions",
+    "explanation": "Use the common denominator (x − 1)(x + 1) = x² − 1: the top is (x + 1) − (x − 1) = 2. −2/(x² − 1) comes from subtracting in the wrong order."
+  },
+  {
+    "id": "df64fa2c1591ffdb6b69df0dea200057",
+    "question": "Solve 5x − 4 = 2x + 11.",
+    "options": [
+      "x = 5",
+      "x = 15",
+      "x = 7/3",
+      "x = 3"
+    ],
+    "answer": "x = 5",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Equations: linear",
+    "explanation": "Subtract 2x and add 4: 3x = 15, so x = 5. x = 7/3 comes from subtracting 4 instead of adding it."
+  },
+  {
+    "id": "715f17f2341750130cfb61ac07824d04",
+    "question": "Solve 2x² + x − 6 = 0.",
+    "options": [
+      "x = 3 or x = −2",
+      "x = −3/2 or x = 2",
+      "x = 3/2 or x = −2",
+      "x = 2/3 or x = −2"
+    ],
+    "answer": "x = 3/2 or x = −2",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Equations: quadratic",
+    "explanation": "2x² + x − 6 = (2x − 3)(x + 2), so x = 3/2 or x = −2. The signs in x = −3/2 or x = 2 are swapped: check by substituting x = 2, which gives 8 + 2 − 6 = 4, not 0."
+  },
+  {
+    "id": "a641bd4426e97ab149ab5268b75f18e7",
+    "question": "Solve the inequality 3 − 2x > 9.",
+    "options": [
+      "x < 3",
+      "x > −3",
+      "x > 3",
+      "x < −3"
+    ],
+    "answer": "x < −3",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Equations: inequalities",
+    "explanation": "−2x > 6; dividing by a negative number flips the sign, so x < −3. x > −3 forgets to flip the inequality."
+  },
+  {
+    "id": "f50e91b6411d973253292eea9ee6abe9",
+    "question": "For what positive value of k does x² + kx + 9 = 0 have equal roots?",
+    "options": [
+      "6",
+      "36",
+      "9",
+      "3"
+    ],
+    "answer": "6",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Equations: quadratic",
+    "explanation": "Equal roots need b² − 4ac = 0: k² − 36 = 0, so k = 6. 36 is k², not k."
+  },
+  {
+    "id": "337dd1ad7926999232780a250e5fd99f",
+    "question": "Find the range of values of x for which x² − x − 12 < 0.",
+    "options": [
+      "−4 < x < 3",
+      "x < −3 or x > 4",
+      "x < 4",
+      "−3 < x < 4"
+    ],
+    "answer": "−3 < x < 4",
+    "difficulty": "Hard",
+    "type": "Calculation",
+    "topic": "Equations: inequalities",
+    "explanation": "x² − x − 12 = (x − 4)(x + 3), which is negative between its roots, so −3 < x < 4. 'x < −3 or x > 4' is where the expression is positive."
+  },
+  {
+    "id": "6697348608b328d6a82f3f0de440d4a8",
+    "question": "A mother is three times as old as her daughter. In 12 years' time she will be twice as old as her daughter. How old is the daughter now?",
+    "options": [
+      "36 years",
+      "6 years",
+      "12 years",
+      "24 years"
+    ],
+    "answer": "12 years",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Equations: linear",
+    "explanation": "Let the daughter be d, so the mother is 3d: 3d + 12 = 2(d + 12) gives d = 12. 36 is the mother's age, not the daughter's."
+  },
+  {
+    "id": "556e4aa6f17db3398bb3988b1625406e",
+    "question": "Find the nth term of the sequence 3, 7, 11, 15, …",
+    "options": [
+      "4n − 1",
+      "3n + 4",
+      "4n + 3",
+      "n + 4"
+    ],
+    "answer": "4n − 1",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Sequences and series",
+    "explanation": "The terms go up by 4, so the rule starts 4n; when n = 1, 4 − 1 = 3. 4n + 3 gives 7 as the first term, which is too big."
+  },
+  {
+    "id": "55303eaa932d7b8a081cbc2b4bb98d33",
+    "question": "Find the sum of the first 20 terms of the arithmetic progression 2, 5, 8, …",
+    "options": [
+      "590",
+      "59",
+      "1220",
+      "610"
+    ],
+    "answer": "610",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Sequences and series",
+    "explanation": "S = n/2 × [2a + (n − 1)d] = 10 × (4 + 57) = 610. 1220 forgets to halve, and 59 is the 20th term, not the sum."
+  },
+  {
+    "id": "d5e749c40439e1aebd3ff6fd9fbb9b84",
+    "question": "Find the 6th term of the geometric progression 2, 6, 18, …",
+    "options": [
+      "36",
+      "486",
+      "162",
+      "1458"
+    ],
+    "answer": "486",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Sequences and series",
+    "explanation": "The nth term is ar^(n − 1) = 2 × 3⁵ = 2 × 243 = 486. 1458 uses 3⁶, but the 6th term only needs 5 multiplications by 3."
+  },
+  {
+    "id": "7ba0bb0ca50a830d1f094154d66ecc12",
+    "question": "Find the sum to infinity of 12 + 6 + 3 + …",
+    "options": [
+      "24",
+      "36",
+      "21",
+      "8"
+    ],
+    "answer": "24",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Sequences and series",
+    "explanation": "Here a = 12 and r = 1/2, so S∞ = a ÷ (1 − r) = 12 ÷ 1/2 = 24. 21 is only the sum of the first three terms."
+  },
+  {
+    "id": "bd1332768a6d7fcc93530590c19a4406",
+    "question": "The 3rd term of a geometric progression is 18 and the 6th term is 486. Find the first term.",
+    "options": [
+      "3",
+      "54",
+      "2",
+      "6"
+    ],
+    "answer": "2",
+    "difficulty": "Hard",
+    "type": "Calculation",
+    "topic": "Sequences and series",
+    "explanation": "ar⁵ ÷ ar² = r³ = 486 ÷ 18 = 27, so r = 3, and a = 18 ÷ 3² = 2. 6 comes from dividing 18 by r only once; the 3rd term is two steps from the first."
+  },
+  {
+    "id": "19d07ff05414521de88b759955eec1cc",
+    "question": "If A = {1, 2, 3, 4, 5} and B = {4, 5, 6, 7}, find A ∩ B.",
+    "options": [
+      "{6, 7}",
+      "{1, 2, 3}",
+      "{1, 2, 3, 4, 5, 6, 7}",
+      "{4, 5}"
+    ],
+    "answer": "{4, 5}",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Sets",
+    "explanation": "A ∩ B (intersection) holds the elements in both sets: 4 and 5. {1, 2, …, 7} is A ∪ B, the union."
+  },
+  {
+    "id": "16eab6ef853d3387d2f84ecfee3a3038",
+    "question": "How many subsets does a set with 4 elements have?",
+    "options": [
+      "16",
+      "4",
+      "8",
+      "15"
+    ],
+    "answer": "16",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Sets",
+    "explanation": "A set with n elements has 2ⁿ subsets, and 2⁴ = 16. 15 leaves out one subset (the empty set or the set itself), but both count."
+  },
+  {
+    "id": "a9a44f93f14f3a79e69a9572bec7c9a1",
+    "question": "In a class of 40 students, 25 study French, 18 study Spanish and 7 study both. How many study neither language?",
+    "options": [
+      "4",
+      "11",
+      "3",
+      "7"
+    ],
+    "answer": "4",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Sets",
+    "explanation": "n(F ∪ S) = 25 + 18 − 7 = 36, so 40 − 36 = 4 study neither. Forgetting to subtract the 7 who were counted twice would give 43, which is more than the class."
+  },
+  {
+    "id": "0eb5655900659b8972052f880ea69dee",
+    "question": "Of 50 students, 28 take Maths, 22 take Physics and 18 take Chemistry. 10 take Maths and Physics, 8 take Physics and Chemistry, 7 take Maths and Chemistry, and 3 take all three. How many take none of the three?",
+    "options": [
+      "4",
+      "7",
+      "10",
+      "1"
+    ],
+    "answer": "4",
+    "difficulty": "Hard",
+    "type": "Application",
+    "topic": "Sets",
+    "explanation": "n(M ∪ P ∪ C) = 28 + 22 + 18 − 10 − 8 − 7 + 3 = 46, so 50 − 46 = 4. 7 forgets to add back the 3 who take all three; they are subtracted three times in the pairs, so they must be added once more."
+  },
+  {
+    "id": "86a3ad73628a21674b7bc5a36cb1d35e",
+    "question": "Find the area of a circle of radius 7 cm. (Take π = 22/7.)",
+    "options": [
+      "44 cm²",
+      "308 cm²",
+      "154 cm²",
+      "616 cm²"
+    ],
+    "answer": "154 cm²",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Mensuration",
+    "explanation": "Area = πr² = 22/7 × 49 = 154 cm². 44 is the circumference 2πr (in cm), not the area."
+  },
+  {
+    "id": "1ccb9e2bc61cdc27046ca2649be27aea",
+    "question": "A cube has a volume of 64 cm³. What is its total surface area?",
+    "options": [
+      "96 cm²",
+      "16 cm²",
+      "64 cm²",
+      "384 cm²"
+    ],
+    "answer": "96 cm²",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Mensuration",
+    "explanation": "The side is ∛64 = 4 cm, and a cube has 6 square faces: 6 × 4² = 96 cm². 16 cm² is the area of just one face."
+  },
+  {
+    "id": "8d3ad83e6f0e91f3f9b7307506b48243",
+    "question": "An arc of a circle of radius 21 cm subtends an angle of 60° at the centre. Find the length of the arc. (Take π = 22/7.)",
+    "options": [
+      "231 cm",
+      "44 cm",
+      "11 cm",
+      "22 cm"
+    ],
+    "answer": "22 cm",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Mensuration",
+    "explanation": "Arc length = (60/360) × 2πr = 1/6 × 2 × 22/7 × 21 = 22 cm. 231 is the area of the sector in cm², not the arc length."
+  },
+  {
+    "id": "c8c625d7b05c5aadabd1730c45bb7925",
+    "question": "Find the volume of a cone with base radius 6 cm and height 7 cm. (Take π = 22/7.)",
+    "options": [
+      "132 cm³",
+      "264 cm³",
+      "792 cm³",
+      "396 cm³"
+    ],
+    "answer": "264 cm³",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Mensuration",
+    "explanation": "V = 1/3 × πr²h = 1/3 × 22/7 × 36 × 7 = 264 cm³. 792 cm³ forgets the 1/3, giving the volume of a cylinder."
+  },
+  {
+    "id": "19b86dac1a9dc7cc96c17118df400670",
+    "question": "The surface area of a sphere is 144π cm². Find its volume.",
+    "options": [
+      "864π cm³",
+      "288π cm³",
+      "216π cm³",
+      "48π cm³"
+    ],
+    "answer": "288π cm³",
+    "difficulty": "Hard",
+    "type": "Calculation",
+    "topic": "Mensuration",
+    "explanation": "4πr² = 144π gives r² = 36, so r = 6; then V = 4/3 × π × 6³ = 288π cm³. 216π is just πr³, missing the 4/3."
+  },
+  {
+    "id": "facd3d2144d1bb8a2332cdfdaa63090f",
+    "question": "What is the sum of the interior angles of a hexagon?",
+    "options": [
+      "1080°",
+      "360°",
+      "720°",
+      "540°"
+    ],
+    "answer": "720°",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Geometry: polygons",
+    "explanation": "Sum = (n − 2) × 180° = 4 × 180° = 720°. 540° is for a pentagon (5 sides), and 360° is the sum of the exterior angles."
+  },
+  {
+    "id": "29cbd4f4ea39d43e41bde712fe60e21b",
+    "question": "Each exterior angle of a regular polygon is 30°. How many sides does it have?",
+    "options": [
+      "150",
+      "10",
+      "12",
+      "6"
+    ],
+    "answer": "12",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Geometry: polygons",
+    "explanation": "Exterior angles add up to 360°, so n = 360 ÷ 30 = 12. 150 is the size of each interior angle, not the number of sides."
+  },
+  {
+    "id": "5edbe6a2ce9722e440d3815928129dcf",
+    "question": "If sin θ = 3/5 and θ is acute, find tan θ.",
+    "options": [
+      "3/4",
+      "5/3",
+      "4/3",
+      "4/5"
+    ],
+    "answer": "3/4",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Trigonometry",
+    "explanation": "With opposite 3 and hypotenuse 5, the adjacent side is √(25 − 9) = 4, so tan θ = opposite/adjacent = 3/4. 4/5 is cos θ."
+  },
+  {
+    "id": "3638878feddb35b253f71529275353e8",
+    "question": "A 10 m ladder leans against a vertical wall and makes an angle of 60° with the level ground. How high up the wall does it reach?",
+    "options": [
+      "5√2 m",
+      "5√3 m",
+      "5 m",
+      "10√3 m"
+    ],
+    "answer": "5√3 m",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Trigonometry",
+    "explanation": "The height is opposite the 60° angle: 10 × sin 60° = 10 × √3/2 = 5√3 m (about 8.7 m). 5 m uses cos 60°, which gives the distance of the foot from the wall."
+  },
+  {
+    "id": "21cc5fde9b5dd2ffd06456d8859b7fdc",
+    "question": "From a point on level ground 50 m from the foot of a tower, the angle of elevation of the top is 30°. How tall is the tower?",
+    "options": [
+      "25 m",
+      "100/√3 m",
+      "50√3/3 m",
+      "50√3 m"
+    ],
+    "answer": "50√3/3 m",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Trigonometry",
+    "explanation": "tan 30° = h/50, so h = 50 × 1/√3 = 50√3/3 m (about 28.9 m). 50√3 m uses tan 60° instead of tan 30°."
+  },
+  {
+    "id": "7b3f2d57affc2c1e0079fcfee3b34a9d",
+    "question": "A triangle has sides 5 cm, 7 cm and 8 cm. Find the angle opposite the 7 cm side.",
+    "options": [
+      "120°",
+      "60°",
+      "30°",
+      "45°"
+    ],
+    "answer": "60°",
+    "difficulty": "Hard",
+    "type": "Calculation",
+    "topic": "Trigonometry",
+    "explanation": "Cosine rule: cos θ = (5² + 8² − 7²) ÷ (2 × 5 × 8) = 40/80 = 1/2, so θ = 60°. 120° would need cos θ = −1/2."
+  },
+  {
+    "id": "b4053beb6ec670cf1b151f64a6001eb0",
+    "question": "Find the gradient of the line joining (2, 3) and (6, 11).",
+    "options": [
+      "−2",
+      "2",
+      "1/2",
+      "7/4"
+    ],
+    "answer": "2",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Coordinate geometry",
+    "explanation": "Gradient = change in y ÷ change in x = (11 − 3) ÷ (6 − 2) = 8/4 = 2. 1/2 comes from dividing the x change by the y change."
+  },
+  {
+    "id": "b0e3ddadf8ebe9a9ce55539ae4400116",
+    "question": "Find the distance between the points (1, 2) and (4, 6).",
+    "options": [
+      "√7 units",
+      "25 units",
+      "7 units",
+      "5 units"
+    ],
+    "answer": "5 units",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Coordinate geometry",
+    "explanation": "d = √[(4 − 1)² + (6 − 2)²] = √(9 + 16) = √25 = 5. 25 forgets to take the square root."
+  },
+  {
+    "id": "854305f1f3464ae620e819908680f835",
+    "question": "Find the equation of the line through (1, 4) that is parallel to y = 3x − 2.",
+    "options": [
+      "y = 3x − 2",
+      "y = 3x + 4",
+      "y = −x/3 + 13/3",
+      "y = 3x + 1"
+    ],
+    "answer": "y = 3x + 1",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Coordinate geometry",
+    "explanation": "Parallel lines have the same gradient, 3: y − 4 = 3(x − 1) gives y = 3x + 1. y = −x/3 + 13/3 passes through (1, 4) but is perpendicular, not parallel."
+  },
+  {
+    "id": "a7cf98d0ab5640151c752c384f0e2af3",
+    "question": "Find the equation of the line through (2, −1) that is perpendicular to 2x + 3y = 6.",
+    "options": [
+      "3x − 2y − 8 = 0",
+      "3x + 2y − 4 = 0",
+      "2x + 3y − 1 = 0",
+      "3x − 2y + 8 = 0"
+    ],
+    "answer": "3x − 2y − 8 = 0",
+    "difficulty": "Hard",
+    "type": "Calculation",
+    "topic": "Coordinate geometry",
+    "explanation": "The given line has gradient −2/3, so the perpendicular gradient is 3/2: y + 1 = 3/2(x − 2) gives 3x − 2y − 8 = 0. 2x + 3y − 1 = 0 also passes through (2, −1) but is parallel to the given line."
+  },
+  {
+    "id": "a770f643a771ea02ef75d2172b5aa30a",
+    "question": "Find the mean of 3, 7, 8, 10 and 17.",
+    "options": [
+      "8",
+      "11",
+      "10",
+      "9"
+    ],
+    "answer": "9",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Statistics: averages",
+    "explanation": "Mean = (3 + 7 + 8 + 10 + 17) ÷ 5 = 45 ÷ 5 = 9. 8 is the median (the middle value), not the mean."
+  },
+  {
+    "id": "4cacadf74597506af2f7caf11694700c",
+    "question": "Find the median of 12, 5, 9, 20, 7, 15.",
+    "options": [
+      "11.3",
+      "12",
+      "9",
+      "10.5"
+    ],
+    "answer": "10.5",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Statistics: averages",
+    "explanation": "In order: 5, 7, 9, 12, 15, 20; with six values the median is the mean of the middle two, (9 + 12) ÷ 2 = 10.5. 11.3 (to 1 d.p.) is the mean."
+  },
+  {
+    "id": "c09db43511668c345139f617d72524e2",
+    "question": "A fair six-sided die is thrown once. What is the probability of getting a number greater than 4?",
+    "options": [
+      "2/3",
+      "1/3",
+      "1/2",
+      "1/6"
+    ],
+    "answer": "1/3",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Probability",
+    "explanation": "Only 5 and 6 are greater than 4, so P = 2/6 = 1/3. 1/2 would include 4, but 'greater than 4' does not."
+  },
+  {
+    "id": "4a189fcddf0dea4ed76f7d3219d47269",
+    "question": "A bag has 5 red and 3 blue balls. Two balls are taken out one after the other without replacement. What is the probability that both are red?",
+    "options": [
+      "25/64",
+      "5/8",
+      "5/14",
+      "15/56"
+    ],
+    "answer": "5/14",
+    "difficulty": "Hard",
+    "type": "Calculation",
+    "topic": "Probability",
+    "explanation": "P = 5/8 × 4/7 = 20/56 = 5/14, since one red ball has gone before the second draw. 25/64 is the answer with replacement."
+  },
+  {
+    "id": "2b05c6878ea42699e4629725fa72a9b9",
+    "question": "Find the standard deviation of 2, 4, 6, 8.",
+    "options": [
+      "20",
+      "√5",
+      "2",
+      "5"
+    ],
+    "answer": "√5",
+    "difficulty": "Hard",
+    "type": "Calculation",
+    "topic": "Statistics: dispersion",
+    "explanation": "Mean = 5; squared deviations are 9, 1, 1, 9, adding to 20; variance = 20 ÷ 4 = 5, so SD = √5 (about 2.24). 5 is the variance, before taking the square root."
+  },
+  {
+    "id": "333b68eb506f95716605023ba1a7201e",
+    "question": "The mean of 10 numbers is 12. When one of the numbers, 30, is removed, what is the mean of the remaining numbers?",
+    "options": [
+      "11",
+      "12",
+      "9",
+      "10"
+    ],
+    "answer": "10",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Statistics: averages",
+    "explanation": "Total = 10 × 12 = 120; removing 30 leaves 90 for 9 numbers, and 90 ÷ 9 = 10. 9 comes from dividing by 10 instead of 9."
+  }
+]

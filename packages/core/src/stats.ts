@@ -1,3 +1,5 @@
+import { addDays } from './project.js';
+
 /** The calendar day ('YYYY-MM-DD') of `at` in the learner's time zone. */
 export function localDateKey(at: Date, timeZone: string): string {
   const parts = new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(at);
@@ -5,10 +7,16 @@ export function localDateKey(at: Date, timeZone: string): string {
   return `${get('year')}-${get('month')}-${get('day')}`;
 }
 
-function addDays(key: string, days: number): string {
-  const d = new Date(`${key}T00:00:00Z`);
-  d.setUTCDate(d.getUTCDate() + days);
-  return d.toISOString().slice(0, 10);
+/** Every day from `from` to `to`, both included; empty if `from` is after `to`. */
+export function daysFrom(from: string, to: string): string[] {
+  const out: string[] = [];
+  for (let d = from; d <= to; d = addDays(d, 1)) out.push(d);
+  return out;
+}
+
+/** 'Thursday', for a 'YYYY-MM-DD' day. */
+export function weekdayName(key: string): string {
+  return new Date(`${key}T00:00:00Z`).toLocaleDateString('en-GB', { weekday: 'long', timeZone: 'UTC' });
 }
 
 /**

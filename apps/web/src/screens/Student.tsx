@@ -13,7 +13,7 @@ import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { api, ApiError, localTimeZone, type ConsentRequest, type Me, type ParentDetails, type StudentSignup } from '../api';
 import { Link, navigate } from '../router';
 import { currentAppearance } from '../theme';
-import { Brand, Failed, Icon, Loading, StepHeader, TabBar } from '../ui';
+import { Brand, Failed, Icon, Loading, StepHeader } from '../ui';
 import { useLoad } from '../useLoad';
 
 // Student sign-up, S2 to S5, and the parent's approval page (P1).
@@ -617,47 +617,6 @@ export function StudentWaiting({ me, onApproved, onSignedOut }: { me: Me; onAppr
           </button>
         </div>
       </div>
-    </div>
-  );
-}
-
-/** Today for students until their daily test arrives (phase 4). */
-export function StudentToday({ me }: { me: Me }) {
-  const data = useLoad(() => api.settings());
-  if (data.status === 'loading') return <Loading />;
-  if (data.status === 'error') return <Failed onRetry={data.reload} />;
-  const subjects = data.data.subjects;
-  return (
-    <div className="screen">
-      <div className="body">
-        <h1 className="h1" style={{ fontSize: 26 }}>
-          Hello, {me.name.split(' ')[0]}
-        </h1>
-        <div className="card dark stack" style={{ gap: 10 }}>
-          <div className="label" style={{ color: 'var(--on-hero-muted)' }}>
-            Your daily test
-          </div>
-          <div style={{ fontSize: 23, fontWeight: 800, letterSpacing: '-0.02em' }}>{STUDENT_QUESTIONS_PER_DAY} questions in 1 hour</div>
-          <div className="small" style={{ color: 'var(--on-hero-muted)' }}>
-            {describeSplit(subjects.length)}
-          </div>
-        </div>
-        <div className="card">
-          <h2 className="h2">Opening soon</h2>
-          <p className="muted" style={{ margin: 0, lineHeight: 1.55 }}>
-            We’re getting the exam practice questions ready. We’ll email you when your first test is waiting.
-          </p>
-        </div>
-        <h2 className="label muted">Your subjects</h2>
-        <div className="chips">
-          {subjects.map((s) => (
-            <span key={s.id} className="chip" aria-pressed="true">
-              {s.name}
-            </span>
-          ))}
-        </div>
-      </div>
-      <TabBar current="/today" student />
     </div>
   );
 }

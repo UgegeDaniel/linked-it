@@ -1,0 +1,827 @@
+[
+  {
+    "id": "58aaa505e098622bbff2e2e1c71962ac",
+    "question": "What does « la biblioteca » mean in « Voy a la biblioteca para estudiar y pedir libros prestados » ?",
+    "options": [
+      "the office",
+      "the library",
+      "the bank",
+      "the bookshop"
+    ],
+    "answer": "the library",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Vocabulary in context",
+    "explanation": "You study and borrow books in a library: la biblioteca. A bookshop is la librería, a common false friend."
+  },
+  {
+    "id": "fa3e09dfc350bf0aa50e8b1066e31020",
+    "question": "What does « Hace calor » mean?",
+    "options": [
+      "It is windy",
+      "It is raining",
+      "It is cold",
+      "It is hot"
+    ],
+    "answer": "It is hot",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Vocabulary in context",
+    "explanation": "Hace calor means it is hot. It is cold is hace frío, and it is windy is hace viento."
+  },
+  {
+    "id": "82bc97246f7e9ba953c3b923cb87e903",
+    "question": "What does « Me duele la cabeza » mean?",
+    "options": [
+      "My back hurts",
+      "I hurt my hand",
+      "My head hurts",
+      "My stomach hurts"
+    ],
+    "answer": "My head hurts",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Vocabulary in context",
+    "explanation": "La cabeza is the head, and me duele means 'it hurts me'. My stomach hurts would be me duele el estómago."
+  },
+  {
+    "id": "8bf27aedf07aa23310eb28d3db06be3e",
+    "question": "« El autobús sale a las diecinueve y media. » At what time does the bus leave?",
+    "options": [
+      "9.30 pm",
+      "7.15 pm",
+      "7.30 pm",
+      "6.30 pm"
+    ],
+    "answer": "7.30 pm",
+    "difficulty": "Easy",
+    "type": "Comprehension",
+    "topic": "Vocabulary in context",
+    "explanation": "Diecinueve is 19:00, which is 7 pm, and y media means half past. 9.30 pm confuses diecinueve (19) with veintiuno (21)."
+  },
+  {
+    "id": "53132ba2963ac809d8e426621224c264",
+    "question": "What does « embarazada » mean in « Mi tía está embarazada; el bebé nacerá en mayo » ?",
+    "options": [
+      "pregnant",
+      "tired",
+      "worried",
+      "embarrassed"
+    ],
+    "answer": "pregnant",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Vocabulary in context",
+    "explanation": "Embarazada means pregnant, as the baby being born in May shows. It looks like 'embarrassed', but that is avergonzado/avergonzada."
+  },
+  {
+    "id": "64431b07c2cdf3ff7b656ff37fa52866",
+    "question": "Complete: « Nosotros ___ español en clase. » (hablar)",
+    "options": [
+      "hablamos",
+      "hablemos",
+      "habláis",
+      "hablan"
+    ],
+    "answer": "hablamos",
+    "difficulty": "Easy",
+    "type": "Application",
+    "topic": "Grammar: present tense",
+    "explanation": "Regular -ar verbs take -amos with nosotros: hablamos. Habláis is the vosotros form."
+  },
+  {
+    "id": "f2acd51594435e54c108a02d42caf06f",
+    "question": "Complete: « Yo ___ dos hermanos. » (tener)",
+    "options": [
+      "tiene",
+      "teno",
+      "tienes",
+      "tengo"
+    ],
+    "answer": "tengo",
+    "difficulty": "Easy",
+    "type": "Application",
+    "topic": "Grammar: present tense",
+    "explanation": "Tener is irregular in the yo form: tengo. Tiene is the él/ella form."
+  },
+  {
+    "id": "14a835df20f27f3469504b2005f54eef",
+    "question": "Complete: « Ellos ___ ir al cine esta noche. » (querer)",
+    "options": [
+      "quiero",
+      "queren",
+      "quieren",
+      "quieran"
+    ],
+    "answer": "quieren",
+    "difficulty": "Easy",
+    "type": "Application",
+    "topic": "Grammar: present tense",
+    "explanation": "Querer is a stem-changing verb (e → ie) in every form except nosotros and vosotros: quieren. Queren forgets the stem change."
+  },
+  {
+    "id": "bb1ec11c442721a48fa71f5bbd7c1376",
+    "question": "Complete: « Yo ___ a tu primo; somos compañeros de clase. » (conocer)",
+    "options": [
+      "conozo",
+      "conozco",
+      "conoces",
+      "conoco"
+    ],
+    "answer": "conozco",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Grammar: present tense",
+    "explanation": "Verbs ending in -cer such as conocer add a z in the yo form: conozco. Conoces is the tú form."
+  },
+  {
+    "id": "748c4d95ab01402374220133fd56217c",
+    "question": "Complete: « Mi madre ___ médica en un hospital de Lima. »",
+    "options": [
+      "estoy",
+      "está",
+      "es",
+      "son"
+    ],
+    "answer": "es",
+    "difficulty": "Easy",
+    "type": "Application",
+    "topic": "Grammar: ser vs estar",
+    "explanation": "Jobs use ser: mi madre es médica. Está is for location or temporary states, not professions."
+  },
+  {
+    "id": "a717aff5e802d5a4ed0251c659605f67",
+    "question": "Complete: « Perdone, ¿dónde ___ el baño? »",
+    "options": [
+      "son",
+      "está",
+      "es",
+      "están"
+    ],
+    "answer": "está",
+    "difficulty": "Easy",
+    "type": "Application",
+    "topic": "Grammar: ser vs estar",
+    "explanation": "The location of a thing uses estar: ¿dónde está el baño? Es is ser, which is not used for where something is."
+  },
+  {
+    "id": "6f6ec3975f8585d6a8a22dae6782a315",
+    "question": "Complete: « Hoy ___ muy cansado porque no dormí bien. »",
+    "options": [
+      "estás",
+      "soy",
+      "estoy",
+      "es"
+    ],
+    "answer": "estoy",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Grammar: ser vs estar",
+    "explanation": "Tiredness is a temporary state, so it takes estar, and yo gives estoy. Soy is ser, used for permanent traits."
+  },
+  {
+    "id": "ced95bb21847a145d79c44b327020f96",
+    "question": "Complete: « Esta sopa ___ fría; voy a calentarla. »",
+    "options": [
+      "son",
+      "estoy",
+      "es",
+      "está"
+    ],
+    "answer": "está",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Grammar: ser vs estar",
+    "explanation": "The soup has gone cold and will be heated again, which is a temporary state, so estar: está fría. Es fría would describe a soup that is meant to be cold, such as gazpacho."
+  },
+  {
+    "id": "9f501b933892f0177f306f2e1170ad42",
+    "question": "Complete: « La fiesta de cumpleaños ___ en mi casa el sábado. »",
+    "options": [
+      "está",
+      "están",
+      "es",
+      "son"
+    ],
+    "answer": "es",
+    "difficulty": "Hard",
+    "type": "Application",
+    "topic": "Grammar: ser vs estar",
+    "explanation": "Location normally takes estar, but where an event takes place uses ser: la fiesta es en mi casa. Está is the tempting answer because it is a place."
+  },
+  {
+    "id": "3020619ddd99c97ec83c71e6eadb041d",
+    "question": "Which sentence means 'Juan is bored'?",
+    "options": [
+      "Juan está aburriendo.",
+      "Juan es aburrido.",
+      "Juan está aburrido.",
+      "Juan es aburriendo."
+    ],
+    "answer": "Juan está aburrido.",
+    "difficulty": "Hard",
+    "type": "Comprehension",
+    "topic": "Grammar: ser vs estar",
+    "explanation": "With estar, aburrido describes how Juan feels right now: bored. With ser, es aburrido describes his personality: Juan is boring."
+  },
+  {
+    "id": "ba5276e06d4676c1317430acfb81d3db",
+    "question": "Complete: « Ayer yo ___ paella con mi familia. » (comer)",
+    "options": [
+      "comí",
+      "comió",
+      "comeré",
+      "como"
+    ],
+    "answer": "comí",
+    "difficulty": "Easy",
+    "type": "Application",
+    "topic": "Grammar: preterite vs imperfect",
+    "explanation": "Ayer (yesterday) marks a finished action, so use the preterite; for yo that is comí. Comió is the él/ella form."
+  },
+  {
+    "id": "a99f80c9d097aba5920d8b17f857e31f",
+    "question": "Complete: « El sábado pasado, mis amigos ___ a la playa. » (ir)",
+    "options": [
+      "van",
+      "fueron",
+      "fuimos",
+      "irán"
+    ],
+    "answer": "fueron",
+    "difficulty": "Easy",
+    "type": "Application",
+    "topic": "Grammar: preterite vs imperfect",
+    "explanation": "Ir is irregular in the preterite, and ellos gives fueron. Fuimos is the nosotros form."
+  },
+  {
+    "id": "937a9d4856e941fd5edc283f043b83d9",
+    "question": "Complete: « Cuando era niño, ___ al fútbol todos los días. » (jugar)",
+    "options": [
+      "jugaré",
+      "juego",
+      "jugaba",
+      "jugué"
+    ],
+    "answer": "jugaba",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Grammar: preterite vs imperfect",
+    "explanation": "Todos los días describes a past habit ('used to play'), which takes the imperfect: jugaba. Jugué would describe one finished occasion."
+  },
+  {
+    "id": "95951fe8c10ea5dbab8194559d374dbd",
+    "question": "Complete: « Yo leía un libro cuando mi hermano ___ a casa. » (llegar)",
+    "options": [
+      "llegó",
+      "llega",
+      "llegará",
+      "llegaría"
+    ],
+    "answer": "llegó",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Grammar: preterite vs imperfect",
+    "explanation": "The imperfect (leía) sets the background, and a sudden single event that interrupts it takes the preterite: llegó. Llega is the present tense, which does not fit a past story."
+  },
+  {
+    "id": "850adeab4fad7a3937588142edc78bf9",
+    "question": "Which is the correct preterite form of « buscar » for « yo » ?",
+    "options": [
+      "busqué",
+      "buscó",
+      "buscé",
+      "busque"
+    ],
+    "answer": "busqué",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Grammar: preterite vs imperfect",
+    "explanation": "Verbs ending in -car change c to qu before é to keep the hard 'k' sound: busqué. Busque without the accent is the present subjunctive."
+  },
+  {
+    "id": "ce159c643c4401ac132e5ad3c2f584bd",
+    "question": "Complete: « Ayer ellos no ___ venir porque estaban enfermos. » (poder)",
+    "options": [
+      "podieron",
+      "pudieron",
+      "pudo",
+      "pudieran"
+    ],
+    "answer": "pudieron",
+    "difficulty": "Hard",
+    "type": "Application",
+    "topic": "Grammar: preterite vs imperfect",
+    "explanation": "Poder has an irregular preterite stem pud-, so ellos gives pudieron. Podieron keeps the normal stem, which is a common mistake."
+  },
+  {
+    "id": "7ba3a471a1914eeeb381fd4fcf7689b8",
+    "question": "Complete: « Quiero que tú ___ a mi fiesta. » (venir)",
+    "options": [
+      "vendrás",
+      "venir",
+      "vengas",
+      "vienes"
+    ],
+    "answer": "vengas",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Grammar: subjunctive",
+    "explanation": "Querer que with a different subject needs the subjunctive: que tú vengas. Vienes is the present indicative."
+  },
+  {
+    "id": "51d260b66577041362936592b0ad2694",
+    "question": "Complete: « Es importante que nosotros ___ para el examen. » (estudiar)",
+    "options": [
+      "estudiemos",
+      "estudiaremos",
+      "estudiar",
+      "estudiamos"
+    ],
+    "answer": "estudiemos",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Grammar: subjunctive",
+    "explanation": "Es importante que is followed by the subjunctive; -ar verbs switch to -e endings: estudiemos. Estudiamos is the indicative."
+  },
+  {
+    "id": "1a85d62f14faadadb2717e01d2673eda",
+    "question": "Complete: « Te llamaré cuando ___ a casa. » (llegar)",
+    "options": [
+      "llegaré",
+      "llegue",
+      "llego",
+      "llegué"
+    ],
+    "answer": "llegue",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Grammar: subjunctive",
+    "explanation": "Cuando referring to the future takes the subjunctive: cuando llegue. Llegaré feels natural from English ('when I will arrive'), but Spanish does not use the future after cuando."
+  },
+  {
+    "id": "057c8ea5288512c8c5177026c7ff8037",
+    "question": "Complete: « Ojalá que mañana no ___. » (llover)",
+    "options": [
+      "llueva",
+      "lloverá",
+      "llueve",
+      "llovía"
+    ],
+    "answer": "llueva",
+    "difficulty": "Hard",
+    "type": "Application",
+    "topic": "Grammar: subjunctive",
+    "explanation": "Ojalá (I hope) is always followed by the subjunctive: llueva. Llueve is the indicative and is wrong after ojalá."
+  },
+  {
+    "id": "dc13ad73b8ef04c607b0b6d0689b590d",
+    "question": "Which of these expressions is followed by the indicative, NOT the subjunctive?",
+    "options": [
+      "Dudo que…",
+      "Espero que…",
+      "Creo que…",
+      "No creo que…"
+    ],
+    "answer": "Creo que…",
+    "difficulty": "Hard",
+    "type": "Conceptual",
+    "topic": "Grammar: subjunctive",
+    "explanation": "Creo que states a belief, so it takes the indicative: creo que tiene razón. No creo que expresses doubt and takes the subjunctive, even though it contains the same verb."
+  },
+  {
+    "id": "fca86fc2f6acd26deb7b764321aa4ba4",
+    "question": "Complete: « Este regalo es ___ ti. »",
+    "options": [
+      "en",
+      "con",
+      "por",
+      "para"
+    ],
+    "answer": "para",
+    "difficulty": "Easy",
+    "type": "Application",
+    "topic": "Grammar: por vs para",
+    "explanation": "Para marks who something is intended for: este regalo es para ti. Por would suggest 'on your behalf' or 'because of you', not the receiver."
+  },
+  {
+    "id": "ce850f1683c6669a7533d871acc0e9ab",
+    "question": "Complete: « Gracias ___ tu ayuda. »",
+    "options": [
+      "con",
+      "por",
+      "en",
+      "para"
+    ],
+    "answer": "por",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Grammar: por vs para",
+    "explanation": "You thank someone for (because of) something with por: gracias por tu ayuda. Para is a common mistake because both can translate 'for'."
+  },
+  {
+    "id": "2db96280c4c55b56b07d40c0d3455344",
+    "question": "Complete: « Estudio mucho ___ sacar buenas notas. »",
+    "options": [
+      "por",
+      "con",
+      "en",
+      "para"
+    ],
+    "answer": "para",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Grammar: por vs para",
+    "explanation": "Para + infinitive expresses purpose ('in order to'): para sacar buenas notas. Por gives a cause, not an aim."
+  },
+  {
+    "id": "2423ad4c16fdec7711e292da5797003d",
+    "question": "Complete: « Pagué diez euros ___ el libro. »",
+    "options": [
+      "de",
+      "para",
+      "por",
+      "con"
+    ],
+    "answer": "por",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Grammar: por vs para",
+    "explanation": "Por is used for exchange and prices: pagar diez euros por algo. Para would mean the money was meant for the book, not paid in exchange for it."
+  },
+  {
+    "id": "160e03132da7a7a98ae2c2579d463276",
+    "question": "« ¿Ves a María? — Sí, ___ veo. »",
+    "options": [
+      "les",
+      "lo",
+      "le",
+      "la"
+    ],
+    "answer": "la",
+    "difficulty": "Easy",
+    "type": "Application",
+    "topic": "Grammar: object pronouns",
+    "explanation": "María is the direct object and is feminine singular, so she becomes la. Lo is the masculine form."
+  },
+  {
+    "id": "acccb2901e26ef713b85f36079426893",
+    "question": "« ¿Compraste los libros? — Sí, ___ compré ayer. »",
+    "options": [
+      "lo",
+      "las",
+      "les",
+      "los"
+    ],
+    "answer": "los",
+    "difficulty": "Easy",
+    "type": "Application",
+    "topic": "Grammar: object pronouns",
+    "explanation": "Los libros is masculine plural and a direct object, so los. Les is an indirect object pronoun (to them)."
+  },
+  {
+    "id": "d1c069a08248df6f8011340af07ef7fa",
+    "question": "« Quiero comprarlo. » Which other sentence is also correct and means the same?",
+    "options": [
+      "Quiero lo comprar.",
+      "Quiero comprar lo.",
+      "Quierolo comprar.",
+      "Lo quiero comprar."
+    ],
+    "answer": "Lo quiero comprar.",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Grammar: object pronouns",
+    "explanation": "An object pronoun can either attach to the end of the infinitive (comprarlo) or go before the conjugated verb (lo quiero comprar). It cannot stand alone between quiero and comprar."
+  },
+  {
+    "id": "3364108454776793ee2344a182ee615d",
+    "question": "Complete: « Mi abuela ___ escribe cartas a nosotros. »",
+    "options": [
+      "os",
+      "nos",
+      "les",
+      "me"
+    ],
+    "answer": "nos",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Grammar: object pronouns",
+    "explanation": "A nosotros is matched by the indirect object pronoun nos. Os is for vosotros (you all), not us."
+  },
+  {
+    "id": "e8e07b10d78851cdb1ba185dbc8eb648",
+    "question": "Replace both objects with pronouns: « Le doy el libro a Ana. »",
+    "options": [
+      "Se lo doy.",
+      "Lo le doy.",
+      "Le lo doy.",
+      "Se la doy."
+    ],
+    "answer": "Se lo doy.",
+    "difficulty": "Hard",
+    "type": "Application",
+    "topic": "Grammar: object pronouns",
+    "explanation": "El libro → lo and a Ana → le, but le changes to se before lo: se lo doy. Se la would replace a feminine object, and el libro is masculine."
+  },
+  {
+    "id": "76ffa4d7e97edbe7eebbb60534f937bc",
+    "question": "Complete: « A mí ___ el chocolate. »",
+    "options": [
+      "me gustan",
+      "mi gusta",
+      "yo gusto",
+      "me gusta"
+    ],
+    "answer": "me gusta",
+    "difficulty": "Easy",
+    "type": "Application",
+    "topic": "Grammar: gustar-type verbs",
+    "explanation": "With gustar the thing liked is the subject; el chocolate is singular, so me gusta. Me gustan is for plural things."
+  },
+  {
+    "id": "f2ca3ca132f6a5603ff3f21cf90f8be6",
+    "question": "Complete: « A mis hermanos ___ los videojuegos. »",
+    "options": [
+      "les gustan",
+      "les gusta",
+      "le gustan",
+      "los gustan"
+    ],
+    "answer": "les gustan",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Grammar: gustar-type verbs",
+    "explanation": "A mis hermanos (to them) needs les, and los videojuegos is plural, so gustan. Les gusta would be for one thing they like."
+  },
+  {
+    "id": "12bfb292b816c6ab3435421478fb9bb1",
+    "question": "Complete: « A Pedro ___ los pies después del partido. » (doler)",
+    "options": [
+      "le duelen",
+      "se duelen",
+      "él duelen",
+      "le duele"
+    ],
+    "answer": "le duelen",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Grammar: gustar-type verbs",
+    "explanation": "Doler works like gustar: Pedro gets le, and the plural subject los pies needs duelen. Le duele would only fit one thing, such as la pierna."
+  },
+  {
+    "id": "387228c62c05cf882e34bae3624a57ed",
+    "question": "Complete: « A nosotros ___ bailar salsa. » (encantar)",
+    "options": [
+      "encantamos",
+      "nos encantan",
+      "nos encanta",
+      "nos encantamos"
+    ],
+    "answer": "nos encanta",
+    "difficulty": "Hard",
+    "type": "Application",
+    "topic": "Grammar: gustar-type verbs",
+    "explanation": "The subject is the activity bailar, an infinitive, which counts as singular: nos encanta. Nos encantan is tempting because nosotros is plural, but the verb agrees with what is liked, not who likes it."
+  },
+  {
+    "id": "7893457305de348e20d460d5ca8e5984",
+    "question": "Complete: « Las casas del pueblo son ___. » (blanco)",
+    "options": [
+      "blancas",
+      "blancos",
+      "blanca",
+      "blanco"
+    ],
+    "answer": "blancas",
+    "difficulty": "Easy",
+    "type": "Application",
+    "topic": "Grammar: agreement",
+    "explanation": "Casas is feminine plural, so the adjective is blancas. Blancos is masculine plural."
+  },
+  {
+    "id": "f48127df6b1a65e9c8fceb4155879684",
+    "question": "Complete: « El problema de matemáticas es muy ___. » (complicado)",
+    "options": [
+      "complicadas",
+      "complicados",
+      "complicada",
+      "complicado"
+    ],
+    "answer": "complicado",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Grammar: agreement",
+    "explanation": "Problema ends in -a but is masculine (el problema), so the adjective is complicado. Complicada is the trap from the -a ending."
+  },
+  {
+    "id": "0b696299e893966289d14484a51d2e88",
+    "question": "Complete: « El agua del río está muy ___. » (frío)",
+    "options": [
+      "frío",
+      "fría",
+      "frías",
+      "fríos"
+    ],
+    "answer": "fría",
+    "difficulty": "Hard",
+    "type": "Application",
+    "topic": "Grammar: agreement",
+    "explanation": "Agua is feminine; it takes el only because it starts with a stressed a sound. So the adjective is feminine singular: fría. Frío follows the article el, which is the trap."
+  },
+  {
+    "id": "6abf812f27c221756cb2c0d083f3b0d8",
+    "question": "What does « Abre la ventana, por favor » mean?",
+    "options": [
+      "Look out of the window, please",
+      "Open the window, please",
+      "Clean the window, please",
+      "Close the window, please"
+    ],
+    "answer": "Open the window, please",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Grammar: commands",
+    "explanation": "Abre is the tú command of abrir, to open. Close the window would be cierra la ventana."
+  },
+  {
+    "id": "1784cc5c6d03268ec71c8f82f7b86dc6",
+    "question": "Give the tú command: « ¡___ más despacio, por favor! » (hablar)",
+    "options": [
+      "Hablar",
+      "Hablad",
+      "Hablas",
+      "Habla"
+    ],
+    "answer": "Habla",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Grammar: commands",
+    "explanation": "The positive tú command of a regular verb looks like the él/ella present form: habla. Hablas is a statement (you speak), not a command."
+  },
+  {
+    "id": "87a93d143ffb1435841789ea5abe376f",
+    "question": "Give the tú command: « ___ la mesa antes de cenar. » (poner)",
+    "options": [
+      "Pone",
+      "Pon",
+      "Pones",
+      "Ponas"
+    ],
+    "answer": "Pon",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Grammar: commands",
+    "explanation": "Poner has an irregular tú command: pon. Pone follows the regular pattern but is wrong for this verb."
+  },
+  {
+    "id": "a0ce2762a236f7bd185758cda808154d",
+    "question": "Give the negative tú command: « No ___ mentiras. » (decir)",
+    "options": [
+      "digas",
+      "dirás",
+      "dices",
+      "di"
+    ],
+    "answer": "digas",
+    "difficulty": "Hard",
+    "type": "Application",
+    "topic": "Grammar: commands",
+    "explanation": "Negative tú commands use the present subjunctive: no digas. Di is the positive command (di la verdad) and cannot follow no."
+  },
+  {
+    "id": "a2f04128c76009705e0e549a4232db56",
+    "question": "Read: « Me llamo Lucía y vivo en Valencia. Todos los días voy al instituto en bicicleta porque está cerca de mi casa. Mi asignatura favorita es la historia, pero el profesor de química es el más simpático. Este verano voy a trabajar en la tienda de mi tío. »\nHow does Lucía get to school?",
+    "options": [
+      "On foot",
+      "By bike",
+      "By car",
+      "By bus"
+    ],
+    "answer": "By bike",
+    "difficulty": "Easy",
+    "type": "Comprehension",
+    "topic": "Comprehension",
+    "explanation": "Voy al instituto en bicicleta means she goes by bike. The school being close might suggest walking, but the text says bicicleta."
+  },
+  {
+    "id": "6205c7bd86b03aba057df12303e5d76b",
+    "question": "Read: « Me llamo Lucía y vivo en Valencia. Todos los días voy al instituto en bicicleta porque está cerca de mi casa. Mi asignatura favorita es la historia, pero el profesor de química es el más simpático. Este verano voy a trabajar en la tienda de mi tío. »\nWhich statement is true?",
+    "options": [
+      "Lucía worked in her uncle's shop last summer.",
+      "Lucía thinks the chemistry teacher is the nicest.",
+      "Lucía's favourite subject is chemistry.",
+      "Lucía's school is far from her home."
+    ],
+    "answer": "Lucía thinks the chemistry teacher is the nicest.",
+    "difficulty": "Medium",
+    "type": "Comprehension",
+    "topic": "Comprehension",
+    "explanation": "El profesor de química es el más simpático means the chemistry teacher is the nicest. Her favourite subject is history, and she will work in the shop this summer (voy a trabajar)."
+  },
+  {
+    "id": "d9c050716580f98c8c805e2000be00db",
+    "question": "Read: « En México, muchas familias celebran el Día de Muertos a principios de noviembre. Preparan altares con fotos, flores de cempasúchil y la comida favorita de sus seres queridos. No es una fiesta triste: es una manera de recordar con alegría a quienes ya no están. »\nWhat do families put on the altars?",
+    "options": [
+      "Presents for the children",
+      "Candles, books and toys",
+      "Only photos of famous people",
+      "Photos, flowers and their loved ones' favourite food"
+    ],
+    "answer": "Photos, flowers and their loved ones' favourite food",
+    "difficulty": "Medium",
+    "type": "Comprehension",
+    "topic": "Comprehension",
+    "explanation": "The text lists fotos, flores de cempasúchil and la comida favorita de sus seres queridos. Presents for children are not mentioned."
+  },
+  {
+    "id": "2a28900548df2883a437c73c4957862d",
+    "question": "Read: « Hola, Marcos. No puedo ir al partido esta tarde porque tengo que cuidar a mi hermana pequeña. ¿Quedamos mañana después de clase? Un abrazo, Diego »\nWhy can Diego not go to the match?",
+    "options": [
+      "He is playing in another match.",
+      "His sister is ill.",
+      "He has to look after his little sister.",
+      "He has lessons this afternoon."
+    ],
+    "answer": "He has to look after his little sister.",
+    "difficulty": "Medium",
+    "type": "Comprehension",
+    "topic": "Comprehension",
+    "explanation": "Tengo que cuidar a mi hermana pequeña means he must look after his little sister. The text never says she is ill, and después de clase refers to tomorrow."
+  },
+  {
+    "id": "d79a3d910f0fa301d86fc74d9df42945",
+    "question": "Read: « En México, muchas familias celebran el Día de Muertos a principios de noviembre. Preparan altares con fotos, flores de cempasúchil y la comida favorita de sus seres queridos. No es una fiesta triste: es una manera de recordar con alegría a quienes ya no están. »\nWhat is the main idea of the last sentence?",
+    "options": [
+      "The festival is a sad day when families cry together.",
+      "The festival happens at the end of the year.",
+      "The festival is a happy way to remember people who have died.",
+      "The festival is only for people who are still alive."
+    ],
+    "answer": "The festival is a happy way to remember people who have died.",
+    "difficulty": "Hard",
+    "type": "Comprehension",
+    "topic": "Comprehension",
+    "explanation": "No es una fiesta triste says it is not sad, and recordar con alegría a quienes ya no están means remembering with joy those who are gone. 'Sad day' is the opposite of what the text says."
+  },
+  {
+    "id": "17383de2bce4b11dee45d3c949ef87b4",
+    "question": "What is the capital city of Argentina?",
+    "options": [
+      "Santiago",
+      "Montevideo",
+      "Lima",
+      "Buenos Aires"
+    ],
+    "answer": "Buenos Aires",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Culture: Spanish-speaking world",
+    "explanation": "Buenos Aires is Argentina's capital. Montevideo, just across the River Plate, is the capital of Uruguay."
+  },
+  {
+    "id": "79c5f6d6c6739b4f1afca83efa7c5cb3",
+    "question": "Bogotá is the capital of which country?",
+    "options": [
+      "Venezuela",
+      "Ecuador",
+      "Colombia",
+      "Bolivia"
+    ],
+    "answer": "Colombia",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Culture: Spanish-speaking world",
+    "explanation": "Bogotá is the capital of Colombia. Ecuador's capital is Quito and Venezuela's is Caracas."
+  },
+  {
+    "id": "60d23627de3fbb7d71dc57c0f9744e81",
+    "question": "Which country has the largest number of native Spanish speakers in the world?",
+    "options": [
+      "Colombia",
+      "Spain",
+      "Mexico",
+      "Argentina"
+    ],
+    "answer": "Mexico",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Culture: Spanish-speaking world",
+    "explanation": "Mexico has by far the largest Spanish-speaking population. Spain is where the language began, but it has far fewer people than Mexico."
+  },
+  {
+    "id": "844a82b5515a3a993f2bed4ff485d246",
+    "question": "In which country is La Tomatina, the festival where people throw tomatoes at each other, held every August?",
+    "options": [
+      "Peru",
+      "Chile",
+      "Mexico",
+      "Spain"
+    ],
+    "answer": "Spain",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Culture: Spanish-speaking world",
+    "explanation": "La Tomatina takes place in the town of Buñol, near Valencia in Spain. Tomatoes came originally from the Americas, which makes Mexico tempting, but the festival is Spanish."
+  }
+]

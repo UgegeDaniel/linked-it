@@ -72,6 +72,12 @@ export class GoogleSheetClient implements SheetClient {
       data: blocks.map((b) => ({ range: a1(tab, `A${b.row}`), values: b.rows })),
     });
   }
+
+  /** Adds rows after the last row of a tab, growing the tab as needed. Used by one-off imports, not the store. */
+  async append(tab: string, rows: string[][]) {
+    if (!rows.length) return;
+    await this.call('POST', `/values/${encodeURIComponent(a1(tab, 'A1'))}:append`, { values: rows }, { valueInputOption: 'RAW', insertDataOption: 'INSERT_ROWS' });
+  }
 }
 
 /** A spreadsheet held in memory, for tests and for running without Google. */

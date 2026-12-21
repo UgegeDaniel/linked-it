@@ -59,7 +59,8 @@ export interface Subject {
 
 export interface QuizSummary {
   id: string;
-  kind: 'daily' | 'practice';
+  kind: 'daily' | 'practice' | 'extra';
+  forDate: string;
   status: 'ready' | 'in_progress' | 'done';
   total: number;
   durationSeconds: number;
@@ -154,16 +155,23 @@ export interface StartedQuiz {
 
 export interface Results {
   id: string;
-  kind: 'daily' | 'practice';
+  kind: 'daily' | 'practice' | 'extra';
+  forDate: string;
+  /** A daily test taken after its day. */
+  late: boolean;
   correct: number;
   total: number;
   percent: number;
   secondsTaken: number;
   durationSeconds: number;
+  /** The average of the daily tests in the week before, or null. */
+  lastWeekPercent: number | null;
+  practiseNext: { shortName: string; topicName: string; correct: number; total: number }[];
   bySubject: { subjectId: string; shortName: string; correct: number; total: number }[];
   review: {
     position: number;
     shortName: string;
+    topicName: string;
     prompt: string;
     correct: boolean;
     chosenKey: string | null;
@@ -172,6 +180,34 @@ export interface Results {
     answerText: string;
     explanation: string;
   }[];
+}
+
+export interface StudentToday {
+  firstName: string;
+  exams: string[];
+  streak: number;
+  test: QuizSummary | null;
+  overdue: { date: string; weekday: string; quiz: QuizSummary | null }[];
+  week: { done: number; of: number };
+  average: number | null;
+}
+
+export type ExtraSource = 'weak' | 'new' | 'missed' | 'mixed';
+
+export interface StudentHistory {
+  month: string;
+  testsThisMonth: number;
+  average: number | null;
+  extrasThisMonth: number;
+  /** percent is null while a test closed at its deadline may still take answers made offline. */
+  rows: { id: string; date: string; type: 'daily' | 'extra' | 'overdue'; what: string; percent: number | null; minutes: number }[];
+}
+
+/** An answer to send; `at` (server time) marks one chosen offline. */
+export interface SentAnswer {
+  position: number;
+  key: string;
+  at?: string;
 }
 
 export interface Progress {
@@ -247,11 +283,14 @@ export const api = {
   quiz: (id: string) => call<QuizSummary>('GET', `/api/quizzes/${id}`),
   start: (id: string) => call<StartedQuiz>('POST', `/api/quizzes/${id}/start`, {}),
   answer: (id: string, position: number, key: string) => call<{ ok: true }>('PUT', `/api/quizzes/${id}/answers/${position}`, { key }),
-  submit: (id: string, answers: { position: number; key: string }[], keepalive = false) =>
-    call<{ ok: true }>('POST', `/api/quizzes/${id}/submit`, { answers }, { keepalive }),
+  submit: (id: string, answers: SentAnswer[], keepalive = false) => call<{ ok: true }>('POST', `/api/quizzes/${id}/submit`, { answers }, { keepalive }),
   results: (id: string) => call<Results>('GET', `/api/quizzes/${id}/results`),
   practice: (id: string) => call<QuizSummary>('POST', `/api/quizzes/${id}/practice`, {}),
   progress: () => call<Progress>('GET', '/api/progress'),
+  studentToday: () => call<StudentToday>('GET', '/api/student/today'),
+  openOverdue: (date: string) => call<QuizSummary>('POST', `/api/student/overdue/${date}`, {}),
+  extraTest: (counts: Record<string, number>, from: ExtraSource) => call<QuizSummary>('POST', '/api/student/extra', { counts, from }),
+  studentHistory: () => call<StudentHistory>('GET', '/api/student/history'),
   project: () => call<ProjectPage>('GET', '/api/project'),
   setMilestone: (id: string, index: number, done: boolean) => call<Project>('PUT', `/api/project/${id}/milestones/${index}`, { done }),
   handIn: (id: string, link: string, ticked: string[]) => call<{ project: Project; post: string }>('POST', `/api/project/${id}/hand-in`, { link, ticked }),

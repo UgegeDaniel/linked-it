@@ -50,6 +50,16 @@ describe('redirectFor', () => {
     expect(redirectFor(student, '/progress')).toBe('/today');
     expect(redirectFor(student, '/quiz/abc')).toBe('/today');
     expect(redirectFor(student, '/settings')).toBeNull();
+    expect(redirectFor(student, '/test/abc')).toBeNull();
+    expect(redirectFor(student, '/history')).toBeNull();
+    expect(redirectFor(student, '/extra')).toBeNull();
+  });
+
+  it('keeps adults off the students’ test screens', () => {
+    const adult = me({ ageBand: 'adult', onboarded: true });
+    expect(redirectFor(adult, '/test/abc')).toBe('/today');
+    expect(redirectFor(adult, '/history')).toBe('/today');
+    expect(redirectFor(adult, '/quiz/abc')).toBeNull();
   });
   it('opens a parent’s approval link for anyone', () => {
     expect(redirectFor(null, '/consent/abc.def')).toBeNull();

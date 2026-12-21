@@ -78,6 +78,68 @@ export function pickQuizQuestions(
   return split.flatMap((s) => bySubject.get(s.subjectId)!);
 }
 
+/** Where an extra test's questions come from (S12). */
+export const EXTRA_SOURCES = ['weak', 'new', 'missed', 'mixed'] as const;
+export type ExtraSource = (typeof EXTRA_SOURCES)[number];
+
+export interface TopicCandidate extends Candidate {
+  topicId: string;
+}
+
+function lastAnswerWrong(c: Candidate): boolean {
+  if (c.log.length === 0) return false;
+  const last = c.log.reduce((a, b) => (b.answeredAt.getTime() > a.answeredAt.getTime() ? b : a));
+  return !last.correct;
+}
+
+/**
+ * Picks an extra test's questions, `count` per subject (no topping up: the student chose the mix).
+ * weak: questions from the topics with the lowest share right, ones last answered right at the end;
+ * new: never seen; missed: last answered wrong; mixed: as a daily quiz. Candidates come shuffled.
+ */
+export function pickExtraQuestions(
+  split: readonly SubjectShare[],
+  candidates: readonly TopicCandidate[],
+  from: ExtraSource,
+  now: Date,
+  dayOf?: (d: Date) => string,
+): string[] {
+  if (from === 'mixed') {
+    const ids = new Set(pickQuizQuestions(split, candidates, now, dayOf));
+    // pickQuizQuestions tops up short subjects from others; an extra test keeps to the chosen counts.
+    return split.flatMap((s) => candidates.filter((c) => c.subjectId === s.subjectId && ids.has(c.id)).slice(0, s.count).map((c) => c.id));
+  }
+  let pool: readonly TopicCandidate[];
+  if (from === 'new') pool = candidates.filter((c) => c.log.length === 0);
+  else if (from === 'missed') pool = candidates.filter(lastAnswerWrong);
+  else {
+    const topics = new Map<string, { right: number; total: number }>();
+    for (const c of candidates) {
+      for (const a of c.log) {
+        const t = topics.get(c.topicId) ?? { right: 0, total: 0 };
+        t.total += 1;
+        if (a.correct) t.right += 1;
+        topics.set(c.topicId, t);
+      }
+    }
+    // Topics not tried yet score 1, after every topic with a mistake.
+    const share = (c: TopicCandidate) => {
+      const t = topics.get(c.topicId);
+      return t ? t.right / t.total : 1;
+    };
+    pool = candidates
+      .map((c, i) => ({ c, i, s: share(c), knownRight: c.log.length > 0 && !lastAnswerWrong(c) }))
+      .sort((a, b) => a.s - b.s || Number(a.knownRight) - Number(b.knownRight) || a.i - b.i)
+      .map((x) => x.c);
+  }
+  return split.flatMap((s) =>
+    pool
+      .filter((c) => c.subjectId === s.subjectId)
+      .slice(0, s.count)
+      .map((c) => c.id),
+  );
+}
+
 export interface ScoredItem {
   subjectId: string;
   /** null: not answered. */

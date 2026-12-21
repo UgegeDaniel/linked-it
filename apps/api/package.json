@@ -8,7 +8,8 @@
     "build": "tsup",
     "start": "node --env-file-if-exists=../../.env dist/server.js",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "import:questions": "tsx --env-file-if-exists=../../.env src/import-questions.ts"
   },
   "dependencies": {
     "@fastify/cookie": "^11.0.0",

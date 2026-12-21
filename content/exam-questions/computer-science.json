@@ -1,0 +1,827 @@
+[
+  {
+    "id": "cb9e97ed6cffddcaaf4d638d725b1e60",
+    "question": "Which searching algorithm only works if the list is sorted first?",
+    "options": [
+      "Binary search",
+      "Linear search",
+      "Breadth-first search",
+      "Depth-first search"
+    ],
+    "answer": "Binary search",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Algorithms: searching and sorting",
+    "explanation": "Binary search keeps checking the middle item and throwing away half the list, which only makes sense if the items are in order. Linear search checks every item one by one, so it works on unsorted lists too."
+  },
+  {
+    "id": "0f470b1ee882db999fd49a54e0a3b94c",
+    "question": "Which description best matches how merge sort works?",
+    "options": [
+      "It repeatedly swaps neighbouring items that are in the wrong order",
+      "It finds the smallest item and swaps it to the front, again and again",
+      "It takes each item in turn and inserts it into the correct place in a sorted part",
+      "It splits the list into smaller lists, sorts them and merges them back together (divide and conquer)"
+    ],
+    "answer": "It splits the list into smaller lists, sorts them and merges them back together (divide and conquer)",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Algorithms: searching and sorting",
+    "explanation": "Merge sort divides the list down to single items and then merges them in order. Swapping neighbouring items is bubble sort, not merge sort."
+  },
+  {
+    "id": "17f7eb4e8c1cbbce183b144a61823af9",
+    "question": "What is the greatest number of items a binary search must check to find a value in a sorted list of 1000 items?",
+    "options": [
+      "500",
+      "10",
+      "1000",
+      "32"
+    ],
+    "answer": "10",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Algorithms: searching and sorting",
+    "explanation": "Each check halves the part of the list still to search, and 2¹⁰ = 1024 is the first power of 2 above 1000, so at most 10 checks are needed. 1000 would be the worst case for a linear search."
+  },
+  {
+    "id": "b27cdaa6172b5cb6648c44fb7f51e149",
+    "question": "A bubble sort puts the list [5, 1, 4, 2, 8] into ascending order. What is the list after the FIRST complete pass?",
+    "options": [
+      "[1, 4, 2, 5, 8]",
+      "[1, 4, 5, 2, 8]",
+      "[1, 2, 4, 5, 8]",
+      "[1, 5, 4, 2, 8]"
+    ],
+    "answer": "[1, 4, 2, 5, 8]",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Algorithms: searching and sorting",
+    "explanation": "Compare pairs left to right: swap 5 and 1, swap 5 and 4, swap 5 and 2, leave 5 and 8, giving [1, 4, 2, 5, 8]. The fully sorted list needs more passes than one."
+  },
+  {
+    "id": "1c4ec11f2ef3324fd425c03cbbd402c5",
+    "question": "In the worst case, how does the number of comparisons made by a linear search grow with the number of items n?",
+    "options": [
+      "It grows like n², O(n²)",
+      "It grows in proportion to n, O(n)",
+      "It grows like log n, O(log n)",
+      "It stays the same whatever n is, O(1)"
+    ],
+    "answer": "It grows in proportion to n, O(n)",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Algorithms: searching and sorting",
+    "explanation": "In the worst case the item is last or missing, so every one of the n items is checked: O(n). O(log n) describes binary search, which halves the list each time."
+  },
+  {
+    "id": "190cdab4e29022c118e4e3c92697189c",
+    "question": "An insertion sort is putting [7, 3, 5, 1] into ascending order. The first item counts as already sorted. What does the list look like after the next TWO items have been inserted?",
+    "options": [
+      "[3, 5, 7, 1]",
+      "[3, 5, 1, 7]",
+      "[1, 3, 5, 7]",
+      "[3, 7, 5, 1]"
+    ],
+    "answer": "[3, 5, 7, 1]",
+    "difficulty": "Hard",
+    "type": "Application",
+    "topic": "Algorithms: searching and sorting",
+    "explanation": "Insert 3 before 7 to get [3, 7, 5, 1], then insert 5 between 3 and 7 to get [3, 5, 7, 1]. The 1 has not been looked at yet, so the list is not fully sorted."
+  },
+  {
+    "id": "541e5d7c07fd46c5e951602df1aa715f",
+    "question": "A binary search looks for 30 in [3, 8, 12, 17, 21, 26, 30, 35, 40]. It uses positions 0 to 8 and checks the item at mid = (low + high) // 2 each time. Which items does it compare with 30, in order?",
+    "options": [
+      "21, 35, 30",
+      "17, 26, 30",
+      "3, 8, 12, 17, 21, 26, 30",
+      "21, 30"
+    ],
+    "answer": "21, 30",
+    "difficulty": "Hard",
+    "type": "Application",
+    "topic": "Algorithms: searching and sorting",
+    "explanation": "First mid = (0 + 8) // 2 = 4, which is 21; 30 is bigger, so low becomes 5. Then mid = (5 + 8) // 2 = 6, which is 30, found. Checking every item from the start is a linear search."
+  },
+  {
+    "id": "b1430a8d5058acbe7ad84ad1818233bc",
+    "question": "What does this Python code print?\nx = 5\nx = x + 3\nprint(x * 2)",
+    "options": [
+      "16",
+      "13",
+      "10",
+      "11"
+    ],
+    "answer": "16",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Programming: constructs and tracing",
+    "explanation": "x becomes 5 + 3 = 8, and 8 × 2 = 16. 10 comes from using the old value of x, but the second line changed it."
+  },
+  {
+    "id": "7d70189132cb121d69999cbba99637c7",
+    "question": "What does this Python code print?\nfor i in range(3):\n    print(i)",
+    "options": [
+      "0, 1 and 2, each on its own line",
+      "0, 1, 2 and 3, each on its own line",
+      "1, 2 and 3, each on its own line",
+      "1 and 2, each on its own line"
+    ],
+    "answer": "0, 1 and 2, each on its own line",
+    "difficulty": "Easy",
+    "type": "Application",
+    "topic": "Programming: constructs and tracing",
+    "explanation": "range(3) starts at 0 and stops before 3, giving 0, 1, 2. It never includes the stop value 3."
+  },
+  {
+    "id": "9a7ad1b5029b2c53a7d3b039c9c5aee3",
+    "question": "What is a variable called if it is declared inside a subroutine and can only be used inside that subroutine?",
+    "options": [
+      "A constant",
+      "An array",
+      "A global variable",
+      "A local variable"
+    ],
+    "answer": "A local variable",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Programming: constructs and tracing",
+    "explanation": "A local variable only exists while its subroutine runs and cannot be seen outside it. A global variable can be used anywhere in the program."
+  },
+  {
+    "id": "0571ff0427a77735e43d75958029105e",
+    "question": "What does this Python code print?\ntotal = 0\nfor n in range(1, 5):\n    total += n\nprint(total)",
+    "options": [
+      "15",
+      "10",
+      "6",
+      "4"
+    ],
+    "answer": "10",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Programming: constructs and tracing",
+    "explanation": "range(1, 5) gives 1, 2, 3, 4, and 1 + 2 + 3 + 4 = 10. 15 would need 5 to be included, but the stop value is left out."
+  },
+  {
+    "id": "beac542d15b76730a28bd51e1e1e6395",
+    "question": "What does this Python code print?\ns = 'computer'\nprint(s[1:4])",
+    "options": [
+      "omp",
+      "comp",
+      "com",
+      "ompu"
+    ],
+    "answer": "omp",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Programming: constructs and tracing",
+    "explanation": "Positions start at 0, so s[1:4] takes positions 1, 2 and 3: 'o', 'm', 'p'. 'comp' would start from position 0, and 'ompu' would wrongly include position 4."
+  },
+  {
+    "id": "e29d35220fa9d1ad406a1237ca6764d8",
+    "question": "What does this Python code print?\ndef f(a, b=2):\n    return a ** b\nprint(f(3) + f(2, 3))",
+    "options": [
+      "13",
+      "15",
+      "12",
+      "17"
+    ],
+    "answer": "17",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Programming: constructs and tracing",
+    "explanation": "f(3) uses the default b = 2, so 3² = 9; f(2, 3) is 2³ = 8; 9 + 8 = 17. 12 comes from reading ** as multiplication (6 + 6)."
+  },
+  {
+    "id": "5656baf5876f870e9ab595bf1e3a6dcd",
+    "question": "What does this Python code print?\nn = 20\ncount = 0\nwhile n > 1:\n    n = n // 2\n    count += 1\nprint(count)",
+    "options": [
+      "3",
+      "10",
+      "5",
+      "4"
+    ],
+    "answer": "4",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Programming: constructs and tracing",
+    "explanation": "n goes 20 → 10 → 5 → 2 → 1, so the loop runs 4 times, then stops because 1 is not greater than 1. 5 would count the starting value as a loop as well."
+  },
+  {
+    "id": "2d6ae474a14e1903fd8aaa4a582926c2",
+    "question": "What does this Java code print?\nString s = \"AP\";\nfor (int i = 0; i < 3; i++) {\n    s = s + i;\n}\nSystem.out.println(s);",
+    "options": [
+      "AP0123",
+      "AP3",
+      "AP123",
+      "AP012"
+    ],
+    "answer": "AP012",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Programming: constructs and tracing",
+    "explanation": "Adding an int to a String joins it as text, and i takes the values 0, 1 and 2, so s becomes \"AP012\". The loop stops before i reaches 3."
+  },
+  {
+    "id": "54f023099d3de2d96c2ba55df355b849",
+    "question": "What does this Python code print?\ncount = 0\nfor i in range(4):\n    for j in range(i):\n        count += 1\nprint(count)",
+    "options": [
+      "10",
+      "4",
+      "6",
+      "16"
+    ],
+    "answer": "6",
+    "difficulty": "Hard",
+    "type": "Calculation",
+    "topic": "Programming: constructs and tracing",
+    "explanation": "The inner loop runs i times: 0 + 1 + 2 + 3 = 6. 16 assumes the inner loop always runs 4 times, but range(i) changes size each time."
+  },
+  {
+    "id": "1a21a7b5814853f1690cf8a1d371ae2c",
+    "question": "What does this Java code print?\nint a = 17;\nint b = 5;\nSystem.out.println(a / b + a % b);",
+    "options": [
+      "5",
+      "3",
+      "6",
+      "5.4"
+    ],
+    "answer": "5",
+    "difficulty": "Hard",
+    "type": "Calculation",
+    "topic": "Programming: constructs and tracing",
+    "explanation": "With two ints, 17 / 5 is integer division and gives 3, and 17 % 5 is the remainder 2, so 3 + 2 = 5. 5.4 would only happen if the division kept the decimal part (3.4)."
+  },
+  {
+    "id": "6fe9a6c968d4b3be23e5007ea950dba0",
+    "question": "Which data type is the best choice for storing a price such as 3.75?",
+    "options": [
+      "Boolean",
+      "Integer",
+      "Character",
+      "Real (float)"
+    ],
+    "answer": "Real (float)",
+    "difficulty": "Easy",
+    "type": "Application",
+    "topic": "Data types and structures",
+    "explanation": "A real (float) holds numbers with a decimal part. An integer can only hold whole numbers, so 3.75 would lose its .75."
+  },
+  {
+    "id": "670282adb1f393d478b03a33396a26e2",
+    "question": "A stack starts empty. These happen in order: push 3, push 7, pop, push 5, push 1, pop. Which item is now at the top?",
+    "options": [
+      "1",
+      "5",
+      "3",
+      "7"
+    ],
+    "answer": "5",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Data types and structures",
+    "explanation": "Stack contents: [3], [3, 7], [3], [3, 5], [3, 5, 1], [3, 5]; the top is 5. 1 was the last item pushed, but the final pop removed it."
+  },
+  {
+    "id": "ee101add0915a4d250bc19c2f138aa08",
+    "question": "Which rule describes how items leave a queue?",
+    "options": [
+      "The highest value leaves first",
+      "Items leave in a random order",
+      "First in, first out",
+      "Last in, first out"
+    ],
+    "answer": "First in, first out",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Data types and structures",
+    "explanation": "A queue works like a line at a bus stop: the first item added is the first removed (FIFO). Last in, first out describes a stack."
+  },
+  {
+    "id": "31429f8634e26f4be339f3d2f24aa61f",
+    "question": "A school stores a parent's phone number, such as 08031234567 or 07700900123. Which data type should it use?",
+    "options": [
+      "Real, because phone numbers are very large",
+      "Integer, because a phone number is made of digits",
+      "String, because it keeps the leading 0 and no maths is done on it",
+      "Boolean, because a number is either valid or not"
+    ],
+    "answer": "String, because it keeps the leading 0 and no maths is done on it",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Data types and structures",
+    "explanation": "A string keeps every character, including the leading zero, and you never add or multiply phone numbers. Storing it as an integer would drop the leading 0."
+  },
+  {
+    "id": "91a47f85bda0b5fd1c047fe0ffc482dc",
+    "question": "What does this Python code print?\ngrid = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\nprint(grid[2][0] + grid[1][2])",
+    "options": [
+      "9",
+      "15",
+      "13",
+      "11"
+    ],
+    "answer": "13",
+    "difficulty": "Hard",
+    "type": "Calculation",
+    "topic": "Data types and structures",
+    "explanation": "grid[2] is the row [7, 8, 9], so grid[2][0] = 7; grid[1] is [4, 5, 6], so grid[1][2] = 6; 7 + 6 = 13. 11 comes from swapping the row and column numbers (3 + 8)."
+  },
+  {
+    "id": "1966d72c38843e347e6cb9eb88b4608d",
+    "question": "Which logic gate outputs 1 only when both of its inputs are 1?",
+    "options": [
+      "OR",
+      "AND",
+      "NOT",
+      "XOR"
+    ],
+    "answer": "AND",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Boolean logic",
+    "explanation": "AND needs both inputs to be 1. OR outputs 1 when at least one input is 1."
+  },
+  {
+    "id": "68d82cfcd7c15466f4477a3643812ffa",
+    "question": "Which logic gate outputs 1 when its two inputs are different, and 0 when they are the same?",
+    "options": [
+      "OR",
+      "NAND",
+      "XOR",
+      "AND"
+    ],
+    "answer": "XOR",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Boolean logic",
+    "explanation": "XOR (exclusive OR) is 1 for inputs 0,1 or 1,0 only. OR would also give 1 when both inputs are 1."
+  },
+  {
+    "id": "cb373037ba4b9c28da1dd054384b0486",
+    "question": "For which inputs does NOT (A OR B) equal 1?",
+    "options": [
+      "A = 0, B = 1",
+      "A = 1, B = 0",
+      "A = 1, B = 1",
+      "A = 0, B = 0"
+    ],
+    "answer": "A = 0, B = 0",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Boolean logic",
+    "explanation": "A OR B is 0 only when both inputs are 0, and NOT turns that 0 into 1. In every other case A OR B is 1, so the NOT gives 0."
+  },
+  {
+    "id": "bef983f97e51ca25c5da281f89c4f7cc",
+    "question": "What does this Python code print?\nx = 7\nprint(x > 5 and not x == 7)",
+    "options": [
+      "7",
+      "False",
+      "An error message",
+      "True"
+    ],
+    "answer": "False",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Boolean logic",
+    "explanation": "x > 5 is True, x == 7 is True so not x == 7 is False, and True and False is False. It is easy to stop after the first part and say True."
+  },
+  {
+    "id": "c2014b361e5e355ed7b4f1268a34f2f3",
+    "question": "Which expression is always equal to NOT (A AND B)?",
+    "options": [
+      "(NOT A) OR (NOT B)",
+      "(NOT A) AND (NOT B)",
+      "(NOT A) AND B",
+      "A OR B"
+    ],
+    "answer": "(NOT A) OR (NOT B)",
+    "difficulty": "Hard",
+    "type": "Conceptual",
+    "topic": "Boolean logic",
+    "explanation": "De Morgan's law: NOT (A AND B) = (NOT A) OR (NOT B). (NOT A) AND (NOT B) is wrong: with A = 1 and B = 0 it gives 0, but NOT (A AND B) gives 1."
+  },
+  {
+    "id": "0e73f434bdf6f91ea19551309927d47a",
+    "question": "What is the binary number 1011 in denary (base 10)?",
+    "options": [
+      "3",
+      "11",
+      "13",
+      "9"
+    ],
+    "answer": "11",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Data representation",
+    "explanation": "1011 = 8 + 0 + 2 + 1 = 11. 13 is 1101, which has the bits in a different order."
+  },
+  {
+    "id": "44407285c4e107f5a830b943095d9146",
+    "question": "What is the denary number 45 as an 8-bit binary number?",
+    "options": [
+      "00101101",
+      "00101011",
+      "01001101",
+      "00110101"
+    ],
+    "answer": "00101101",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Data representation",
+    "explanation": "45 = 32 + 8 + 4 + 1, so the 32, 8, 4 and 1 bits are on: 00101101. 00101011 is 43."
+  },
+  {
+    "id": "cd4760580f3575c1afa4c2211df9e83c",
+    "question": "Why do modern computers use Unicode rather than 7-bit ASCII for text?",
+    "options": [
+      "Unicode can represent characters from many more writing systems",
+      "Unicode compresses text files automatically",
+      "Unicode uses fewer bits for every character",
+      "Unicode can only store capital letters, which saves space"
+    ],
+    "answer": "Unicode can represent characters from many more writing systems",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Data representation",
+    "explanation": "7-bit ASCII has only 128 characters, mostly English letters and symbols; Unicode covers scripts from around the world plus emoji. It usually needs the same or more bits per character, not fewer."
+  },
+  {
+    "id": "ee46be433947c654ef6f7a6b2b3fba06",
+    "question": "What is the hexadecimal number 3F in denary?",
+    "options": [
+      "315",
+      "48",
+      "53",
+      "63"
+    ],
+    "answer": "63",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Data representation",
+    "explanation": "3F = 3 × 16 + 15 = 63, because F stands for 15. 315 comes from just writing 3 next to 15 instead of using place values."
+  },
+  {
+    "id": "9299731aef4fe89041e0feeac64553c0",
+    "question": "Add these two 8-bit binary numbers: 01011010 + 00110111",
+    "options": [
+      "10010001",
+      "01110001",
+      "10010011",
+      "10001101"
+    ],
+    "answer": "10010001",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Data representation",
+    "explanation": "01011010 is 90 and 00110111 is 55, and 90 + 55 = 145 = 10010001 (128 + 16 + 1). 10010011 is 147, which comes from a carry mistake."
+  },
+  {
+    "id": "21f0e52c5cadad7ed9c33bf370b3cafb",
+    "question": "How many different values can be represented with 6 bits?",
+    "options": [
+      "64",
+      "12",
+      "32",
+      "63"
+    ],
+    "answer": "64",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Data representation",
+    "explanation": "Each extra bit doubles the number of patterns: 2⁶ = 64. 63 is the largest unsigned value 6 bits can hold, but 0 is also a value, so there are 64 in total."
+  },
+  {
+    "id": "e47a4ad79ff4c9f1682875534ff7345f",
+    "question": "A photo is 800 × 600 pixels and uses 24 bits for each pixel's colour. Ignoring metadata, what is its file size?",
+    "options": [
+      "1,440,000 bytes",
+      "480,000 bytes",
+      "11,520,000 bytes",
+      "57,600 bytes"
+    ],
+    "answer": "1,440,000 bytes",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Data representation",
+    "explanation": "800 × 600 = 480,000 pixels, and 24 bits = 3 bytes, so 480,000 × 3 = 1,440,000 bytes. 11,520,000 is the size in bits, not bytes."
+  },
+  {
+    "id": "1eb6718db0a4e9f67bbc44794cd64265",
+    "question": "The 8-bit two's complement number 11110110 represents which denary value?",
+    "options": [
+      "−10",
+      "−9",
+      "246",
+      "−118"
+    ],
+    "answer": "−10",
+    "difficulty": "Hard",
+    "type": "Calculation",
+    "topic": "Data representation",
+    "explanation": "The leftmost bit is worth −128: −128 + 64 + 32 + 16 + 4 + 2 = −10. 246 treats the number as unsigned, and −118 is the sign-and-magnitude reading."
+  },
+  {
+    "id": "25806cf1aea074d7f435f436a74131b1",
+    "question": "Which type of memory loses its contents when the power is switched off?",
+    "options": [
+      "ROM",
+      "Solid state drive (SSD)",
+      "RAM",
+      "Hard disk drive (HDD)"
+    ],
+    "answer": "RAM",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Computer systems and architecture",
+    "explanation": "RAM is volatile: it needs power to keep data, which is why unsaved work is lost in a power cut. ROM keeps its contents without power."
+  },
+  {
+    "id": "bbc3e3de901593653fcc5b9b90297bdf",
+    "question": "Which of these is a job of the operating system?",
+    "options": [
+      "Making the internet connection faster than the network allows",
+      "Designing the circuits inside the CPU",
+      "Managing memory, files and hardware for running programs",
+      "Storing data permanently when the power is off"
+    ],
+    "answer": "Managing memory, files and hardware for running programs",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Computer systems and architecture",
+    "explanation": "The operating system shares out memory, controls devices and organises files so programs can run. Storing data permanently is the job of secondary storage, such as an SSD."
+  },
+  {
+    "id": "8d070d3d7422dd6ba4e7145a7854ec55",
+    "question": "Which CPU register holds the memory address of the NEXT instruction to be fetched?",
+    "options": [
+      "Program counter (PC)",
+      "Memory data register (MDR)",
+      "Memory address register (MAR)",
+      "Accumulator (ACC)"
+    ],
+    "answer": "Program counter (PC)",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Computer systems and architecture",
+    "explanation": "The program counter keeps track of where the next instruction is. The MAR holds whichever address is being read or written right now, which the PC's value is copied into."
+  },
+  {
+    "id": "d7299094a7dc1fe4ef945e7948b04f97",
+    "question": "How does a compiler differ from an interpreter?",
+    "options": [
+      "A compiler finds no errors; an interpreter finds all errors",
+      "A compiler only works with low-level languages; an interpreter only works with high-level languages",
+      "A compiler translates the whole program into machine code before it runs; an interpreter translates and runs it one line at a time",
+      "A compiler runs a program one line at a time; an interpreter translates the whole program first"
+    ],
+    "answer": "A compiler translates the whole program into machine code before it runs; an interpreter translates and runs it one line at a time",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Computer systems and architecture",
+    "explanation": "A compiler produces a complete executable file first, so the program then runs quickly without the translator. The first option swaps the two descriptions around."
+  },
+  {
+    "id": "351a43c4b71de713e6aee569e7db4fe8",
+    "question": "In the fetch-decode-execute cycle, what happens FIRST in the fetch stage?",
+    "options": [
+      "The contents of the MDR are copied into the program counter",
+      "The address in the program counter is copied into the MAR",
+      "The instruction in the current instruction register is decoded",
+      "The ALU carries out the instruction"
+    ],
+    "answer": "The address in the program counter is copied into the MAR",
+    "difficulty": "Hard",
+    "type": "Recall",
+    "topic": "Computer systems and architecture",
+    "explanation": "Fetching starts by copying the PC's address into the MAR so memory knows where to read from; then the instruction arrives in the MDR. Decoding comes after the fetch is complete."
+  },
+  {
+    "id": "bb74e3c7f01c95f68176089a221717fb",
+    "question": "What does an IP address identify?",
+    "options": [
+      "The physical address of a company's office",
+      "The type of web browser being used",
+      "The speed of an internet connection",
+      "A device on a network"
+    ],
+    "answer": "A device on a network",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Networks and the internet",
+    "explanation": "An IP address is a logical address that lets data be sent to the right device. It says nothing about speed or the browser."
+  },
+  {
+    "id": "3b9ff72e5e1531a940138359ec953a44",
+    "question": "Which of these is the best example of a LAN (local area network)?",
+    "options": [
+      "A satellite phone system covering several countries",
+      "The computers connected together in one school building",
+      "A bank's network linking branches in Lagos, London and Toronto",
+      "The internet"
+    ],
+    "answer": "The computers connected together in one school building",
+    "difficulty": "Easy",
+    "type": "Application",
+    "topic": "Networks and the internet",
+    "explanation": "A LAN covers a small area such as one building or site. A network linking cities in different countries is a WAN."
+  },
+  {
+    "id": "2932b1b59027b3b0804e66909ef293d1",
+    "question": "What is the main job of the Domain Name System (DNS)?",
+    "options": [
+      "To turn domain names such as example.com into IP addresses",
+      "To store copies of websites for faster loading",
+      "To encrypt web pages so they cannot be read",
+      "To give every device a MAC address"
+    ],
+    "answer": "To turn domain names such as example.com into IP addresses",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Networks and the internet",
+    "explanation": "DNS works like a phone book, looking up the IP address for a name you type. Encryption is done by protocols such as HTTPS, not by DNS."
+  },
+  {
+    "id": "184dc4b53fe31ddea4498d2a5ae0e287",
+    "question": "In the four-layer TCP/IP model, which layer does TCP belong to?",
+    "options": [
+      "Internet layer",
+      "Transport layer",
+      "Application layer",
+      "Link layer"
+    ],
+    "answer": "Transport layer",
+    "difficulty": "Hard",
+    "type": "Recall",
+    "topic": "Networks and the internet",
+    "explanation": "TCP splits data into packets, numbers them and checks they arrive, which is the transport layer's job. IP, not TCP, works at the internet layer, routing packets between networks."
+  },
+  {
+    "id": "9a633e1725fe60ef2151911ad745c963",
+    "question": "What is phishing?",
+    "options": [
+      "Trying every possible password until one works",
+      "Secretly recording every key a user presses",
+      "Flooding a website with traffic so it crashes",
+      "Sending fake messages that trick people into giving away details such as passwords"
+    ],
+    "answer": "Sending fake messages that trick people into giving away details such as passwords",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Cybersecurity",
+    "explanation": "Phishing uses emails or texts that pretend to be from a trusted source, such as a bank. Trying every password is a brute-force attack."
+  },
+  {
+    "id": "8da3e648eaffc101ab66134c699b13d7",
+    "question": "Which of these is the strongest password?",
+    "options": [
+      "abcdefgh",
+      "Lagos2009",
+      "T7#qLm!29vRb",
+      "password123"
+    ],
+    "answer": "T7#qLm!29vRb",
+    "difficulty": "Easy",
+    "type": "Application",
+    "topic": "Cybersecurity",
+    "explanation": "It is long and mixes upper and lower case, numbers and symbols, with no real words. Lagos2009 looks mixed but is a place name plus a year, which is easy to guess."
+  },
+  {
+    "id": "c1578d02fefb19da8fd54bf1957750c0",
+    "question": "What does a firewall do?",
+    "options": [
+      "Checks network traffic coming in and going out and blocks it if it breaks set rules",
+      "Encrypts every file on the hard disk",
+      "Makes a backup copy of all files",
+      "Removes viruses that are already on a computer"
+    ],
+    "answer": "Checks network traffic coming in and going out and blocks it if it breaks set rules",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Cybersecurity",
+    "explanation": "A firewall filters traffic between a computer or network and the outside world. Removing viruses already on a computer is the job of anti-malware software."
+  },
+  {
+    "id": "641198c69880bc709051a759e3b361ce",
+    "question": "Using a Caesar cipher with a shift of 3 to the right (A → D), how is the word CAT encrypted?",
+    "options": [
+      "FDX",
+      "DBU",
+      "FDW",
+      "ZXQ"
+    ],
+    "answer": "FDW",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Cybersecurity",
+    "explanation": "Move each letter 3 places on: C → F, A → D, T → W. ZXQ comes from shifting 3 places backwards instead."
+  },
+  {
+    "id": "4b9167782e3fe8a0fdc2fa9b5abdb677",
+    "question": "What is the best way to stop SQL injection attacks on a website's login form?",
+    "options": [
+      "Make users' passwords longer",
+      "Use parameterised queries so user input is never run as part of the SQL code",
+      "Hide the login form on a different web page",
+      "Install a faster database server"
+    ],
+    "answer": "Use parameterised queries so user input is never run as part of the SQL code",
+    "difficulty": "Hard",
+    "type": "Application",
+    "topic": "Cybersecurity",
+    "explanation": "SQL injection works by typing SQL code into a form; parameterised queries treat input purely as data. Longer passwords do not stop an attacker from changing the query itself."
+  },
+  {
+    "id": "c59de97c2da411b06d5f59b73f5e4673",
+    "question": "What is a primary key in a database table?",
+    "options": [
+      "A password needed to open the database",
+      "A field that uniquely identifies each record",
+      "A field that links to another table's records",
+      "The first field in the table, whatever it holds"
+    ],
+    "answer": "A field that uniquely identifies each record",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Databases and SQL",
+    "explanation": "No two records can share a primary key value, such as a StudentID. A field that links to another table is a foreign key."
+  },
+  {
+    "id": "4bfed6a6ada783ba434533a086809655",
+    "question": "What does this SQL statement return?\nSELECT Name FROM Students WHERE Age > 16;",
+    "options": [
+      "Every field for students older than 16",
+      "The number of students older than 16",
+      "The names of students older than 16",
+      "The names of students aged 16 or older"
+    ],
+    "answer": "The names of students older than 16",
+    "difficulty": "Medium",
+    "type": "Comprehension",
+    "topic": "Databases and SQL",
+    "explanation": "SELECT Name returns only the Name field, and > 16 leaves out anyone exactly 16. 'Aged 16 or older' would need >= 16."
+  },
+  {
+    "id": "bb21558519a828d19c013d2ade85e3f6",
+    "question": "A table Students has these records (ID, Name, Age): (1, Ada, 15), (2, Bayo, 17), (3, Chloe, 16), (4, Dev, 18). What does this return?\nSELECT COUNT(*) FROM Students WHERE Age >= 16;",
+    "options": [
+      "4",
+      "3",
+      "2",
+      "1"
+    ],
+    "answer": "3",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Databases and SQL",
+    "explanation": "Bayo (17), Chloe (16) and Dev (18) all have Age >= 16, so the count is 3. 2 forgets that >= includes Chloe, who is exactly 16."
+  },
+  {
+    "id": "adde456ac6dabd472095f712d3efe900",
+    "question": "A student copies a paid-for game and gives copies to friends without permission. Which kind of law is mainly being broken?",
+    "options": [
+      "Copyright law",
+      "Health and safety law",
+      "Freedom of information law",
+      "Data protection law"
+    ],
+    "answer": "Copyright law",
+    "difficulty": "Easy",
+    "type": "Application",
+    "topic": "Ethics and law",
+    "explanation": "Copyright protects creative work such as software, music and films from being copied without permission. Data protection law is about personal data, which is not involved here."
+  },
+  {
+    "id": "3aa54b06f7f6675b0f3595915e0fe3c5",
+    "question": "Which of these is a NEGATIVE environmental impact of computing?",
+    "options": [
+      "Online shopping gives customers more choice",
+      "People can work from home instead of travelling",
+      "Thrown-away devices can leak toxic metals such as lead and mercury",
+      "Software can be updated over the internet"
+    ],
+    "answer": "Thrown-away devices can leak toxic metals such as lead and mercury",
+    "difficulty": "Easy",
+    "type": "Conceptual",
+    "topic": "Ethics and law",
+    "explanation": "E-waste in landfill can release harmful chemicals into soil and water. Working from home is an environmental benefit, since it usually cuts travel and pollution, not a harm."
+  },
+  {
+    "id": "ab1943c209470033a57fe3f1a0928566",
+    "question": "In the UK, which law makes it a crime to access a computer system without permission, for example by guessing someone's password?",
+    "options": [
+      "Computer Misuse Act 1990",
+      "Freedom of Information Act 2000",
+      "Data Protection Act 2018",
+      "Copyright, Designs and Patents Act 1988"
+    ],
+    "answer": "Computer Misuse Act 1990",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Ethics and law",
+    "explanation": "The Computer Misuse Act covers unauthorised access and changes to computer material. The Data Protection Act controls how organisations handle personal data, not hacking itself."
+  }
+]

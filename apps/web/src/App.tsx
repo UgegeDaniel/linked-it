@@ -7,7 +7,8 @@ import { Notes, ProgressScreen, Quiz, Results, Today } from './screens/Learn';
 import { HandIn, ProjectScreen, Share } from './screens/Project';
 import { Settings } from './screens/Settings';
 import { About, Landing, Setup, StudentHandoff, TooYoung, Welcome } from './screens/SignUp';
-import { Consent, StudentExams, StudentParent, StudentSubjects, StudentToday, StudentWaiting } from './screens/Student';
+import { Consent, StudentExams, StudentParent, StudentSubjects, StudentWaiting } from './screens/Student';
+import { sendPending, setPendingUser, StudentExtra, StudentHistoryScreen, StudentResults, StudentReview, StudentTest, StudentToday } from './screens/StudentTest';
 import { Failed, Loading } from './ui';
 import { atLeast } from './useLoad';
 
@@ -19,6 +20,9 @@ const STUDENT_PATHS = ['/onboarding/student', '/onboarding/exams', '/onboarding/
 const ONBOARDING_PATHS = ['/welcome', '/onboarding/about', '/onboarding/setup', '/onboarding/waiting', ...STUDENT_PATHS];
 /** Adults' screens; students go to Today instead. */
 const ADULT_ONLY = ['/project', '/progress', '/quiz'];
+/** Students' test screens; adults go to Today instead. */
+const STUDENT_ONLY = ['/test', '/history', '/extra'];
+const under = (path: string, list: string[]) => list.some((p) => path === p || path.startsWith(`${p}/`));
 
 /** Where a person may be, given who they are; null means the path is fine. */
 export function redirectFor(me: Me | null, path: string): string | null {
@@ -32,7 +36,7 @@ export function redirectFor(me: Me | null, path: string): string | null {
     if (STUDENT_PATHS.includes(path) && me.ageBand !== 'student') return '/onboarding/about';
     return ONBOARDING_PATHS.includes(path) ? null : '/welcome';
   }
-  if (me.student && ADULT_ONLY.some((p) => path === p || path.startsWith(`${p}/`))) return '/today';
+  if (me.student ? under(path, ADULT_ONLY) : under(path, STUDENT_ONLY)) return '/today';
   return ONBOARDING_PATHS.includes(path) || path === '/' ? '/today' : null;
 }
 
@@ -61,6 +65,19 @@ export function App() {
   }, [target]);
 
   const signedOut = useCallback(() => setState({ status: 'ready', me: null }), []);
+
+  // A student's finished test that couldn't be sent (no signal) goes as soon as the device is back online.
+  const isStudent = Boolean(me?.student && me.onboarded);
+  const userId = me?.id ?? null;
+  // Set while rendering, not in an effect: the screens below send and keep tests in their own effects, which run first.
+  setPendingUser(userId);
+  useEffect(() => {
+    if (!isStudent) return;
+    const send = () => void sendPending();
+    send();
+    window.addEventListener('online', send);
+    return () => window.removeEventListener('online', send);
+  }, [isStudent]);
 
   if (state.status === 'loading') return <Loading />;
   if (state.status === 'error')
@@ -94,6 +111,13 @@ export function App() {
   }
 
   let params;
+  if (me.student) {
+    if ((params = match('/test/:id/results', path))) return <StudentResults key={params.id} quizId={params.id!} />;
+    if ((params = match('/test/:id/review', path))) return <StudentReview key={params.id} quizId={params.id!} />;
+    if ((params = match('/test/:id', path))) return <StudentTest key={params.id} quizId={params.id!} />;
+    if (path === '/history') return <StudentHistoryScreen />;
+    if (path === '/extra') return <StudentExtra me={me} />;
+  }
   if ((params = match('/quiz/:id/notes', path))) return <Notes key={params.id} quizId={params.id!} />;
   if ((params = match('/quiz/:id/results', path))) return <Results key={params.id} quizId={params.id!} />;
   if ((params = match('/quiz/:id', path))) return <Quiz key={params.id} quizId={params.id!} />;
@@ -103,5 +127,5 @@ export function App() {
   if (path === '/progress') return <ProgressScreen />;
   if (path === '/settings') return <Settings me={me} onSignedOut={signedOut} />;
   if (path === '/settings/appearance') return <AppearanceScreen me={me} />;
-  return me.student ? <StudentToday me={me} /> : <Today me={me} />;
+  return me.student ? <StudentToday /> : <Today me={me} />;
 }

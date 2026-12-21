@@ -124,9 +124,11 @@ const TABS = [
   { to: '/settings', label: 'Settings', icon: Icon.settings },
 ];
 
-/** Students have Today and Settings for now; the project and progress are adults'. */
+/** Students' tabs: Today, their test history and Settings (Tutor arrives with tutors, in phase 5). */
+const STUDENT_TABS = [TABS[0]!, { to: '/history', label: 'History', icon: Icon.clock }, TABS[3]!];
+
 export function TabBar({ current, student = false }: { current: string; student?: boolean }) {
-  const tabs = student ? TABS.filter((t) => t.to === '/today' || t.to === '/settings') : TABS;
+  const tabs = student ? STUDENT_TABS : TABS;
   return (
     <nav className="tabbar" aria-label="Main">
       {tabs.map(({ to, label, icon: I }) => (

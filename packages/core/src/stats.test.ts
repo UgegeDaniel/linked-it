@@ -1,5 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { focusTopics, localDateKey, streakDays } from './stats.js';
+import { daysFrom, focusTopics, localDateKey, streakDays, weekdayName } from './stats.js';
+
+describe('daysFrom and weekdayName', () => {
+  it('lists every day in a range, across a month end', () => {
+    expect(daysFrom('2026-11-29', '2026-12-02')).toEqual(['2026-11-29', '2026-11-30', '2026-12-01', '2026-12-02']);
+    expect(daysFrom('2026-12-02', '2026-12-01')).toEqual([]);
+  });
+
+  it('names the weekday of a day', () => {
+    expect(weekdayName('2026-12-17')).toBe('Thursday');
+  });
+});
 
 describe('localDateKey', () => {
   it('uses the learner’s time zone, not UTC', () => {

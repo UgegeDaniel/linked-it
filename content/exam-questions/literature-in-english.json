@@ -1,0 +1,827 @@
+[
+  {
+    "id": "ae4356c408bc5a2ffad95f7d84dbad4c",
+    "question": "Identify the figure of speech: \"The classroom was a zoo when the teacher stepped out.\"",
+    "options": [
+      "personification",
+      "metaphor",
+      "onomatopoeia",
+      "simile"
+    ],
+    "answer": "metaphor",
+    "difficulty": "Easy",
+    "type": "Application",
+    "topic": "Literary devices: figures of speech",
+    "explanation": "The classroom is said to BE a zoo, a direct comparison without 'like' or 'as', so it is a metaphor. A simile would say 'like a zoo'."
+  },
+  {
+    "id": "2fbdb5b13fa15634be2c0a277fe13474",
+    "question": "Identify the figure of speech: \"Her smile was as bright as the harmattan sun.\"",
+    "options": [
+      "metaphor",
+      "oxymoron",
+      "irony",
+      "simile"
+    ],
+    "answer": "simile",
+    "difficulty": "Easy",
+    "type": "Application",
+    "topic": "Literary devices: figures of speech",
+    "explanation": "The comparison uses 'as ... as', which marks a simile. A metaphor would compare without 'as' or 'like'."
+  },
+  {
+    "id": "2850ffb661230ab30db2973a77484c4a",
+    "question": "Identify the figure of speech: \"I have told you a million times to shut that door.\"",
+    "options": [
+      "hyperbole",
+      "paradox",
+      "litotes",
+      "euphemism"
+    ],
+    "answer": "hyperbole",
+    "difficulty": "Easy",
+    "type": "Application",
+    "topic": "Literary devices: figures of speech",
+    "explanation": "'A million times' is deliberate exaggeration for effect, which is hyperbole. Litotes is the opposite: understatement."
+  },
+  {
+    "id": "ed3911ddb552fb5302eabebf62ce867c",
+    "question": "Identify the figure of speech: \"The tired old lorry groaned its way up the hill.\"",
+    "options": [
+      "simile",
+      "antithesis",
+      "personification",
+      "hyperbole"
+    ],
+    "answer": "personification",
+    "difficulty": "Easy",
+    "type": "Application",
+    "topic": "Literary devices: figures of speech",
+    "explanation": "The lorry is given human qualities (being tired and groaning), which is personification. There is no 'like' or 'as', so it is not a simile."
+  },
+  {
+    "id": "2600113eb0bd64fe753dc2585bdccaa1",
+    "question": "Identify the figure of speech: \"Big bold buses bounced along the beach road.\"",
+    "options": [
+      "onomatopoeia",
+      "assonance",
+      "rhyme",
+      "alliteration"
+    ],
+    "answer": "alliteration",
+    "difficulty": "Easy",
+    "type": "Application",
+    "topic": "Literary devices: figures of speech",
+    "explanation": "The repeated 'b' sound at the start of nearby words is alliteration. Assonance is the repetition of vowel sounds, not consonants."
+  },
+  {
+    "id": "4a8bfee40f6ccc1e8238b82f79bb27fe",
+    "question": "The phrase \"a deafening silence\" is an example of",
+    "options": [
+      "alliteration",
+      "pun",
+      "oxymoron",
+      "paradox"
+    ],
+    "answer": "oxymoron",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Literary devices: figures of speech",
+    "explanation": "An oxymoron puts two contradictory words side by side: silence cannot literally be deafening. A paradox is a whole statement that seems self-contradictory, not a two-word phrase."
+  },
+  {
+    "id": "ef7e188bfaeea27a08fe219120f070b5",
+    "question": "A fire station burns down because its own smoke alarm was faulty. This is an example of",
+    "options": [
+      "dramatic irony",
+      "situational irony",
+      "verbal irony",
+      "sarcasm"
+    ],
+    "answer": "situational irony",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Literary devices: figures of speech",
+    "explanation": "Situational irony is when the outcome is the opposite of what we expect. Dramatic irony needs an audience who knows something a character does not."
+  },
+  {
+    "id": "d4ebd8cc6e02ce3c82b50241d6384ee0",
+    "question": "\"She is not a bad singer at all,\" meaning she sings very well. This figure of speech is",
+    "options": [
+      "apostrophe",
+      "litotes",
+      "euphemism",
+      "hyperbole"
+    ],
+    "answer": "litotes",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Literary devices: figures of speech",
+    "explanation": "Litotes is understatement made by denying the opposite ('not bad' = good). A euphemism softens something unpleasant, which is not happening here."
+  },
+  {
+    "id": "515508dc8d82c308dc60fbdb659db2ad",
+    "question": "Identify the figure of speech: \"The farmer needed more hands for the harvest.\"",
+    "options": [
+      "synecdoche",
+      "metaphor",
+      "hyperbole",
+      "personification"
+    ],
+    "answer": "synecdoche",
+    "difficulty": "Hard",
+    "type": "Application",
+    "topic": "Literary devices: figures of speech",
+    "explanation": "'Hands', a part of a person, stands for whole workers: using a part for the whole is synecdoche. It is not a metaphor, because the workers are not being compared to hands; the hands are literally part of them."
+  },
+  {
+    "id": "578133b11d192b7db4c083a9f4316a1e",
+    "question": "How many lines does a sonnet have?",
+    "options": [
+      "10",
+      "14",
+      "12",
+      "16"
+    ],
+    "answer": "14",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Poetry: forms and structure",
+    "explanation": "A sonnet has fourteen lines. Twelve is a common wrong guess because a Shakespearean sonnet has three quatrains (12 lines) before its final couplet."
+  },
+  {
+    "id": "e4ca9262f6c83fcf578b8ddf75f49397",
+    "question": "A poem written to mourn the death of a person is called",
+    "options": [
+      "an ode",
+      "a lyric",
+      "an elegy",
+      "a ballad"
+    ],
+    "answer": "an elegy",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Poetry: forms and structure",
+    "explanation": "An elegy is a serious poem of mourning. An ode praises or celebrates its subject rather than mourning it."
+  },
+  {
+    "id": "feb9563e7b5f688ac36ff23409d942bb",
+    "question": "A stanza of four lines is called",
+    "options": [
+      "a quatrain",
+      "a tercet",
+      "a sestet",
+      "a couplet"
+    ],
+    "answer": "a quatrain",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Poetry: forms and structure",
+    "explanation": "A quatrain has four lines. A couplet has two, a tercet three and a sestet six."
+  },
+  {
+    "id": "69d210c32fd51788198d6d5ea8f3761e",
+    "question": "A narrative poem in short, simple stanzas, often sung and often with a refrain, is",
+    "options": [
+      "an elegy",
+      "an epigram",
+      "an ode",
+      "a ballad"
+    ],
+    "answer": "a ballad",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Poetry: forms and structure",
+    "explanation": "Ballads tell stories in a simple song-like form. An epigram is a very short witty poem and tells no full story."
+  },
+  {
+    "id": "607455c193e1155ebf984574cc2b1ef0",
+    "question": "What is the usual rhyme scheme of a Shakespearean (English) sonnet?",
+    "options": [
+      "abab cdcd efef gg",
+      "abab bcbc cdcd ee",
+      "abba abba cde cde",
+      "aabb ccdd eeff gg"
+    ],
+    "answer": "abab cdcd efef gg",
+    "difficulty": "Hard",
+    "type": "Recall",
+    "topic": "Poetry: forms and structure",
+    "explanation": "The Shakespearean sonnet has three quatrains with alternate rhyme and a closing couplet. 'abba abba cde cde' is the Petrarchan (Italian) pattern, and 'abab bcbc cdcd ee' is Spenserian."
+  },
+  {
+    "id": "ed170fe575843e9f5ec986cd6b63db04",
+    "question": "A line of poetry made of five iambs (da-DUM da-DUM da-DUM da-DUM da-DUM) is written in",
+    "options": [
+      "trochaic pentameter",
+      "iambic tetrameter",
+      "iambic hexameter",
+      "iambic pentameter"
+    ],
+    "answer": "iambic pentameter",
+    "difficulty": "Hard",
+    "type": "Recall",
+    "topic": "Poetry: forms and structure",
+    "explanation": "'Penta' means five, and an iamb is an unstressed then stressed syllable. Tetrameter would have only four feet."
+  },
+  {
+    "id": "b28e9df5e279699ff477ca8dd492560c",
+    "question": "When a sentence runs on from one line of poetry into the next without a pause, the device is called",
+    "options": [
+      "end-stopping",
+      "enjambment",
+      "caesura",
+      "refrain"
+    ],
+    "answer": "enjambment",
+    "difficulty": "Hard",
+    "type": "Recall",
+    "topic": "Poetry: forms and structure",
+    "explanation": "Enjambment carries the sense over the line break. A caesura is a pause in the middle of a line, which is almost the opposite effect."
+  },
+  {
+    "id": "dfcc5bb5987a8a50d480f4d4c440e3f2",
+    "question": "Read the extract: \"The river keeps no calendar, / it does not count the rains; / it carries what the hills let go / and never once complains.\" What is the rhyme scheme of this stanza?",
+    "options": [
+      "abcb",
+      "abab",
+      "aabb",
+      "abba"
+    ],
+    "answer": "abcb",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Poetry: appreciation",
+    "explanation": "Only 'rains' and 'complains' (lines 2 and 4) rhyme; 'calendar' and 'go' do not, giving abcb. abab would need 'calendar' and 'go' to rhyme."
+  },
+  {
+    "id": "079be79379dfb98183f68e9d9a833420",
+    "question": "Read the extract: \"The river keeps no calendar, / it does not count the rains; / it carries what the hills let go / and never once complains.\" The phrase \"never once complains\" is an example of",
+    "options": [
+      "simile",
+      "hyperbole",
+      "personification",
+      "onomatopoeia"
+    ],
+    "answer": "personification",
+    "difficulty": "Easy",
+    "type": "Application",
+    "topic": "Poetry: appreciation",
+    "explanation": "Complaining is a human action, so giving it to a river is personification. There is no comparison word like 'like' or 'as', so it is not a simile."
+  },
+  {
+    "id": "5b9573d7ecb02324438b4c6deee19657",
+    "question": "Read the extract: \"The river keeps no calendar, / it does not count the rains; / it carries what the hills let go / and never once complains.\" How is the river presented in the extract?",
+    "options": [
+      "patient and accepting",
+      "confused and lost",
+      "lazy and idle",
+      "angry and destructive"
+    ],
+    "answer": "patient and accepting",
+    "difficulty": "Medium",
+    "type": "Comprehension",
+    "topic": "Poetry: appreciation",
+    "explanation": "It carries whatever comes and never complains, so it is patient and accepting. It keeps moving and carrying things, so 'lazy and idle' does not fit."
+  },
+  {
+    "id": "c92762b8f1cddcbbfdef2118baefe17f",
+    "question": "Read the extract: \"Grandmother's hands, cracked like dry riverbeds, / still plait the evening into stories; / the lamp leans closer to listen.\" \"cracked like dry riverbeds\" is an example of",
+    "options": [
+      "simile",
+      "synecdoche",
+      "metaphor",
+      "oxymoron"
+    ],
+    "answer": "simile",
+    "difficulty": "Easy",
+    "type": "Application",
+    "topic": "Poetry: appreciation",
+    "explanation": "The hands are compared to riverbeds using 'like', which makes it a simile. A metaphor would say the hands ARE riverbeds."
+  },
+  {
+    "id": "c65031db96f76cdf245352827cc95f14",
+    "question": "Read the extract: \"Grandmother's hands, cracked like dry riverbeds, / still plait the evening into stories; / the lamp leans closer to listen.\" The line \"still plait the evening into stories\" is best described as",
+    "options": [
+      "a simile comparing her hair to the evening",
+      "a hyperbole about how long the evening lasts",
+      "a metaphor showing her weaving tales through the evening",
+      "a literal description of her plaiting hair"
+    ],
+    "answer": "a metaphor showing her weaving tales through the evening",
+    "difficulty": "Hard",
+    "type": "Application",
+    "topic": "Poetry: appreciation",
+    "explanation": "You cannot literally plait an evening, so the poet uses plaiting as a metaphor for skilfully weaving stories together. It is not a simile because there is no 'like' or 'as'."
+  },
+  {
+    "id": "e8195816c94beccb6eb9ad73731018ce",
+    "question": "Read the extract: \"Grandmother's hands, cracked like dry riverbeds, / still plait the evening into stories; / the lamp leans closer to listen.\" The mood of the extract is best described as",
+    "options": [
+      "bitter and angry",
+      "comic and mocking",
+      "tense and fearful",
+      "warm and nostalgic"
+    ],
+    "answer": "warm and nostalgic",
+    "difficulty": "Medium",
+    "type": "Comprehension",
+    "topic": "Poetry: appreciation",
+    "explanation": "Lamplight, stories and a grandmother's hands create a cosy, affectionate memory. The 'cracked' hands show age, not bitterness or anger."
+  },
+  {
+    "id": "189a53a36e273fa21712705f91119855",
+    "question": "A speech in which a character, alone on stage, speaks their thoughts aloud is called",
+    "options": [
+      "a dialogue",
+      "a prologue",
+      "a soliloquy",
+      "an aside"
+    ],
+    "answer": "a soliloquy",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Drama: forms and techniques",
+    "explanation": "A soliloquy lets the audience hear a character's private thoughts while alone. An aside is a short remark made while other characters are still on stage."
+  },
+  {
+    "id": "a54ac7488a95566fca36385e5b10f009",
+    "question": "A brief remark spoken to the audience that the other characters on stage are not supposed to hear is",
+    "options": [
+      "an aside",
+      "an epilogue",
+      "a cue",
+      "a soliloquy"
+    ],
+    "answer": "an aside",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Drama: forms and techniques",
+    "explanation": "An aside is short and happens while others are present. A soliloquy is a longer speech made when the character is alone."
+  },
+  {
+    "id": "7ea779d1701101a68e7b0381528b3cb9",
+    "question": "The part of a play that introduces the characters, setting and background situation is the",
+    "options": [
+      "resolution",
+      "climax",
+      "rising action",
+      "exposition"
+    ],
+    "answer": "exposition",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Drama: forms and techniques",
+    "explanation": "The exposition sets the scene at the start. The climax is the turning point of highest tension, much later."
+  },
+  {
+    "id": "73e56e50402d8a895cd3204d989a664d",
+    "question": "When the audience knows something important that a character on stage does not, the playwright is using",
+    "options": [
+      "verbal irony",
+      "catharsis",
+      "dramatic irony",
+      "comic relief"
+    ],
+    "answer": "dramatic irony",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Drama: forms and techniques",
+    "explanation": "Dramatic irony depends on the gap between what the audience knows and what the character knows. Verbal irony is when a speaker says the opposite of what they mean."
+  },
+  {
+    "id": "0aaf903bd5e1c0c56ed65459c015fb4a",
+    "question": "The error or flaw of character that leads to a tragic hero's downfall is called",
+    "options": [
+      "deus ex machina",
+      "hamartia",
+      "anagnorisis",
+      "catharsis"
+    ],
+    "answer": "hamartia",
+    "difficulty": "Hard",
+    "type": "Recall",
+    "topic": "Drama: forms and techniques",
+    "explanation": "Hamartia is the tragic flaw or fatal error. Anagnorisis is the moment the hero recognises the truth, which comes after the flaw has done its damage."
+  },
+  {
+    "id": "7d12b97b54a9455f5593f5e2d200c75e",
+    "question": "The release of pity and fear that an audience feels at the end of a tragedy is called",
+    "options": [
+      "catharsis",
+      "climax",
+      "hamartia",
+      "denouement"
+    ],
+    "answer": "catharsis",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Drama: forms and techniques",
+    "explanation": "Aristotle called this emotional cleansing catharsis. The denouement is the part of the plot where things are tied up, not the audience's feeling."
+  },
+  {
+    "id": "363c87345bbc6b8a4d5a0dc8050222fa",
+    "question": "A comedy built on improbable situations, slapstick and fast action, mainly to make the audience laugh, is a",
+    "options": [
+      "melodrama",
+      "tragedy",
+      "farce",
+      "masque"
+    ],
+    "answer": "farce",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Drama: forms and techniques",
+    "explanation": "Farce relies on absurd situations and physical humour. Melodrama also exaggerates, but it exaggerates emotions to thrill the audience, not to make them laugh."
+  },
+  {
+    "id": "4cb90fbf9496e14a24ecc0f5288a6484",
+    "question": "The drunken Porter's joking speech just after King Duncan's murder in Macbeth is a famous example of",
+    "options": [
+      "exposition",
+      "comic relief",
+      "catharsis",
+      "dramatic monologue"
+    ],
+    "answer": "comic relief",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Drama: forms and techniques",
+    "explanation": "A funny scene placed after a terrible moment eases the tension: this is comic relief. Exposition happens at the start of a play, not after the murder."
+  },
+  {
+    "id": "285dd8fd880997abb466b43c44870c12",
+    "question": "A story told by one of its characters using 'I' is written from the",
+    "options": [
+      "first-person point of view",
+      "third-person limited point of view",
+      "second-person point of view",
+      "third-person omniscient point of view"
+    ],
+    "answer": "first-person point of view",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Prose: forms and narrative techniques",
+    "explanation": "The narrator who says 'I' is first-person. Third-person narrators refer to characters as 'he', 'she' or 'they'."
+  },
+  {
+    "id": "f49933484a899c5530d66d074c2eaa95",
+    "question": "A narrator who knows the thoughts and feelings of every character in the story is",
+    "options": [
+      "omniscient",
+      "limited",
+      "first-person",
+      "unreliable"
+    ],
+    "answer": "omniscient",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Prose: forms and narrative techniques",
+    "explanation": "'Omniscient' means all-knowing. A limited narrator only knows the thoughts of one character."
+  },
+  {
+    "id": "8255fedef7a27af4277f6393bec7ded1",
+    "question": "A scene that interrupts the story to show events that happened earlier is a",
+    "options": [
+      "foreshadowing",
+      "digression",
+      "flashback",
+      "climax"
+    ],
+    "answer": "flashback",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Prose: forms and narrative techniques",
+    "explanation": "A flashback goes back in time. Foreshadowing does the opposite: it hints at what will happen later."
+  },
+  {
+    "id": "23c11a6f1f9d4aef6d08094532a96965",
+    "question": "When a writer gives early hints of events that will happen later in the story, the technique is",
+    "options": [
+      "denouement",
+      "flashback",
+      "foreshadowing",
+      "digression"
+    ],
+    "answer": "foreshadowing",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Prose: forms and narrative techniques",
+    "explanation": "Foreshadowing prepares the reader for what is coming. A flashback shows the past rather than hinting at the future."
+  },
+  {
+    "id": "eb587f20b701912d754bac9d22c846ea",
+    "question": "A novel told mainly through letters written by its characters is called",
+    "options": [
+      "historical",
+      "picaresque",
+      "allegorical",
+      "epistolary"
+    ],
+    "answer": "epistolary",
+    "difficulty": "Hard",
+    "type": "Recall",
+    "topic": "Prose: forms and narrative techniques",
+    "explanation": "'Epistolary' comes from 'epistle', meaning letter; Bram Stoker's Dracula is a well-known example. A picaresque novel follows a roguish hero through a series of adventures."
+  },
+  {
+    "id": "7d3f475724f3da5694607d5fdf41f805",
+    "question": "A novel that follows the episodic adventures of a clever, roguish hero as he travels from place to place is called",
+    "options": [
+      "allegorical",
+      "picaresque",
+      "Gothic",
+      "epistolary"
+    ],
+    "answer": "picaresque",
+    "difficulty": "Hard",
+    "type": "Recall",
+    "topic": "Prose: forms and narrative techniques",
+    "explanation": "The picaresque novel (from Spanish 'pícaro', a rogue) is built from loosely linked adventures. Gothic novels focus on terror and gloomy settings instead."
+  },
+  {
+    "id": "8c5fcba0a73df4b8f6220b2fe4484176",
+    "question": "John Bunyan's The Pilgrim's Progress, in which characters such as Christian and places such as the Slough of Despond stand for spiritual ideas, is an example of",
+    "options": [
+      "satire",
+      "epic",
+      "allegory",
+      "novella"
+    ],
+    "answer": "allegory",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Prose: forms and narrative techniques",
+    "explanation": "In an allegory, characters and places represent ideas, as Christian represents the believer. Satire mocks people or institutions, which is not the main purpose here."
+  },
+  {
+    "id": "ae9f3318a90b8e7645fb489d04088636",
+    "question": "Which of these is a typical feature of the African folktale?",
+    "options": [
+      "A fixed fourteen-line structure",
+      "Division into five acts",
+      "A moral lesson at the end",
+      "Strict iambic metre"
+    ],
+    "answer": "A moral lesson at the end",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "African oral literature",
+    "explanation": "Folktales usually teach a lesson, often shown through animal characters. A fourteen-line structure belongs to the sonnet, a written poetic form."
+  },
+  {
+    "id": "ad98fedcad22d3c3c7fd5dc588297339",
+    "question": "In many Akan folktales from Ghana, the clever trickster hero is",
+    "options": [
+      "the hyena",
+      "the elephant",
+      "Anansi the spider",
+      "the lion"
+    ],
+    "answer": "Anansi the spider",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "African oral literature",
+    "explanation": "Anansi the spider is the famous Akan trickster. The lion and elephant usually appear as powerful animals that the trickster outwits."
+  },
+  {
+    "id": "fc30e1fbd686b34694d9a5c333ca1140",
+    "question": "A song or poem of lament performed at a funeral is called",
+    "options": [
+      "a lullaby",
+      "a dirge",
+      "an epic",
+      "a panegyric"
+    ],
+    "answer": "a dirge",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "African oral literature",
+    "explanation": "A dirge mourns the dead. A panegyric is a poem of praise, which is the opposite in mood."
+  },
+  {
+    "id": "aeede06980c2548b9c07ae61070e5780",
+    "question": "In West African oral tradition, a griot is",
+    "options": [
+      "a priest who offers sacrifices",
+      "a masquerade dancer",
+      "a storyteller, praise singer and keeper of history",
+      "a champion wrestler"
+    ],
+    "answer": "a storyteller, praise singer and keeper of history",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "African oral literature",
+    "explanation": "Griots preserve family and community history through songs and stories. A priest leads worship, which is not the griot's role."
+  },
+  {
+    "id": "ec5fe0d7d7f44dd21195eb2e95a1eef4",
+    "question": "Oriki, among the Yoruba, is mainly a form of",
+    "options": [
+      "praise poetry",
+      "riddle",
+      "war song",
+      "funeral dirge"
+    ],
+    "answer": "praise poetry",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "African oral literature",
+    "explanation": "Oriki are praise names and praise poems for people, families and even towns. A funeral dirge mourns; oriki celebrates."
+  },
+  {
+    "id": "0a68804cbf2cedabc5e1f6aeacb604bb",
+    "question": "The Negritude movement, associated with Léopold Sédar Senghor and Aimé Césaire, mainly aimed to",
+    "options": [
+      "celebrate Black African culture and identity",
+      "promote European literary forms in Africa",
+      "reject all writing in French",
+      "encourage science fiction"
+    ],
+    "answer": "celebrate Black African culture and identity",
+    "difficulty": "Hard",
+    "type": "Conceptual",
+    "topic": "African oral literature",
+    "explanation": "Negritude writers affirmed the value of African culture against colonial attitudes. They actually wrote mostly in French, so 'reject all writing in French' is wrong."
+  },
+  {
+    "id": "08f1852ddd5a664eb2e829baf1241cad",
+    "question": "In Shakespeare's Macbeth, who persuades Macbeth to murder King Duncan?",
+    "options": [
+      "the Porter",
+      "Banquo",
+      "Macduff",
+      "Lady Macbeth"
+    ],
+    "answer": "Lady Macbeth",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Shakespeare",
+    "explanation": "Lady Macbeth challenges his courage until he agrees to the murder. Banquo hears the witches' prophecy too, but he warns against trusting it."
+  },
+  {
+    "id": "f6ab7ab37c0016216aff2a7471285602",
+    "question": "In Shakespeare's Julius Caesar, who speaks the words \"Friends, Romans, countrymen, lend me your ears\"?",
+    "options": [
+      "Brutus",
+      "Octavius",
+      "Mark Antony",
+      "Cassius"
+    ],
+    "answer": "Mark Antony",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Shakespeare",
+    "explanation": "Mark Antony speaks this at Caesar's funeral and turns the crowd against the conspirators. Brutus speaks just before him, in prose."
+  },
+  {
+    "id": "742826b571cafc922d616b780de865c3",
+    "question": "In Shakespeare's Othello, which character tricks Othello into believing that Desdemona is unfaithful?",
+    "options": [
+      "Roderigo",
+      "Brabantio",
+      "Cassio",
+      "Iago"
+    ],
+    "answer": "Iago",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Shakespeare",
+    "explanation": "Iago plans the whole deception. Cassio is the man Othello wrongly suspects, not the deceiver."
+  },
+  {
+    "id": "5187191d1a2500084caca507a423d67c",
+    "question": "In Shakespeare's Romeo and Juliet, Juliet belongs to which family?",
+    "options": [
+      "the Capulets",
+      "Friar Laurence's order",
+      "the Prince's household",
+      "the Montagues"
+    ],
+    "answer": "the Capulets",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Shakespeare",
+    "explanation": "Juliet is a Capulet and Romeo is a Montague; the feud between the families drives the tragedy."
+  },
+  {
+    "id": "be4d84bf663e80cdfd66ef9d6247a50a",
+    "question": "In Macbeth, Lady Macbeth's sleepwalking scene mainly reveals",
+    "options": [
+      "her plan to murder Banquo",
+      "her joy at becoming queen",
+      "her guilt and mental collapse",
+      "her secret love for Macduff"
+    ],
+    "answer": "her guilt and mental collapse",
+    "difficulty": "Medium",
+    "type": "Comprehension",
+    "topic": "Shakespeare",
+    "explanation": "She tries to wash imaginary blood from her hands, showing guilt destroying her mind. Banquo's murder is planned by Macbeth alone."
+  },
+  {
+    "id": "2b8c33b1e506826f11e3e9b924687c11",
+    "question": "Hamlet's soliloquy beginning \"To be, or not to be\" is chiefly about",
+    "options": [
+      "whether he should become king",
+      "whether to sail to England",
+      "whether he should marry Ophelia",
+      "whether to go on living and suffering or to die"
+    ],
+    "answer": "whether to go on living and suffering or to die",
+    "difficulty": "Medium",
+    "type": "Comprehension",
+    "topic": "Shakespeare",
+    "explanation": "Hamlet weighs life and its troubles against death and the unknown. He does not discuss becoming king in this speech."
+  },
+  {
+    "id": "c61a8a5bba2133ceea1c0097c30be721",
+    "question": "In Othello, why is Desdemona's handkerchief so important?",
+    "options": [
+      "It was a gift from the Duke of Venice",
+      "It reveals Iago's plot at the start of the play",
+      "It is soaked in poison",
+      "Iago uses it as false 'proof' that she is unfaithful"
+    ],
+    "answer": "Iago uses it as false 'proof' that she is unfaithful",
+    "difficulty": "Hard",
+    "type": "Comprehension",
+    "topic": "Shakespeare",
+    "explanation": "Iago has the handkerchief planted on Cassio, and Othello takes this as evidence of an affair. It was Othello's first gift to Desdemona, not the Duke's."
+  },
+  {
+    "id": "d692110f31f0a1208863c01793ae94a2",
+    "question": "Read the extract: \"The market woke before the sun. Tin roofs ticked as they warmed, traders shouted prices like old friends trading insults, and somewhere a radio argued with itself. Bisi moved through it all clutching her mother's list, saying each item under her breath so the noise could not steal it.\" The word 'ticked' in \"Tin roofs ticked as they warmed\" is an example of",
+    "options": [
+      "onomatopoeia",
+      "metaphor",
+      "oxymoron",
+      "litotes"
+    ],
+    "answer": "onomatopoeia",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Prose: appreciation",
+    "explanation": "'Ticked' imitates the sound the roofs make, which is onomatopoeia. No comparison is being made, so it is not a metaphor."
+  },
+  {
+    "id": "5e9d88bf3e805d3a9e09d1a8308c8905",
+    "question": "Read the extract: \"The market woke before the sun. Tin roofs ticked as they warmed, traders shouted prices like old friends trading insults, and somewhere a radio argued with itself. Bisi moved through it all clutching her mother's list, saying each item under her breath so the noise could not steal it.\" \"traders shouted prices like old friends trading insults\" is an example of",
+    "options": [
+      "personification",
+      "simile",
+      "apostrophe",
+      "metaphor"
+    ],
+    "answer": "simile",
+    "difficulty": "Easy",
+    "type": "Application",
+    "topic": "Prose: appreciation",
+    "explanation": "The comparison uses 'like', so it is a simile. A metaphor would make the comparison without 'like' or 'as'."
+  },
+  {
+    "id": "84bca71775b8dd40348135356b2de2ba",
+    "question": "Read the extract: \"The market woke before the sun. Tin roofs ticked as they warmed, traders shouted prices like old friends trading insults, and somewhere a radio argued with itself. Bisi moved through it all clutching her mother's list, saying each item under her breath so the noise could not steal it.\" The setting of the extract is",
+    "options": [
+      "a quiet village late at night",
+      "a hospital ward at dawn",
+      "a busy market early in the morning",
+      "a school during lessons"
+    ],
+    "answer": "a busy market early in the morning",
+    "difficulty": "Easy",
+    "type": "Comprehension",
+    "topic": "Prose: appreciation",
+    "explanation": "'The market woke before the sun' tells us the place and time. It is noisy, not quiet, so the village at night does not fit."
+  },
+  {
+    "id": "e6c9b64b24502e1efc498c85b5b5f841",
+    "question": "Read the extract: \"The market woke before the sun. Tin roofs ticked as they warmed, traders shouted prices like old friends trading insults, and somewhere a radio argued with itself. Bisi moved through it all clutching her mother's list, saying each item under her breath so the noise could not steal it.\" Why does Bisi say each item under her breath?",
+    "options": [
+      "Because she is saying a prayer",
+      "To practise a song for school",
+      "Because she is too shy to speak to traders",
+      "To avoid forgetting it in all the noise"
+    ],
+    "answer": "To avoid forgetting it in all the noise",
+    "difficulty": "Medium",
+    "type": "Comprehension",
+    "topic": "Prose: appreciation",
+    "explanation": "She repeats the items 'so the noise could not steal' them, meaning so she would not forget. Nothing in the extract suggests shyness."
+  },
+  {
+    "id": "3f47c7908b0a0d9b2e482964422073d5",
+    "question": "Read the extract: \"The market woke before the sun. Tin roofs ticked as they warmed, traders shouted prices like old friends trading insults, and somewhere a radio argued with itself. Bisi moved through it all clutching her mother's list, saying each item under her breath so the noise could not steal it.\" The extract is narrated from the",
+    "options": [
+      "first-person point of view",
+      "second-person point of view",
+      "point of view of Bisi's mother",
+      "third-person point of view"
+    ],
+    "answer": "third-person point of view",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Prose: appreciation",
+    "explanation": "The narrator calls her 'Bisi' and 'she', which is third-person narration. A first-person narrator would say 'I'."
+  }
+]

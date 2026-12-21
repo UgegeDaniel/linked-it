@@ -1,0 +1,827 @@
+[
+  {
+    "id": "4a051657c21757d2dcaef311a0514821",
+    "question": "If f(x) = 2x + 3 and g(x) = x², find f(g(2)).",
+    "options": [
+      "11",
+      "14",
+      "7",
+      "49"
+    ],
+    "answer": "11",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Functions",
+    "explanation": "Work from the inside: g(2) = 4, then f(4) = 2(4) + 3 = 11. 49 is g(f(2)) = 7², which applies the functions in the wrong order."
+  },
+  {
+    "id": "f41dbc1d633ceb20204fe010a7802649",
+    "question": "Find the inverse of f(x) = (3x − 1)/2.",
+    "options": [
+      "f⁻¹(x) = (2x − 1)/3",
+      "f⁻¹(x) = (3x + 1)/2",
+      "f⁻¹(x) = (2x + 1)/3",
+      "f⁻¹(x) = 2/(3x − 1)"
+    ],
+    "answer": "f⁻¹(x) = (2x + 1)/3",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Functions",
+    "explanation": "Let y = (3x − 1)/2, so 2y = 3x − 1 and x = (2y + 1)/3. (2x − 1)/3 keeps the wrong sign: undoing '− 1' means adding 1."
+  },
+  {
+    "id": "1cb93086b9eb3ccec91133179da96bb3",
+    "question": "What is the domain of f(x) = 1/(x − 4)?",
+    "options": [
+      "x ≥ 4 only",
+      "All real numbers except x = −4",
+      "x > 4 only",
+      "All real numbers except x = 4"
+    ],
+    "answer": "All real numbers except x = 4",
+    "difficulty": "Easy",
+    "type": "Conceptual",
+    "topic": "Functions",
+    "explanation": "The function is undefined only where the denominator is zero, which is at x = 4. Values below 4 are fine (they just give negative outputs), so 'x > 4 only' is too strict."
+  },
+  {
+    "id": "acdf880e41320cc2d7a5e9c673889ea9",
+    "question": "Find the minimum value of f(x) = x² − 4x + 7.",
+    "options": [
+      "3",
+      "2",
+      "−4",
+      "7"
+    ],
+    "answer": "3",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Functions",
+    "explanation": "Completing the square: x² − 4x + 7 = (x − 2)² + 3, which is smallest when x = 2, giving 3. 2 is the x-value where the minimum happens, not the minimum value."
+  },
+  {
+    "id": "a2712036f6c752f4517deaebfdb839d1",
+    "question": "Which of these functions is odd, that is, f(−x) = −f(x) for all x?",
+    "options": [
+      "f(x) = x³ + 1",
+      "f(x) = x³ − x",
+      "f(x) = x² + 1",
+      "f(x) = |x|"
+    ],
+    "answer": "f(x) = x³ − x",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Functions",
+    "explanation": "For x³ − x, f(−x) = −x³ + x = −(x³ − x). x³ + 1 is not odd because the constant 1 does not change sign: f(−x) = −x³ + 1."
+  },
+  {
+    "id": "c4758464038de4cb4e7ee38b8e018c41",
+    "question": "Find the coefficient of x² in the expansion of (1 + x)⁵.",
+    "options": [
+      "20",
+      "5",
+      "1",
+      "10"
+    ],
+    "answer": "10",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Binomial expansion",
+    "explanation": "The coefficient is ⁵C₂ = 5 × 4 ÷ 2 = 10. 5 is ⁵C₁, the coefficient of x."
+  },
+  {
+    "id": "614243d4c047c273433756cc384f8a7a",
+    "question": "Find the coefficient of x³ in the expansion of (2 + x)⁶.",
+    "options": [
+      "240",
+      "160",
+      "20",
+      "64"
+    ],
+    "answer": "160",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Binomial expansion",
+    "explanation": "The x³ term is ⁶C₃ × 2³ × x³ = 20 × 8 x³ = 160x³. 20 forgets the factor 2³ that comes from the 2 in the bracket."
+  },
+  {
+    "id": "3e59f4619eec14954ba44b40822d7410",
+    "question": "Find the term independent of x in the expansion of (x + 1/x)⁶.",
+    "options": [
+      "20",
+      "6",
+      "1",
+      "15"
+    ],
+    "answer": "20",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Binomial expansion",
+    "explanation": "The general term is ⁶Cᵣ x^(6 − r) (1/x)^r = ⁶Cᵣ x^(6 − 2r), which is free of x when r = 3, giving ⁶C₃ = 20. 15 is ⁶C₂, which still has x² in it."
+  },
+  {
+    "id": "d8cca11b56d1782b2a26b4a2d4a3e6e1",
+    "question": "Expand (1 − 2x)^(1/2) in ascending powers of x up to the term in x².",
+    "options": [
+      "1 + x − x²/2",
+      "1 − x − x²/2",
+      "1 − 2x − x²/2",
+      "1 − x + x²/2"
+    ],
+    "answer": "1 − x − x²/2",
+    "difficulty": "Hard",
+    "type": "Calculation",
+    "topic": "Binomial expansion",
+    "explanation": "1 + (1/2)(−2x) + [(1/2)(−1/2) ÷ 2](−2x)² = 1 − x − (1/8)(4x²) = 1 − x − x²/2. The x² term is negative because (1/2)(−1/2) is negative, so 1 − x + x²/2 is wrong."
+  },
+  {
+    "id": "3c0822f6e10d872417148e87cf476f01",
+    "question": "Use the binomial expansion to find (1.02)⁵ correct to 3 decimal places.",
+    "options": [
+      "1.104",
+      "1.100",
+      "1.105",
+      "1.010"
+    ],
+    "answer": "1.104",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Binomial expansion",
+    "explanation": "(1 + 0.02)⁵ = 1 + 5(0.02) + 10(0.0004) + 10(0.000008) + … = 1 + 0.1 + 0.004 + 0.00008 + … ≈ 1.10408, which is 1.104. 1.100 stops after the x term and leaves out 0.004."
+  },
+  {
+    "id": "5dd4e4904d1446c791b1d357a8d15295",
+    "question": "Find the determinant of the 2 × 2 matrix with rows (3, 2) and (1, 4).",
+    "options": [
+      "14",
+      "11",
+      "−10",
+      "10"
+    ],
+    "answer": "10",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Matrices and determinants",
+    "explanation": "det = ad − bc = 3 × 4 − 2 × 1 = 12 − 2 = 10. 14 adds the products instead of subtracting them."
+  },
+  {
+    "id": "034affcd56c39b2b8dc54e43f814a91c",
+    "question": "Find the inverse of the matrix with rows (2, 1) and (5, 3).",
+    "options": [
+      "Rows (−3, 1) and (5, −2)",
+      "Rows (3, 1) and (5, 2)",
+      "Rows (3, −1) and (−5, 2)",
+      "Rows (2, −1) and (−5, 3)"
+    ],
+    "answer": "Rows (3, −1) and (−5, 2)",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Matrices and determinants",
+    "explanation": "The determinant is 6 − 5 = 1; swap the leading-diagonal entries and change the signs of the others to get rows (3, −1) and (−5, 2). Rows (2, −1) and (−5, 3) change the signs but forget to swap 2 and 3."
+  },
+  {
+    "id": "4219223cda84587023b210f4d2beaba8",
+    "question": "A is the matrix with rows (1, 2) and (0, 1), and B is the column matrix with entries 3 and 4 (top to bottom). Find AB.",
+    "options": [
+      "Column with entries 11 and 4",
+      "Column with entries 7 and 4",
+      "Column with entries 3 and 8",
+      "Column with entries 3 and 10"
+    ],
+    "answer": "Column with entries 11 and 4",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Matrices and determinants",
+    "explanation": "Row 1: 1 × 3 + 2 × 4 = 11; row 2: 0 × 3 + 1 × 4 = 4. Entries 3 and 10 come from using the columns of A as its rows (the transpose of A) by mistake."
+  },
+  {
+    "id": "024b3f132bdd2a356603b8be1ecd5339",
+    "question": "For what value of k is the matrix with rows (k, 4) and (3, 6) singular?",
+    "options": [
+      "2",
+      "8",
+      "−2",
+      "18"
+    ],
+    "answer": "2",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Matrices and determinants",
+    "explanation": "A singular matrix has determinant 0: 6k − 12 = 0, so k = 2. −2 comes from adding 12 instead of moving it across correctly."
+  },
+  {
+    "id": "1722173cd6a79a27579c91fc6caeb630",
+    "question": "Find the determinant of the 3 × 3 matrix with rows (1, 0, 2), (3, 1, 0) and (0, 2, 1).",
+    "options": [
+      "11",
+      "13",
+      "−11",
+      "7"
+    ],
+    "answer": "13",
+    "difficulty": "Hard",
+    "type": "Calculation",
+    "topic": "Matrices and determinants",
+    "explanation": "Expand along row 1: 1(1 × 1 − 0 × 2) − 0(…) + 2(3 × 2 − 1 × 0) = 1 + 12 = 13. −11 comes from subtracting the third term instead of adding it; the sign pattern is + − +."
+  },
+  {
+    "id": "19ad15de5d89d2751ba66bb757ba7437",
+    "question": "Differentiate y = 3x⁴ − 2x + 5 with respect to x.",
+    "options": [
+      "12x³ − 2",
+      "12x³ − 2x",
+      "3x³ − 2",
+      "12x³ + 3"
+    ],
+    "answer": "12x³ − 2",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Calculus: differentiation",
+    "explanation": "Bring down the power and reduce it by one: 3 × 4x³ = 12x³, −2x becomes −2, and the constant 5 becomes 0. 12x³ + 3 wrongly keeps the 5, but constants differentiate to zero."
+  },
+  {
+    "id": "e93b6cf5d1b15b31852499da1ca6c635",
+    "question": "Differentiate y = sin 3x with respect to x.",
+    "options": [
+      "−3 cos 3x",
+      "−(1/3) cos 3x",
+      "3 cos 3x",
+      "cos 3x"
+    ],
+    "answer": "3 cos 3x",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Calculus: differentiation",
+    "explanation": "By the chain rule, d/dx (sin 3x) = cos 3x × 3 = 3 cos 3x. cos 3x forgets to multiply by the derivative of 3x."
+  },
+  {
+    "id": "e3737aed0c4196f866020430e97de5d8",
+    "question": "Find the gradient of the curve y = x³ − 3x at the point where x = 2.",
+    "options": [
+      "12",
+      "6",
+      "9",
+      "2"
+    ],
+    "answer": "9",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Calculus: differentiation",
+    "explanation": "dy/dx = 3x² − 3, and at x = 2 this is 12 − 3 = 9. 2 is the y-value of the curve at x = 2 (8 − 6), not the gradient."
+  },
+  {
+    "id": "2b5ff6b68cdc23ff6eb14dad1b8e6e65",
+    "question": "Find the stationary point of y = x² − 6x + 5 and state its nature.",
+    "options": [
+      "(−3, 32), a minimum",
+      "(3, −4), a minimum",
+      "(3, −4), a maximum",
+      "(3, 5), a minimum"
+    ],
+    "answer": "(3, −4), a minimum",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Calculus: differentiation",
+    "explanation": "dy/dx = 2x − 6 = 0 gives x = 3 and y = 9 − 18 + 5 = −4; d²y/dx² = 2 > 0, so it is a minimum. It is not a maximum because the x² coefficient is positive (the curve is U-shaped)."
+  },
+  {
+    "id": "e1b877171b8b8ae72fcb2fab67bf107e",
+    "question": "Differentiate y = x² eˣ with respect to x.",
+    "options": [
+      "x² eˣ",
+      "2x eˣ",
+      "eˣ(x² + 2x)",
+      "eˣ(x² + 2)"
+    ],
+    "answer": "eˣ(x² + 2x)",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Calculus: differentiation",
+    "explanation": "Product rule: (2x)eˣ + x²(eˣ) = eˣ(x² + 2x). 2x eˣ differentiates only the first factor; you must add the second part too."
+  },
+  {
+    "id": "b05e448744b4b49f5c969cf3c5898f75",
+    "question": "Differentiate y = ln(x² + 1) with respect to x.",
+    "options": [
+      "2x/(x² + 1)",
+      "2x ln(x² + 1)",
+      "1/(2x)",
+      "1/(x² + 1)"
+    ],
+    "answer": "2x/(x² + 1)",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Calculus: differentiation",
+    "explanation": "d/dx ln(u) = u′/u, with u = x² + 1 and u′ = 2x, giving 2x/(x² + 1). 1/(x² + 1) forgets to multiply by the derivative of the inside."
+  },
+  {
+    "id": "8c9cf06612114e1bb311eecd352e91d1",
+    "question": "The radius of a circle increases at 2 cm/s. How fast is its area increasing when the radius is 5 cm?",
+    "options": [
+      "4π cm²/s",
+      "20π cm²/s",
+      "10π cm²/s",
+      "50π cm²/s"
+    ],
+    "answer": "20π cm²/s",
+    "difficulty": "Hard",
+    "type": "Application",
+    "topic": "Calculus: differentiation",
+    "explanation": "A = πr², so dA/dt = 2πr × dr/dt = 2π × 5 × 2 = 20π cm²/s. 10π is just 2πr and forgets to multiply by the rate 2 cm/s."
+  },
+  {
+    "id": "6361af94c343190feaf5f4dea9022f82",
+    "question": "Find ∫ (6x² + 4) dx.",
+    "options": [
+      "6x³ + 4x + C",
+      "2x³ + C",
+      "2x³ + 4x + C",
+      "12x + C"
+    ],
+    "answer": "2x³ + 4x + C",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Calculus: integration",
+    "explanation": "Raise each power by one and divide by the new power: 6x³/3 = 2x³, and 4 integrates to 4x. 12x + C is the derivative, not the integral."
+  },
+  {
+    "id": "3e83c3aecbecda2ddf9bffaa7bb1d633",
+    "question": "Evaluate the definite integral of 3x² from x = 0 to x = 2.",
+    "options": [
+      "24",
+      "8",
+      "12",
+      "6"
+    ],
+    "answer": "8",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Calculus: integration",
+    "explanation": "∫3x² dx = x³, so the value is 2³ − 0³ = 8. 12 is 3x² worked out at x = 2, which is not integrating."
+  },
+  {
+    "id": "a963b24d621f110893a0180fe4327aea",
+    "question": "Find ∫ cos 2x dx.",
+    "options": [
+      "(1/2) sin 2x + C",
+      "2 sin 2x + C",
+      "sin 2x + C",
+      "−(1/2) sin 2x + C"
+    ],
+    "answer": "(1/2) sin 2x + C",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Calculus: integration",
+    "explanation": "Differentiating sin 2x gives 2 cos 2x, so to undo it we need half: (1/2) sin 2x + C. 2 sin 2x + C multiplies by 2 when it should divide."
+  },
+  {
+    "id": "c280cdc97175c99c027463ed6b09701c",
+    "question": "Find the area between the curve y = x² and the x-axis from x = 1 to x = 3.",
+    "options": [
+      "26/3 square units",
+      "26 square units",
+      "8 square units",
+      "9 square units"
+    ],
+    "answer": "26/3 square units",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Calculus: integration",
+    "explanation": "∫x² dx = x³/3, so the area is 27/3 − 1/3 = 26/3 (about 8.67). 26 forgets to divide by 3."
+  },
+  {
+    "id": "7fcbb8c0ae9f37837aeec3d262a17b7b",
+    "question": "Evaluate the definite integral of 1/x from x = 1 to x = e.",
+    "options": [
+      "1",
+      "e",
+      "0",
+      "e − 1"
+    ],
+    "answer": "1",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Calculus: integration",
+    "explanation": "∫(1/x) dx = ln x, and ln e − ln 1 = 1 − 0 = 1. e − 1 is what you get by wrongly integrating 1/x as x."
+  },
+  {
+    "id": "b2dd3688daad3431705053311a303972",
+    "question": "Find ∫ x eˣ dx.",
+    "options": [
+      "eˣ(x + 1) + C",
+      "(x²/2) eˣ + C",
+      "eˣ(x − 1) + C",
+      "x eˣ + C"
+    ],
+    "answer": "eˣ(x − 1) + C",
+    "difficulty": "Hard",
+    "type": "Calculation",
+    "topic": "Calculus: integration",
+    "explanation": "By parts with u = x and dv = eˣ dx: x eˣ − ∫eˣ dx = x eˣ − eˣ + C = eˣ(x − 1) + C. eˣ(x + 1) + C has the wrong sign; differentiate it and you get eˣ(x + 2), not x eˣ."
+  },
+  {
+    "id": "a47d473811c5863ba658280b6cbe5346",
+    "question": "The region under y = x from x = 0 to x = 3 is rotated through 360° about the x-axis. Find the volume of the solid formed.",
+    "options": [
+      "9π cubic units",
+      "3π cubic units",
+      "9π/2 cubic units",
+      "27π cubic units"
+    ],
+    "answer": "9π cubic units",
+    "difficulty": "Hard",
+    "type": "Application",
+    "topic": "Calculus: integration",
+    "explanation": "V = π∫y² dx = π∫x² dx from 0 to 3 = π × 27/3 = 9π. 9π/2 squares nothing: it is π times the area under y = x, instead of π times the integral of y²."
+  },
+  {
+    "id": "beb2b338c00ba9e60c84441beff3136a",
+    "question": "Find the magnitude of the vector 3i − 4j.",
+    "options": [
+      "25",
+      "−1",
+      "7",
+      "5"
+    ],
+    "answer": "5",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Vectors",
+    "explanation": "|3i − 4j| = √(3² + (−4)²) = √25 = 5. 25 forgets the square root."
+  },
+  {
+    "id": "919262c7b4d450b4cbf0b82bf6f05c7d",
+    "question": "If a = 2i + 3j and b = i − j, find 2a − b.",
+    "options": [
+      "4i + 7j",
+      "3i + 7j",
+      "5i + 5j",
+      "3i + 5j"
+    ],
+    "answer": "3i + 7j",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Vectors",
+    "explanation": "2a = 4i + 6j; subtracting b gives (4 − 1)i + (6 − (−1))j = 3i + 7j. 3i + 5j forgets that subtracting −j means adding j."
+  },
+  {
+    "id": "74501cdf6966b46c2e3e920b6eebfff7",
+    "question": "Find the scalar (dot) product of 2i + j − k and i − 3j + 2k.",
+    "options": [
+      "1",
+      "−1",
+      "−3",
+      "7"
+    ],
+    "answer": "−3",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Vectors",
+    "explanation": "Multiply matching components and add: 2(1) + 1(−3) + (−1)(2) = 2 − 3 − 2 = −3. 1 forgets that (−1)(2) is negative."
+  },
+  {
+    "id": "97308112332088ed6ca1099a27bee54a",
+    "question": "Find the value of p for which 2i + pj is perpendicular to 3i − 6j.",
+    "options": [
+      "1",
+      "−1",
+      "4",
+      "−4"
+    ],
+    "answer": "1",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Vectors",
+    "explanation": "Perpendicular vectors have dot product 0: 6 − 6p = 0, so p = 1. p = −4 is the condition for the vectors to be parallel, not perpendicular."
+  },
+  {
+    "id": "8f612630e85411100b418dc0961a654d",
+    "question": "Find the unit vector in the direction of 6i + 8j.",
+    "options": [
+      "0.6i + 0.8j",
+      "0.8i + 0.6j",
+      "(6i + 8j)/100",
+      "(6i + 8j)/14"
+    ],
+    "answer": "0.6i + 0.8j",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Vectors",
+    "explanation": "Divide by the magnitude √(36 + 64) = 10 to get 0.6i + 0.8j. (6i + 8j)/14 divides by 6 + 8, which is not the length of the vector."
+  },
+  {
+    "id": "065a0638b6a618b3d6f6a11ae2613f9a",
+    "question": "Simplify (2 + i)(3 − i), where i² = −1.",
+    "options": [
+      "5 + i",
+      "7 − i",
+      "6 − i",
+      "7 + i"
+    ],
+    "answer": "7 + i",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Complex numbers",
+    "explanation": "6 − 2i + 3i − i² = 6 + i + 1 = 7 + i. 5 + i treats −i² as −1, but −i² = −(−1) = +1."
+  },
+  {
+    "id": "35a4cf222aba55305aa551153c88a5b5",
+    "question": "Find the modulus of 5 − 12i.",
+    "options": [
+      "17",
+      "7",
+      "13",
+      "√119"
+    ],
+    "answer": "13",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Complex numbers",
+    "explanation": "|5 − 12i| = √(25 + 144) = √169 = 13. 17 just adds 5 and 12."
+  },
+  {
+    "id": "5a6b452f29254bf7317f631d34e1bb57",
+    "question": "Express (1 + i)/(1 − i) in the form a + bi.",
+    "options": [
+      "−i",
+      "2i",
+      "i",
+      "1"
+    ],
+    "answer": "i",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Complex numbers",
+    "explanation": "Multiply top and bottom by (1 + i): (1 + i)² ÷ (1 − i²) = (1 + 2i − 1) ÷ 2 = 2i/2 = i. 2i forgets to divide by the denominator 2."
+  },
+  {
+    "id": "463330d9313d750dbac0d995b4b91781",
+    "question": "Simplify i¹⁵, where i² = −1.",
+    "options": [
+      "−i",
+      "i",
+      "1",
+      "−1"
+    ],
+    "answer": "−i",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Complex numbers",
+    "explanation": "Powers of i repeat every 4: 15 = 12 + 3, so i¹⁵ = i³ = −i. i would be i¹ or i¹³; i¹⁵ has remainder 3, not 1."
+  },
+  {
+    "id": "520827319970fe717ba3d64854fb2f03",
+    "question": "Find the principal argument of the complex number −1 + i√3.",
+    "options": [
+      "−π/3",
+      "5π/6",
+      "π/3",
+      "2π/3"
+    ],
+    "answer": "2π/3",
+    "difficulty": "Hard",
+    "type": "Calculation",
+    "topic": "Complex numbers",
+    "explanation": "The point (−1, √3) is in the second quadrant; the reference angle is tan⁻¹(√3) = π/3, so the argument is π − π/3 = 2π/3. π/3 ignores that the real part is negative."
+  },
+  {
+    "id": "2b1f76dbc1e5e86f22d25b37224084f9",
+    "question": "In how many different ways can the letters of the word MATHS be arranged?",
+    "options": [
+      "25",
+      "120",
+      "24",
+      "60"
+    ],
+    "answer": "120",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Permutations and combinations",
+    "explanation": "MATHS has 5 different letters, so there are 5! = 5 × 4 × 3 × 2 × 1 = 120 arrangements. 24 is 4!, which leaves out one letter."
+  },
+  {
+    "id": "2c4219ea405798582a80603dfd5bc4b3",
+    "question": "Evaluate ⁸C₃.",
+    "options": [
+      "112",
+      "24",
+      "336",
+      "56"
+    ],
+    "answer": "56",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Permutations and combinations",
+    "explanation": "⁸C₃ = (8 × 7 × 6) ÷ (3 × 2 × 1) = 336 ÷ 6 = 56. 336 is ⁸P₃, which counts order; combinations do not."
+  },
+  {
+    "id": "4638c0cf7320bd7a0867714aa483562c",
+    "question": "In how many different ways can the letters of the word LETTER be arranged?",
+    "options": [
+      "720",
+      "360",
+      "90",
+      "180"
+    ],
+    "answer": "180",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Permutations and combinations",
+    "explanation": "There are 6 letters with E repeated twice and T repeated twice: 6! ÷ (2! × 2!) = 720 ÷ 4 = 180. 360 only allows for one of the repeated letters."
+  },
+  {
+    "id": "93f37f3d234a28a6e5645c6032abdaa2",
+    "question": "A committee of 3 is chosen from 5 boys and 4 girls. In how many ways can it contain exactly 2 girls?",
+    "options": [
+      "40",
+      "84",
+      "30",
+      "60"
+    ],
+    "answer": "30",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Permutations and combinations",
+    "explanation": "Choose 2 of 4 girls and 1 of 5 boys: ⁴C₂ × ⁵C₁ = 6 × 5 = 30. 40 is the number with exactly 2 boys (⁵C₂ × ⁴C₁)."
+  },
+  {
+    "id": "e08071713705707a78b453b615bfcc7c",
+    "question": "A team of 5 is chosen from 6 men and 4 women. In how many ways can it include at least 3 women?",
+    "options": [
+      "252",
+      "66",
+      "60",
+      "126"
+    ],
+    "answer": "66",
+    "difficulty": "Hard",
+    "type": "Application",
+    "topic": "Permutations and combinations",
+    "explanation": "3 women and 2 men: ⁴C₃ × ⁶C₂ = 4 × 15 = 60; 4 women and 1 man: ⁴C₄ × ⁶C₁ = 6; total 66. 60 forgets the case with all 4 women."
+  },
+  {
+    "id": "458b31f4510bfacac471ea2e6a464a27",
+    "question": "A particle starts from rest and moves in a straight line with a constant acceleration of 2 m/s². How far does it travel in 5 s?",
+    "options": [
+      "12.5 m",
+      "50 m",
+      "25 m",
+      "10 m"
+    ],
+    "answer": "25 m",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Mechanics: kinematics",
+    "explanation": "s = ut + ½at² = 0 + ½ × 2 × 25 = 25 m. 10 m is the speed after 5 s (in m/s), not the distance."
+  },
+  {
+    "id": "20f0980de9a6f52bb10c5804afcc2fb1",
+    "question": "A ball is thrown vertically upwards at 20 m/s. Taking g = 10 m/s² and ignoring air resistance, find the greatest height it reaches.",
+    "options": [
+      "2 m",
+      "40 m",
+      "20 m",
+      "10 m"
+    ],
+    "answer": "20 m",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Mechanics: kinematics",
+    "explanation": "At the top v = 0, so 0 = u² − 2gh gives h = 400 ÷ 20 = 20 m. 40 m forgets the 2 in 2gh."
+  },
+  {
+    "id": "e440a07db2d6a2bb4fae04317dcf1a3f",
+    "question": "Two forces of 6 N and 8 N act on a particle at right angles to each other. Find the magnitude of their resultant.",
+    "options": [
+      "48 N",
+      "10 N",
+      "2 N",
+      "14 N"
+    ],
+    "answer": "10 N",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Mechanics: forces and statics",
+    "explanation": "At right angles, use Pythagoras: √(6² + 8²) = √100 = 10 N. 14 N would only be right if both forces acted in the same direction."
+  },
+  {
+    "id": "d48226f0aa5873fb56e009257ba691bb",
+    "question": "A projectile is fired with speed 40 m/s at 30° above the horizontal from level ground. Taking g = 10 m/s², find its time of flight.",
+    "options": [
+      "6.9 s",
+      "4 s",
+      "2 s",
+      "8 s"
+    ],
+    "answer": "4 s",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Mechanics: projectiles",
+    "explanation": "T = 2u sin θ ÷ g = 2 × 40 × 0.5 ÷ 10 = 4 s. 2 s is the time to reach the highest point, which is only half the flight."
+  },
+  {
+    "id": "40951f3638ad7a116a91ba30e6986be5",
+    "question": "A 2 kg trolley moving at 6 m/s hits a stationary 1 kg trolley and they move off together. Find their common velocity.",
+    "options": [
+      "4 m/s",
+      "6 m/s",
+      "2 m/s",
+      "3 m/s"
+    ],
+    "answer": "4 m/s",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Mechanics: momentum",
+    "explanation": "Momentum is conserved: 2 × 6 = (2 + 1)v, so v = 12 ÷ 3 = 4 m/s. 3 m/s divides the 6 m/s equally between the two trolleys, ignoring their masses."
+  },
+  {
+    "id": "1996ecb9bf5e8b1e101cf800ac4272e9",
+    "question": "A uniform beam 4 m long and of weight 200 N rests horizontally on supports at its ends A and B. A load of 100 N is placed 1 m from A. Find the reaction at A.",
+    "options": [
+      "300 N",
+      "150 N",
+      "175 N",
+      "125 N"
+    ],
+    "answer": "175 N",
+    "difficulty": "Hard",
+    "type": "Application",
+    "topic": "Mechanics: forces and statics",
+    "explanation": "Take moments about B: R_A × 4 = 200 × 2 + 100 × 3 = 700, so R_A = 175 N. 125 N is the reaction at B; the load is nearer A, so A carries more."
+  },
+  {
+    "id": "d2fc44a95fabaceec70270dcf98c7e80",
+    "question": "Evaluate the sum of (2r + 1) from r = 1 to r = 5.",
+    "options": [
+      "25",
+      "11",
+      "35",
+      "30"
+    ],
+    "answer": "35",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Series",
+    "explanation": "The terms are 3, 5, 7, 9, 11, which add to 35. 11 is just the last term (r = 5)."
+  },
+  {
+    "id": "52afd8bc11fe10af62df02800da11ab0",
+    "question": "Find the sum to infinity of 1 + 1/3 + 1/9 + 1/27 + …",
+    "options": [
+      "1/3",
+      "4/3",
+      "3/2",
+      "3"
+    ],
+    "answer": "3/2",
+    "difficulty": "Medium",
+    "type": "Calculation",
+    "topic": "Series",
+    "explanation": "a = 1 and r = 1/3, so S∞ = 1 ÷ (1 − 1/3) = 1 ÷ 2/3 = 3/2. 3 comes from dividing by 1/3 instead of by (1 − 1/3)."
+  },
+  {
+    "id": "e5638e3229093fedebd14e4d1bc27996",
+    "question": "Evaluate the sum of r² from r = 1 to r = 6.",
+    "options": [
+      "441",
+      "21",
+      "91",
+      "36"
+    ],
+    "answer": "91",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Series",
+    "explanation": "1 + 4 + 9 + 16 + 25 + 36 = 91 (or n(n + 1)(2n + 1)/6 = 6 × 7 × 13 ÷ 6 = 91). 441 is (1 + 2 + … + 6)² = 21², which is the sum of cubes, not squares."
+  },
+  {
+    "id": "019d414b17c9ca73dca463398123ca37",
+    "question": "For which values of x does the geometric series 1 + 2x + 4x² + 8x³ + … have a sum to infinity?",
+    "options": [
+      "x < 1/2",
+      "−2 < x < 2",
+      "−1/2 < x < 1/2",
+      "−1 < x < 1"
+    ],
+    "answer": "−1/2 < x < 1/2",
+    "difficulty": "Hard",
+    "type": "Conceptual",
+    "topic": "Series",
+    "explanation": "The common ratio is 2x, and a GP converges only when |r| < 1, so |2x| < 1, giving −1/2 < x < 1/2. −1 < x < 1 uses x instead of 2x as the ratio."
+  },
+  {
+    "id": "e933d7e4bb0b6e1a46c6d8306aafe26d",
+    "question": "Use the identity 1/(r(r + 1)) = 1/r − 1/(r + 1) to evaluate the sum of 1/(r(r + 1)) from r = 1 to r = 9.",
+    "options": [
+      "1",
+      "10/9",
+      "1/10",
+      "9/10"
+    ],
+    "answer": "9/10",
+    "difficulty": "Hard",
+    "type": "Calculation",
+    "topic": "Series",
+    "explanation": "The terms telescope: (1 − 1/2) + (1/2 − 1/3) + … + (1/9 − 1/10) = 1 − 1/10 = 9/10. 1 is the sum to infinity, not the sum of the first 9 terms."
+  }
+]

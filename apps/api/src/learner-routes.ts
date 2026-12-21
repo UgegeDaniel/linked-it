@@ -1,4 +1,4 @@
-import { ageBand, examSubject, localDateKey } from '@linkedit/core';
+import { ageBand, EXTRA_SOURCES, examSubject, localDateKey } from '@linkedit/core';
 import { THEME_IDS, THEME_MODES, type Store, type User } from '@linkedit/store';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import { z } from 'zod';
@@ -9,6 +9,7 @@ import {
   getQuiz,
   learnerSettings,
   progress,
+  isFinal,
   QuizError,
   quizResults,
   saveAnswer,
@@ -16,6 +17,7 @@ import {
   submitQuiz,
 } from './quiz-service.js';
 import { getProject, handIn, projectPost, projectSummary, setMilestone } from './project-service.js';
+import { createExtra, ExtraError, mayStartLate, openOverdue, studentHistory, studentToday } from './student-test-service.js';
 import { SESSION_COOKIE } from './session.js';
 
 type RequireUser = (req: FastifyRequest, reply: FastifyReply) => Promise<User | null>;
@@ -77,9 +79,23 @@ export function registerLearnerRoutes(app: FastifyInstance, store: Store, requir
     return user;
   }
 
-  /** Keeps only subjects that exist in the question bank. */
+  /** A signed-in student whose account is open. */
+  async function requireStudent(req: FastifyRequest, reply: FastifyReply) {
+    const user = await requireOnboarded(req, reply);
+    if (!user) return null;
+    if (user.ageBand !== 'student') {
+      reply.code(403).send({ error: 'not_a_student' });
+      return null;
+    }
+    return user;
+  }
+
+  /** Adults' subjects: those in the question bank, apart from students' exam subjects. */
+  const adultSubjects = () => store.content.subjects.filter((s) => !examSubject(s.id));
+
+  /** Keeps only adult subjects that exist in the question bank. */
   function knownSubjects(ids: string[]) {
-    return ids.filter((id) => store.subject(id));
+    return ids.filter((id) => store.subject(id) && !examSubject(id));
   }
 
   const deleteAccount = (userId: string) => removeAccount(store, userId);
@@ -119,7 +135,7 @@ export function registerLearnerRoutes(app: FastifyInstance, store: Store, requir
   app.get('/api/subjects', async (req, reply) => {
     const user = await requireUser(req, reply);
     if (!user) return;
-    return store.content.subjects.map(({ id, name, shortName, blurb }) => ({ id, name, shortName, blurb }));
+    return adultSubjects().map(({ id, name, shortName, blurb }) => ({ id, name, shortName, blurb }));
   });
 
   app.post('/api/onboarding/setup', async (req, reply) => {
@@ -207,20 +223,25 @@ export function registerLearnerRoutes(app: FastifyInstance, store: Store, requir
     return projectPost(store, user.id, id, new Date());
   });
 
+  // A quiz is the learner's own (each call checks), so these serve adults' quizzes and students' tests alike.
+
   app.get('/api/quizzes/:id', async (req, reply) => {
-    const user = await requireLearner(req, reply);
+    const user = await requireOnboarded(req, reply);
     if (!user) return;
     return getQuiz(store, user.id, quizParams.parse(req.params).id, new Date());
   });
 
   app.post('/api/quizzes/:id/start', async (req, reply) => {
-    const user = await requireLearner(req, reply);
+    const user = await requireOnboarded(req, reply);
     if (!user) return;
-    return startQuiz(store, user.id, quizParams.parse(req.params).id, new Date());
+    const now = new Date();
+    // A student's overdue test may be taken after its day; an adult's missed day stays missed.
+    const lateOk = user.ageBand === 'student' ? mayStartLate(store, user, now) : undefined;
+    return startQuiz(store, user.id, quizParams.parse(req.params).id, now, lateOk);
   });
 
   app.put('/api/quizzes/:id/answers/:position', async (req, reply) => {
-    const user = await requireLearner(req, reply);
+    const user = await requireOnboarded(req, reply);
     if (!user) return;
     const { id, position } = quizParams.extend({ position: z.coerce.number().int().min(1).max(200) }).parse(req.params);
     const { key } = z.object({ key: answerKey }).parse(req.body);
@@ -229,18 +250,23 @@ export function registerLearnerRoutes(app: FastifyInstance, store: Store, requir
   });
 
   app.post('/api/quizzes/:id/submit', async (req, reply) => {
-    const user = await requireLearner(req, reply);
+    const user = await requireOnboarded(req, reply);
     if (!user) return;
     const { id } = quizParams.parse(req.params);
     const { answers } = z
-      .object({ answers: z.array(z.object({ position: z.number().int().min(1).max(200), key: answerKey })).max(200).default([]) })
+      .object({
+        answers: z
+          .array(z.object({ position: z.number().int().min(1).max(200), key: answerKey, at: z.string().datetime().transform((s) => new Date(s)).optional() }))
+          .max(200)
+          .default([]),
+      })
       .parse(req.body ?? {});
     submitQuiz(store, user.id, id, answers, new Date());
     return { ok: true };
   });
 
   app.get('/api/quizzes/:id/results', async (req, reply) => {
-    const user = await requireLearner(req, reply);
+    const user = await requireOnboarded(req, reply);
     if (!user) return;
     return quizResults(store, user.id, quizParams.parse(req.params).id, new Date());
   });
@@ -249,6 +275,41 @@ export function registerLearnerRoutes(app: FastifyInstance, store: Store, requir
     const user = await requireLearner(req, reply);
     if (!user) return;
     return createPractice(store, user.id, quizParams.parse(req.params).id, new Date());
+  });
+
+  // --- Students: Today (S6), overdue and extra tests (S12), history (S11) ---
+
+  app.get('/api/student/today', async (req, reply) => {
+    const user = await requireStudent(req, reply);
+    if (!user) return;
+    return studentToday(store, user, new Date());
+  });
+
+  app.post('/api/student/overdue/:date', async (req, reply) => {
+    const user = await requireStudent(req, reply);
+    if (!user) return;
+    const { date } = z.object({ date: isoDate }).parse(req.params);
+    return openOverdue(store, user, date, new Date());
+  });
+
+  app.post('/api/student/extra', { config: { rateLimit: { max: 20, timeWindow: '1 minute' } } }, async (req, reply) => {
+    const user = await requireStudent(req, reply);
+    if (!user) return;
+    const body = z
+      .object({ counts: z.record(z.string().max(60), z.number().int().min(0).max(60)), from: z.enum(EXTRA_SOURCES) })
+      .parse(req.body);
+    try {
+      return createExtra(store, user, body.counts, body.from, new Date());
+    } catch (err) {
+      if (err instanceof ExtraError) return reply.code(err.code === 'too_many_extra' ? 429 : 400).send({ error: err.code });
+      throw err;
+    }
+  });
+
+  app.get('/api/student/history', async (req, reply) => {
+    const user = await requireStudent(req, reply);
+    if (!user) return;
+    return studentHistory(store, user, new Date());
   });
 
   // --- Progress (09) and settings (13) ---
@@ -312,8 +373,8 @@ export function registerLearnerRoutes(app: FastifyInstance, store: Store, requir
         ...q,
         answers: store.answers.rows
           .filter((a) => a.quizId === q.id)
-          // Answer keys are recorded when a quiz is made; keep them hidden until it is marked.
-          .map((a) => (q.submittedAt ? a : { ...a, answerKey: null, correct: null })),
+          // Answer keys are recorded when a quiz is made; keep them hidden until its marks are final.
+          .map((a) => (isFinal(q) ? a : { ...a, answerKey: null, correct: null })),
       })),
     };
   });

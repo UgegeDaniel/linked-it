@@ -1,0 +1,827 @@
+[
+  {
+    "id": "a94787df7414baf658e27d8782377122",
+    "question": "In an experiment, the variable that the researcher deliberately changes is called the:",
+    "options": [
+      "control variable",
+      "confounding variable",
+      "independent variable",
+      "dependent variable"
+    ],
+    "answer": "independent variable",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Research methods and statistics",
+    "explanation": "The researcher manipulates the independent variable to see its effect. The dependent variable is what is measured as the result."
+  },
+  {
+    "id": "bde7b6997e46e8eeb86bc5230f8bd8f8",
+    "question": "A correlation coefficient of −0.85 shows:",
+    "options": [
+      "a strong negative relationship",
+      "a strong positive relationship",
+      "no relationship",
+      "a weak negative relationship"
+    ],
+    "answer": "a strong negative relationship",
+    "difficulty": "Easy",
+    "type": "Conceptual",
+    "topic": "Research methods and statistics",
+    "explanation": "The minus sign means that as one variable rises the other falls, and a value close to −1 means the relationship is strong. The sign shows direction, not strength, so it is not weak."
+  },
+  {
+    "id": "e89eeb00ceeb9e6be15b5f604f8b0305",
+    "question": "Five students score 4, 7, 7, 9 and 13 on a memory test. What is the median score?",
+    "options": [
+      "9",
+      "8",
+      "7",
+      "4"
+    ],
+    "answer": "7",
+    "difficulty": "Easy",
+    "type": "Calculation",
+    "topic": "Research methods and statistics",
+    "explanation": "The median is the middle value when scores are in order, which is the third score, 7. 8 is the mean (40 ÷ 5), and 9 is the range."
+  },
+  {
+    "id": "ff6007bdbe993cc6f94c2e5171f15ea9",
+    "question": "Why do researchers randomly assign participants to the experimental and control groups?",
+    "options": [
+      "To make the data form a normal distribution",
+      "To reduce the chance that differences already existing between people explain the results",
+      "To make sure the sample represents the whole population",
+      "To stop participants knowing which group they are in"
+    ],
+    "answer": "To reduce the chance that differences already existing between people explain the results",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Research methods and statistics",
+    "explanation": "Random assignment spreads people's traits evenly across groups, so differences in results are more likely caused by the independent variable. Representing the population is the job of random sampling, a different step."
+  },
+  {
+    "id": "134b0ea2d5675a176205730b18d0e6ea",
+    "question": "In a double-blind study:",
+    "options": [
+      "neither the participants nor the researchers who deal with them know who is receiving the real treatment",
+      "participants are told the results before the study begins",
+      "only the researchers do not know the aim of the study",
+      "only the participants do not know who is receiving the real treatment"
+    ],
+    "answer": "neither the participants nor the researchers who deal with them know who is receiving the real treatment",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Research methods and statistics",
+    "explanation": "Keeping both sides unaware stops participants' expectations and researchers' bias from affecting results. When only participants are unaware, it is a single-blind study."
+  },
+  {
+    "id": "c197a4ce0b665a2c2f53ef5e5fe68e78",
+    "question": "A study finds that on days when ice-cream sales are high, more people drown. What is the best conclusion?",
+    "options": [
+      "A third variable, such as hot weather, may explain both",
+      "The two variables have a negative correlation",
+      "Eating ice cream causes people to drown",
+      "Drownings cause people to buy more ice cream"
+    ],
+    "answer": "A third variable, such as hot weather, may explain both",
+    "difficulty": "Hard",
+    "type": "Application",
+    "topic": "Research methods and statistics",
+    "explanation": "Correlation does not prove causation; hot weather increases both ice-cream buying and swimming. Both rise together, so the correlation is positive, not negative."
+  },
+  {
+    "id": "e33053ecdd54a5272260ec682511ab4e",
+    "question": "IQ scores are normally distributed with a mean of 100 and a standard deviation of 15. About what percentage of people score between 85 and 115?",
+    "options": [
+      "95%",
+      "68%",
+      "50%",
+      "99.7%"
+    ],
+    "answer": "68%",
+    "difficulty": "Hard",
+    "type": "Calculation",
+    "topic": "Research methods and statistics",
+    "explanation": "85 to 115 is one standard deviation either side of the mean, which covers about 68% of a normal distribution. 95% is the figure for two standard deviations (70 to 130)."
+  },
+  {
+    "id": "9ae15e74d025b5fb48219be7b6d39a77",
+    "question": "In research ethics, informed consent means that participants:",
+    "options": [
+      "are told the true aim of the study only after it ends",
+      "have their names kept secret in any report",
+      "are paid for taking part",
+      "are told what the study involves and freely agree to take part"
+    ],
+    "answer": "are told what the study involves and freely agree to take part",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Research methods and statistics",
+    "explanation": "Consent must be given before the study, by people who understand what will happen to them. Explaining the aim afterwards is debriefing, and keeping names secret is confidentiality."
+  },
+  {
+    "id": "fa9be9a6e1287a94412c9bcc6930db0c",
+    "question": "The basic cell of the nervous system that carries information as electrical and chemical signals is the:",
+    "options": [
+      "hormone",
+      "red blood cell",
+      "nephron",
+      "neuron"
+    ],
+    "answer": "neuron",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Biological bases of behaviour",
+    "explanation": "Neurons send messages through the brain and body. A nephron is a filtering unit in the kidney, not the nervous system."
+  },
+  {
+    "id": "d330faefa0683dcad7c6b6a000b665c4",
+    "question": "The tiny gap between two neurons, across which neurotransmitters travel, is called the:",
+    "options": [
+      "dendrite",
+      "axon",
+      "myelin sheath",
+      "synapse"
+    ],
+    "answer": "synapse",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Biological bases of behaviour",
+    "explanation": "Neurotransmitters are released into the synapse and bind to the next neuron. The axon is the long fibre that carries the signal within one neuron, up to that gap."
+  },
+  {
+    "id": "6c7785e0be8bc796afb5fc3fb194c58b",
+    "question": "Which part of the brain mainly coordinates balance and smooth, skilled movement?",
+    "options": [
+      "Medulla",
+      "Hippocampus",
+      "Amygdala",
+      "Cerebellum"
+    ],
+    "answer": "Cerebellum",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Biological bases of behaviour",
+    "explanation": "The cerebellum at the back of the brain fine-tunes movement and balance. The medulla controls automatic functions such as breathing and heart rate instead."
+  },
+  {
+    "id": "021b2d1e5708e640a8501296085b7113",
+    "question": "Damage to Broca's area, usually in the left frontal lobe, most often causes:",
+    "options": [
+      "loss of the sense of smell",
+      "difficulty understanding spoken language",
+      "difficulty producing fluent speech",
+      "loss of vision"
+    ],
+    "answer": "difficulty producing fluent speech",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Biological bases of behaviour",
+    "explanation": "Broca's area controls speech production, so damage leaves people understanding speech but struggling to speak. Trouble understanding language is linked to damage in Wernicke's area."
+  },
+  {
+    "id": "6e889f89e2bb1632d22c3fffaf6728a7",
+    "question": "Which division of the nervous system triggers the 'fight-or-flight' response?",
+    "options": [
+      "The parasympathetic nervous system",
+      "The sympathetic nervous system",
+      "The somatic nervous system",
+      "The central nervous system"
+    ],
+    "answer": "The sympathetic nervous system",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Biological bases of behaviour",
+    "explanation": "The sympathetic system speeds the heart and breathing to prepare for action. The parasympathetic system does the opposite and calms the body down."
+  },
+  {
+    "id": "bb4390085ea084f15a8250f6dcb365e9",
+    "question": "Which gland is often called the 'master gland' because it controls many other glands?",
+    "options": [
+      "Pituitary",
+      "Thyroid",
+      "Pineal",
+      "Adrenal"
+    ],
+    "answer": "Pituitary",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Biological bases of behaviour",
+    "explanation": "The pituitary, guided by the hypothalamus, releases hormones that control the thyroid, adrenal glands and others. The adrenal glands release adrenaline but do not control other glands."
+  },
+  {
+    "id": "682915b59d1bac9baaaceefe64223b61",
+    "question": "The light-sensitive layer at the back of the eye, containing rods and cones, is the:",
+    "options": [
+      "retina",
+      "lens",
+      "iris",
+      "cornea"
+    ],
+    "answer": "retina",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Sensation and perception",
+    "explanation": "Rods and cones in the retina turn light into nerve signals. The lens only focuses light onto the retina."
+  },
+  {
+    "id": "a0f9a67102c3d7690581dcfd8a2b2261",
+    "question": "How do rods in the eye differ from cones?",
+    "options": [
+      "Rods detect colour but need bright light",
+      "Rods are packed most tightly in the fovea",
+      "Rods work well in dim light but do not detect colour",
+      "Rods detect sound vibrations"
+    ],
+    "answer": "Rods work well in dim light but do not detect colour",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Sensation and perception",
+    "explanation": "Rods are very sensitive and give black-and-white night vision. Cones detect colour and fine detail and are concentrated in the fovea."
+  },
+  {
+    "id": "b9ab00e901396da62394e1d04f88e45b",
+    "question": "The smallest difference between two stimuli that a person can detect half of the time is called the:",
+    "options": [
+      "perceptual set",
+      "difference threshold (just-noticeable difference)",
+      "absolute threshold",
+      "sensory adaptation"
+    ],
+    "answer": "difference threshold (just-noticeable difference)",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Sensation and perception",
+    "explanation": "The difference threshold is about telling two stimuli apart. The absolute threshold is the weakest stimulus that can be detected at all."
+  },
+  {
+    "id": "92e5bd1b904731eddaa25b2c64801ce2",
+    "question": "According to Weber's law, the just-noticeable difference is a fixed fraction of the original stimulus. If that fraction for weight is 2%, what is the smallest extra weight a person would notice added to a 500 g load?",
+    "options": [
+      "25 g",
+      "100 g",
+      "2 g",
+      "10 g"
+    ],
+    "answer": "10 g",
+    "difficulty": "Hard",
+    "type": "Calculation",
+    "topic": "Sensation and perception",
+    "explanation": "2% of 500 g = 0.02 × 500 = 10 g. 2 g wrongly treats the fraction as a fixed number of grams instead of a percentage of the load."
+  },
+  {
+    "id": "23ec43bcfe0ff42a8e7870dc187ca57c",
+    "question": "Which depth cue depends on using both eyes together?",
+    "options": [
+      "Linear perspective",
+      "Interposition",
+      "Texture gradient",
+      "Retinal (binocular) disparity"
+    ],
+    "answer": "Retinal (binocular) disparity",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Sensation and perception",
+    "explanation": "Each eye sees a slightly different image, and the brain uses the difference to judge depth. Linear perspective, interposition and texture gradient are monocular cues that work with one eye."
+  },
+  {
+    "id": "6b1ea38d392761b5cbf65e21705562a8",
+    "question": "We tend to see dots that are close together as belonging to the same group. Which Gestalt principle is this?",
+    "options": [
+      "Proximity",
+      "Similarity",
+      "Continuity",
+      "Closure"
+    ],
+    "answer": "Proximity",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Sensation and perception",
+    "explanation": "Proximity means nearness: things close together are grouped. Similarity groups things that look alike, whatever their distance."
+  },
+  {
+    "id": "c01eec14dc706ae2eaebd7b22314a2c2",
+    "question": "In Pavlov's experiments, the dogs learned to salivate when they heard a bell that had been paired with food. The salivation to the bell alone is the:",
+    "options": [
+      "unconditioned response",
+      "unconditioned stimulus",
+      "conditioned stimulus",
+      "conditioned response"
+    ],
+    "answer": "conditioned response",
+    "difficulty": "Easy",
+    "type": "Conceptual",
+    "topic": "Learning",
+    "explanation": "Salivating to the bell had to be learned, so it is a conditioned response. Salivating to the food itself is the unconditioned response."
+  },
+  {
+    "id": "a8bd20b045cf916be15ce7ed61f58e32",
+    "question": "Removing an unpleasant stimulus to make a behaviour more likely is called:",
+    "options": [
+      "negative reinforcement",
+      "positive reinforcement",
+      "negative punishment",
+      "positive punishment"
+    ],
+    "answer": "negative reinforcement",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Learning",
+    "explanation": "Reinforcement always increases a behaviour, and 'negative' means something is taken away, such as a seatbelt alarm stopping once you buckle up. Negative punishment also removes something, but it decreases a behaviour."
+  },
+  {
+    "id": "2177d91f50db0c4edcdcc017eaf4bcfd",
+    "question": "A teenager loses their phone for a week after breaking curfew, and then breaks curfew less often. This is an example of:",
+    "options": [
+      "extinction",
+      "negative reinforcement",
+      "positive punishment",
+      "negative punishment"
+    ],
+    "answer": "negative punishment",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Learning",
+    "explanation": "Something wanted (the phone) is taken away, and the behaviour decreases, so it is negative punishment. Positive punishment would mean adding something unpleasant, such as extra chores."
+  },
+  {
+    "id": "fde4212fdd1f378e35b997bd1cde64a2",
+    "question": "Which reinforcement schedule produces behaviour that is most resistant to extinction, as seen with slot machines?",
+    "options": [
+      "Fixed-interval",
+      "Fixed-ratio",
+      "Continuous",
+      "Variable-ratio"
+    ],
+    "answer": "Variable-ratio",
+    "difficulty": "Hard",
+    "type": "Conceptual",
+    "topic": "Learning",
+    "explanation": "Rewards come after an unpredictable number of responses, so people keep going in case the next try pays off. Continuous reinforcement is learned fastest but extinguishes fastest when rewards stop."
+  },
+  {
+    "id": "05e7ade302e94e1dad59794ac16e57f0",
+    "question": "What did Bandura's Bobo doll studies show?",
+    "options": [
+      "Animals can solve problems through sudden insight",
+      "Children may imitate aggressive behaviour they have watched an adult perform",
+      "Fear can be classically conditioned in a baby",
+      "Rats can form a mental map of a maze without reward"
+    ],
+    "answer": "Children may imitate aggressive behaviour they have watched an adult perform",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Learning",
+    "explanation": "Children who saw an adult hit the doll were more likely to hit it too, showing observational learning. Conditioned fear in a baby was the separate 'Little Albert' study by Watson and Rayner."
+  },
+  {
+    "id": "b11e720ca501fa3c4ed64715172505c1",
+    "question": "Rats explored a maze for several days without any reward. When food was later placed at the end, they quickly ran the correct route. What does this show?",
+    "options": [
+      "Latent learning",
+      "Spontaneous recovery",
+      "Stimulus generalisation",
+      "Shaping"
+    ],
+    "answer": "Latent learning",
+    "difficulty": "Hard",
+    "type": "Application",
+    "topic": "Learning",
+    "explanation": "Tolman's rats had learned the maze all along but only showed it once there was a reason to. Shaping is different: it rewards closer and closer steps towards a target behaviour."
+  },
+  {
+    "id": "c594985083f35f1cd3eb9be15d560238",
+    "question": "The capacity of short-term memory is often described as about:",
+    "options": [
+      "100 items",
+      "2 items",
+      "7 ± 2 items",
+      "unlimited"
+    ],
+    "answer": "7 ± 2 items",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Cognition and memory",
+    "explanation": "George Miller's classic estimate is about seven items, give or take two. Long-term memory, not short-term memory, is thought to have almost unlimited capacity."
+  },
+  {
+    "id": "63bdacf209ad52bfb6dd41d571c3c588",
+    "question": "After hearing a long list of words, people usually remember the first few and last few best. This is called:",
+    "options": [
+      "encoding specificity",
+      "the serial position effect",
+      "chunking",
+      "proactive interference"
+    ],
+    "answer": "the serial position effect",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Cognition and memory",
+    "explanation": "The primacy effect (early items) and recency effect (late items) together form the serial position effect. Proactive interference is when old learning disrupts new learning, which does not explain this pattern."
+  },
+  {
+    "id": "d21cf20a299de8956d9ae80a6ea88b4e",
+    "question": "After learning a new phone number, you find it hard to remember your old one. This is:",
+    "options": [
+      "encoding failure",
+      "proactive interference",
+      "repression",
+      "retroactive interference"
+    ],
+    "answer": "retroactive interference",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Cognition and memory",
+    "explanation": "Retroactive interference is new information disrupting old memories, working backwards in time. Proactive interference is the reverse: old information getting in the way of new."
+  },
+  {
+    "id": "4c89c0ffa697517dd1ec306ced02b769",
+    "question": "Remembering the number 0803261477 as 0803 / 2614 / 77 is an example of:",
+    "options": [
+      "retrieval failure",
+      "decay",
+      "priming",
+      "chunking"
+    ],
+    "answer": "chunking",
+    "difficulty": "Easy",
+    "type": "Application",
+    "topic": "Cognition and memory",
+    "explanation": "Grouping items into larger meaningful units lets short-term memory hold more. Priming is when earlier exposure to something unconsciously affects later responses."
+  },
+  {
+    "id": "4b1d119ef45e64fdc397df4e19157837",
+    "question": "After seeing many news stories about plane crashes, a student thinks flying is more dangerous than driving. Which error is this?",
+    "options": [
+      "Anchoring",
+      "Functional fixedness",
+      "The availability heuristic",
+      "The representativeness heuristic"
+    ],
+    "answer": "The availability heuristic",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Cognition and memory",
+    "explanation": "We judge how likely something is by how easily examples come to mind, and dramatic crashes are easy to recall. Representativeness is judging by how well something matches a typical example, not by how easily it comes to mind."
+  },
+  {
+    "id": "cb448b9677493d7d6ae518578b1d8d32",
+    "question": "Looking only for information that supports what you already believe, and ignoring evidence against it, is called:",
+    "options": [
+      "the framing effect",
+      "functional fixedness",
+      "confirmation bias",
+      "hindsight bias"
+    ],
+    "answer": "confirmation bias",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Cognition and memory",
+    "explanation": "Confirmation bias is seeking and favouring agreeing evidence. Hindsight bias is believing, after something happens, that you knew it all along."
+  },
+  {
+    "id": "0cfeea7d906ac89bbe988d4e60e1edc1",
+    "question": "According to Piaget, a baby who searches for a toy after it is hidden under a blanket has developed:",
+    "options": [
+      "object permanence",
+      "conservation",
+      "abstract reasoning",
+      "egocentrism"
+    ],
+    "answer": "object permanence",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Development",
+    "explanation": "Object permanence is knowing that objects still exist when out of sight, which develops in the sensorimotor stage. Conservation comes much later, in middle childhood."
+  },
+  {
+    "id": "07fc239da5f48a7c0cc822eb6081bcb0",
+    "question": "In Piaget's theory, the stage in which children (about ages 7–11) can think logically about concrete events and understand conservation is the:",
+    "options": [
+      "concrete operational stage",
+      "formal operational stage",
+      "preoperational stage",
+      "sensorimotor stage"
+    ],
+    "answer": "concrete operational stage",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Development",
+    "explanation": "Concrete operational children grasp that pouring water into a taller glass does not change its amount. Formal operational thinking, from about 12, adds abstract and hypothetical reasoning."
+  },
+  {
+    "id": "b77578e866cddfeffd6cff2998f018b5",
+    "question": "In Ainsworth's 'Strange Situation', how does a securely attached infant usually behave?",
+    "options": [
+      "They are equally happy to be comforted by a stranger as by the caregiver",
+      "They are upset when the caregiver leaves and are quickly comforted when the caregiver returns",
+      "They are very upset and then angry and hard to comfort when the caregiver returns",
+      "They show no reaction when the caregiver leaves or returns"
+    ],
+    "answer": "They are upset when the caregiver leaves and are quickly comforted when the caregiver returns",
+    "difficulty": "Hard",
+    "type": "Recall",
+    "topic": "Development",
+    "explanation": "Secure infants use the caregiver as a safe base and are soothed by their return. Staying upset and angry on reunion describes insecure-resistant (ambivalent) attachment."
+  },
+  {
+    "id": "eee5ca9e474555d5d73af322f4063bd7",
+    "question": "According to Erikson, the main psychosocial challenge of adolescence is:",
+    "options": [
+      "intimacy versus isolation",
+      "identity versus role confusion",
+      "generativity versus stagnation",
+      "trust versus mistrust"
+    ],
+    "answer": "identity versus role confusion",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Development",
+    "explanation": "Teenagers work out who they are and what they value. Intimacy versus isolation is the next stage, in young adulthood."
+  },
+  {
+    "id": "e2cf1ad42e7b93fe097d51ca6bb3949d",
+    "question": "A student says stealing is wrong 'because you might get caught and punished'. At which of Kohlberg's levels of moral reasoning is this?",
+    "options": [
+      "Postconventional",
+      "Preconventional",
+      "Formal operational",
+      "Conventional"
+    ],
+    "answer": "Preconventional",
+    "difficulty": "Hard",
+    "type": "Application",
+    "topic": "Development",
+    "explanation": "Preconventional reasoning focuses on avoiding punishment or gaining rewards. Conventional reasoning is about obeying laws and social rules for their own sake, and 'formal operational' is a Piaget stage, not a Kohlberg level."
+  },
+  {
+    "id": "99221916400e47f995a9366b57fe4859",
+    "question": "In Maslow's hierarchy of needs, which needs form the base of the pyramid?",
+    "options": [
+      "Love and belonging needs",
+      "Esteem needs",
+      "Self-actualisation needs",
+      "Physiological needs such as food, water and sleep"
+    ],
+    "answer": "Physiological needs such as food, water and sleep",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Motivation and emotion",
+    "explanation": "Maslow said basic survival needs must be met first. Self-actualisation, reaching your full potential, is at the very top."
+  },
+  {
+    "id": "95dfe75030dcb14a386d26081ab93c4a",
+    "question": "What does the Yerkes–Dodson law suggest about arousal and performance?",
+    "options": [
+      "Performance is always best at the lowest possible arousal",
+      "Performance is best at a moderate level of arousal, and that best level is lower for difficult tasks",
+      "Arousal has no effect on performance",
+      "Performance is always best at the highest possible arousal"
+    ],
+    "answer": "Performance is best at a moderate level of arousal, and that best level is lower for difficult tasks",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Motivation and emotion",
+    "explanation": "Too little arousal makes us sluggish and too much makes us anxious, giving an inverted-U curve, and hard tasks are best done at a calmer level than easy ones. Very high arousal harms performance, so 'highest possible arousal' is wrong."
+  },
+  {
+    "id": "a6024a0001d7fd5ca7e22e1b09cd8e5d",
+    "question": "According to the James–Lange theory of emotion:",
+    "options": [
+      "we feel an emotion because we notice our body's physical reaction",
+      "emotion depends on arousal plus the label we give it",
+      "we feel the emotion and the body reacts at the same moment",
+      "emotions are felt before any bodily change happens"
+    ],
+    "answer": "we feel an emotion because we notice our body's physical reaction",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Motivation and emotion",
+    "explanation": "James and Lange argued 'we are afraid because we tremble'. Emotion and arousal happening at the same moment is the Cannon–Bard theory."
+  },
+  {
+    "id": "1c3e3f50e56c1eca0051f83de94bf165",
+    "question": "A student practises the guitar every day simply because they enjoy it. This is an example of:",
+    "options": [
+      "extrinsic motivation",
+      "intrinsic motivation",
+      "a drive-reduction response",
+      "an instinct"
+    ],
+    "answer": "intrinsic motivation",
+    "difficulty": "Easy",
+    "type": "Application",
+    "topic": "Motivation and emotion",
+    "explanation": "Intrinsic motivation comes from enjoyment of the activity itself. Extrinsic motivation is doing something for an outside reward, such as money or grades."
+  },
+  {
+    "id": "f172a0f9eff3b240f7cf21e930bc9c12",
+    "question": "According to Schachter and Singer's two-factor theory, an emotion depends on:",
+    "options": [
+      "physical arousal plus the cognitive label we give that arousal",
+      "facial expressions alone",
+      "physical arousal alone",
+      "the thalamus sending signals to body and brain at the same time"
+    ],
+    "answer": "physical arousal plus the cognitive label we give that arousal",
+    "difficulty": "Hard",
+    "type": "Conceptual",
+    "topic": "Motivation and emotion",
+    "explanation": "The same racing heart could be labelled fear or excitement depending on the situation. Arousal alone is closer to James–Lange, and the thalamus option describes Cannon–Bard."
+  },
+  {
+    "id": "113b0fc8183f667c5a942e520bd2b2af",
+    "question": "In Freud's theory, the part of personality that seeks immediate pleasure is the:",
+    "options": [
+      "id",
+      "ego",
+      "conscience",
+      "superego"
+    ],
+    "answer": "id",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Personality",
+    "explanation": "The id works on the pleasure principle and wants instant satisfaction. The ego balances the id's wishes against reality."
+  },
+  {
+    "id": "af6f6beec01b011886be9d7e0d2a5f81",
+    "question": "Which of these is one of the 'Big Five' personality traits?",
+    "options": [
+      "Conscientiousness",
+      "Optimism",
+      "Self-esteem",
+      "Intelligence"
+    ],
+    "answer": "Conscientiousness",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Personality",
+    "explanation": "The Big Five are openness, conscientiousness, extraversion, agreeableness and neuroticism. Intelligence is an important trait but is studied separately, not as one of the five."
+  },
+  {
+    "id": "bbe19015edd92e6c5b32b90a5f4cedce",
+    "question": "After a bad day at school, a girl comes home and shouts at her younger brother. Which Freudian defence mechanism is this?",
+    "options": [
+      "Displacement",
+      "Projection",
+      "Sublimation",
+      "Denial"
+    ],
+    "answer": "Displacement",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Personality",
+    "explanation": "Displacement is redirecting feelings onto a safer target than their real cause. Projection is seeing your own unwanted feelings in other people."
+  },
+  {
+    "id": "a1a7289f6acfdc57573adc393698c90e",
+    "question": "What did Asch's line-judgement studies show?",
+    "options": [
+      "People worked harder when watched by an audience",
+      "Most people obeyed an authority figure who told them to give shocks",
+      "Many people conformed to a group's clearly wrong answer",
+      "People helped less when others were present"
+    ],
+    "answer": "Many people conformed to a group's clearly wrong answer",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Social psychology",
+    "explanation": "About three-quarters of participants went along with the wrong group answer at least once. Obeying an authority figure is Milgram's obedience research, not Asch's."
+  },
+  {
+    "id": "ff3ae383889123ba55c49b9854ea6e4f",
+    "question": "In Milgram's original obedience study, about how many participants continued to the highest shock level of 450 volts?",
+    "options": [
+      "All of them",
+      "About 65%",
+      "About 25%",
+      "About 5%"
+    ],
+    "answer": "About 65%",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Social psychology",
+    "explanation": "Around two-thirds obeyed to the end, even though no real shocks were given, which surprised experts who had predicted very few would. Not everyone obeyed: about a third stopped earlier."
+  },
+  {
+    "id": "c55f91471bbacefa358698229ec51987",
+    "question": "When a classmate trips, you assume they are clumsy rather than noticing the wet floor. This tendency is called:",
+    "options": [
+      "the self-serving bias",
+      "the fundamental attribution error",
+      "the bystander effect",
+      "cognitive dissonance"
+    ],
+    "answer": "the fundamental attribution error",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Social psychology",
+    "explanation": "We overestimate personality and underestimate the situation when explaining other people's behaviour. Self-serving bias is about explaining our own successes and failures."
+  },
+  {
+    "id": "3b778f8017a1ea6a61626b405e451a6c",
+    "question": "The bystander effect means that a person is:",
+    "options": [
+      "less likely to help in an emergency when other people are present",
+      "more likely to help when the emergency is dangerous to them",
+      "only likely to help friends",
+      "more likely to help when other people are present"
+    ],
+    "answer": "less likely to help in an emergency when other people are present",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Social psychology",
+    "explanation": "Responsibility feels shared out among the crowd, so each person waits for someone else. More people present makes helping less likely, not more."
+  },
+  {
+    "id": "5ff447c7c5147d892d9355f14b7b0789",
+    "question": "A student who believes cheating is wrong cheats on a test, then decides 'the test was unfair, so it doesn't really count'. Which theory best explains this change in attitude?",
+    "options": [
+      "Cognitive dissonance theory",
+      "Deindividuation",
+      "Social facilitation",
+      "Social loafing"
+    ],
+    "answer": "Cognitive dissonance theory",
+    "difficulty": "Medium",
+    "type": "Application",
+    "topic": "Social psychology",
+    "explanation": "Holding a belief that clashes with your own action causes discomfort, so people often change the belief to reduce it. Social loafing is about putting in less effort in a group, which does not fit here."
+  },
+  {
+    "id": "78a485eff21caa3202e04b14bf9c345c",
+    "question": "A strong, lasting and irrational fear of a particular object or situation, such as spiders, is called a:",
+    "options": [
+      "specific phobia",
+      "bipolar disorder",
+      "obsessive-compulsive disorder",
+      "schizophrenia"
+    ],
+    "answer": "specific phobia",
+    "difficulty": "Easy",
+    "type": "Recall",
+    "topic": "Mental health and treatment",
+    "explanation": "A specific phobia is an anxiety disorder focused on one feared thing. OCD involves unwanted repeated thoughts and actions, not fear of one object."
+  },
+  {
+    "id": "c6466f30ff2e7b8e5b2e8f649de20242",
+    "question": "Bipolar disorder is mainly characterised by:",
+    "options": [
+      "two or more separate identities",
+      "fear of open or crowded spaces",
+      "periods of depression alternating with periods of mania",
+      "hearing voices that are not there"
+    ],
+    "answer": "periods of depression alternating with periods of mania",
+    "difficulty": "Medium",
+    "type": "Recall",
+    "topic": "Mental health and treatment",
+    "explanation": "People with bipolar disorder swing between low moods and highly energetic, elated or irritable moods. Separate identities describe dissociative identity disorder, a different condition."
+  },
+  {
+    "id": "3b39286e18d96b58c83bcfacae3037a3",
+    "question": "Cognitive behavioural therapy (CBT) mainly aims to:",
+    "options": [
+      "interpret the hidden meaning of dreams",
+      "change unhelpful thought patterns and behaviours",
+      "uncover unconscious conflicts from early childhood",
+      "treat symptoms only with medication"
+    ],
+    "answer": "change unhelpful thought patterns and behaviours",
+    "difficulty": "Medium",
+    "type": "Conceptual",
+    "topic": "Mental health and treatment",
+    "explanation": "CBT teaches people to notice and challenge distorted thoughts and practise new behaviours. Uncovering unconscious childhood conflicts is the aim of psychodynamic therapy."
+  },
+  {
+    "id": "50b1c2b9074083b160d6d404a5738e32",
+    "question": "Systematic desensitisation treats phobias by:",
+    "options": [
+      "pairing relaxation with gradually more frightening exposures to the feared object",
+      "giving medication that blocks fear",
+      "exposing the person to their worst fear all at once until anxiety fades",
+      "discussing the person's dreams about the feared object"
+    ],
+    "answer": "pairing relaxation with gradually more frightening exposures to the feared object",
+    "difficulty": "Hard",
+    "type": "Conceptual",
+    "topic": "Mental health and treatment",
+    "explanation": "The person climbs a step-by-step fear hierarchy while staying relaxed, so calm replaces fear. Facing the worst fear all at once is flooding, a different exposure therapy."
+  },
+  {
+    "id": "c0afc05142c4a980dc4c1a54e3a8b519",
+    "question": "Which of these is a 'negative' symptom of schizophrenia?",
+    "options": [
+      "Hallucinations",
+      "Flat affect (very little emotional expression)",
+      "Delusions",
+      "Disorganised speech"
+    ],
+    "answer": "Flat affect (very little emotional expression)",
+    "difficulty": "Hard",
+    "type": "Conceptual",
+    "topic": "Mental health and treatment",
+    "explanation": "Negative symptoms are the loss of normal behaviours, such as reduced emotion or motivation. Hallucinations and delusions are positive symptoms because they add experiences that are not normally there."
+  }
+]
