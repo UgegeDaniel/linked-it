@@ -5,6 +5,7 @@ import { api, ApiError, localTimeZone, type Me, type Subject } from '../api';
 import { InstallButton } from '../InstallButton';
 import { Link, navigate } from '../router';
 import { Avatar, Brand, Icon, StepHeader, Stepper, subjectColour, Switch, firstName } from '../ui';
+import { isTrack, TrackIcon } from '../art';
 import { useLoad } from '../useLoad';
 import { TUTOR_DOB_KEY } from './Tutor';
 
@@ -29,6 +30,7 @@ export function Landing() {
   ];
   return (
     <div className="landing">
+      <img className="landing-photo" src="/img/library.jpg" alt="" />
       <header className="landing-top">
         <Brand />
         <InstallButton className="btn btn-outline-dark" />
@@ -310,6 +312,7 @@ export function TooYoung() {
         <p className="muted" style={{ lineHeight: 1.55 }}>
           We haven’t kept any of your details. Ask a parent or teacher about other ways to practise.
         </p>
+        <img className="inline-photo" src="/img/exam-hall.jpg" alt="A smiling student writing in an exam hall" />
         <Link to="/" className="btn btn-secondary push">
           Back to the start
         </Link>
@@ -370,7 +373,11 @@ export function Setup({ onDone }: { onDone: () => Promise<void> }) {
           {subjects.status === 'ready' &&
             subjects.data.map((s, i) => (
               <button key={s.id} type="button" className="choice" aria-pressed={chosen.includes(s.id)} onClick={() => toggle(s)}>
-                <span className="swatch" style={{ background: subjectColour(i) }} aria-hidden="true" />
+                {isTrack(s.name) ? (
+                  <TrackIcon subject={s.name} size={44} />
+                ) : (
+                  <span className="swatch" style={{ background: subjectColour(i) }} aria-hidden="true" />
+                )}
                 <span style={{ flex: 1 }}>
                   <b style={{ fontSize: 15 }}>{s.name}</b>
                   <br />

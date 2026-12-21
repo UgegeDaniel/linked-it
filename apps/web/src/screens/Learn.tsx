@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { api, ApiError, type Me, type QuizSummary, type StartedQuiz } from '../api';
 import { Link, navigate } from '../router';
 import { BarRow, Failed, firstName, Icon, Loading, ScoreRing, subjectColour, TabBar, useConfirm } from '../ui';
+import { isTrack, SubjectBackdrop, TrackIcon } from '../art';
 import { useLoad } from '../useLoad';
 import { ProjectCard } from './Project';
 
@@ -92,7 +93,8 @@ function QuizCard({ quiz }: { quiz: QuizSummary | null }) {
       </div>
       <div className="row" style={{ gap: 12, fontSize: 12.5, color: 'var(--on-hero-muted)', flexWrap: 'wrap' }}>
         {quiz.split.map((s) => (
-          <span key={s.subjectId}>
+          <span key={s.subjectId} className="row" style={{ gap: 6 }}>
+            <TrackIcon subject={s.shortName} size={20} />
             {s.shortName} {s.count}
           </span>
         ))}
@@ -151,7 +153,11 @@ export function Notes({ quizId }: { quizId: string }) {
         {[...bySubject.entries()].map(([subject, notes], i) => (
           <section key={subject} className="card">
             <h2 className="row h2" style={{ gap: 8 }}>
-              <span className="swatch" style={{ background: subjectColour(i) }} aria-hidden="true" />
+              {isTrack(subject) ? (
+                <TrackIcon subject={subject} size={30} />
+              ) : (
+                <span className="swatch" style={{ background: subjectColour(i) }} aria-hidden="true" />
+              )}
               {subject}
             </h2>
             {notes.map((n) => (
@@ -308,6 +314,7 @@ export function Quiz({ quizId }: { quizId: string }) {
       </div>
       <div className="body" style={{ paddingTop: 18 }}>
         <div className="row label muted" style={{ gap: 8, fontWeight: 600 }}>
+          <SubjectBackdrop subject={q.subjectName} />
           <span className="pill">{q.subjectName}</span>
           {q.topicName}
         </div>

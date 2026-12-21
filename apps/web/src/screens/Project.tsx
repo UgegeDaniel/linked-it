@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { api, type Project, type ProjectMilestone, type ProjectSummary } from '../api';
 import { Link, navigate } from '../router';
 import { Failed, Icon, Loading, ScoreRing, Switch, TabBar } from '../ui';
+import { TrackIcon } from '../art';
 import { useLoad } from '../useLoad';
 
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -50,7 +51,10 @@ export function ProjectCard({ project }: { project: ProjectSummary }) {
         <span className="label muted">This week’s project</span>
         <span className="pill">{project.subjectName}</span>
       </div>
-      <div className="project-title">{project.title}</div>
+      <div className="row" style={{ gap: 12 }}>
+        <TrackIcon subject={project.subjectName} size={40} />
+        <div className="project-title">{project.title}</div>
+      </div>
       <WeekStrip today={project.today} days={days} compact />
       <Progressline doneCount={project.doneCount} total={project.total} behind={project.behind} handedIn={project.handedIn} />
     </Link>

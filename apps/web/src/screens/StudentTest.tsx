@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { api, ApiError, type ExtraSource, type Me, type Results, type SentAnswer, type StartedQuiz, type StudentHistory } from '../api';
 import { Link, navigate } from '../router';
 import { BarRow, Failed, Icon, Loading, ScoreRing, subjectColour, TabBar, useConfirm } from '../ui';
+import { SubjectBackdrop, SubjectPicture } from '../art';
 import { useLoad } from '../useLoad';
 
 // The student's daily test: Today (S6), the timed test (S7), results and review (S8),
@@ -147,7 +148,8 @@ export function StudentToday() {
           </p>
         )}
 
-        <div className="card dark">
+        <div className="card dark has-photo">
+          <img className="card-photo" src="/img/blackboard.jpg" alt="" />
           <div className="label" style={{ color: 'var(--on-hero-muted)' }}>
             Today’s practice test{test?.status === 'done' ? ': done' : ''}
           </div>
@@ -415,6 +417,7 @@ export function StudentTest({ quizId }: { quizId: string }) {
       <div className="body" style={{ paddingTop: 8, gap: 12 }}>
         <div className="row" style={{ justifyContent: 'space-between' }}>
           <div className="row small muted" style={{ gap: 8, fontWeight: 700 }}>
+            <SubjectBackdrop subject={q.subjectName} />
             <span className="pill warn">{q.subjectName}</span>
             Question {index + 1} of {total}
           </div>
@@ -777,6 +780,7 @@ export function StudentExtra({ me: _me }: { me: Me }) {
         <div className="card" style={{ padding: '2px 14px', gap: 0 }}>
           {subjects.map((s) => (
             <div key={s.id} className="extra-row">
+              <SubjectPicture subject={s.name} />
               <span style={{ flex: 1, fontSize: 14.5, fontWeight: 700, color: n[s.id] ? 'var(--text)' : 'var(--text-2)' }}>{s.name}</span>
               <div className="stepper small-stepper" role="group" aria-label={s.name}>
                 <button type="button" aria-label={`Fewer ${s.name} questions`} disabled={!n[s.id]} onClick={() => set(s.id, (n[s.id] ?? 0) - STEP)}>
