@@ -1,6 +1,6 @@
 // Pictures from the design: a faint background behind each screen (a doodle for a subject, or a faded photo),
 // the adult tracks' icons, and the subject pictures in the extra-test picker. The files are in public/img.
-import { useEffect, useSyncExternalStore, type CSSProperties } from 'react';
+import { useLayoutEffect, useSyncExternalStore, type CSSProperties } from 'react';
 
 export type Art = { kind: 'doodle'; src: string } | { kind: 'photo'; src: string; position: string };
 
@@ -67,10 +67,11 @@ export function artFor(path: string, student: boolean): Art | null {
   return null;
 }
 
-// The subject on screen, set by the test and quiz screens, wins over the screen's own background.
-let subjectArt: Art | null = null;
+// The subject on screen, set by the test and quiz screens, wins over the screen's own background. 'none' is a
+// subject without a doodle: it shows nothing rather than the screen's default subject, which would mislead.
+let subjectArt: Art | 'none' | null = null;
 const listeners = new Set<() => void>();
-function setSubjectArt(art: Art | null) {
+function setSubjectArt(art: Art | 'none' | null) {
   subjectArt = art;
   listeners.forEach((l) => l());
 }
@@ -81,8 +82,9 @@ function subscribe(l: () => void) {
 
 /** Put this on a screen to show the doodle for the subject of what's on screen. */
 export function SubjectBackdrop({ subject }: { subject: string }) {
-  useEffect(() => {
-    setSubjectArt(doodleFor(subject));
+  // Layout effects, so the next screen never paints with the last question's subject.
+  useLayoutEffect(() => {
+    setSubjectArt(doodleFor(subject) ?? 'none');
     return () => setSubjectArt(null);
   }, [subject]);
   return null;
@@ -91,7 +93,7 @@ export function SubjectBackdrop({ subject }: { subject: string }) {
 /** The faint layer behind every screen. Doodles take the theme's text colour, so they suit light and dark. */
 export function Backdrop({ art }: { art: Art | null }) {
   const override = useSyncExternalStore(subscribe, () => subjectArt);
-  const shown = override ?? art;
+  const shown = override === 'none' ? null : (override ?? art);
   if (!shown) return null;
   const style = { '--art': `url("${shown.src}")` } as CSSProperties;
   if (shown.kind === 'photo') style.backgroundPosition = shown.position;

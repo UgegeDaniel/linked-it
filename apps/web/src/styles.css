@@ -465,6 +465,7 @@ span.chip { cursor: default; }
   position: absolute;
   inset: 0;
   z-index: -1;
+  background: rgba(10, 15, 20, 0.75);
   background: linear-gradient(
     180deg,
     color-mix(in srgb, var(--hero) 45%, transparent) 0%,
