@@ -84,14 +84,15 @@ export function AppearanceScreen({ me }: { me: Me }) {
             <span className="look-btn" style={{ background: 'var(--primary)', color: 'var(--on-primary)' }}>
               Continue
             </span>
-            <span className="look-btn" style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}>
+            <span className="look-btn accent" style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}>
               Start the quiz
             </span>
           </div>
         </div>
 
-        <h2 className="look-heading" id="theme-label">
-          Theme
+        <h2 className="look-heading">
+          <span id="theme-label">Theme</span>
+          <span className="look-current">{THEMES[choice.theme].line}</span>
         </h2>
         <div role="radiogroup" aria-labelledby="theme-label" className="look-themes" onKeyDown={arrows}>
           {THEME_IDS.map((id) => {
@@ -105,18 +106,19 @@ export function AppearanceScreen({ me }: { me: Me }) {
                 aria-checked={choice.theme === id}
                 tabIndex={choice.theme === id ? 0 : -1}
                 className="look-theme"
+                aria-label={`${t.name}: ${t.line}`}
                 onClick={() => pick({ ...choice, theme: id })}
               >
                 <span className="look-swatches" aria-hidden="true">
                   <span style={{ background: v.bg }} />
                   <span style={{ background: v.primary }} />
-                  <span style={{ background: v.ringA }} />
+                  <span style={{ background: v.accent }} />
+                  <span style={{ background: v.ringB }} />
                 </span>
-                <span style={{ flex: 1, minWidth: 0 }}>
-                  <span className="look-name">{t.name}</span>
-                  <span className="look-line">{t.line}</span>
+                <span className="look-name">
+                  {t.name}
+                  {choice.theme === id && <Icon.check />}
                 </span>
-                <span className="look-dot" aria-hidden="true" />
               </button>
             );
           })}

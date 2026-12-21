@@ -266,6 +266,9 @@ describe('learner journey', () => {
     });
     expect(setup.statusCode).toBe(200);
     expect((await u.call('GET', '/api/me')).json().appearance).toEqual({ theme: 'forest', mode: 'dark' });
+    // The newer themes are accepted too.
+    expect((await u.call('PATCH', '/api/settings', { theme: 'contrast' })).statusCode).toBe(200);
+    expect((await u.call('GET', '/api/me')).json().appearance).toEqual({ theme: 'contrast', mode: 'dark' });
   });
 
   it('keeps the date of birth, shows the age, and lets a later date replace an earlier one', async () => {
