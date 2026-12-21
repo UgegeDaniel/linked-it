@@ -371,6 +371,7 @@ export function registerLearnerRoutes(app: FastifyInstance, store: Store, requir
       tutor: store.tutors.rows.find((t) => t.userId === user.id) ?? null,
       changeRequests: store.requests.rows.filter((r) => r.studentId === user.id),
       projects: store.projects.rows.filter((p) => p.userId === user.id),
+      signIns: store.signIns.rows.filter((s) => s.userId === user.id).map(({ at, device, place }) => ({ at, device, place })),
       quizzes: myQuizzes.map((q) => ({
         ...q,
         answers: store.answers.rows

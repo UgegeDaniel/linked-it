@@ -279,6 +279,14 @@ describe('learner journey', () => {
     expect(row().lastSeenAt).toBeInstanceOf(Date);
   });
 
+  it('includes their sign-ins in the data they can download', async () => {
+    const u = newUser('mine@example.test');
+    store.signIns.insert({ id: 's1', userId: u.id, at: new Date('2026-12-21T09:00:00Z'), device: 'iPhone, Safari', place: 'Lagos, Nigeria' });
+    store.signIns.insert({ id: 's2', userId: 'someone-else', at: new Date('2026-12-21T09:00:00Z'), device: 'Mac, Chrome', place: 'Abuja, Nigeria' });
+    const exported = (await u.call('GET', '/api/me/export')).json();
+    expect(exported.signIns).toEqual([{ at: '2026-12-21T09:00:00.000Z', device: 'iPhone, Safari', place: 'Lagos, Nigeria' }]);
+  });
+
   it('keeps the date of birth, shows the age, and lets a later date replace an earlier one', async () => {
     const u = await onboarded('age@example.test');
     expect(store.users.rows.find((x) => x.id === u.id)!.dateOfBirth).toBe('1990-05-01');

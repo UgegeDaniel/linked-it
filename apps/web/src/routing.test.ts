@@ -21,6 +21,12 @@ const me = (over: Partial<Me> = {}): Me => ({
 });
 
 describe('redirectFor', () => {
+  it('lets only admins into the admin view', () => {
+    expect(redirectFor(me({ onboarded: true, ageBand: 'adult', role: 'admin' }), '/admin')).toBeNull();
+    expect(redirectFor(me({ onboarded: true, ageBand: 'adult', role: 'admin' }), '/admin/users/u2')).toBeNull();
+    expect(redirectFor(me({ onboarded: true, ageBand: 'adult' }), '/admin')).toBe('/today');
+    expect(redirectFor(me({ onboarded: true, role: 'tutor' }), '/admin/users')).toBe('/students');
+  });
   it('sends signed-out visitors to the landing page', () => {
     expect(redirectFor(null, '/today')).toBe('/');
     expect(redirectFor(null, '/')).toBeNull();

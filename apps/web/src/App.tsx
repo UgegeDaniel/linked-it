@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { api, getMe, type Me } from './api';
 import { artFor, Backdrop } from './art';
+import { AdminOverviewScreen, AdminUserScreen, AdminUsersScreen } from './screens/Admin';
 import { AppearanceScreen } from './screens/Appearance';
 import { adoptAppearance } from './theme';
 import { match, navigate, usePath } from './router';
@@ -11,7 +12,7 @@ import { About, Landing, Setup, StudentHandoff, TooYoung, Welcome } from './scre
 import { Consent, StudentExams, StudentParent, StudentSubjects, StudentWaiting } from './screens/Student';
 import { sendPending, setPendingUser, StudentExtra, StudentHistoryScreen, StudentResults, StudentReview, StudentTest, StudentToday } from './screens/StudentTest';
 import { AddTutor, MyTutor, ParentChange, TutorHome, TutorRequests, TutorReview, TutorSignup, TutorStudentScreen } from './screens/Tutor';
-import { Failed, Loading } from './ui';
+import { Failed, Loading, setAdminTab } from './ui';
 import { atLeast } from './useLoad';
 
 type State = { status: 'loading' } | { status: 'error' } | { status: 'ready'; me: Me | null };
@@ -43,7 +44,7 @@ export function redirectFor(me: Me | null, path: string): string | null {
     return ONBOARDING_PATHS.includes(path) ? null : '/welcome';
   }
   if (me.role === 'tutor') return under(path, FOR_TUTORS) ? null : '/students';
-  if (under(path, TUTOR_ONLY) && me.role !== 'admin') return '/today';
+  if (under(path, [...TUTOR_ONLY, '/admin']) && me.role !== 'admin') return '/today';
   if (me.student ? under(path, ADULT_ONLY) : under(path, STUDENT_ONLY)) return '/today';
   return ONBOARDING_PATHS.includes(path) || path === '/' ? '/today' : null;
 }
@@ -67,6 +68,7 @@ export function App() {
   useEffect(() => void load(true), [load]);
 
   const me = state.status === 'ready' ? state.me : null;
+  setAdminTab(me?.role === 'admin');
   const target = state.status === 'ready' ? redirectFor(me, path) : null;
   useEffect(() => {
     if (target) navigate(target, { replace: true });
@@ -132,6 +134,11 @@ export function App() {
     }
 
     let params;
+    if (me.role === 'admin') {
+      if (path === '/admin') return <AdminOverviewScreen />;
+      if (path === '/admin/users') return <AdminUsersScreen />;
+      if ((params = match('/admin/users/:id', path))) return <AdminUserScreen key={params.id} id={params.id!} />;
+    }
     if (me.role === 'tutor' || me.role === 'admin') {
       if ((params = match('/requests/:id', path))) return <TutorReview key={params.id} id={params.id!} />;
       if (path === '/requests') return <TutorRequests />;
