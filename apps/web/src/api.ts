@@ -5,7 +5,8 @@ export interface Me {
   email: string;
   name: string;
   pictureUrl: string | null;
-  role: 'learner' | 'admin';
+  /** An admin is also the default tutor. */
+  role: 'learner' | 'admin' | 'tutor';
   ageBand: 'under13' | 'student' | 'adult' | null;
   onboarded: boolean;
   /** When the account was made, ISO time. */
@@ -187,12 +188,88 @@ export interface StudentToday {
   exams: string[];
   streak: number;
   test: QuizSummary | null;
+  /** No test today: a weekend, when the test is on school days only. */
+  dayOff: boolean;
   overdue: { date: string; weekday: string; quiz: QuizSummary | null }[];
   week: { done: number; of: number };
   average: number | null;
 }
 
 export type ExtraSource = 'weak' | 'new' | 'missed' | 'mixed';
+
+// --- Tutors and changes to the daily test (S9, S10, T1 to T3, P3) ---
+
+export type TestDays = 'every' | 'school';
+
+export interface TestSetup {
+  questionsPerDay: number;
+  focusSubjectIds: string[];
+  testDays: TestDays;
+  split: { subjectId: string; shortName: string; count: number }[];
+}
+
+export interface TestSubject {
+  id: string;
+  shortName: string;
+}
+
+export interface ChangeRequest {
+  id: string;
+  from: 'student' | 'parent';
+  status: 'pending' | 'approved' | 'declined' | 'auto' | 'applied' | 'cancelled' | 'superseded';
+  studentId: string;
+  studentName: string;
+  firstName: string;
+  questionsPerDay: number;
+  focus: TestSubject[];
+  reason: string;
+  createdAt: string;
+  decidedAt: string | null;
+  autoApplyAt: string | null;
+  applied: { questionsPerDay: number; focusSubjectIds: string[]; testDays: TestDays; focus: TestSubject[] } | null;
+}
+
+export interface StudentTutor {
+  tutor: { name: string; isDefault: boolean; verified: boolean; subjects: string[] };
+  test: TestSetup;
+  subjects: TestSubject[];
+  request: ChangeRequest | null;
+  parentChoiceUntil: string | null;
+}
+
+export interface TutorWeek {
+  done: number;
+  of: number;
+  average: number | null;
+}
+
+export interface TutorHome {
+  name: string;
+  isDefault: boolean;
+  verified: boolean;
+  code: string | null;
+  pending: ChangeRequest[];
+  students: { id: string; name: string; pictureUrl: string | null; exams: string[]; week: TutorWeek; request: boolean }[];
+}
+
+export interface TutorStudent {
+  id: string;
+  name: string;
+  pictureUrl: string | null;
+  exams: string[];
+  week: TutorWeek;
+  test: TestSetup;
+  subjects: TestSubject[];
+  hardTopics: { name: string; subject: string; percent: number; answered: number }[];
+  request: ChangeRequest | null;
+  parentChoiceUntil: string | null;
+}
+
+export interface TestChange {
+  questionsPerDay: number;
+  focusSubjectIds: string[];
+  testDays: TestDays;
+}
 
 export interface StudentHistory {
   month: string;
@@ -299,5 +376,26 @@ export const api = {
   updateSettings: (body: Partial<{ subjectIds: string[]; questionsPerDay: number; morningReminder: boolean; eveningNudge: boolean; theme: ThemeId; mode: Mode }>) =>
     call<{ ok: true }>('PATCH', '/api/settings', body),
   deleteAccount: () => call<{ ok: true }>('DELETE', '/api/me'),
+  tutorSignup: (body: { dateOfBirth: string; timeZone: string; fullName: string; phone: string; subjectIds: string[]; examIds: string[]; theme?: ThemeId; mode?: Mode }) =>
+    call<{ ok: true }>('POST', '/api/tutor/signup', body),
+  tutorHome: () => call<TutorHome>('GET', '/api/tutor/home'),
+  tutorRequests: () => call<{ pending: ChangeRequest[]; recent: ChangeRequest[] }>('GET', '/api/tutor/requests'),
+  tutorRequest: (id: string) =>
+    call<{ request: ChangeRequest; now: TestSetup; subjects: TestSubject[]; parentChoiceUntil: string | null }>('GET', `/api/tutor/requests/${encodeURIComponent(id)}`),
+  decideRequest: (id: string, body: ({ decision: 'approve' } & TestChange) | { decision: 'decline' }) =>
+    call<{ request: ChangeRequest }>('POST', `/api/tutor/requests/${encodeURIComponent(id)}`, body),
+  tutorStudent: (id: string) => call<TutorStudent>('GET', `/api/tutor/students/${encodeURIComponent(id)}`),
+  setStudentTest: (id: string, change: TestChange) => call<{ test: TestSetup }>('PUT', `/api/tutor/students/${encodeURIComponent(id)}/test`, change),
+  myTutor: () => call<StudentTutor>('GET', '/api/student/tutor'),
+  findTutor: (code: string) =>
+    call<{ name: string; subjects: string[]; exams: string[]; verified: boolean }>('GET', `/api/tutors/${encodeURIComponent(code)}`),
+  addTutor: (code: string) => call<StudentTutor>('POST', '/api/student/tutor', { code }),
+  removeTutor: () => call<StudentTutor>('DELETE', '/api/student/tutor'),
+  askForChange: (body: { questionsPerDay: number; focusSubjectIds: string[]; reason: string }) => call<StudentTutor>('POST', '/api/student/requests', body),
+  cancelRequest: (id: string) => call<StudentTutor>('DELETE', `/api/student/requests/${encodeURIComponent(id)}`),
+  parentPage: (token: string) =>
+    call<{ firstName: string; tutorName: string; test: TestSetup; subjects: TestSubject[] }>('GET', `/api/parent/${encodeURIComponent(token)}`),
+  parentChange: (token: string, body: { questionsPerDay: number; focusSubjectIds: string[]; note: string }) =>
+    call<{ test: TestSetup; tutorName: string }>('POST', `/api/parent/${encodeURIComponent(token)}`, body),
   logout: () => fetch('/auth/logout', { method: 'POST', credentials: 'include' }),
 };

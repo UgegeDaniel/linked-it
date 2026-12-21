@@ -17,6 +17,26 @@ export function splitEvenly(total: number, subjectIds: readonly string[]): Subje
   return subjectIds.map((subjectId, i) => ({ subjectId, count: base + (i < extra ? 1 : 0) }));
 }
 
+/**
+ * Shares `total` questions across subjects, giving those in `focusIds` (more practice) twice the share
+ * of the others. Rounds by largest remainder, so the counts always add up to `total`; ties go to the
+ * earlier subject. With no focus it is the same as `splitEvenly`.
+ */
+export function splitWeighted(total: number, subjectIds: readonly string[], focusIds: readonly string[] = []): SubjectShare[] {
+  if (subjectIds.length === 0) return [];
+  const weights = subjectIds.map((id) => (focusIds.includes(id) ? 2 : 1));
+  const sum = weights.reduce((a, b) => a + b, 0);
+  const exact = weights.map((w) => (total * w) / sum);
+  const counts = exact.map(Math.floor);
+  let left = total - counts.reduce((a, b) => a + b, 0);
+  const order = exact.map((x, i) => ({ i, rest: x - Math.floor(x) })).sort((a, b) => b.rest - a.rest || a.i - b.i);
+  for (const { i } of order) {
+    if (left-- <= 0) break;
+    counts[i]! += 1;
+  }
+  return subjectIds.map((subjectId, i) => ({ subjectId, count: counts[i]! }));
+}
+
 export function quizSeconds(questionCount: number): number {
   return questionCount * SECONDS_PER_QUESTION;
 }

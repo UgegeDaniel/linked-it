@@ -7,7 +7,7 @@ import {
   pickQuizQuestions,
   quizSeconds,
   scoreQuiz,
-  splitEvenly,
+  splitWeighted,
   streakDays,
   type AnswerRecord,
   type Candidate,
@@ -221,7 +221,7 @@ export function getOrCreateDaily(store: Store, userId: string, now: Date, { forD
   let quiz = store.quizzes.rows.find((q) => q.userId === userId && q.kind === 'daily' && q.forDate === day);
   if (!quiz) {
     const subjectIds = subjects.map((s) => s.id);
-    const split = splitEvenly(settings?.questionsPerDay ?? 10, subjectIds);
+    const split = splitWeighted(settings?.questionsPerDay ?? 10, subjectIds, settings?.focusSubjectIds ?? []);
     const logs = logsByQuestion(store, userId, logKinds);
     const candidates: Candidate[] = shuffledQuestions(store, subjectIds).map((q) => ({ id: q.id, subjectId: q.subjectId, log: logs.get(q.id) ?? [] }));
     quiz = createQuiz(store, userId, 'daily', day, pickQuizQuestions(split, candidates, now, (d) => localDateKey(d, timeZone)), now);

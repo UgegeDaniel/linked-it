@@ -13,7 +13,8 @@ export interface User {
   email: string;
   name: string;
   pictureUrl: string | null;
-  role: 'learner' | 'admin';
+  /** An admin is also the default tutor: the tutor of every student who hasn't added their own. */
+  role: 'learner' | 'admin' | 'tutor';
   ageBand: AgeBand | null;
   onboardedAt: Date | null;
   createdAt: Date;
@@ -32,6 +33,10 @@ export interface Settings {
   timeZone: string;
   theme: ThemeId;
   mode: ThemeMode;
+  /** Students: subjects with twice the share of the daily test ("more practice in"). */
+  focusSubjectIds: string[];
+  /** Students: a test every day, or on school days (Monday to Friday) only. */
+  testDays: 'every' | 'school';
 }
 
 export const THEME_IDS = ['ember', 'royal', 'bordeaux', 'graphite', 'forest'] as const;
@@ -90,6 +95,42 @@ export interface Student {
   consentSends: number;
   approvedAt: Date | null;
   createdAt: Date;
+  /** The tutor they added with a code; null means the default tutor (an admin). */
+  tutorId: string | null;
+}
+
+/** A tutor's sign-up (T1). Verification is not checked yet: every tutor is verified at sign-up. */
+export interface Tutor {
+  userId: string;
+  fullName: string;
+  phone: string | null;
+  subjectIds: string[];
+  examIds: string[];
+  /** What students type to add this tutor (S10). Unique. */
+  code: string;
+  verifiedAt: Date | null;
+  createdAt: Date;
+}
+
+/**
+ * A change to a student's daily test, asked for by the student (S9: their tutor decides, or it applies
+ * on its own after 48 hours) or made by their parent (P3: it applies at once).
+ */
+export interface ChangeRequest {
+  id: string;
+  studentId: string;
+  from: 'student' | 'parent';
+  questionsPerDay: number;
+  focusSubjectIds: string[];
+  /** The student's "why" or the parent's note to the tutor. */
+  reason: string;
+  status: 'pending' | 'approved' | 'declined' | 'auto' | 'applied' | 'cancelled' | 'superseded';
+  createdAt: Date;
+  decidedAt: Date | null;
+  /** Who decided: the tutor's user ID; empty when it applied on its own or came from a parent. */
+  decidedBy: string | null;
+  /** What was applied, which a tutor may have adjusted. */
+  applied: { questionsPerDay: number; focusSubjectIds: string[]; testDays: 'every' | 'school' } | null;
 }
 
 /**
@@ -97,7 +138,8 @@ export interface Student {
  * `key` is a keyed hash of the address or Google account, never the address itself.
  */
 export interface EmailLogEntry {
-  kind: 'sent-to' | 'sent-by' | 'declined';
+  /** tutor-added: the parent was told about a new tutor (keyed by the student), at most once a day. */
+  kind: 'sent-to' | 'sent-by' | 'declined' | 'tutor-added';
   key: string;
   at: Date;
 }
@@ -196,7 +238,7 @@ export const APP_TABS = {
       email: c('Email'),
       name: c('Name'),
       pictureUrl: c('PictureURL') || null,
-      role: c('Role') === 'admin' ? 'admin' : 'learner',
+      role: oneOf(['learner', 'admin', 'tutor'] as const, c('Role'), 'learner'),
       ageBand: (c('AgeBand') || null) as AgeBand | null,
       onboardedAt: parseDate(c('OnboardedAt')),
       createdAt: parseDate(c('CreatedAt')) ?? new Date(0),
@@ -206,8 +248,19 @@ export const APP_TABS = {
   } satisfies TableSpec<User>,
   settings: {
     name: 'App Settings',
-    header: ['UserID', 'QuestionsPerDay', 'SubjectIDs', 'MorningReminder', 'EveningNudge', 'TimeZone', 'Theme', 'Mode'],
-    toRow: (s) => [s.userId, String(s.questionsPerDay), s.subjectIds.join(','), bool(s.morningReminder), bool(s.eveningNudge), s.timeZone, s.theme, s.mode],
+    header: ['UserID', 'QuestionsPerDay', 'SubjectIDs', 'MorningReminder', 'EveningNudge', 'TimeZone', 'Theme', 'Mode', 'FocusSubjectIDs', 'TestDays'],
+    toRow: (s) => [
+      s.userId,
+      String(s.questionsPerDay),
+      s.subjectIds.join(','),
+      bool(s.morningReminder),
+      bool(s.eveningNudge),
+      s.timeZone,
+      s.theme,
+      s.mode,
+      s.focusSubjectIds.join(','),
+      s.testDays,
+    ],
     fromRow: (c) => ({
       userId: c('UserID'),
       questionsPerDay: parseInt10(c('QuestionsPerDay')) ?? 10,
@@ -217,6 +270,8 @@ export const APP_TABS = {
       timeZone: c('TimeZone') || 'Africa/Lagos',
       theme: oneOf(THEME_IDS, c('Theme'), 'ember'),
       mode: oneOf(THEME_MODES, c('Mode'), 'light'),
+      focusSubjectIds: c('FocusSubjectIDs').split(',').filter(Boolean),
+      testDays: oneOf(['every', 'school'] as const, c('TestDays'), 'every'),
     }),
   } satisfies TableSpec<Settings>,
   quizzes: {
@@ -310,6 +365,7 @@ export const APP_TABS = {
       'ConsentSends',
       'ApprovedAt',
       'CreatedAt',
+      'TutorID',
     ],
     toRow: (s) => [
       s.userId,
@@ -325,6 +381,7 @@ export const APP_TABS = {
       String(s.consentSends),
       date(s.approvedAt),
       date(s.createdAt),
+      str(s.tutorId),
     ],
     fromRow: (c) => ({
       userId: c('UserID'),
@@ -340,8 +397,54 @@ export const APP_TABS = {
       consentSends: parseInt10(c('ConsentSends')) ?? 0,
       approvedAt: parseDate(c('ApprovedAt')),
       createdAt: parseDate(c('CreatedAt')) ?? new Date(0),
+      tutorId: c('TutorID') || null,
     }),
   } satisfies TableSpec<Student>,
+  tutors: {
+    name: 'App Tutors',
+    header: ['UserID', 'FullName', 'Phone', 'SubjectIDs', 'ExamIDs', 'Code', 'VerifiedAt', 'CreatedAt'],
+    toRow: (t) => [t.userId, t.fullName, str(t.phone), t.subjectIds.join(','), t.examIds.join(','), t.code, date(t.verifiedAt), date(t.createdAt)],
+    fromRow: (c) => ({
+      userId: c('UserID'),
+      fullName: c('FullName'),
+      phone: c('Phone') || null,
+      subjectIds: c('SubjectIDs').split(',').filter(Boolean),
+      examIds: c('ExamIDs').split(',').filter(Boolean),
+      code: c('Code'),
+      verifiedAt: parseDate(c('VerifiedAt')),
+      createdAt: parseDate(c('CreatedAt')) ?? new Date(0),
+    }),
+  } satisfies TableSpec<Tutor>,
+  requests: {
+    name: 'App Requests',
+    header: ['ID', 'StudentID', 'From', 'QuestionsPerDay', 'FocusSubjectIDs', 'Reason', 'Status', 'CreatedAt', 'DecidedAt', 'DecidedBy', 'Applied'],
+    toRow: (r) => [
+      r.id,
+      r.studentId,
+      r.from,
+      String(r.questionsPerDay),
+      r.focusSubjectIds.join(','),
+      r.reason,
+      r.status,
+      date(r.createdAt),
+      date(r.decidedAt),
+      str(r.decidedBy),
+      r.applied ? JSON.stringify(r.applied) : '',
+    ],
+    fromRow: (c) => ({
+      id: c('ID'),
+      studentId: c('StudentID'),
+      from: oneOf(['student', 'parent'] as const, c('From'), 'student'),
+      questionsPerDay: parseInt10(c('QuestionsPerDay')) ?? 0,
+      focusSubjectIds: c('FocusSubjectIDs').split(',').filter(Boolean),
+      reason: c('Reason'),
+      status: oneOf(['pending', 'approved', 'declined', 'auto', 'applied', 'cancelled', 'superseded'] as const, c('Status'), 'cancelled'),
+      createdAt: parseDate(c('CreatedAt')) ?? new Date(0),
+      decidedAt: parseDate(c('DecidedAt')),
+      decidedBy: c('DecidedBy') || null,
+      applied: parseJson<ChangeRequest['applied']>(c('Applied'), null),
+    }),
+  } satisfies TableSpec<ChangeRequest>,
   emailLog: {
     name: 'App Email Log',
     header: ['Kind', 'Key', 'At'],
@@ -624,6 +727,8 @@ export class Store {
   readonly answers: Table<Answer>;
   readonly projects: Table<LearnerProject>;
   readonly students: Table<Student>;
+  readonly tutors: Table<Tutor>;
+  readonly requests: Table<ChangeRequest>;
   readonly emailLog: Table<EmailLogEntry>;
   readonly waitlist: Table<WaitlistEntry>;
   content: Content = { subjects: [], questions: [], projects: [], skipped: [] };
@@ -647,9 +752,22 @@ export class Store {
     this.answers = new Table(APP_TABS.answers, client, schedule);
     this.projects = new Table(APP_TABS.projects, client, schedule);
     this.students = new Table(APP_TABS.students, client, schedule);
+    this.tutors = new Table(APP_TABS.tutors, client, schedule);
+    this.requests = new Table(APP_TABS.requests, client, schedule);
     this.emailLog = new Table(APP_TABS.emailLog, client, schedule);
     this.waitlist = new Table(APP_TABS.waitlist, client, schedule);
-    this.tables = [this.users, this.settings, this.quizzes, this.answers, this.projects, this.students, this.emailLog, this.waitlist] as Table<unknown>[];
+    this.tables = [
+      this.users,
+      this.settings,
+      this.quizzes,
+      this.answers,
+      this.projects,
+      this.students,
+      this.tutors,
+      this.requests,
+      this.emailLog,
+      this.waitlist,
+    ] as Table<unknown>[];
   }
 
   /** Queues one sync of every table. Changes made in the same tick share it. */
@@ -725,16 +843,29 @@ export class Store {
   }
 
   private async loadAppTabs() {
-    const specs = [APP_TABS.users, APP_TABS.settings, APP_TABS.quizzes, APP_TABS.answers, APP_TABS.projects, APP_TABS.students, APP_TABS.emailLog, APP_TABS.waitlist];
+    const specs = [
+      APP_TABS.users,
+      APP_TABS.settings,
+      APP_TABS.quizzes,
+      APP_TABS.answers,
+      APP_TABS.projects,
+      APP_TABS.students,
+      APP_TABS.tutors,
+      APP_TABS.requests,
+      APP_TABS.emailLog,
+      APP_TABS.waitlist,
+    ];
     const raws = await Promise.all(specs.map((t) => this.client.read(t.name)));
     for (const [i, spec] of specs.entries()) await this.upgradeHeader(spec, raws[i]!);
-    const [u, s, q, a, p, st, e, w] = raws;
+    const [u, s, q, a, p, st, tu, rq, e, w] = raws;
     this.users.load(u!);
     this.settings.load(s!);
     this.quizzes.load(q!);
     this.answers.load(a!);
     this.projects.load(p!);
     this.students.load(st!);
+    this.tutors.load(tu!);
+    this.requests.load(rq!);
     this.emailLog.load(e!);
     this.waitlist.load(w!);
   }

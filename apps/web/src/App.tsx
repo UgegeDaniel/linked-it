@@ -9,6 +9,7 @@ import { Settings } from './screens/Settings';
 import { About, Landing, Setup, StudentHandoff, TooYoung, Welcome } from './screens/SignUp';
 import { Consent, StudentExams, StudentParent, StudentSubjects, StudentWaiting } from './screens/Student';
 import { sendPending, setPendingUser, StudentExtra, StudentHistoryScreen, StudentResults, StudentReview, StudentTest, StudentToday } from './screens/StudentTest';
+import { AddTutor, MyTutor, ParentChange, TutorHome, TutorRequests, TutorReview, TutorSignup, TutorStudentScreen } from './screens/Tutor';
 import { Failed, Loading } from './ui';
 import { atLeast } from './useLoad';
 
@@ -17,17 +18,21 @@ type State = { status: 'loading' } | { status: 'error' } | { status: 'ready'; me
 const SIGNED_OUT_PATHS = ['/', '/too-young'];
 /** Student sign-up, S2 to S4 (S5 is /onboarding/waiting). */
 const STUDENT_PATHS = ['/onboarding/student', '/onboarding/exams', '/onboarding/subjects', '/onboarding/parent'];
-const ONBOARDING_PATHS = ['/welcome', '/onboarding/about', '/onboarding/setup', '/onboarding/waiting', ...STUDENT_PATHS];
+const ONBOARDING_PATHS = ['/welcome', '/onboarding/about', '/onboarding/setup', '/onboarding/waiting', '/onboarding/tutor', ...STUDENT_PATHS];
 /** Adults' screens; students go to Today instead. */
 const ADULT_ONLY = ['/project', '/progress', '/quiz'];
 /** Students' test screens; adults go to Today instead. */
-const STUDENT_ONLY = ['/test', '/history', '/extra'];
+const STUDENT_ONLY = ['/test', '/history', '/extra', '/my-tutor'];
+/** Tutors' screens, for tutors and admins (the default tutor). */
+const TUTOR_ONLY = ['/students', '/requests'];
+/** All a tutor account has: its screens and Settings. */
+const FOR_TUTORS = [...TUTOR_ONLY, '/settings'];
 const under = (path: string, list: string[]) => list.some((p) => path === p || path.startsWith(`${p}/`));
 
 /** Where a person may be, given who they are; null means the path is fine. */
 export function redirectFor(me: Me | null, path: string): string | null {
-  // A parent's approval link opens for anyone, signed in or not.
-  if (path.startsWith('/consent/')) return null;
+  // A parent's approval or change link opens for anyone, signed in or not.
+  if (path.startsWith('/consent/') || path.startsWith('/parent/')) return null;
   if (!me) return SIGNED_OUT_PATHS.includes(path) ? null : '/';
   if (!me.onboarded) {
     if (me.student?.stage === 'waiting') return path === '/onboarding/waiting' ? null : '/onboarding/waiting';
@@ -36,6 +41,8 @@ export function redirectFor(me: Me | null, path: string): string | null {
     if (STUDENT_PATHS.includes(path) && me.ageBand !== 'student') return '/onboarding/about';
     return ONBOARDING_PATHS.includes(path) ? null : '/welcome';
   }
+  if (me.role === 'tutor') return under(path, FOR_TUTORS) ? null : '/students';
+  if (under(path, TUTOR_ONLY) && me.role !== 'admin') return '/today';
   if (me.student ? under(path, ADULT_ONLY) : under(path, STUDENT_ONLY)) return '/today';
   return ONBOARDING_PATHS.includes(path) || path === '/' ? '/today' : null;
 }
@@ -93,6 +100,8 @@ export function App() {
 
   const consent = match('/consent/:token', path);
   if (consent) return <Consent key={consent.token} token={consent.token!} />;
+  const parent = match('/parent/:token', path);
+  if (parent) return <ParentChange key={parent.token} token={parent.token!} />;
 
   if (!me) {
     if (path === '/too-young') return <TooYoung />;
@@ -107,11 +116,24 @@ export function App() {
     if (path === '/onboarding/parent') return <StudentParent me={me} onDone={() => load()} />;
     if (path === '/onboarding/waiting') return <StudentWaiting me={me} onApproved={() => load()} onSignedOut={signedOut} />;
     if (path === '/onboarding/setup') return <Setup onDone={() => load()} />;
+    if (path === '/onboarding/tutor') return <TutorSignup me={me} onDone={() => load()} />;
     return <Welcome me={me} onSignOut={() => fetch('/auth/logout', { method: 'POST' }).then(() => (window.location.href = '/auth/google'))} />;
   }
 
   let params;
+  if (me.role === 'tutor' || me.role === 'admin') {
+    if ((params = match('/requests/:id', path))) return <TutorReview key={params.id} id={params.id!} />;
+    if (path === '/requests') return <TutorRequests />;
+    if ((params = match('/students/:id', path))) return <TutorStudentScreen key={params.id} id={params.id!} />;
+    if (path === '/students' || me.role === 'tutor') {
+      if (path === '/settings') return <Settings me={me} onSignedOut={signedOut} />;
+      if (path === '/settings/appearance') return <AppearanceScreen me={me} />;
+      return <TutorHome />;
+    }
+  }
   if (me.student) {
+    if (path === '/my-tutor/add') return <AddTutor />;
+    if (path === '/my-tutor') return <MyTutor />;
     if ((params = match('/test/:id/results', path))) return <StudentResults key={params.id} quizId={params.id!} />;
     if ((params = match('/test/:id/review', path))) return <StudentReview key={params.id} quizId={params.id!} />;
     if ((params = match('/test/:id', path))) return <StudentTest key={params.id} quizId={params.id!} />;

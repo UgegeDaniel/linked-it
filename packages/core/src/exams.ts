@@ -130,6 +130,15 @@ const REQUIRED: Record<string, string[]> = {
   act: ['english-language', 'mathematics'],
 };
 
+/** Every exam's id, for checking a tutor's choice. */
+export const EXAM_IDS: string[] = Object.keys(EXAMS);
+
+/** Every exam, once, in the order countries list them: the choices a tutor gets. */
+export const ALL_EXAMS: { id: string; shortName: string }[] = [...new Map(COUNTRIES.flatMap((c) => c.exams).map((e) => [e.id, e])).values()].map((e) => ({
+  id: e.id,
+  shortName: e.name.replace(/\s*\(.*\)$/, ''),
+}));
+
 export function examName(id: string): string {
   return EXAMS[id]?.name ?? id;
 }

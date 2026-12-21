@@ -110,6 +110,19 @@ export const Icon = {
       <path d="M6 7v10M18 10c0 4-6 3-11.5 7.5" />
     </svg>
   ),
+  students: () => (
+    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" {...stroke}>
+      <circle cx="9" cy="8" r="3.5" />
+      <path d="M3 20c0-3.5 2.7-5.5 6-5.5s6 2 6 5.5" />
+      <path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3 2.4 3 5.2" />
+    </svg>
+  ),
+  inbox: () => (
+    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" {...stroke}>
+      <path d="M3 13l3-8h12l3 8v6H3z" />
+      <path d="M3 13h5l1 3h6l1-3h5" />
+    </svg>
+  ),
   download: () => (
     <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" {...stroke} strokeWidth={2.2}>
       <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
@@ -124,11 +137,14 @@ const TABS = [
   { to: '/settings', label: 'Settings', icon: Icon.settings },
 ];
 
-/** Students' tabs: Today, their test history and Settings (Tutor arrives with tutors, in phase 5). */
-const STUDENT_TABS = [TABS[0]!, { to: '/history', label: 'History', icon: Icon.clock }, TABS[3]!];
+/** Students' tabs: Today, their test history, their tutor and Settings. */
+const STUDENT_TABS = [TABS[0]!, { to: '/history', label: 'History', icon: Icon.clock }, { to: '/my-tutor', label: 'Tutor', icon: Icon.students }, TABS[3]!];
 
-export function TabBar({ current, student = false }: { current: string; student?: boolean }) {
-  const tabs = student ? STUDENT_TABS : TABS;
+/** Tutors' tabs: their students, change requests and Settings. */
+const TUTOR_TABS = [{ to: '/students', label: 'Students', icon: Icon.students }, { to: '/requests', label: 'Requests', icon: Icon.inbox }, TABS[3]!];
+
+export function TabBar({ current, student = false, tutor = false }: { current: string; student?: boolean; tutor?: boolean }) {
+  const tabs = tutor ? TUTOR_TABS : student ? STUDENT_TABS : TABS;
   return (
     <nav className="tabbar" aria-label="Main">
       {tabs.map(({ to, label, icon: I }) => (

@@ -73,6 +73,31 @@ describe('redirectFor', () => {
   });
 });
 
+describe('redirectFor: tutors (phase 5)', () => {
+  const tutor = me({ role: 'tutor', onboarded: true });
+  it('keeps tutors to their screens and Settings', () => {
+    expect(redirectFor(tutor, '/')).toBe('/students');
+    expect(redirectFor(tutor, '/today')).toBe('/students');
+    expect(redirectFor(tutor, '/my-tutor')).toBe('/students');
+    expect(redirectFor(tutor, '/students')).toBeNull();
+    expect(redirectFor(tutor, '/requests/r1')).toBeNull();
+    expect(redirectFor(tutor, '/settings/appearance')).toBeNull();
+  });
+  it('lets the admin reach the tutor screens as the default tutor, and no one else', () => {
+    expect(redirectFor(me({ role: 'admin', onboarded: true, ageBand: 'adult' }), '/students')).toBeNull();
+    expect(redirectFor(me({ onboarded: true, ageBand: 'adult' }), '/students')).toBe('/today');
+    expect(redirectFor(me({ onboarded: true, ageBand: 'student', student: { stage: 'open' } }), '/requests')).toBe('/today');
+  });
+  it('gives students their tutor screens, and not adults', () => {
+    expect(redirectFor(me({ onboarded: true, ageBand: 'student', student: { stage: 'open' } }), '/my-tutor/add')).toBeNull();
+    expect(redirectFor(me({ onboarded: true, ageBand: 'adult' }), '/my-tutor')).toBe('/today');
+  });
+  it("opens a parent's change link for anyone", () => {
+    expect(redirectFor(null, '/parent/abc.def')).toBeNull();
+    expect(redirectFor(me(), '/onboarding/tutor')).toBeNull();
+  });
+});
+
 describe('match', () => {
   it('reads params from a path', () => {
     expect(match('/quiz/:id/notes', '/quiz/abc/notes')).toEqual({ id: 'abc' });

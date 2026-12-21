@@ -2,6 +2,7 @@ import {
   addDays,
   daysFrom,
   examShortName,
+  isTestDay,
   localDateKey,
   MAX_STUDENT_SUBJECTS,
   pickExtraQuestions,
@@ -49,6 +50,12 @@ function zone(store: Store, userId: string) {
   return learnerSettings(store, userId).settings?.timeZone ?? DEFAULT_TZ;
 }
 
+/** Whether a day has a daily test: every day, or Monday to Friday when the tutor or parent chose school days. */
+function testDayRule(store: Store, userId: string) {
+  const days = learnerSettings(store, userId).settings?.testDays ?? 'every';
+  return (day: string) => isTestDay(day, days);
+}
+
 function finished(store: Store, userId: string, kinds: Quiz['kind'][]) {
   return store.quizzes.rows.filter((q) => q.userId === userId && kinds.includes(q.kind) && q.submittedAt);
 }
@@ -63,7 +70,8 @@ export function overdueDays(store: Store, user: User, now: Date): string[] {
   const opened = user.onboardedAt ? localDateKey(user.onboardedAt, tz) : today;
   const from = opened > weekStart(today) ? opened : weekStart(today);
   const done = new Set(finished(store, user.id, ['daily']).map((q) => q.forDate));
-  return daysFrom(from, addDays(today, -1)).filter((d) => !done.has(d));
+  const testDay = testDayRule(store, user.id);
+  return daysFrom(from, addDays(today, -1)).filter((d) => testDay(d) && !done.has(d));
 }
 
 /** A daily quiz from an earlier day may be taken late only while that day is overdue. */
@@ -78,9 +86,13 @@ export function studentToday(store: Store, user: User, now: Date) {
   const tz = zone(store, user.id);
   const today = localDateKey(now, tz);
   const monday = weekStart(today);
+  const testDay = testDayRule(store, user.id);
+  // No test on a day off (a weekend, on school days only), unless one was already made that day.
+  const made = store.quizzes.rows.find((q) => q.userId === user.id && q.kind === 'daily' && q.forDate === today);
+  const dayOff = !testDay(today) && !made;
   let test: QuizSummary | null = null;
   try {
-    test = getOrCreateDaily(store, user.id, now, { logKinds: STUDENT_LOG });
+    if (!dayOff) test = getOrCreateDaily(store, user.id, now, { logKinds: STUDENT_LOG });
   } catch (err) {
     if (!(err instanceof QuizError && err.code === 'no_questions')) throw err;
   }
@@ -97,10 +109,12 @@ export function studentToday(store: Store, user: User, now: Date) {
     streak: streakDays(
       daily.map((q) => q.forDate),
       today,
+      testDay,
     ),
     test,
+    dayOff,
     overdue,
-    week: { done: daily.filter((q) => q.forDate >= monday && q.forDate <= today).length, of: 7 },
+    week: { done: daily.filter((q) => q.forDate >= monday && q.forDate <= today && testDay(q.forDate)).length, of: daysFrom(monday, addDays(monday, 6)).filter(testDay).length },
     // Daily tests only: short extra tests on just-reviewed questions would inflate it.
     average: averageOf(
       daily.filter((q) => q.forDate >= monday),

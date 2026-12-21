@@ -7,5 +7,14 @@ export function deleteAccount(store: Store, userId: string) {
   store.quizzes.remove((q) => q.userId === userId);
   store.settings.remove((s) => s.userId === userId);
   store.students.remove((s) => s.userId === userId);
+  store.requests.remove((r) => r.studentId === userId);
+  // A tutor's students go back to the default tutor; their requests stay, for whoever tutors them next.
+  if (store.tutors.rows.some((t) => t.userId === userId)) {
+    for (const s of store.students.rows.filter((x) => x.tutorId === userId)) {
+      s.tutorId = null;
+      store.students.save(s);
+    }
+    store.tutors.remove((t) => t.userId === userId);
+  }
   store.users.remove((u) => u.id === userId);
 }

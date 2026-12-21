@@ -67,6 +67,8 @@ describe('student daily test', () => {
       timeZone: 'Africa/Lagos',
       theme: 'ember',
       mode: 'light',
+      focusSubjectIds: [],
+      testDays: 'every',
     });
     if (ageBand === 'student')
       store.students.insert({
@@ -81,6 +83,7 @@ describe('student daily test', () => {
         consentNonce: null,
         consentSentAt: null,
         consentSends: 0,
+        tutorId: null,
         approvedAt: new Date(openedOn),
         createdAt: new Date(openedOn),
       });

@@ -1,4 +1,4 @@
-import { examShortName, STUDENT_QUESTIONS_PER_DAY } from '@linkedit/core';
+import { examShortName } from '@linkedit/core';
 import { useRef, useState } from 'react';
 import { api, type Me, type Settings as SettingsData, type StudentSignup, type Subject } from '../api';
 import { InstallButton } from '../InstallButton';
@@ -15,20 +15,22 @@ const AGE_LABELS: Record<NonNullable<Me['ageBand']>, string> = {
 };
 
 /** A student's daily test, set with their tutor and parent rather than here. */
-function StudentTest({ subjects }: { subjects: SettingsData['subjects'] }) {
+function StudentTest({ subjects, questionsPerDay }: { subjects: SettingsData['subjects']; questionsPerDay: number }) {
   return (
     <>
       <h2 className="label muted">Your daily test</h2>
       <div className="list">
         <div className="list-row">
           <div style={{ flex: 1 }}>
-            <div className="title">{STUDENT_QUESTIONS_PER_DAY} questions in 1 hour</div>
+            <div className="title">
+              {questionsPerDay} questions in {questionsPerDay} minutes
+            </div>
             <div className="small muted">{subjects.map((x) => x.name).join(', ')}</div>
           </div>
         </div>
       </div>
       <p className="small muted" style={{ margin: 0 }}>
-        Want a different number or mix? Your tutor or parent can change it.
+        Want a different number or mix? <Link to="/my-tutor">Ask your tutor</Link>; your parent can change it too.
       </p>
     </>
   );
@@ -143,7 +145,7 @@ function SettingsForm({
             </div>
             <div>
               <dt>Account</dt>
-              <dd>{me.role === 'admin' ? 'Admin' : me.ageBand === 'adult' ? 'Skills and projects' : 'Exam practice'}</dd>
+              <dd>{me.role === 'admin' ? 'Admin' : me.role === 'tutor' ? 'Tutor' : me.ageBand === 'adult' ? 'Skills and projects' : 'Exam practice'}</dd>
             </div>
             <div>
               <dt>Joined</dt>
@@ -170,8 +172,24 @@ function SettingsForm({
           </dl>
         </div>
 
-        {me.student ? (
-          <StudentTest subjects={s.subjects} />
+        {(me.role === 'tutor' || me.role === 'admin') && (
+          <>
+            <h2 className="label muted">Tutoring</h2>
+            <div className="list">
+              <Link to="/students" className="list-row plain-link">
+                <span style={{ flex: 1 }}>
+                  <span className="title" style={{ display: 'block' }}>
+                    Your students
+                  </span>
+                  <span className="small muted">{me.role === 'admin' ? 'As the default tutor: students without their own' : 'Their tests, requests and your tutor code'}</span>
+                </span>
+              </Link>
+            </div>
+          </>
+        )}
+
+        {me.role === 'tutor' ? null : me.student ? (
+          <StudentTest subjects={s.subjects} questionsPerDay={s.questionsPerDay} />
         ) : (
           <>
             <h2 className="label muted">Quiz</h2>
@@ -242,7 +260,7 @@ function SettingsForm({
           {status}
         </p>
 
-        {!me.student && (
+        {!me.student && me.role !== 'tutor' && (
           <>
             <h2 className="label muted">Connections</h2>
             <div className="list">
@@ -325,7 +343,7 @@ function SettingsForm({
           Sign out
         </button>
       </div>
-      <TabBar current="/settings" student={!!me.student} />
+      <TabBar current="/settings" student={!!me.student} tutor={me.role === 'tutor'} />
     </div>
   );
 }

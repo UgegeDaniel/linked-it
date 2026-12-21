@@ -23,13 +23,19 @@ export function weekdayName(key: string): string {
  * Days in a row with a finished daily quiz. Today counts once done; until then the streak
  * still stands if yesterday was done.
  */
-export function streakDays(doneDays: readonly string[], today: string): number {
+export function streakDays(doneDays: readonly string[], today: string, isTestDay: (day: string) => boolean = () => true): number {
   const done = new Set(doneDays);
-  let day = done.has(today) ? today : addDays(today, -1);
+  // Days without a test (weekends, on school days only) neither break the streak nor add to it.
+  const before = (day: string) => {
+    let d = addDays(day, -1);
+    for (let i = 0; i < 7 && !isTestDay(d) && !done.has(d); i++) d = addDays(d, -1);
+    return d;
+  };
+  let day = done.has(today) ? today : before(today);
   let count = 0;
   while (done.has(day)) {
     count += 1;
-    day = addDays(day, -1);
+    day = before(day);
   }
   return count;
 }

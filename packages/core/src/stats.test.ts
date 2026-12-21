@@ -57,3 +57,14 @@ describe('focusTopics', () => {
     expect(focusTopics(answers, { limit: 1 })).toHaveLength(1);
   });
 });
+
+describe('streakDays on school days only', () => {
+  it("doesn't break over a weekend without a test", () => {
+    const weekday = (d: string) => ![0, 6].includes(new Date(`${d}T00:00:00Z`).getUTCDay());
+    // Thursday 17 and Friday 18, then Monday 21 December 2026.
+    expect(streakDays(['2026-12-17', '2026-12-18', '2026-12-21'], '2026-12-21', weekday)).toBe(3);
+    expect(streakDays(['2026-12-17', '2026-12-18', '2026-12-21'], '2026-12-21')).toBe(1);
+    // Monday morning, before the test: Friday's streak still counts.
+    expect(streakDays(['2026-12-17', '2026-12-18'], '2026-12-21', weekday)).toBe(2);
+  });
+});

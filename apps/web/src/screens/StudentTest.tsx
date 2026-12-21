@@ -152,7 +152,9 @@ export function StudentToday() {
             Today’s practice test{test?.status === 'done' ? ': done' : ''}
           </div>
           {!test ? (
-            <p style={{ margin: 0, lineHeight: 1.5 }}>There are no questions for your subjects yet. We’ll add them soon.</p>
+            <p style={{ margin: 0, lineHeight: 1.5 }}>
+              {t.dayOff ? 'No test today: your tests are on school days. Rest, or take an extra test.' : 'There are no questions for your subjects yet. We’ll add them soon.'}
+            </p>
           ) : (
             <>
               <div className="row" style={{ alignItems: 'baseline', gap: 10 }}>

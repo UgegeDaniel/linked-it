@@ -43,7 +43,7 @@ export function consentExpiresAt(student: Student): Date | null {
 
 // --- Emails ---
 
-const escape = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+export const escape = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
 /** "WAEC and JAMB": the exams' short names. */
 export function examList(ids: string[]): string {
@@ -61,13 +61,13 @@ const longDate = (iso: string) =>
 
 const firstWord = (s: string) => s.trim().split(/\s+/)[0] ?? s;
 
-function button(href: string | null, label: string, primary: boolean): string {
+export function button(href: string | null, label: string, primary: boolean): string {
   const style = primary ? 'background:#0F3D3E;color:#FFFFFF;border:2px solid #0F3D3E' : 'background:#FFFFFF;color:#0F3D3E;border:2px solid #E6DED2';
   const inner = `<span style="display:inline-block;padding:12px 18px;border-radius:12px;font-weight:800;text-decoration:none;${style}">${escape(label)}</span>`;
   return href ? `<a href="${escape(href)}" style="text-decoration:none">${inner}</a>` : inner;
 }
 
-function page(body: string): string {
+export function page(body: string): string {
   return `<!doctype html><html><body style="margin:0;background:#F5F1EA;font-family:Manrope,Segoe UI,Arial,sans-serif;color:#0A0F14">
 <div style="max-width:520px;margin:0 auto;padding:24px 20px">
 <div style="font-weight:800;font-size:18px;margin-bottom:16px"><span style="display:inline-block;width:28px;height:28px;border-radius:8px;background:#C6601F;color:#fff;text-align:center;line-height:28px;margin-right:8px">L</span>linkedIt</div>

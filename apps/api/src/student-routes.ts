@@ -217,6 +217,8 @@ export function registerStudentRoutes(app: FastifyInstance, store: Store, config
         ...values,
         theme: body.theme ?? 'ember',
         mode: body.mode ?? 'light',
+        focusSubjectIds: [],
+        testDays: 'every',
       });
 
     let student = existing;
@@ -241,6 +243,7 @@ export function registerStudentRoutes(app: FastifyInstance, store: Store, config
         consentSends: 0,
         approvedAt: null,
         createdAt: new Date(),
+        tutorId: null,
       };
       store.students.insert(student);
     }

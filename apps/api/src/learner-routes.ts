@@ -158,7 +158,7 @@ export function registerLearnerRoutes(app: FastifyInstance, store: Store, requir
     if (existing) {
       Object.assign(existing, values);
       store.settings.save(existing);
-    } else store.settings.insert({ ...values, theme: body.theme ?? 'ember', mode: body.mode ?? 'light' });
+    } else store.settings.insert({ ...values, theme: body.theme ?? 'ember', mode: body.mode ?? 'light', focusSubjectIds: [], testDays: 'every' });
     user.onboardedAt = new Date();
     store.users.save(user);
     return { ok: true };
@@ -368,6 +368,8 @@ export function registerLearnerRoutes(app: FastifyInstance, store: Store, requir
       settings: store.settings.rows.find((s) => s.userId === user.id) ?? null,
       // The approval link's secret stays out: it would still approve the account.
       student: student ? { ...student, consentNonce: undefined } : null,
+      tutor: store.tutors.rows.find((t) => t.userId === user.id) ?? null,
+      changeRequests: store.requests.rows.filter((r) => r.studentId === user.id),
       projects: store.projects.rows.filter((p) => p.userId === user.id),
       quizzes: myQuizzes.map((q) => ({
         ...q,

@@ -14,13 +14,15 @@ import { mailerFor, type Mailer } from './mailer.js';
 import { ProjectError } from './project-service.js';
 import { QuizError } from './quiz-service.js';
 import { registerStudentRoutes } from './student-routes.js';
+import { applyDueRequests, TutorError } from './tutor-service.js';
+import { registerTutorRoutes } from './tutor-routes.js';
 
 import { SESSION_COOKIE } from './session.js';
 const STATE_COOKIE = 'oauth_state';
 const SESSION_MAX_AGE = 60 * 60 * 24 * 30; // 30 days, in seconds
 
-/** "/consent/<token>" with the token hidden, for logs. */
-export const hideConsentLink = (url: string) => url.replace(/\/consent\/[^/?#]+/, '/consent/[hidden]');
+/** "/consent/<token>" and "/parent/<token>" with the token hidden, for logs: each link is a permission. */
+export const hideConsentLink = (url: string) => url.replace(/\/(consent|parent)\/[^/?#]+/, '/$1/[hidden]');
 
 /** `mailer` defaults to Gmail when configured (see mailer.ts); tests pass their own. */
 export function buildApp(config: Config, store: Store, mailer?: Mailer | null) {
@@ -68,6 +70,15 @@ export function buildApp(config: Config, store: Store, mailer?: Mailer | null) {
     }
     return user;
   }
+
+  // Change requests left 48 hours apply before any API call reads them, however long the server slept.
+  // At most once a minute: a minute late is fine for a 48-hour rule.
+  let lastDueCheck = 0;
+  app.addHook('preHandler', async (req) => {
+    if (!req.url.startsWith('/api/') || Date.now() - lastDueCheck < 60_000) return;
+    lastDueCheck = Date.now();
+    applyDueRequests(store, new Date());
+  });
 
   app.get('/health', async () => ({ ok: true, app: config.APP_NAME }));
 
@@ -154,7 +165,7 @@ export function buildApp(config: Config, store: Store, mailer?: Mailer | null) {
     // Students' sign-up stage: details to fill in, waiting for a parent, or open.
     const studentRow = store.students.rows.find((s) => s.userId === id);
     const student =
-      ageBand === 'student'
+      ageBand === 'student' && role !== 'tutor'
         ? { stage: onboardedAt ? 'open' : studentRow?.consentNeeded && studentRow.consentSentAt ? 'waiting' : 'details' }
         : null;
     const { dateOfBirth } = user;
@@ -163,6 +174,7 @@ export function buildApp(config: Config, store: Store, mailer?: Mailer | null) {
 
   registerLearnerRoutes(app, store, requireUser);
   registerStudentRoutes(app, store, config, sender, requireUser);
+  registerTutorRoutes(app, store, config, sender, requireUser);
 
   // --- Built web app (production image) ---
   if (config.WEB_DIST && existsSync(config.WEB_DIST)) {
@@ -177,7 +189,7 @@ export function buildApp(config: Config, store: Store, mailer?: Mailer | null) {
 
   app.setErrorHandler((err: FastifyError, req, reply) => {
     if (err instanceof z.ZodError) return reply.code(400).send({ error: 'Invalid request', issues: err.issues });
-    if (err instanceof QuizError || err instanceof ProjectError) return reply.code(err.status).send({ error: err.code });
+    if (err instanceof QuizError || err instanceof ProjectError || err instanceof TutorError) return reply.code(err.status).send({ error: err.code });
     req.log.error(err);
     return reply.code(err.statusCode ?? 500).send({ error: err.statusCode ? err.message : 'Something went wrong' });
   });

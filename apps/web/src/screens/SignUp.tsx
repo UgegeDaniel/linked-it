@@ -1,3 +1,4 @@
+import { oldEnoughToTutor } from '@linkedit/core';
 import { useEffect, useState, type FormEvent } from 'react';
 import { currentAppearance } from '../theme';
 import { api, ApiError, localTimeZone, type Me, type Subject } from '../api';
@@ -5,6 +6,7 @@ import { InstallButton } from '../InstallButton';
 import { Link, navigate } from '../router';
 import { Avatar, Brand, Icon, StepHeader, Stepper, subjectColour, Switch, firstName } from '../ui';
 import { useLoad } from '../useLoad';
+import { TUTOR_DOB_KEY } from './Tutor';
 
 /** 01 Landing */
 export function Landing() {
@@ -147,7 +149,7 @@ const WHO: { key: Who; title: string; desc: string; note: string }[] = [
     key: 'tutor',
     title: 'Tutor',
     desc: 'Set and follow your students’ practice',
-    note: 'Tutors must be 18 or over, and we verify every tutor before students can add them.',
+    note: 'Tutors must be 18 or over. Students add you with your tutor code.',
   },
 ];
 
@@ -171,7 +173,6 @@ export function About({ onSignedOut, onAgeChecked }: { onSignedOut: () => void; 
   const [year, setYear] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const [tutorSoon, setTutorSoon] = useState(false);
   const current = WHO.find((w) => w.key === who)!;
 
   async function submit(e: FormEvent) {
@@ -179,7 +180,12 @@ export function About({ onSignedOut, onAgeChecked }: { onSignedOut: () => void; 
     setError(null);
     const dob = parseDateOfBirth(day.trim(), month.trim(), year.trim());
     if ('error' in dob) return setError(dob.error);
-    if (who === 'tutor') return setTutorSoon(true);
+    if (who === 'tutor') {
+      // Tutors give their details on the next screen, which sends the date of birth with them.
+      if (!oldEnoughToTutor(new Date(`${dob.date}T00:00:00Z`), new Date())) return setError('Tutors must be 18 or over.');
+      sessionStorage.setItem(TUTOR_DOB_KEY, dob.date);
+      return navigate('/onboarding/tutor');
+    }
     setBusy(true);
     try {
       const { route } = await api.checkAge(dob.date);
@@ -193,23 +199,6 @@ export function About({ onSignedOut, onAgeChecked }: { onSignedOut: () => void; 
     } finally {
       setBusy(false);
     }
-  }
-
-  if (tutorSoon) {
-    return (
-      <div className="screen">
-        <div className="body roomy">
-          <StepHeader step={1} of={2} back="/welcome" />
-          <h1 className="h1">Tutor sign-up opens soon</h1>
-          <p className="muted" style={{ lineHeight: 1.55 }}>
-            We’re building tutor accounts next. Until then you can sign up as an adult learner if you’re 21 or over.
-          </p>
-          <button className="btn btn-secondary push" onClick={() => setTutorSoon(false)}>
-            Back
-          </button>
-        </div>
-      </div>
-    );
   }
 
   return (
