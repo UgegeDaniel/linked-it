@@ -9,6 +9,8 @@ export function deleteAccount(store: Store, userId: string) {
   store.students.remove((s) => s.userId === userId);
   store.requests.remove((r) => r.studentId === userId);
   store.signIns.remove((s) => s.userId === userId);
+  store.sends.remove((s) => s.userId === userId);
+  store.testChanges.remove((t) => t.studentId === userId);
   // A tutor's students go back to the default tutor; their requests stay, for whoever tutors them next.
   if (store.tutors.rows.some((t) => t.userId === userId)) {
     for (const s of store.students.rows.filter((x) => x.tutorId === userId)) {

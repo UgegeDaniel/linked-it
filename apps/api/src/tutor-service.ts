@@ -265,12 +265,20 @@ export function decideRequest(
   return r;
 }
 
+/** A test in a few words, for the Saturday report: "40 questions on school days, more Chemistry". */
+export function describeSetup(setup: { questionsPerDay: number; focusSubjectIds: string[]; testDays: TestDays }): string {
+  const focus = setup.focusSubjectIds.map((id) => examSubject(id)?.shortName ?? id);
+  const more = focus.length ? `, more ${focus.length > 1 ? `${focus.slice(0, -1).join(', ')} and ${focus.at(-1)}` : focus[0]}` : '';
+  return `${setup.questionsPerDay} questions ${setup.testDays === 'school' ? 'on school days' : 'every day'}${more}`;
+}
+
 /** The tutor changes a student's test without a request. */
 export function tutorChange(store: Store, tutor: User, studentId: string, change: Change, now: Date) {
   ownStudent(store, tutor, studentId);
   if (parentChoiceUntil(store, studentId, now)) throw new TutorError('parent_choice_stands', 409);
   const checked = checkChange(store, studentId, change);
   apply(store, studentId, checked);
+  store.testChanges.insert({ id: store.newId(), studentId, by: tutor.id, summary: describeSetup(checked), at: now });
   // A pending request is answered by this change.
   const pending = pendingRequest(store, studentId);
   if (pending) {
