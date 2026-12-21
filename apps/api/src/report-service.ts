@@ -94,10 +94,15 @@ function weekStats(store: Store, student: User, from: string, now: Date): WeekSt
   };
 }
 
-/** The first day of the report's week: seven days before today, in the student's time zone. */
+/**
+ * The first day of the report's week, in the student's time zone: the Saturday a week before the latest Saturday.
+ * On the Saturday it is sent that is seven days back; a link opened later in the week still shows the same week.
+ */
 function reportFrom(store: Store, student: User, now: Date): string {
   const tz = learnerSettings(store, student.id).settings?.timeZone ?? DEFAULT_TZ;
-  return addDays(localDateKey(now, tz), -7);
+  const today = localDateKey(now, tz);
+  const sinceSaturday = (new Date(`${today}T12:00:00Z`).getUTCDay() + 1) % 7;
+  return addDays(today, -sinceSaturday - 7);
 }
 
 /** What changed in the student's test this week, oldest first: applied requests and the tutor's own changes. */
@@ -119,6 +124,12 @@ function tutorUpdates(store: Store, student: User, firstName: string, from: stri
     updates.push({ at: c.at, text: `${by} changed ${firstName}’s test to ${c.summary}` });
   }
   return updates.sort((a, b) => a.at.getTime() - b.at.getTime()).map((u) => u.text);
+}
+
+/** When the report for this week went out: now on the Saturday itself, else midday that Saturday (UTC; only the date matters). */
+function sentAt(from: string, now: Date): Date {
+  const saturday = new Date(`${addDays(from, 7)}T12:00:00Z`);
+  return now < saturday ? now : saturday;
 }
 
 /** The week's report, or null when the week had no test day for this student. */
@@ -143,7 +154,9 @@ export function weeklyReport(store: Store, student: User, now: Date): WeeklyRepo
     firstScore: scoreOf(scored[0]),
     lastScore: scoreOf(scored.at(-1)),
     days: week.days,
-    overdue: overdueDays(store, student, now).map(weekdayName),
+    overdue: overdueDays(store, student, sentAt(from, now))
+      .filter((d) => d <= to)
+      .map(weekdayName),
     subjects: [...week.percents].map(([id, percent]) => {
       const last = before.percents.get(id) ?? null;
       return { name: subjectName(store, id), percent, change: percent !== null && last !== null ? percent - last : null };

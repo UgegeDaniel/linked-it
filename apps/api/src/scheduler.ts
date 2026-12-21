@@ -59,80 +59,92 @@ function isLearner(store: Store, u: User): boolean {
 }
 
 function findDue(deps: SchedulerDeps, now: Date): Due[] {
-  const { store, config } = deps;
-  const secret = config.SESSION_SECRET;
-  const app = config.APP_URL.replace(/\/$/, '');
+  const { store } = deps;
   const sent = new Set(store.sends.rows.map((r) => `${r.kind}:${r.userId}:${r.forDate}`));
   const due: Due[] = [];
   for (const user of store.users.rows) {
-    if (!isLearner(store, user)) continue;
-    const settings = learnerSettings(store, user.id).settings;
-    if (!settings) continue;
-    const tz = settings.timeZone || DEFAULT_TZ;
-    const today = localDateKey(now, tz);
-    const minutes = localMinutes(now, tz);
-    const open = (kind: Kind) => minutes >= WINDOWS[kind][0] && minutes < WINDOWS[kind][1] && !sent.has(`${kind}:${user.id}:${today}`);
-    const palette = emailPalette(settings.theme);
-    const student = user.ageBand === 'student' ? store.students.rows.find((s) => s.userId === user.id) : undefined;
-
-    if (student?.parentEmail && student.approvedAt && weekdayName(today) === 'Saturday' && open('report')) {
-      const parentEmail = student.parentEmail;
-      const stopped = store.sends.rows.some((r) => r.kind === 'report-stopped' && r.userId === user.id && r.key === emailKey(secret, parentEmail));
-      if (!stopped) {
-        due.push({
-          kind: 'report',
-          user,
-          forDate: today,
-          build: () => {
-            const report = weeklyReport(store, user, now);
-            if (!report) return null;
-            return reportEmail(
-              report,
-              parentEmail,
-              {
-                change: `${app}/parent/${parentLinkToken(secret, user.id, parentEmail, now)}`,
-                full: `${app}/report/${reportLinkToken(secret, user.id, parentEmail, now)}`,
-                stop: `${app}/stop/${stopToken(secret, 'report', user.id, parentEmail)}`,
-              },
-              palette,
-            );
-          },
-        });
-      }
+    // One bad record (a hand-edited time zone, say) must not hold up everyone else's emails.
+    try {
+      due.push(...dueFor(deps, user, now, sent));
+    } catch (err) {
+      deps.log(`Scheduled emails skipped one account: ${(err as Error).name}`);
     }
+  }
+  const order: Kind[] = ['report', 'morning', 'evening'];
+  return due.sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind));
+}
 
-    if (!isTestDay(today, settings.testDays)) continue;
-    const noun = student ? 'test' : 'quiz';
-    const links = (kind: Kind) => ({ start: `${app}/today`, stop: `${app}/stop/${stopToken(secret, kind, user.id)}` });
-    if (settings.morningReminder && open('morning')) {
+function dueFor(deps: SchedulerDeps, user: User, now: Date, sent: Set<string>): Due[] {
+  const { store, config } = deps;
+  const secret = config.SESSION_SECRET;
+  const app = config.APP_URL.replace(/\/$/, '');
+  const due: Due[] = [];
+  if (!isLearner(store, user)) return due;
+  const settings = learnerSettings(store, user.id).settings;
+  if (!settings) return due;
+  const tz = settings.timeZone || DEFAULT_TZ;
+  const today = localDateKey(now, tz);
+  const minutes = localMinutes(now, tz);
+  const open = (kind: Kind) => minutes >= WINDOWS[kind][0] && minutes < WINDOWS[kind][1] && !sent.has(`${kind}:${user.id}:${today}`);
+  const palette = emailPalette(settings.theme);
+  const student = user.ageBand === 'student' ? store.students.rows.find((s) => s.userId === user.id) : undefined;
+
+  if (student?.parentEmail && student.approvedAt && weekdayName(today) === 'Saturday' && open('report')) {
+    const parentEmail = student.parentEmail;
+    const stopped = store.sends.rows.some((r) => r.kind === 'report-stopped' && r.userId === user.id && r.key === emailKey(secret, parentEmail));
+    if (!stopped) {
       due.push({
-        kind: 'morning',
+        kind: 'report',
         user,
         forDate: today,
         build: () => {
-          if (student) {
-            const setup = currentSetup(store, user.id);
-            const what = `${setup.questionsPerDay} questions in ${setup.questionsPerDay} minutes: ${and(setup.split.map((s) => s.shortName))}`;
-            return morningEmail(user.email, user.name, noun, what, links('morning'), palette);
-          }
-          return morningEmail(
-            user.email,
-            user.name,
-            noun,
-            `${settings.questionsPerDay} questions, about ${settings.questionsPerDay} minutes`,
-            links('morning'),
+          const report = weeklyReport(store, user, now);
+          if (!report) return null;
+          return reportEmail(
+            report,
+            parentEmail,
+            {
+              change: `${app}/parent/${parentLinkToken(secret, user.id, parentEmail, now)}`,
+              full: `${app}/report/${reportLinkToken(secret, user.id, parentEmail, now)}`,
+              stop: `${app}/stop/${stopToken(secret, 'report', user.id, parentEmail)}`,
+            },
             palette,
           );
         },
       });
     }
-    const doneToday = store.quizzes.rows.some((q) => q.userId === user.id && q.kind === 'daily' && q.forDate === today && q.submittedAt);
-    if (settings.eveningNudge && !doneToday && open('evening')) {
-      due.push({ kind: 'evening', user, forDate: today, build: () => eveningEmail(user.email, user.name, noun, links('evening'), palette) });
-    }
   }
-  const order: Kind[] = ['report', 'morning', 'evening'];
-  return due.sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind));
+
+  if (!isTestDay(today, settings.testDays)) return due;
+  const noun = student ? 'test' : 'quiz';
+  const links = (kind: Kind) => ({ start: `${app}/today`, stop: `${app}/stop/${stopToken(secret, kind, user.id)}` });
+  if (settings.morningReminder && open('morning')) {
+    due.push({
+      kind: 'morning',
+      user,
+      forDate: today,
+      build: () => {
+        if (student) {
+          const setup = currentSetup(store, user.id);
+          const what = `${setup.questionsPerDay} questions in ${setup.questionsPerDay} minutes: ${and(setup.split.map((s) => s.shortName))}`;
+          return morningEmail(user.email, user.name, noun, what, links('morning'), palette);
+        }
+        return morningEmail(
+          user.email,
+          user.name,
+          noun,
+          `${settings.questionsPerDay} questions, about ${settings.questionsPerDay} minutes`,
+          links('morning'),
+          palette,
+        );
+      },
+    });
+  }
+  const doneToday = store.quizzes.rows.some((q) => q.userId === user.id && q.kind === 'daily' && q.forDate === today && q.submittedAt);
+  if (settings.eveningNudge && !doneToday && open('evening')) {
+    due.push({ kind: 'evening', user, forDate: today, build: () => eveningEmail(user.email, user.name, noun, links('evening'), palette) });
+  }
+  return due;
 }
 
 /** Drops records older than 35 days, except a parent's choice to stop the report. */
@@ -158,9 +170,9 @@ export async function runDueEmails(deps: SchedulerDeps, now: Date): Promise<{ se
     if (budget <= 0) break;
     const key = `${item.kind}:${item.user.id}:${item.forDate}:${day}`;
     if ((tries.get(key) ?? 0) >= ATTEMPTS) continue;
-    const email = item.build();
-    if (!email) continue;
     try {
+      const email = item.build();
+      if (!email) continue;
       await mailer.send(email);
     } catch (err) {
       failed += 1;

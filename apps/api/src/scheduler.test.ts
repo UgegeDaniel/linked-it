@@ -140,6 +140,17 @@ describe('scheduled emails', () => {
       expect(logs.join('\n')).not.toContain('ada@example.test');
     });
 
+    it('keeps sending to everyone else when one record is broken', async () => {
+      const bad = addUser(store, 'Bola Ade');
+      addSettings(store, bad.id, { timeZone: 'Not/AZone' });
+      const ada = addUser(store, 'Ada Obi');
+      addSettings(store, ada.id);
+      const result = await run(THURSDAY('07:01'));
+      expect(result.sent).toBe(1);
+      expect(mailer.sent[0]!.to).toBe('ada@example.test');
+      expect(logs.join('\n')).not.toContain('bola');
+    });
+
     it('stops for the day once 350 scheduled emails have gone out', async () => {
       const ada = addUser(store, 'Ada Obi');
       addSettings(store, ada.id);

@@ -41,6 +41,20 @@ describe('weekly report', () => {
     expect(r.overdue).toEqual(['Wednesday']);
   });
 
+  it('shows the same Saturday-to-Friday week when the link is opened days later', () => {
+    const s = addStudent(store);
+    addTest(store, s.id, '2026-12-14', 62, 100);
+    addTest(store, s.id, '2026-12-18', 70, 100);
+    const saturday = weeklyReport(store, s, SATURDAY)!;
+    const tuesday = new Date('2026-12-22T10:00:00Z');
+    vi.setSystemTime(tuesday);
+    const later = weeklyReport(store, s, tuesday)!;
+    expect(later).toMatchObject({ from: '2026-12-12', to: '2026-12-18', done: saturday.done, of: saturday.of, average: saturday.average });
+    expect(later.days).toEqual(saturday.days);
+    expect(later.overdue).toEqual(saturday.overdue);
+    expect(reportHistory(store, s, tuesday)[0]!.from).toBe('2026-12-12');
+  });
+
   it('leaves out weekend days for a student on school days, and days before they joined', () => {
     const s = addStudent(store, 'Amina Bello', { settings: { testDays: 'school' }, user: { onboardedAt: new Date('2026-12-16T08:00:00Z') } });
     addTest(store, s.id, '2026-12-17', 8);
