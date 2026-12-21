@@ -17,8 +17,10 @@ export interface User {
   ageBand: AgeBand | null;
   onboardedAt: Date | null;
   createdAt: Date;
-  /** 'YYYY-MM-DD'. Kept only for adults who signed up after it began being saved. */
+  /** 'YYYY-MM-DD'. Kept for adults and students who signed up after it began being saved. */
   dateOfBirth: string | null;
+  /** Raised at sign-out: session cookies carry the number they were made with, so older ones stop working. */
+  sessionEpoch: number;
 }
 
 export interface Settings {
@@ -61,6 +63,36 @@ export interface Answer {
   answerKey: string | null;
   correct: boolean | null;
   answeredAt: Date | null;
+}
+
+/** A student's sign-up (S2–S5): exams, and the parent who approves under-18s. One per student. */
+export interface Student {
+  userId: string;
+  firstName: string;
+  country: string;
+  examIds: string[];
+  parentName: string | null;
+  parentEmail: string | null;
+  parentPhone: string | null;
+  /** True for under-18s: the account stays closed until the parent approves. */
+  consentNeeded: boolean;
+  /** Changes with every approval email, so only the latest link works. */
+  consentNonce: string | null;
+  consentSentAt: Date | null;
+  /** Approval emails sent, to limit resends. */
+  consentSends: number;
+  approvedAt: Date | null;
+  createdAt: Date;
+}
+
+/**
+ * Approval emails sent and refused, kept apart from accounts so deleting one doesn't reset the limits.
+ * `key` is a keyed hash of the address or Google account, never the address itself.
+ */
+export interface EmailLogEntry {
+  kind: 'sent-to' | 'sent-by' | 'declined';
+  key: string;
+  at: Date;
 }
 
 export interface WaitlistEntry {
@@ -149,8 +181,8 @@ interface TableSpec<T> {
 export const APP_TABS = {
   users: {
     name: 'App Users',
-    header: ['UserID', 'GoogleID', 'Email', 'Name', 'PictureURL', 'Role', 'AgeBand', 'OnboardedAt', 'CreatedAt', 'DateOfBirth'],
-    toRow: (u) => [u.id, u.googleId, u.email, u.name, str(u.pictureUrl), u.role, str(u.ageBand), date(u.onboardedAt), date(u.createdAt), str(u.dateOfBirth)],
+    header: ['UserID', 'GoogleID', 'Email', 'Name', 'PictureURL', 'Role', 'AgeBand', 'OnboardedAt', 'CreatedAt', 'DateOfBirth', 'SessionEpoch'],
+    toRow: (u) => [u.id, u.googleId, u.email, u.name, str(u.pictureUrl), u.role, str(u.ageBand), date(u.onboardedAt), date(u.createdAt), str(u.dateOfBirth), String(u.sessionEpoch)],
     fromRow: (c) => ({
       id: c('UserID'),
       googleId: c('GoogleID'),
@@ -162,6 +194,7 @@ export const APP_TABS = {
       onboardedAt: parseDate(c('OnboardedAt')),
       createdAt: parseDate(c('CreatedAt')) ?? new Date(0),
       dateOfBirth: /^\d{4}-\d{2}-\d{2}$/.test(c('DateOfBirth')) ? c('DateOfBirth') : null,
+      sessionEpoch: parseInt10(c('SessionEpoch')) ?? 0,
     }),
   } satisfies TableSpec<User>,
   settings: {
@@ -241,6 +274,60 @@ export const APP_TABS = {
       createdAt: parseDate(c('CreatedAt')) ?? new Date(0),
     }),
   } satisfies TableSpec<LearnerProject>,
+  students: {
+    name: 'App Students',
+    header: [
+      'UserID',
+      'FirstName',
+      'Country',
+      'Exams',
+      'ParentName',
+      'ParentEmail',
+      'ParentPhone',
+      'ConsentNeeded',
+      'ConsentNonce',
+      'ConsentSentAt',
+      'ConsentSends',
+      'ApprovedAt',
+      'CreatedAt',
+    ],
+    toRow: (s) => [
+      s.userId,
+      s.firstName,
+      s.country,
+      s.examIds.join(','),
+      str(s.parentName),
+      str(s.parentEmail),
+      str(s.parentPhone),
+      bool(s.consentNeeded),
+      str(s.consentNonce),
+      date(s.consentSentAt),
+      String(s.consentSends),
+      date(s.approvedAt),
+      date(s.createdAt),
+    ],
+    fromRow: (c) => ({
+      userId: c('UserID'),
+      firstName: c('FirstName'),
+      country: c('Country'),
+      examIds: c('Exams').split(',').filter(Boolean),
+      parentName: c('ParentName') || null,
+      parentEmail: c('ParentEmail') || null,
+      parentPhone: c('ParentPhone') || null,
+      consentNeeded: parseBool(c('ConsentNeeded')) ?? true,
+      consentNonce: c('ConsentNonce') || null,
+      consentSentAt: parseDate(c('ConsentSentAt')),
+      consentSends: parseInt10(c('ConsentSends')) ?? 0,
+      approvedAt: parseDate(c('ApprovedAt')),
+      createdAt: parseDate(c('CreatedAt')) ?? new Date(0),
+    }),
+  } satisfies TableSpec<Student>,
+  emailLog: {
+    name: 'App Email Log',
+    header: ['Kind', 'Key', 'At'],
+    toRow: (e) => [e.kind, e.key, date(e.at)],
+    fromRow: (c) => ({ kind: c('Kind') as EmailLogEntry['kind'], key: c('Key'), at: parseDate(c('At')) ?? new Date(0) }),
+  } satisfies TableSpec<EmailLogEntry>,
   waitlist: {
     name: 'App Waitlist',
     header: ['Email', 'JoinedOn'],
@@ -507,6 +594,8 @@ export class Store {
   readonly quizzes: Table<Quiz>;
   readonly answers: Table<Answer>;
   readonly projects: Table<LearnerProject>;
+  readonly students: Table<Student>;
+  readonly emailLog: Table<EmailLogEntry>;
   readonly waitlist: Table<WaitlistEntry>;
   content: Content = { subjects: [], questions: [], projects: [], skipped: [] };
 
@@ -528,8 +617,10 @@ export class Store {
     this.quizzes = new Table(APP_TABS.quizzes, client, schedule);
     this.answers = new Table(APP_TABS.answers, client, schedule);
     this.projects = new Table(APP_TABS.projects, client, schedule);
+    this.students = new Table(APP_TABS.students, client, schedule);
+    this.emailLog = new Table(APP_TABS.emailLog, client, schedule);
     this.waitlist = new Table(APP_TABS.waitlist, client, schedule);
-    this.tables = [this.users, this.settings, this.quizzes, this.answers, this.projects, this.waitlist] as Table<unknown>[];
+    this.tables = [this.users, this.settings, this.quizzes, this.answers, this.projects, this.students, this.emailLog, this.waitlist] as Table<unknown>[];
   }
 
   /** Queues one sync of every table. Changes made in the same tick share it. */
@@ -605,15 +696,17 @@ export class Store {
   }
 
   private async loadAppTabs() {
-    const specs = [APP_TABS.users, APP_TABS.settings, APP_TABS.quizzes, APP_TABS.answers, APP_TABS.projects, APP_TABS.waitlist];
+    const specs = [APP_TABS.users, APP_TABS.settings, APP_TABS.quizzes, APP_TABS.answers, APP_TABS.projects, APP_TABS.students, APP_TABS.emailLog, APP_TABS.waitlist];
     const raws = await Promise.all(specs.map((t) => this.client.read(t.name)));
     for (const [i, spec] of specs.entries()) await this.upgradeHeader(spec, raws[i]!);
-    const [u, s, q, a, p, w] = raws;
+    const [u, s, q, a, p, st, e, w] = raws;
     this.users.load(u!);
     this.settings.load(s!);
     this.quizzes.load(q!);
     this.answers.load(a!);
     this.projects.load(p!);
+    this.students.load(st!);
+    this.emailLog.load(e!);
     this.waitlist.load(w!);
   }
 

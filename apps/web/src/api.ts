@@ -6,14 +6,48 @@ export interface Me {
   name: string;
   pictureUrl: string | null;
   role: 'learner' | 'admin';
-  ageBand: 'under13' | 'teen' | 'student' | 'adult' | null;
+  ageBand: 'under13' | 'student' | 'adult' | null;
   onboarded: boolean;
   /** When the account was made, ISO time. */
   joinedAt: string;
   /** Years, from the saved date of birth; null when none was saved. */
   age: number | null;
+  /** 'YYYY-MM-DD', when one was saved. */
+  dateOfBirth: string | null;
+  /** For 13 to 20 year olds: where their sign-up is. */
+  student: { stage: 'details' | 'waiting' | 'open' } | null;
   /** The look saved to the account; null before set-up. */
   appearance: { theme: ThemeId; mode: Mode } | null;
+}
+
+export interface ParentDetails {
+  name: string;
+  email: string;
+  phone?: string;
+}
+
+/** A student's sign-up as the server has it (S5). The approval link itself is never sent here. */
+export interface StudentSignup {
+  firstName: string;
+  country: string;
+  examIds: string[];
+  subjectIds: string[];
+  parent: { name: string; email: string; phone: string | null } | null;
+  consentNeeded: boolean;
+  sentAt: string | null;
+  expiresAt: string | null;
+  approved: boolean;
+  emailPreview: { to: string; subject: string; text: string } | null;
+}
+
+export interface ConsentRequest {
+  status: 'pending' | 'approved';
+  firstName: string;
+  dateOfBirth: string | null;
+  parentName: string | null;
+  exams: string[];
+  subjects: string[];
+  questionsPerDay: number;
 }
 
 export interface Subject {
@@ -198,7 +232,14 @@ export async function getMe(): Promise<Me | null> {
 export const api = {
   checkAge: (dateOfBirth: string) =>
     call<{ route: 'adult' | 'student' }>('POST', '/api/onboarding/age', { dateOfBirth, timeZone: localTimeZone() }),
-  joinStudentWaitlist: () => call<{ ok: true }>('POST', '/api/onboarding/student-waitlist', {}),
+  student: () => call<{ student: StudentSignup | null }>('GET', '/api/student'),
+  studentDetails: (body: { country: string; examIds: string[]; subjectIds: string[]; firstName: string; parent: ParentDetails | null; timeZone: string; theme?: ThemeId; mode?: Mode }) =>
+    call<{ status: 'open' | 'waiting'; student?: StudentSignup }>('POST', '/api/student/details', body),
+  resendConsent: (parent?: ParentDetails) => call<{ student: StudentSignup }>('POST', '/api/student/resend', parent ? { parent } : {}),
+  restartStudent: () => call<{ ok: true }>('POST', '/api/student/restart', {}),
+  consent: (token: string) => call<ConsentRequest>('GET', `/api/consent/${encodeURIComponent(token)}`),
+  decide: (token: string, decision: 'approve' | 'reject') =>
+    call<{ status: 'approved' | 'rejected' }>('POST', `/api/consent/${encodeURIComponent(token)}`, { decision }),
   subjects: () => call<Subject[]>('GET', '/api/subjects'),
   setup: (body: { subjectIds: string[]; questionsPerDay: number; morningReminder: boolean; eveningNudge: boolean; timeZone: string; theme?: ThemeId; mode?: Mode }) =>
     call<{ ok: true }>('POST', '/api/onboarding/setup', body),

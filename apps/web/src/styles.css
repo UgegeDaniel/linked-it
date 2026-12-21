@@ -401,3 +401,21 @@ button.rubric { cursor: pointer; }
 .account-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--soft); }
 .account-facts dt { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
 .account-facts dd { margin: 2px 0 0; font-size: 13.5px; font-weight: 700; }
+
+/* S2–S5 student sign-up */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text); font: 700 13.5px Manrope, sans-serif; cursor: pointer; }
+.chip[aria-checked='true'], .chip[aria-pressed='true'] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.chip[aria-disabled='true'] { cursor: default; }
+span.chip { cursor: default; }
+.chip:focus-visible { outline: 3px solid var(--ring-b); outline-offset: 2px; }
+.daily-count { flex: none; width: 52px; height: 52px; border-radius: 14px; background: var(--tint); color: var(--tint-ink); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; }
+.wait-icon { width: 48px; height: 48px; border-radius: 14px; background: var(--warn-bg); color: var(--accent); display: flex; align-items: center; justify-content: center; }
+.wait-steps { list-style: none; margin: 0; padding: 4px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; counter-reset: step; }
+.wait-steps li { counter-increment: step; position: relative; display: flex; flex-direction: column; padding: 12px 0 12px 40px; font-size: 14.5px; }
+.wait-steps li + li { border-top: 1px solid var(--soft); }
+.wait-steps li span { font-size: 12.5px; color: var(--muted); }
+.wait-steps li::before { content: counter(step); position: absolute; left: 0; top: 12px; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--control); color: var(--muted); font-size: 12.5px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.wait-steps li.done::before { content: '✓'; background: var(--ring-b); border-color: var(--ring-b); color: var(--surface); }
+.wait-steps li.now::before { border-color: var(--accent); color: var(--accent); }
+.email-preview { background: var(--bg-2); }

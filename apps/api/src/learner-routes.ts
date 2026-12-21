@@ -1,7 +1,8 @@
-import { ageBand, localDateKey } from '@linkedit/core';
+import { ageBand, examSubject, localDateKey } from '@linkedit/core';
 import { THEME_IDS, THEME_MODES, type Store, type User } from '@linkedit/store';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import { z } from 'zod';
+import { deleteAccount as removeAccount } from './accounts.js';
 import {
   createPractice,
   getOrCreateDaily,
@@ -54,12 +55,23 @@ const settingsPatch = setupBody
   .refine((b) => Object.keys(b).length > 0, 'Nothing to change');
 
 export function registerLearnerRoutes(app: FastifyInstance, store: Store, requireUser: RequireUser) {
-  /** A signed-in adult who has finished set-up. */
-  async function requireLearner(req: FastifyRequest, reply: FastifyReply) {
+  /** A signed-in learner, adult or student, who has finished sign-up. */
+  async function requireOnboarded(req: FastifyRequest, reply: FastifyReply) {
     const user = await requireUser(req, reply);
     if (!user) return null;
     if (!user.onboardedAt) {
       reply.code(403).send({ error: 'not_onboarded' });
+      return null;
+    }
+    return user;
+  }
+
+  /** A signed-in adult who has finished set-up: the quiz, project and progress are adults' for now. */
+  async function requireLearner(req: FastifyRequest, reply: FastifyReply) {
+    const user = await requireOnboarded(req, reply);
+    if (!user) return null;
+    if (user.ageBand !== 'adult') {
+      reply.code(403).send({ error: 'student_account' });
       return null;
     }
     return user;
@@ -70,14 +82,7 @@ export function registerLearnerRoutes(app: FastifyInstance, store: Store, requir
     return ids.filter((id) => store.subject(id));
   }
 
-  /** Removes an account and everything it owns from the sheet. */
-  function deleteAccount(userId: string) {
-    store.answers.remove((a) => a.userId === userId);
-    store.projects.remove((p) => p.userId === userId);
-    store.quizzes.remove((q) => q.userId === userId);
-    store.settings.remove((s) => s.userId === userId);
-    store.users.remove((u) => u.id === userId);
-  }
+  const deleteAccount = (userId: string) => removeAccount(store, userId);
 
   // --- Sign-up: who and age (03), then subjects and quiz size (04) ---
 
@@ -91,33 +96,24 @@ export function registerLearnerRoutes(app: FastifyInstance, store: Store, requir
     if (Number.isNaN(dob.getTime()) || dob.getTime() > today.getTime()) return reply.code(400).send({ error: 'invalid_date' });
 
     const band = ageBand(dob, today);
+    // Once a parent has been asked, the date can't change: a new one could skip their approval.
+    const student = store.students.rows.find((s) => s.userId === user.id);
+    if (student?.consentSentAt && !student.approvedAt && !user.onboardedAt) return reply.code(409).send({ error: 'awaiting_approval' });
     if (band === 'under13') {
       // Under 13s cannot have an account: remove what Google gave us.
       deleteAccount(user.id);
       reply.clearCookie(SESSION_COOKIE, { path: '/' });
       return reply.code(403).send({ error: 'too_young' });
     }
-    // Kept for adults only, to show their age; under 21s' accounts are closed above or at the waitlist step.
+    // Kept to show the learner's age and, for students, in their parent's approval email.
     if (!user.onboardedAt) {
-      // A later, younger date replaces an earlier adult one: nothing of the adult answer is kept.
-      user.ageBand = band === 'adult' ? 'adult' : null;
-      user.dateOfBirth = band === 'adult' ? body.dateOfBirth : null;
+      user.ageBand = band;
+      user.dateOfBirth = body.dateOfBirth;
       store.users.save(user);
+      // Now an adult: a student sign-up started earlier no longer applies.
+      if (band === 'adult') store.students.remove((s) => s.userId === user.id);
     }
     return { route: band };
-  });
-
-  /** Until student sign-up opens (phase 3): keep only the email on the waitlist and close the account. */
-  app.post('/api/onboarding/student-waitlist', async (req, reply) => {
-    const user = await requireUser(req, reply);
-    if (!user) return;
-    if (user.onboardedAt) return reply.code(409).send({ error: 'already_onboarded' });
-    if (!store.waitlist.rows.some((w) => w.email === user.email)) {
-      store.waitlist.insert({ email: user.email, joinedOn: new Date().toISOString().slice(0, 10) });
-    }
-    deleteAccount(user.id);
-    reply.clearCookie(SESSION_COOKIE, { path: '/' });
-    return { ok: true };
   });
 
   app.get('/api/subjects', async (req, reply) => {
@@ -264,9 +260,11 @@ export function registerLearnerRoutes(app: FastifyInstance, store: Store, requir
   });
 
   app.get('/api/settings', async (req, reply) => {
-    const user = await requireLearner(req, reply);
+    const user = await requireOnboarded(req, reply);
     if (!user) return;
-    const { settings, subjects } = learnerSettings(store, user.id);
+    const { settings, subjects: adultSubjects } = learnerSettings(store, user.id);
+    // Students' subjects are exam subjects, which aren't in the adult question bank.
+    const subjects = user.ageBand === 'adult' ? adultSubjects : (settings?.subjectIds ?? []).flatMap((id) => examSubject(id) ?? []);
     return {
       questionsPerDay: settings?.questionsPerDay ?? 10,
       morningReminder: settings?.morningReminder ?? true,
@@ -279,9 +277,12 @@ export function registerLearnerRoutes(app: FastifyInstance, store: Store, requir
   });
 
   app.patch('/api/settings', async (req, reply) => {
-    const user = await requireLearner(req, reply);
+    const user = await requireOnboarded(req, reply);
     if (!user) return;
-    const { subjectIds, ...rest } = settingsPatch.parse(req.body);
+    const patch = settingsPatch.parse(req.body);
+    // A student's test is set with their tutor and parent (phase 5); they choose only the look.
+    if (user.ageBand !== 'adult' && Object.keys(patch).some((k) => k !== 'theme' && k !== 'mode')) return reply.code(403).send({ error: 'ask_your_tutor' });
+    const { subjectIds, ...rest } = patch;
     const ids = subjectIds ? knownSubjects(subjectIds) : null;
     if (ids && ids.length === 0) return reply.code(400).send({ error: 'unknown_subjects' });
     const settings = store.settings.rows.find((s) => s.userId === user.id);
@@ -296,13 +297,16 @@ export function registerLearnerRoutes(app: FastifyInstance, store: Store, requir
   app.get('/api/me/export', async (req, reply) => {
     const user = await requireUser(req, reply);
     if (!user) return;
-    const { googleId: _googleId, ...account } = user;
+    const { googleId: _googleId, sessionEpoch: _epoch, ...account } = user;
+    const student = store.students.rows.find((s) => s.userId === user.id);
     const myQuizzes = store.quizzes.rows.filter((q) => q.userId === user.id);
     reply.header('content-disposition', 'attachment; filename="linkedit-my-data.json"');
     return {
       exportedAt: new Date().toISOString(),
       account,
       settings: store.settings.rows.find((s) => s.userId === user.id) ?? null,
+      // The approval link's secret stays out: it would still approve the account.
+      student: student ? { ...student, consentNonce: undefined } : null,
       projects: store.projects.rows.filter((p) => p.userId === user.id),
       quizzes: myQuizzes.map((q) => ({
         ...q,

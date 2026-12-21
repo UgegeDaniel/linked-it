@@ -1,3 +1,4 @@
+import { STUDENT_QUESTIONS_PER_DAY } from '@linkedit/core';
 import { useRef, useState } from 'react';
 import { api, type Me, type Settings as SettingsData, type Subject } from '../api';
 import { InstallButton } from '../InstallButton';
@@ -9,10 +10,29 @@ import { useLoad } from '../useLoad';
 // Shown when no date of birth was saved (accounts made before it was kept).
 const AGE_LABELS: Record<NonNullable<Me['ageBand']>, string> = {
   under13: 'Under 13',
-  teen: '13 to 17',
-  student: '18 to 20',
+  student: '13 to 20',
   adult: '21 and over',
 };
+
+/** A student's daily test, set with their tutor and parent rather than here. */
+function StudentTest({ subjects }: { subjects: SettingsData['subjects'] }) {
+  return (
+    <>
+      <h2 className="label muted">Your daily test</h2>
+      <div className="list">
+        <div className="list-row">
+          <div style={{ flex: 1 }}>
+            <div className="title">{STUDENT_QUESTIONS_PER_DAY} questions in 1 hour</div>
+            <div className="small muted">{subjects.map((x) => x.name).join(', ')}</div>
+          </div>
+        </div>
+      </div>
+      <p className="small muted" style={{ margin: 0 }}>
+        Want a different number or mix? Your tutor or parent can change it.
+      </p>
+    </>
+  );
+}
 
 /** 13 Settings */
 export function Settings({ me, onSignedOut }: { me: Me; onSignedOut: () => void }) {
@@ -102,75 +122,111 @@ function SettingsForm({ me, initial, allSubjects, onSignedOut }: { me: Me; initi
             </div>
             <div>
               <dt>Joined</dt>
-              <dd>{new Date(me.joinedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</dd>
+              <dd>
+                {new Date(me.joinedAt).toLocaleDateString('en-GB', {
+                  day: 'numeric',
+                  month: 'long',
+                  year: 'numeric',
+                })}
+              </dd>
             </div>
           </dl>
         </div>
 
-        <h2 className="label muted">Quiz</h2>
-        <div className="list">
-          <div className="list-row">
-            <div style={{ flex: 1 }}>
-              <div className="title">Questions per day</div>
-              <div className="small muted">One minute per question</div>
+        {me.student ? (
+          <StudentTest subjects={s.subjects} />
+        ) : (
+          <>
+            <h2 className="label muted">Quiz</h2>
+            <div className="list">
+              <div className="list-row">
+                <div style={{ flex: 1 }}>
+                  <div className="title">Questions per day</div>
+                  <div className="small muted">One minute per question</div>
+                </div>
+                <Stepper label="Questions per day" value={s.questionsPerDay} min={3} max={30} onChange={(n) => set('questionsPerDay', n)} />
+              </div>
+              <div
+                className="list-row"
+                style={{
+                  flexDirection: 'column',
+                  alignItems: 'stretch',
+                  gap: 8,
+                }}
+              >
+                <div className="title">Subjects</div>
+                <div className="row" style={{ flexWrap: 'wrap', gap: 8 }}>
+                  {allSubjects.map((sub) => (
+                    <button
+                      key={sub.id}
+                      type="button"
+                      className="choice"
+                      aria-pressed={subjectIds.includes(sub.id)}
+                      style={{
+                        width: 'auto',
+                        minHeight: 44,
+                        padding: '8px 12px',
+                        gap: 8,
+                      }}
+                      onClick={() => toggleSubject(sub.id)}
+                    >
+                      <span
+                        className="tick"
+                        aria-hidden="true"
+                        style={{
+                          width: 18,
+                          height: 18,
+                          backgroundSize: '18px',
+                        }}
+                      />
+                      {sub.shortName}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div className="list-row">
+                <div style={{ flex: 1 }}>
+                  <div className="title">Morning reminder</div>
+                  <div className="small muted">7:00 am, by email</div>
+                </div>
+                <Switch label="Morning reminder" checked={s.morningReminder} onChange={(v) => set('morningReminder', v)} />
+              </div>
+              <div className="list-row">
+                <div style={{ flex: 1 }}>
+                  <div className="title">Evening nudge</div>
+                  <div className="small muted">7:00 pm, only if you haven’t done the quiz</div>
+                </div>
+                <Switch label="Evening nudge" checked={s.eveningNudge} onChange={(v) => set('eveningNudge', v)} />
+              </div>
             </div>
-            <Stepper label="Questions per day" value={s.questionsPerDay} min={3} max={30} onChange={(n) => set('questionsPerDay', n)} />
-          </div>
-          <div className="list-row" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 8 }}>
-            <div className="title">Subjects</div>
-            <div className="row" style={{ flexWrap: 'wrap', gap: 8 }}>
-              {allSubjects.map((sub) => (
-                <button
-                  key={sub.id}
-                  type="button"
-                  className="choice"
-                  aria-pressed={subjectIds.includes(sub.id)}
-                  style={{ width: 'auto', minHeight: 44, padding: '8px 12px', gap: 8 }}
-                  onClick={() => toggleSubject(sub.id)}
-                >
-                  <span className="tick" aria-hidden="true" style={{ width: 18, height: 18, backgroundSize: '18px' }} />
-                  {sub.shortName}
-                </button>
-              ))}
-            </div>
-          </div>
-          <div className="list-row">
-            <div style={{ flex: 1 }}>
-              <div className="title">Morning reminder</div>
-              <div className="small muted">7:00 am, by email</div>
-            </div>
-            <Switch label="Morning reminder" checked={s.morningReminder} onChange={(v) => set('morningReminder', v)} />
-          </div>
-          <div className="list-row">
-            <div style={{ flex: 1 }}>
-              <div className="title">Evening nudge</div>
-              <div className="small muted">7:00 pm, only if you haven’t done the quiz</div>
-            </div>
-            <Switch label="Evening nudge" checked={s.eveningNudge} onChange={(v) => set('eveningNudge', v)} />
-          </div>
-        </div>
+          </>
+        )}
         <p className="small muted" role="status" aria-live="polite" style={{ minHeight: 18 }}>
           {status}
         </p>
 
-        <h2 className="label muted">Connections</h2>
-        <div className="list">
-          {[
-            ['GitHub', 'Ticks milestones from your commits'],
-            ['LinkedIn', 'Post finished projects'],
-            ['Google Sheet sync', 'A copy of your progress in your Drive'],
-          ].map(([name, desc]) => (
-            <div key={name} className="list-row">
-              <div style={{ flex: 1 }}>
-                <div className="title">{name}</div>
-                <div className="small muted">{desc}</div>
-              </div>
-              <span className="pill" style={{ background: 'var(--soft)', color: 'var(--muted)' }}>
-                Coming soon
-              </span>
+        {!me.student && (
+          <>
+            <h2 className="label muted">Connections</h2>
+            <div className="list">
+              {[
+                ['GitHub', 'Ticks milestones from your commits'],
+                ['LinkedIn', 'Post finished projects'],
+                ['Google Sheet sync', 'A copy of your progress in your Drive'],
+              ].map(([name, desc]) => (
+                <div key={name} className="list-row">
+                  <div style={{ flex: 1 }}>
+                    <div className="title">{name}</div>
+                    <div className="small muted">{desc}</div>
+                  </div>
+                  <span className="pill" style={{ background: 'var(--soft)', color: 'var(--muted)' }}>
+                    Coming soon
+                  </span>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
+          </>
+        )}
 
         <h2 className="label muted">App and data</h2>
         <div className="list">
@@ -187,7 +243,17 @@ function SettingsForm({ me, initial, allSubjects, onSignedOut }: { me: Me; initi
               </span>
               <span className="small muted">{appearanceSummary()}</span>
             </span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true" className="muted">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              aria-hidden="true"
+              className="muted"
+            >
               <path d="M9 6l6 6-6 6" />
             </svg>
           </Link>
@@ -198,7 +264,16 @@ function SettingsForm({ me, initial, allSubjects, onSignedOut }: { me: Me; initi
             <InstallButton className="btn btn-secondary btn-inline" />
           </div>
           <div className="list-row">
-            <a className="title row" href="/api/me/export" download style={{ gap: 8, color: 'var(--primary)', textDecoration: 'none' }}>
+            <a
+              className="title row"
+              href="/api/me/export"
+              download
+              style={{
+                gap: 8,
+                color: 'var(--primary)',
+                textDecoration: 'none',
+              }}
+            >
               <Icon.download />
               Download my data
             </a>
@@ -213,7 +288,7 @@ function SettingsForm({ me, initial, allSubjects, onSignedOut }: { me: Me; initi
           Sign out
         </button>
       </div>
-      <TabBar current="/settings" />
+      <TabBar current="/settings" student={!!me.student} />
     </div>
   );
 }

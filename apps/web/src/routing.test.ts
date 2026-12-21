@@ -14,6 +14,8 @@ const me = (over: Partial<Me> = {}): Me => ({
   onboarded: false,
   joinedAt: '2026-12-01T09:00:00.000Z',
   age: null,
+  dateOfBirth: null,
+  student: null,
   appearance: null,
   ...over,
 });
@@ -30,6 +32,28 @@ describe('redirectFor', () => {
   it('only lets adults whose age was checked reach set-up', () => {
     expect(redirectFor(me(), '/onboarding/setup')).toBe('/onboarding/about');
     expect(redirectFor(me({ ageBand: 'adult' }), '/onboarding/setup')).toBeNull();
+  });
+  it('walks students through their sign-up and holds them at the waiting screen', () => {
+    const signingUp = me({ ageBand: 'student', student: { stage: 'details' } });
+    expect(redirectFor(signingUp, '/onboarding/exams')).toBeNull();
+    expect(redirectFor(signingUp, '/onboarding/parent')).toBeNull();
+    expect(redirectFor(signingUp, '/onboarding/setup')).toBe('/onboarding/about');
+    expect(redirectFor(signingUp, '/onboarding/waiting')).toBe('/onboarding/exams');
+    expect(redirectFor(me({ ageBand: 'adult' }), '/onboarding/exams')).toBe('/onboarding/about');
+    const waiting = me({ ageBand: 'student', student: { stage: 'waiting' } });
+    expect(redirectFor(waiting, '/onboarding/exams')).toBe('/onboarding/waiting');
+    expect(redirectFor(waiting, '/today')).toBe('/onboarding/waiting');
+    expect(redirectFor(waiting, '/onboarding/waiting')).toBeNull();
+  });
+  it('keeps approved students off the adults’ screens', () => {
+    const student = me({ ageBand: 'student', onboarded: true, student: { stage: 'open' } });
+    expect(redirectFor(student, '/progress')).toBe('/today');
+    expect(redirectFor(student, '/quiz/abc')).toBe('/today');
+    expect(redirectFor(student, '/settings')).toBeNull();
+  });
+  it('opens a parent’s approval link for anyone', () => {
+    expect(redirectFor(null, '/consent/abc.def')).toBeNull();
+    expect(redirectFor(me({ ageBand: 'adult', onboarded: true }), '/consent/abc.def')).toBeNull();
   });
   it('takes set-up learners past sign-up to Today', () => {
     const done = me({ ageBand: 'adult', onboarded: true });

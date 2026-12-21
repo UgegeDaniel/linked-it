@@ -63,6 +63,7 @@ const user = (id: string): User => ({
   ageBand: null,
   onboardedAt: null,
   dateOfBirth: null,
+  sessionEpoch: 0,
   createdAt: new Date('2026-12-19T09:00:00Z'),
 });
 

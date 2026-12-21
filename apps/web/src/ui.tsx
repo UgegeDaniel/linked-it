@@ -124,10 +124,12 @@ const TABS = [
   { to: '/settings', label: 'Settings', icon: Icon.settings },
 ];
 
-export function TabBar({ current }: { current: string }) {
+/** Students have Today and Settings for now; the project and progress are adults'. */
+export function TabBar({ current, student = false }: { current: string; student?: boolean }) {
+  const tabs = student ? TABS.filter((t) => t.to === '/today' || t.to === '/settings') : TABS;
   return (
     <nav className="tabbar" aria-label="Main">
-      {TABS.map(({ to, label, icon: I }) => (
+      {tabs.map(({ to, label, icon: I }) => (
         <Link key={to} to={to} aria-current={current === to ? 'page' : undefined}>
           <I />
           {label}

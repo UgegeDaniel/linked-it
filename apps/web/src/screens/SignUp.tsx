@@ -183,7 +183,7 @@ export function About({ onSignedOut, onAgeChecked }: { onSignedOut: () => void; 
     setBusy(true);
     try {
       const { route } = await api.checkAge(dob.date);
-      if (route === 'adult') await onAgeChecked(); // so set-up sees the new age band
+      await onAgeChecked(); // so the next screens see the new age band
       navigate(route === 'adult' ? '/onboarding/setup' : '/onboarding/student');
     } catch (err) {
       if (err instanceof ApiError && err.code === 'too_young') {
@@ -274,45 +274,8 @@ export function About({ onSignedOut, onAgeChecked }: { onSignedOut: () => void; 
   );
 }
 
-/** 03b Under 21: go to student sign-up (student sign-up itself arrives in phase 3) */
-export function StudentHandoff({ onSignedOut }: { onSignedOut: () => void }) {
-  const [busy, setBusy] = useState(false);
-  const [done, setDone] = useState(false);
-  const [error, setError] = useState(false);
-
-  async function join() {
-    setBusy(true);
-    setError(false);
-    try {
-      await api.joinStudentWaitlist();
-      setDone(true);
-      onSignedOut();
-    } catch {
-      setError(true);
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  if (done) {
-    return (
-      <div className="screen">
-        <div className="body roomy">
-          <Brand />
-          <h1 className="h1" style={{ marginTop: 40 }}>
-            Student sign-up opens soon
-          </h1>
-          <p className="muted" style={{ lineHeight: 1.55 }}>
-            We’ve kept your email so we can tell you when it opens. Everything else you entered has been removed.
-          </p>
-          <Link to="/" className="btn btn-secondary push">
-            Back to the start
-          </Link>
-        </div>
-      </div>
-    );
-  }
-
+/** 03b Under 21: the student sign-up */
+export function StudentHandoff() {
   return (
     <div className="screen">
       <div className="body roomy">
@@ -331,22 +294,13 @@ export function StudentHandoff({ onSignedOut }: { onSignedOut: () => void }) {
           <ol style={{ margin: 0, paddingLeft: 20, lineHeight: 1.7, fontSize: 14.5 }}>
             <li>Choose your country, exams and subjects</li>
             <li>Add your parent or guardian’s details</li>
-            <li>They approve your account by email</li>
+            <li>If you’re under 18, they approve your account by email</li>
           </ol>
         </div>
-        <div className="callout">
-          <Icon.lock />
-          <span>Until your parent approves, we only keep the details you enter on these screens.</span>
-        </div>
-        {error && (
-          <p className="error" role="alert">
-            That didn’t work. Please try again.
-          </p>
-        )}
         <div className="stack push" style={{ gap: 8 }}>
-          <button className="btn btn-primary" onClick={join} disabled={busy}>
+          <Link to="/onboarding/exams" className="btn btn-primary">
             Continue to student sign-up
-          </button>
+          </Link>
           <Link to="/onboarding/about" className="link-btn">
             I entered the wrong date
           </Link>
