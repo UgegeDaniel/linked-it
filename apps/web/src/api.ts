@@ -149,6 +149,8 @@ export interface StartedQuiz {
     chosenKey: string | null;
     subjectName: string;
     topicName: string;
+    /** The past paper, as "WAEC 2019"; '' for original questions. */
+    source: string;
     prompt: string;
     options: { key: string; text: string }[];
   }[];

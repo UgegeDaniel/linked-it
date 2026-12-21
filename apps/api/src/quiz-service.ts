@@ -256,6 +256,7 @@ export function startQuiz(store: Store, userId: string, quizId: string, now: Dat
       chosenKey: a.chosenKey,
       subjectName: (q && store.subject(q.subjectId)?.name) ?? '',
       topicName: q?.topicName ?? '',
+      source: q?.source ?? '',
       prompt: q?.prompt ?? 'This question has been removed from the bank.',
       options: q?.options ?? [],
     };

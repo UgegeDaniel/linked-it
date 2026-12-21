@@ -168,6 +168,11 @@ export interface Question {
   explanation: string;
   /** The study note for this question, from the Study Notes tab ('' if none). */
   note: string;
+  /**
+   * The past paper it comes from, as "WAEC 2019", from the Repo tab's optional Exam and Year columns;
+   * '' for original questions. Only fill these for real past questions the app may use.
+   */
+  source: string;
 }
 
 /** A project from the Projects tab. */
@@ -701,6 +706,7 @@ export function parseContent(repo: string[][], notes: string[][]): Content {
       answerKey: answer.key,
       explanation: get(r, 'Explanation'),
       note: noteByPrompt.get(prompt) ?? '',
+      source: /^\d{4}$/.test(get(r, 'Year')) && get(r, 'Exam') ? `${get(r, 'Exam')} ${get(r, 'Year')}` : '',
     });
   });
 

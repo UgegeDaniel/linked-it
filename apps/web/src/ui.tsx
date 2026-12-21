@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react';
+import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { Link } from './router';
 
 // Theme colours, so subjects follow the learner's theme.
@@ -129,6 +129,92 @@ export const Icon = {
     </svg>
   ),
 };
+
+// --- Confirmation modal, in place of the browser's confirm box ---
+
+export interface ConfirmOptions {
+  title: string;
+  body?: ReactNode;
+  confirmLabel: string;
+  cancelLabel?: string;
+  /** For actions that can't be undone, such as deleting the account. */
+  danger?: boolean;
+}
+
+function ConfirmDialog({ title, body, confirmLabel, cancelLabel = 'Cancel', danger = false, onClose }: ConfirmOptions & { onClose: (ok: boolean) => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const id = useId();
+  /** Where the press began: only one that starts and ends on the backdrop cancels, not a drag out of the box. */
+  const pressedOn = useRef<EventTarget | null>(null);
+  // A modal <dialog> keeps focus inside, dims the page and closes on Escape. It is removed rather than
+  // closed, so give focus back to whatever opened it (the browser only does that on close()).
+  useEffect(() => {
+    const d = ref.current;
+    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    if (d && !d.open) d.showModal();
+    return () => {
+      if (d?.open) d.close();
+      if (opener?.isConnected) opener.focus();
+    };
+  }, []);
+  return (
+    <dialog
+      ref={ref}
+      className="modal"
+      aria-labelledby={`${id}-title`}
+      aria-describedby={body ? `${id}-body` : undefined}
+      onCancel={(e) => {
+        e.preventDefault();
+        onClose(false);
+      }}
+      onPointerDown={(e) => {
+        pressedOn.current = e.target;
+      }}
+      onClick={(e) => {
+        // A tap on the dimmed backdrop outside the box is a cancel.
+        if (e.target === e.currentTarget && pressedOn.current === e.currentTarget) onClose(false);
+      }}
+    >
+      <div className="modal-box">
+        <h2 id={`${id}-title`} className="modal-title">
+          {title}
+        </h2>
+        {body && (
+          <div id={`${id}-body`} className="modal-body">
+            {body}
+          </div>
+        )}
+        <div className="modal-actions">
+          <button type="button" className="btn btn-secondary" autoFocus onClick={() => onClose(false)}>
+            {cancelLabel}
+          </button>
+          <button type="button" className={`btn ${danger ? 'btn-danger' : 'btn-primary'}`} onClick={() => onClose(true)}>
+            {confirmLabel}
+          </button>
+        </div>
+      </div>
+    </dialog>
+  );
+}
+
+/**
+ * Asks in a modal: `const [dialog, confirm] = useConfirm();` render `dialog`, then `if (await confirm({...}))`.
+ * Cancel has the focus first, so Enter never confirms by accident.
+ */
+export function useConfirm(): [ReactNode, (options: ConfirmOptions) => Promise<boolean>] {
+  const [open, setOpen] = useState<{ options: ConfirmOptions; resolve: (ok: boolean) => void } | null>(null);
+  const confirm = useCallback((options: ConfirmOptions) => new Promise<boolean>((resolve) => setOpen({ options, resolve })), []);
+  const dialog = open ? (
+    <ConfirmDialog
+      {...open.options}
+      onClose={(ok) => {
+        open.resolve(ok);
+        setOpen(null);
+      }}
+    />
+  ) : null;
+  return [dialog, confirm];
+}
 
 const TABS = [
   { to: '/today', label: 'Today', icon: Icon.today },

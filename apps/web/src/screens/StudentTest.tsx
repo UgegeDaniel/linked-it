@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { api, ApiError, type ExtraSource, type Me, type Results, type SentAnswer, type StartedQuiz, type StudentHistory } from '../api';
 import { Link, navigate } from '../router';
-import { BarRow, Failed, Icon, Loading, ScoreRing, subjectColour, TabBar } from '../ui';
+import { BarRow, Failed, Icon, Loading, ScoreRing, subjectColour, TabBar, useConfirm } from '../ui';
 import { useLoad } from '../useLoad';
 
 // The student's daily test: Today (S6), the timed test (S7), results and review (S8),
@@ -234,6 +234,7 @@ type Chosen = Record<number, { key: string; at: string }>;
 
 /** One question at a time, with the timer, flags and a map of every question. Leaving submits the test. */
 export function StudentTest({ quizId }: { quizId: string }) {
+  const [dialog, confirm] = useConfirm();
   const [quiz, setQuiz] = useState<StartedQuiz | null>(null);
   const [failed, setFailed] = useState(false);
   const [index, setIndex] = useState(0);
@@ -368,20 +369,34 @@ export function StudentTest({ quizId }: { quizId: string }) {
   }
 
   function leave() {
-    if (window.confirm('Leave now? Your test will be submitted with the answers you have given.')) void submit();
+    void confirm({
+      title: 'Leave the test?',
+      body: 'It will be submitted with the answers you have given.',
+      confirmLabel: 'Leave and submit',
+      cancelLabel: 'Keep going',
+    }).then((ok) => {
+      if (ok) void submit();
+    });
   }
 
-  function finish() {
+  async function finish() {
     const missing = total - answered;
-    const note = flags.size ? ` and ${plural(flags.size, 'flagged question')}` : '';
     if (missing > 0 || flags.size) {
-      if (!window.confirm(`You have ${plural(missing, 'unanswered question')}${note}. Finish anyway?`)) return;
+      const left = [missing > 0 ? plural(missing, 'unanswered question') : '', flags.size ? plural(flags.size, 'flagged question') : ''].filter(Boolean).join(' and ');
+      const sure = await confirm({
+        title: 'Finish the test?',
+        body: `You have ${left}. Questions left unanswered are marked wrong.`,
+        confirmLabel: 'Finish anyway',
+        cancelLabel: 'Go back',
+      });
+      if (!sure) return;
     }
     void submit();
   }
 
   return (
     <div className="screen">
+      {dialog}
       <div className="row" style={{ padding: '22px 20px 8px', gap: 10 }}>
         <button className="icon-btn" aria-label="Leave and submit the test" onClick={leave}>
           <Icon.close />
@@ -410,12 +425,15 @@ export function StudentTest({ quizId }: { quizId: string }) {
             {flagged ? 'Flagged' : 'Flag'}
           </button>
         </div>
-        {q.topicName && (
+        {(q.topicName || q.source) && (
           <div className="row small" style={{ gap: 6, flexWrap: 'wrap', marginBottom: -4 }}>
-            <span className="pill soft">{q.topicName}</span>
-            <span className="muted" style={{ fontWeight: 700 }}>
-              Original, in past-paper style
-            </span>
+            {q.source && <span className="pill">{q.source} past question</span>}
+            {q.topicName && <span className="pill soft">{q.topicName}</span>}
+            {!q.source && (
+              <span className="muted" style={{ fontWeight: 700 }}>
+                Original, in past-paper style
+              </span>
+            )}
           </div>
         )}
         <h1 style={{ fontSize: 21, lineHeight: 1.4, fontWeight: 800, margin: 0, whiteSpace: 'pre-line' }}>{q.prompt}</h1>

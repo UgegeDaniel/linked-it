@@ -4,7 +4,7 @@ import { api, type Me, type Settings as SettingsData, type StudentSignup, type S
 import { InstallButton } from '../InstallButton';
 import { Link, navigate } from '../router';
 import { appearanceSummary } from './Appearance';
-import { Avatar, Failed, Icon, Loading, Stepper, Switch, TabBar } from '../ui';
+import { Avatar, Failed, Icon, Loading, Stepper, Switch, TabBar, useConfirm } from '../ui';
 import { useLoad } from '../useLoad';
 
 // Shown when no date of birth was saved (accounts made before it was kept).
@@ -71,6 +71,7 @@ function SettingsForm({
   onSignedOut: () => void;
 }) {
   const [s, setS] = useState(initial);
+  const [dialog, confirm] = useConfirm();
   const [subjectIds, setSubjectIds] = useState(initial.subjects.map((x) => x.id));
   const [status, setStatus] = useState<string | null>(null);
   const queue = useRef<Promise<unknown>>(Promise.resolve());
@@ -112,7 +113,14 @@ function SettingsForm({
   }
 
   async function deleteAccount() {
-    if (!window.confirm('Delete your account and all your quiz history? This cannot be undone.')) return;
+    const sure = await confirm({
+      title: 'Delete your account?',
+      body: 'Your account and all your quiz history will be deleted. This can’t be undone.',
+      confirmLabel: 'Delete my account',
+      cancelLabel: 'Keep it',
+      danger: true,
+    });
+    if (!sure) return;
     try {
       await api.deleteAccount();
       onSignedOut();
@@ -124,6 +132,7 @@ function SettingsForm({
 
   return (
     <div className="screen">
+      {dialog}
       <div className="body">
         <h1 className="h1" style={{ fontSize: 26 }}>
           Settings

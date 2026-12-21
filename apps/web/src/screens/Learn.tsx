@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { api, ApiError, type Me, type QuizSummary, type StartedQuiz } from '../api';
 import { Link, navigate } from '../router';
-import { BarRow, Failed, firstName, Icon, Loading, ScoreRing, subjectColour, TabBar } from '../ui';
+import { BarRow, Failed, firstName, Icon, Loading, ScoreRing, subjectColour, TabBar, useConfirm } from '../ui';
 import { useLoad } from '../useLoad';
 import { ProjectCard } from './Project';
 
@@ -183,6 +183,7 @@ function clock(ms: number) {
 
 /** 07 Question: one question at a time, with the timer. Leaving submits the quiz. */
 export function Quiz({ quizId }: { quizId: string }) {
+  const [dialog, confirm] = useConfirm();
   const [quiz, setQuiz] = useState<StartedQuiz | null>(null);
   const [failed, setFailed] = useState(false);
   const [index, setIndex] = useState(0);
@@ -274,11 +275,19 @@ export function Quiz({ quizId }: { quizId: string }) {
   }
 
   function leave() {
-    if (window.confirm('Leave now? Your quiz will be submitted with the answers you have given.')) void submit();
+    void confirm({
+      title: 'Leave the quiz?',
+      body: 'It will be submitted with the answers you have given.',
+      confirmLabel: 'Leave and submit',
+      cancelLabel: 'Keep going',
+    }).then((ok) => {
+      if (ok) void submit();
+    });
   }
 
   return (
     <div className="screen">
+      {dialog}
       <div className="row" style={{ padding: '22px 20px 8px' }}>
         <button className="icon-btn" aria-label="Leave and submit the quiz" onClick={leave}>
           <Icon.close />
