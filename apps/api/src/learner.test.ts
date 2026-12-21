@@ -36,7 +36,7 @@ describe('learner journey', () => {
 
   function newUser(email: string) {
     const id = store.newId();
-    store.users.insert({ id, googleId: `g-${email}`, email, name: 'Test Learner', pictureUrl: null, role: 'learner', ageBand: null, onboardedAt: null, createdAt: new Date(), dateOfBirth: null, sessionEpoch: 0 });
+    store.users.insert({ id, googleId: `g-${email}`, email, name: 'Test Learner', pictureUrl: null, role: 'learner', ageBand: null, onboardedAt: null, createdAt: new Date(), dateOfBirth: null, sessionEpoch: 0, lastSignInAt: null, lastSeenAt: null });
     const cookie = `sid=${app.signCookie(id)}`;
     const call = (method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE', path: string, payload?: object) =>
       app.inject({ method, url: path, headers: { cookie }, ...(payload ? { payload } : {}) });

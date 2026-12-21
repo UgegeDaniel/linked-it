@@ -64,6 +64,8 @@ const user = (id: string): User => ({
   onboardedAt: null,
   dateOfBirth: null,
   sessionEpoch: 0,
+  lastSignInAt: null,
+  lastSeenAt: null,
   createdAt: new Date('2026-12-19T09:00:00Z'),
 });
 
@@ -104,6 +106,30 @@ describe('Store', () => {
     const again = new Store(sheet, { minWriteGapMs: 0 });
     await again.open();
     expect(again.users.rows[0]).toMatchObject({ id: 'a', ageBand: 'adult', onboardedAt: new Date('2026-12-19T10:00:00Z') });
+  });
+
+  it('keeps last sign-in and last seen times on users', async () => {
+    const old = APP_TABS.users.header.slice(0, 11);
+    const { sheet, store } = await openStore({ 'App Users': [old, ['b', 'g-b', 'b@example.test', 'B', '', 'learner', 'adult', '', '2026-12-19T09:00:00.000Z', '', '0']] });
+    expect(store.users.rows[0]).toMatchObject({ id: 'b', lastSignInAt: null, lastSeenAt: null });
+    store.users.insert({ ...user('a'), lastSignInAt: new Date('2026-12-20T08:00:00Z'), lastSeenAt: new Date('2026-12-21T09:30:00Z') });
+    await store.flush();
+    const again = new Store(sheet, { minWriteGapMs: 0 });
+    await again.open();
+    expect(again.users.rows.find((u) => u.id === 'a')).toMatchObject({ lastSignInAt: new Date('2026-12-20T08:00:00Z'), lastSeenAt: new Date('2026-12-21T09:30:00Z') });
+  });
+
+  it('keeps sign-ins and the admin log', async () => {
+    const { sheet, store } = await openStore();
+    const signIn = { id: 's1', userId: 'a', at: new Date('2026-12-21T09:00:00Z'), device: 'iPhone, Safari', place: 'Lagos, Nigeria' };
+    const entry = { id: 'l1', at: new Date('2026-12-21T10:00:00Z'), adminId: 'x', userId: 'a', action: 'edit' as const, details: '{"name":["A","B"]}' };
+    store.signIns.insert(signIn);
+    store.adminLog.insert(entry);
+    await store.flush();
+    const again = new Store(sheet, { minWriteGapMs: 0 });
+    await again.open();
+    expect(again.signIns.rows).toEqual([signIn]);
+    expect(again.adminLog.rows).toEqual([entry]);
   });
 
   it('adds new columns to an older tab header, keeping its rows, so they read back after a restart', async () => {

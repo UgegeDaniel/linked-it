@@ -57,6 +57,8 @@ describe('student daily test', () => {
       createdAt: new Date(openedOn),
       dateOfBirth: null,
       sessionEpoch: 0,
+      lastSignInAt: null,
+      lastSeenAt: null,
     });
     store.settings.insert({
       userId: id,

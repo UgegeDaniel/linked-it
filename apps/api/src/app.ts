@@ -130,6 +130,8 @@ export function buildApp(config: Config, store: Store, mailer?: Mailer | null) {
         onboardedAt: null,
         dateOfBirth: null,
         sessionEpoch: 0,
+        lastSignInAt: null,
+        lastSeenAt: null,
         createdAt: new Date(),
       };
       store.users.insert(user);

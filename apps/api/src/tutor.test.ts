@@ -60,6 +60,8 @@ describe('tutors and change requests', () => {
       createdAt: new Date('2026-12-01T08:00:00Z'),
       dateOfBirth: null,
       sessionEpoch: 0,
+      lastSignInAt: null,
+      lastSeenAt: null,
       ...extra,
     });
     return { id, call: signedIn(id) };

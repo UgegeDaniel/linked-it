@@ -65,6 +65,8 @@ describe('student sign-up', () => {
       createdAt: new Date(),
       dateOfBirth: null,
       sessionEpoch: 0,
+      lastSignInAt: null,
+      lastSeenAt: null,
     });
     const cookie = `sid=${app.signCookie(`${id}:${epoch}`)}`;
     const call = (method: 'GET' | 'POST' | 'PATCH' | 'DELETE', path: string, payload?: object) =>
@@ -254,6 +256,8 @@ describe('student sign-up', () => {
       createdAt: new Date(),
       dateOfBirth: null,
       sessionEpoch: 0,
+      lastSignInAt: null,
+      lastSeenAt: null,
     });
     const cookie = `sid=${noMail.signCookie(id)}`;
     await noMail.inject({
