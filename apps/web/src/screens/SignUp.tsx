@@ -12,7 +12,7 @@ export function Landing() {
     {
       colour: 'var(--ring-a)',
       title: 'Exam practice, ages 13 to 20',
-      text: 'A 60-question timed test every day for WAEC, NECO, JAMB and BECE. Under 18s need a parent’s approval.',
+      text: 'A 60-question timed test every day for WAEC, JAMB, GCSE, SAT and more. Under 18s need a parent’s approval.',
     },
     {
       colour: 'var(--ring-b)',
@@ -140,7 +140,7 @@ const WHO: { key: Who; title: string; desc: string; note: string }[] = [
   {
     key: 'student',
     title: 'Student, 13 to 20',
-    desc: 'WAEC, NECO, JAMB and BECE practice',
+    desc: 'Exam practice: WAEC, JAMB, GCSE, SAT and more',
     note: 'If you are under 18, a parent or guardian approves your account by email before you start.',
   },
   {
@@ -287,7 +287,7 @@ export function StudentHandoff() {
         </div>
         <h1 className="h1">You’re signing up as a student</h1>
         <p className="muted" style={{ lineHeight: 1.55, fontSize: 15 }}>
-          You’re under 21, so you’ll use the student sign-up: practice for WAEC, NECO, JAMB and BECE, with a daily timed test.
+          You’re under 21, so you’ll use the student sign-up: practice for exams like WAEC, JAMB, GCSE and the SAT, with a daily timed test.
         </p>
         <div className="card">
           <h2 className="h2">What happens next</h2>

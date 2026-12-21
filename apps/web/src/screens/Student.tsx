@@ -1,4 +1,14 @@
-import { COUNTRIES, describeSplit, EXAM_SUBJECTS, MAX_STUDENT_SUBJECTS, requiredSubjects, STUDENT_QUESTIONS_PER_DAY } from '@linkedit/core';
+import {
+  checkStudentChoice,
+  COUNTRIES,
+  countrySubjects,
+  describeSplit,
+  examShortName,
+  examsRequiring,
+  MAX_STUDENT_SUBJECTS,
+  requiredSubjects,
+  STUDENT_QUESTIONS_PER_DAY,
+} from '@linkedit/core';
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { api, ApiError, localTimeZone, type ConsentRequest, type Me, type ParentDetails, type StudentSignup } from '../api';
 import { Link, navigate } from '../router';
@@ -76,6 +86,16 @@ function useDraft(): [Draft, (d: Draft) => void] {
   return [draft, update];
 }
 
+/**
+ * The step to go back to if the server would refuse this choice, or null. It catches, for example,
+ * a country changed on S2 followed by the browser's Forward button, which skips S2's Continue.
+ */
+function stepToFix(d: Draft): '/onboarding/exams' | '/onboarding/subjects' | null {
+  const err = checkStudentChoice(d.country, d.examIds, d.subjectIds);
+  if (!err) return null;
+  return err === 'no_subjects' || err === 'unknown_subject' || err === 'too_many_subjects' ? '/onboarding/subjects' : '/onboarding/exams';
+}
+
 /** S2: country and exams. */
 export function StudentExams() {
   const [draft, setDraft] = useDraft();
@@ -88,6 +108,8 @@ export function StudentExams() {
       ...draft,
       country: name,
       examIds: draft.examIds.filter((e) => next.exams.some((x) => x.id === e)),
+      // Subjects differ by country: keep only those offered in the new one.
+      subjectIds: draft.subjectIds.filter((s) => next.subjects.includes(s)),
     });
   }
 
@@ -159,16 +181,21 @@ export function StudentExams() {
   );
 }
 
-/** S3: subjects, up to 9; English and Maths are fixed for WAEC. */
+/** S3: subjects, up to 9; English Language and Mathematics are fixed for the exams that need them. */
 export function StudentSubjects() {
   const [draft, setDraft] = useDraft();
   const [note, setNote] = useState<string | null>(null);
   const required = requiredSubjects(draft.examIds);
   const count = draft.subjectIds.length;
+  const subjects = countrySubjects(draft.country);
+  // "English Language and Mathematics are required for WAEC and SAT."
+  const requiredNote = required.length
+    ? `English Language and Mathematics are required for ${examsRequiring(draft.examIds).map(examShortName).join(' and ')}.`
+    : '';
 
   function toggle(id: string) {
     setNote(null);
-    if (required.includes(id)) return setNote('English Language and Mathematics are required for WAEC.');
+    if (required.includes(id)) return setNote(requiredNote);
     if (draft.subjectIds.includes(id))
       return setDraft({
         ...draft,
@@ -180,6 +207,7 @@ export function StudentSubjects() {
 
   function next() {
     if (count === 0) return setNote('Choose at least one subject.');
+    if (stepToFix(draft) === '/onboarding/exams') return navigate('/onboarding/exams');
     navigate('/onboarding/parent');
   }
 
@@ -194,7 +222,7 @@ export function StudentSubjects() {
           Your daily test is shared evenly across them. Pick up to {MAX_STUDENT_SUBJECTS}.
         </p>
         <div className="chips" role="group" aria-label="Subjects">
-          {EXAM_SUBJECTS.map((s) => (
+          {subjects.map((s) => (
             <button
               key={s.id}
               type="button"
@@ -218,7 +246,7 @@ export function StudentSubjects() {
         </div>
         <p className="small muted" role="status" aria-live="polite" style={{ margin: 0, lineHeight: 1.5 }}>
           {note ??
-            `${required.length ? 'English Language and Mathematics are required for WAEC. ' : ''}Want a different number or mix? Your tutor can change it later.`}
+            `${requiredNote ? `${requiredNote} ` : ''}Want a different number or mix? Your tutor can change it later.`}
         </p>
         <button className="btn btn-primary push" onClick={next}>
           Continue
@@ -237,6 +265,10 @@ const ERRORS: Record<string, string> = {
   awaiting_approval: 'Your parent has already been asked.',
   parent_declined: 'That email’s owner said this request wasn’t for them, so we can’t email them again. Use another parent or guardian.',
   letters: 'Use letters only in names (spaces, apostrophes and hyphens are fine).',
+  no_exams: 'Go back and choose your exams.',
+  unknown_exam: 'Go back and choose your exams again.',
+  missing_required: 'Go back and check your subjects: some are required for your exams.',
+  unknown_subject: 'Go back and choose your subjects again.',
 };
 const errorText = (err: unknown) => (err instanceof ApiError && ERRORS[err.code]) || 'We couldn’t save that. Check the details and try again.';
 
@@ -264,6 +296,8 @@ export function StudentParent({ me, onDone }: { me: Me; onDone: () => Promise<vo
   async function submit(e: FormEvent) {
     e.preventDefault();
     setError(null);
+    const fix = stepToFix(draft);
+    if (fix) return navigate(fix);
     if (!firstName.trim()) return setError('Add your first name.');
     if (!NAME.test(firstName.trim()) || (draft.parent.name.trim() && !NAME.test(draft.parent.name.trim()))) return setError(ERRORS.letters!);
     if ((needsParent || hasParent) && (!draft.parent.name.trim() || !draft.parent.email.trim())) return setError(ERRORS.parent_required!);

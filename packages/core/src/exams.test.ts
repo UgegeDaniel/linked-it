@@ -1,9 +1,24 @@
 import { describe, expect, it } from 'vitest';
-import { checkStudentChoice, COUNTRIES, describeSplit, EXAM_SUBJECTS, requiredSubjects } from './exams.js';
+import { checkStudentChoice, COUNTRIES, countrySubjects, describeSplit, EXAM_SUBJECTS, examsRequiring, requiredSubjects } from './exams.js';
 
 describe('student exams and subjects', () => {
+  it('offers the UK, US and Canada with their own exams and subjects', () => {
+    const exams = (name: string) => COUNTRIES.find((c) => c.name === name)!.exams.map((e) => e.id);
+    expect(exams('United Kingdom')).toEqual(['gcse', 'alevel']);
+    expect(exams('United States')).toEqual(['sat', 'act', 'ap']);
+    expect(exams('Canada')).toEqual(['provincial', 'sat', 'ap']);
+    const uk = countrySubjects('United Kingdom').map((s) => s.id);
+    expect(uk).toContain('history');
+    expect(uk).not.toContain('civic-education');
+    expect(countrySubjects('Nigeria').map((s) => s.id)).not.toContain('history');
+    expect(examsRequiring(['gcse', 'alevel'])).toEqual(['gcse']);
+    expect(checkStudentChoice('United States', ['sat'], ['english-language', 'mathematics', 'psychology'])).toBeNull();
+    expect(checkStudentChoice('United States', ['ap'], ['agricultural-science'])).toBe('unknown_subject');
+    expect(checkStudentChoice('United Kingdom', ['gcse'], ['history'])).toBe('missing_required');
+  });
+
   it('lists each country’s exams as in the design', () => {
-    expect(COUNTRIES.map((c) => c.name)).toEqual(['Nigeria', 'Ghana', 'Sierra Leone', 'The Gambia', 'Liberia']);
+    expect(COUNTRIES.map((c) => c.name)).toEqual(['Nigeria', 'Ghana', 'Sierra Leone', 'The Gambia', 'Liberia', 'United Kingdom', 'United States', 'Canada']);
     expect(COUNTRIES[0]!.exams.map((e) => e.id)).toEqual(['waec', 'neco', 'jamb', 'bece']);
     expect(COUNTRIES[3]!.exams.map((e) => e.id)).toEqual(['waec', 'gabece']);
   });
