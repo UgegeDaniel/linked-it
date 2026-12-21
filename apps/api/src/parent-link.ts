@@ -12,7 +12,8 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 
 const b64 = (s: string) => Buffer.from(s).toString('base64url');
 const sign = (secret: string, payload: string) => createHmac('sha256', secret).update(`parent-change:${payload}`).digest('base64url');
-const emailKey = (secret: string, email: string) =>
+/** A keyed hash of an email address: links name the parent without carrying the address. */
+export const emailKey = (secret: string, email: string) =>
   createHmac('sha256', secret).update(`parent-email:${email.trim().toLowerCase()}`).digest('base64url').slice(0, 16);
 
 export function parentLinkToken(secret: string, studentId: string, parentEmail: string, issuedAt: Date): string {
