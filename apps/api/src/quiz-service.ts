@@ -9,6 +9,7 @@ import {
   scoreQuiz,
   splitWeighted,
   streakDays,
+  isTestDay,
   type AnswerRecord,
   type Candidate,
 } from '@linkedit/core';
@@ -427,7 +428,12 @@ export function progress(store: Store, userId: string, now: Date) {
   const last10 = daily.slice(0, 10).reverse();
   const { subjects } = learnerSettings(store, userId);
   return {
-    streak: streakDays(daily.map((q) => q.forDate), today),
+    // Rest days (from chosen test days) neither break the streak nor add to it.
+    streak: streakDays(
+      daily.map((q) => q.forDate),
+      today,
+      (day) => isTestDay(day, learnerSettings(store, userId).settings?.testDays ?? 'every'),
+    ),
     accuracy: log.length ? Math.round((right / log.length) * 100) : null,
     quizzesDone: daily.length,
     projectsHandedIn: store.projects.rows.filter((p) => p.userId === userId && p.handedInAt).length,

@@ -42,6 +42,29 @@ export interface SendRecord {
   at: Date;
 }
 
+/**
+ * When someone's scheduled emails go out, once they (or their tutor, or the admin) changed the defaults.
+ * Hours are local, 0 to 23. Days are 'every' or weekdays such as 'mon,tue'; `reportDay` is one weekday.
+ */
+export interface EmailTimes {
+  userId: string;
+  morningHour: number;
+  morningDays: string;
+  eveningHour: number;
+  eveningDays: string;
+  reportDay: string;
+  reportHour: number;
+  /** Who last changed them: the person's own user ID, their tutor's or an admin's. */
+  setBy: string;
+  setAt: Date;
+}
+
+/** An app-wide setting the admin can change, such as `MinTestDays`. */
+export interface ConfigRow {
+  key: string;
+  value: string;
+}
+
 /** A tutor changed a student's test directly (not through a request), for the Saturday report. */
 export interface TestChange {
   id: string;
@@ -87,7 +110,8 @@ export interface Settings {
   /** Students: subjects with twice the share of the daily test ("more practice in"). */
   focusSubjectIds: string[];
   /** Students: a test every day, or on school days (Monday to Friday) only. */
-  testDays: 'every' | 'school';
+  /** 'every', 'school' (Monday to Friday), or chosen weekdays such as 'mon,wed,fri,sat'. */
+  testDays: string;
 }
 
 export const THEME_IDS = ['ember', 'royal', 'bordeaux', 'graphite', 'forest', 'midnight', 'sky', 'coastal', 'coffee', 'lavender', 'adire', 'contrast', 'paper'] as const;
@@ -181,7 +205,7 @@ export interface ChangeRequest {
   /** Who decided: the tutor's user ID; empty when it applied on its own or came from a parent. */
   decidedBy: string | null;
   /** What was applied, which a tutor may have adjusted. */
-  applied: { questionsPerDay: number; focusSubjectIds: string[]; testDays: 'every' | 'school' } | null;
+  applied: { questionsPerDay: number; focusSubjectIds: string[]; testDays: string } | null;
 }
 
 /**
@@ -272,6 +296,23 @@ function parseJson<T>(s: string, fallback: T): T {
   }
 }
 
+const WEEKDAY_ORDER = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+
+/** A TestDays cell: a preset, or weekdays in week order; anything else (a hand edit, say) reads as every day. */
+function testDaysCell(value: string): string {
+  if (value === 'every' || value === 'school') return value;
+  const days = value.split(',').map((d) => d.trim().toLowerCase()).filter(Boolean);
+  if (!days.length || days.some((d) => !WEEKDAY_ORDER.includes(d))) return 'every';
+  return WEEKDAY_ORDER.filter((d) => days.includes(d)).join(',');
+}
+
+/** An hour written as 'HH:00'. */
+const hourCell = (h: number) => `${String(h).padStart(2, '0')}:00`;
+function parseHour(value: string, fallback: number): number {
+  const h = Number(value.split(':')[0]);
+  return Number.isInteger(h) && h >= 0 && h <= 23 && value.trim() !== '' ? h : fallback;
+}
+
 function oneOf<T extends string>(allowed: readonly T[], value: string, fallback: T): T {
   return (allowed as readonly string[]).includes(value) ? (value as T) : fallback;
 }
@@ -343,7 +384,7 @@ export const APP_TABS = {
       theme: oneOf(THEME_IDS, c('Theme'), 'ember'),
       mode: oneOf(THEME_MODES, c('Mode'), 'light'),
       focusSubjectIds: c('FocusSubjectIDs').split(',').filter(Boolean),
-      testDays: oneOf(['every', 'school'] as const, c('TestDays'), 'every'),
+      testDays: testDaysCell(c('TestDays')),
     }),
   } satisfies TableSpec<Settings>,
   quizzes: {
@@ -566,6 +607,28 @@ export const APP_TABS = {
     toRow: (t) => [t.id, t.studentId, t.by, t.summary, date(t.at)],
     fromRow: (c) => ({ id: c('ID'), studentId: c('StudentID'), by: c('By'), summary: c('Summary'), at: parseDate(c('At')) ?? new Date(0) }),
   } satisfies TableSpec<TestChange>,
+  emailTimes: {
+    name: 'App Email Times',
+    header: ['UserID', 'MorningTime', 'MorningDays', 'EveningTime', 'EveningDays', 'ReportDay', 'ReportTime', 'SetBy', 'SetAt'],
+    toRow: (t) => [t.userId, hourCell(t.morningHour), t.morningDays, hourCell(t.eveningHour), t.eveningDays, t.reportDay, hourCell(t.reportHour), t.setBy, date(t.setAt)],
+    fromRow: (c) => ({
+      userId: c('UserID'),
+      morningHour: parseHour(c('MorningTime'), 7),
+      morningDays: testDaysCell(c('MorningDays')),
+      eveningHour: parseHour(c('EveningTime'), 19),
+      eveningDays: testDaysCell(c('EveningDays')),
+      reportDay: WEEKDAY_ORDER.includes(c('ReportDay')) ? c('ReportDay') : 'sat',
+      reportHour: parseHour(c('ReportTime'), 9),
+      setBy: c('SetBy'),
+      setAt: parseDate(c('SetAt')) ?? new Date(0),
+    }),
+  } satisfies TableSpec<EmailTimes>,
+  config: {
+    name: 'App Config',
+    header: ['Key', 'Value'],
+    toRow: (r) => [r.key, r.value],
+    fromRow: (c) => ({ key: c('Key'), value: c('Value') }),
+  } satisfies TableSpec<ConfigRow>,
 };
 
 /**
@@ -845,6 +908,8 @@ export class Store {
   readonly adminLog: Table<AdminLogEntry>;
   readonly sends: Table<SendRecord>;
   readonly testChanges: Table<TestChange>;
+  readonly emailTimes: Table<EmailTimes>;
+  readonly config: Table<ConfigRow>;
   content: Content = { subjects: [], questions: [], projects: [], skipped: [] };
 
   private queue: Promise<void> = Promise.resolve();
@@ -874,6 +939,8 @@ export class Store {
     this.adminLog = new Table(APP_TABS.adminLog, client, schedule);
     this.sends = new Table(APP_TABS.sends, client, schedule);
     this.testChanges = new Table(APP_TABS.testChanges, client, schedule);
+    this.emailTimes = new Table(APP_TABS.emailTimes, client, schedule);
+    this.config = new Table(APP_TABS.config, client, schedule);
     this.tables = [
       this.users,
       this.settings,
@@ -889,6 +956,8 @@ export class Store {
       this.adminLog,
       this.sends,
       this.testChanges,
+      this.emailTimes,
+      this.config,
     ] as Table<unknown>[];
   }
 
@@ -980,10 +1049,12 @@ export class Store {
       APP_TABS.adminLog,
       APP_TABS.sends,
       APP_TABS.testChanges,
+      APP_TABS.emailTimes,
+      APP_TABS.config,
     ];
     const raws = await Promise.all(specs.map((t) => this.client.read(t.name)));
     for (const [i, spec] of specs.entries()) await this.upgradeHeader(spec, raws[i]!);
-    const [u, s, q, a, p, st, tu, rq, e, w, si, al, se, tc] = raws;
+    const [u, s, q, a, p, st, tu, rq, e, w, si, al, se, tc, et, cf] = raws;
     this.users.load(u!);
     this.settings.load(s!);
     this.quizzes.load(q!);
@@ -998,6 +1069,8 @@ export class Store {
     this.adminLog.load(al!);
     this.sends.load(se!);
     this.testChanges.load(tc!);
+    this.emailTimes.load(et!);
+    this.config.load(cf!);
   }
 
   /**

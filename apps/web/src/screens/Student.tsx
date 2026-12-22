@@ -405,8 +405,8 @@ export function StudentParent({ me, onDone }: { me: Me; onDone: () => Promise<vo
           <Icon.lock />
           <span>
             {needsParent
-              ? 'We’ll email them to approve your account, then send a progress report every Saturday. WhatsApp updates are coming later.'
-              : 'You’re 18 or over, so your account opens straight away. Add a parent if you’d like them to get a progress report every Saturday.'}
+              ? 'We’ll email them to approve your account, then send a progress report every week. WhatsApp updates are coming later.'
+              : 'You’re 18 or over, so your account opens straight away. Add a parent if you’d like them to get a progress report every week.'}
           </span>
         </div>
         {error && (
@@ -664,7 +664,7 @@ export function Consent({ token }: { token: string }) {
     return (
       <ConsentFrame title={`${r.firstName}’s account is open`}>
         <p className="muted" style={{ margin: 0, lineHeight: 1.55 }}>
-          Thank you. We’ve told {r.firstName}, and you’ll get a progress email every Saturday.
+          Thank you. We’ve told {r.firstName}, and you’ll get a progress email every week.
         </p>
       </ConsentFrame>
     );
@@ -721,12 +721,12 @@ export function Consent({ token }: { token: string }) {
         >
           <li>A daily practice test: {r.questionsPerDay} questions in 1 hour</li>
           <li>Subjects: {r.subjects.join(', ')}</li>
-          <li>A progress email to you every Saturday</li>
+          <li>A progress email to you every week</li>
         </ul>
       </div>
       <p className="small muted" style={{ margin: 0, lineHeight: 1.5 }}>
         We keep {r.firstName}’s name, email, date of birth, exams, subjects and test answers, the time, device and rough location (city) of each sign-in for 90
-        days, and your name, email and phone for the Saturday report. No
+        days, and your name, email and phone for the weekly report. No
         adverts, no public profile, no posting to social media. To close {r.firstName}’s account at any time, reply to the email we sent you.
       </p>
       {error && (

@@ -3,6 +3,7 @@ import {
   AUTO_APPLY_HOURS,
   DAILY_SIZES,
   daysFrom,
+  describeTestDays,
   examShortName,
   examSubject,
   isTestDay,
@@ -10,7 +11,6 @@ import {
   MAX_FOCUS,
   PARENT_CHOICE_DAYS,
   splitWeighted,
-  TEST_DAYS,
   tutorCodeFrom,
   weekStart,
   type TestDays,
@@ -18,6 +18,7 @@ import {
 import type { ChangeRequest, Settings, Store, Tutor, User } from '@linkedit/store';
 import { randomBytes } from 'node:crypto';
 import { answerLog, DEFAULT_TZ, isFinal, learnerSettings, percentOf } from './quiz-service.js';
+import { chooseTestDays } from './schedule-service.js';
 
 // Tutors (T1 to T3), the student's own tutor (S10), and changes to a student's daily test asked for by
 // the student (S9) or made by their parent (P3).
@@ -28,7 +29,16 @@ const DAY_MS = 24 * HOUR_MS;
 export class TutorError extends Error {
   constructor(
     readonly code:
-      'not_found' | 'bad_change' | 'parent_choice_stands' | 'already_decided' | 'no_tutor' | 'too_many_requests' | 'not_your_student' | 'no_subjects',
+      | 'not_found'
+      | 'bad_change'
+      | 'parent_choice_stands'
+      | 'already_decided'
+      | 'no_tutor'
+      | 'too_many_requests'
+      | 'not_your_student'
+      | 'no_subjects'
+      | 'too_few_test_days'
+      | 'student_sets_own',
     readonly status: number,
   ) {
     super(code);
@@ -130,18 +140,16 @@ export function currentSetup(store: Store, studentId: string): TestSetup {
   return setupFor(store, studentId, { questionsPerDay: s.questionsPerDay, focusSubjectIds: s.focusSubjectIds, testDays: s.testDays });
 }
 
-/** Checks a change: a size on offer, at most 3 of the student's own subjects for more practice, and known test days. */
+/** Checks a change: a size on offer, at most 3 of the student's own subjects for more practice, and test days (at least the minimum). */
 export function checkChange(store: Store, studentId: string, change: Change): Change {
-  const subjects = new Set(settingsOf(store, studentId).subjectIds);
+  const settings = settingsOf(store, studentId);
+  const subjects = new Set(settings.subjectIds);
   const focus = [...new Set(change.focusSubjectIds)];
-  if (
-    !(DAILY_SIZES as readonly number[]).includes(change.questionsPerDay) ||
-    !(TEST_DAYS as readonly string[]).includes(change.testDays) ||
-    focus.length > MAX_FOCUS ||
-    focus.some((id) => !subjects.has(id))
-  )
+  if (!(DAILY_SIZES as readonly number[]).includes(change.questionsPerDay) || focus.length > MAX_FOCUS || focus.some((id) => !subjects.has(id)))
     throw new TutorError('bad_change', 400);
-  return { ...change, focusSubjectIds: focus };
+  const days = chooseTestDays(store, change.testDays, settings.testDays);
+  if ('error' in days) throw new TutorError(days.error === 'too_few_test_days' ? 'too_few_test_days' : 'bad_change', 400);
+  return { ...change, focusSubjectIds: focus, testDays: days.days };
 }
 
 /** Puts a change into the student's settings. Today's test, if already made, stays as it is. */
@@ -269,7 +277,7 @@ export function decideRequest(
 export function describeSetup(setup: { questionsPerDay: number; focusSubjectIds: string[]; testDays: TestDays }): string {
   const focus = setup.focusSubjectIds.map((id) => examSubject(id)?.shortName ?? id);
   const more = focus.length ? `, more ${focus.length > 1 ? `${focus.slice(0, -1).join(', ')} and ${focus.at(-1)}` : focus[0]}` : '';
-  return `${setup.questionsPerDay} questions ${setup.testDays === 'school' ? 'on school days' : 'every day'}${more}`;
+  return `${setup.questionsPerDay} questions ${setup.testDays === 'every' ? 'every day' : `on ${describeTestDays(setup.testDays)}`}${more}`;
 }
 
 /** The tutor changes a student's test without a request. */
@@ -294,10 +302,10 @@ export const PARENT_CHANGES_PER_DAY = 5;
 export function parentChange(
   store: Store,
   studentId: string,
-  ask: { questionsPerDay: number; focusSubjectIds: string[]; note: string },
+  ask: { questionsPerDay: number; focusSubjectIds: string[]; note: string; testDays?: string },
   now: Date,
 ): ChangeRequest {
-  const testDays = settingsOf(store, studentId).testDays;
+  const testDays = ask.testDays ?? settingsOf(store, studentId).testDays;
   const change = checkChange(store, studentId, { questionsPerDay: ask.questionsPerDay, focusSubjectIds: ask.focusSubjectIds, testDays });
   if (requestsOf(store, studentId).filter((r) => r.from === 'parent' && now.getTime() - r.createdAt.getTime() < DAY_MS).length >= PARENT_CHANGES_PER_DAY)
     throw new TutorError('too_many_requests', 429);

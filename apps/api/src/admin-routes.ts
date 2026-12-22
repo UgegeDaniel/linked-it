@@ -3,6 +3,7 @@ import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import { z } from 'zod';
 import type { Config } from './config.js';
 import type { Mailer } from './mailer.js';
+import { minTestDays, scheduleBody, setMinTestDays, testDaysBody } from './schedule-service.js';
 import { runDueEmails } from './scheduler.js';
 import { deleteUserAsAdmin, editUser, overview, userDetail, usersList } from './admin-service.js';
 import { knownSubjects } from './learner-routes.js';
@@ -20,6 +21,8 @@ const editBody = z
     parentEmail: z.string().trim().email().max(254),
     questionsPerDay: z.number().int().min(3).max(30),
     subjectIds: z.array(z.string()).min(1).max(10),
+    testDays: testDaysBody,
+    emails: scheduleBody,
   })
   .partial()
   .strict()
@@ -49,6 +52,19 @@ export function registerAdminRoutes(app: FastifyInstance, store: Store, requireU
     if (!(await requireAdmin(req, reply))) return;
     if (!email.mailer) return reply.code(503).send({ error: 'no_mailer' });
     return runDueEmails({ store, config: email.config, mailer: email.mailer, log: (msg) => req.log.info(msg) }, new Date());
+  });
+
+  // The fewest test days a week anyone may choose (the default is 4).
+  app.get('/api/admin/config', async (req, reply) => {
+    if (!(await requireAdmin(req, reply))) return;
+    return { minTestDays: minTestDays(store) };
+  });
+
+  app.put('/api/admin/config', async (req, reply) => {
+    if (!(await requireAdmin(req, reply))) return;
+    const body = z.object({ minTestDays: z.number().int().min(1).max(7) }).strict().parse(req.body);
+    setMinTestDays(store, body.minTestDays);
+    return { minTestDays: minTestDays(store) };
   });
 
   app.get('/api/admin/overview', async (req, reply) => {

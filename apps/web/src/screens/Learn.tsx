@@ -24,7 +24,7 @@ export function Today({ me }: { me: Me }) {
   const today = useLoad(() => api.today());
   if (today.status === 'loading') return <Loading />;
   if (today.status === 'error') return <Failed onRetry={today.reload} />;
-  const { quiz, streak, focus, project } = today.data;
+  const { quiz, streak, focus, project, restDay } = today.data;
 
   return (
     <div className="screen">
@@ -45,7 +45,7 @@ export function Today({ me }: { me: Me }) {
             </span>
           )}
         </div>
-        <QuizCard quiz={quiz} />
+        {restDay ? <RestDayCard /> : <QuizCard quiz={quiz} />}
         {project && <ProjectCard project={project} />}
         {focus.length > 0 && (
           <div className="card">
@@ -57,6 +57,18 @@ export function Today({ me }: { me: Me }) {
         )}
       </div>
       <TabBar current="/today" />
+    </div>
+  );
+}
+
+function RestDayCard() {
+  return (
+    <div className="card dark">
+      <div className="label" style={{ color: 'var(--on-hero-muted)' }}>
+        Today’s quiz
+      </div>
+      <div style={{ fontSize: 23, fontWeight: 800, lineHeight: 1.2 }}>Rest day</div>
+      <p style={{ margin: 0 }}>No quiz today. Your streak is safe. You can change your test days in Settings.</p>
     </div>
   );
 }

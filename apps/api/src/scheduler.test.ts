@@ -1,8 +1,10 @@
+import { DEFAULT_SCHEDULE } from '@linkedit/core';
 import { MemorySheetClient, Store } from '@linkedit/store';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { loadConfig } from './config.js';
 import { MemoryMailer } from './mailer.js';
 import { emailKey } from './parent-link.js';
+import { setEmailSchedule } from './schedule-service.js';
 import { runDueEmails } from './scheduler.js';
 import { addSettings, addStudent, addTest, addUser, REPO } from './test-fixtures.js';
 
@@ -115,6 +117,49 @@ describe('scheduled emails', () => {
     it('sends nothing on a weekend to a student on school days', async () => {
       addStudent(store, 'Tobi Okafor', { parentEmail: null, settings: { testDays: 'school' } });
       expect((await run(at('2026-12-19T06:01:00Z'))).sent).toBe(0);
+    });
+
+    it('uses the hour the learner chose, for 3 hours', async () => {
+      const ada = addUser(store, 'Ada Obi');
+      addSettings(store, ada.id, { eveningNudge: false });
+      setEmailSchedule(store, ada.id, { ...DEFAULT_SCHEDULE, morning: { hour: 6, days: [...DEFAULT_SCHEDULE.morning.days] } }, ada.id, THURSDAY('05:00'));
+      expect((await run(THURSDAY('09:05'))).sent).toBe(0);
+      expect((await run(THURSDAY('05:59'))).sent).toBe(0);
+      expect((await run(THURSDAY('06:05'))).sent).toBe(1);
+    });
+
+    it('skips a reminder on a day the learner didn’t choose', async () => {
+      const ada = addUser(store, 'Ada Obi');
+      addSettings(store, ada.id, { eveningNudge: false });
+      setEmailSchedule(store, ada.id, { ...DEFAULT_SCHEDULE, morning: { hour: 7, days: ['mon', 'tue'] } }, ada.id, THURSDAY('05:00'));
+      expect((await run(THURSDAY('07:01'))).sent).toBe(0);
+    });
+
+    it('sends the report on the day and hour chosen for it', async () => {
+      const s = addStudent(store, 'Tobi Okafor', { settings: { morningReminder: false, eveningNudge: false } });
+      addTest(store, s.id, '2026-12-14', 7);
+      setEmailSchedule(store, s.id, { ...DEFAULT_SCHEDULE, report: { hour: 10, day: 'wed' } }, s.id, THURSDAY('05:00'));
+      expect((await run(at('2026-12-19T08:05:00Z'))).sent).toBe(0); // Saturday
+      expect((await run(at('2026-12-16T08:05:00Z'))).sent).toBe(0); // Wednesday 09:05
+      expect((await run(at('2026-12-16T09:05:00Z'))).sent).toBe(1); // Wednesday 10:05
+    });
+
+    it('waits at least 4 days between reports when the report day moves', async () => {
+      const s = addStudent(store, 'Tobi Okafor', { settings: { morningReminder: false, eveningNudge: false } });
+      addTest(store, s.id, '2026-12-14', 7);
+      addTest(store, s.id, '2026-12-22', 6);
+      addTest(store, s.id, '2026-12-28', 8);
+      expect(await run(SATURDAY_0905)).toEqual({ sent: 1, failed: 0 });
+      const sun = { ...DEFAULT_SCHEDULE, report: { hour: 9, day: 'sun' as const } };
+      setEmailSchedule(store, s.id, sun, s.id, SATURDAY_0905);
+      expect(await run(at('2026-12-20T08:05:00Z'))).toEqual({ sent: 0, failed: 0 });
+      expect(await run(at('2026-12-27T08:05:00Z'))).toEqual({ sent: 1, failed: 0 });
+      const wed = { ...DEFAULT_SCHEDULE, report: { hour: 9, day: 'wed' as const } };
+      setEmailSchedule(store, s.id, wed, s.id, at('2026-12-27T08:05:00Z'));
+      expect(await run(at('2026-12-30T08:05:00Z'))).toEqual({ sent: 0, failed: 0 });
+      const thu = { ...DEFAULT_SCHEDULE, report: { hour: 9, day: 'thu' as const } };
+      setEmailSchedule(store, s.id, thu, s.id, at('2026-12-30T08:05:00Z'));
+      expect(await run(at('2026-12-31T08:05:00Z'))).toEqual({ sent: 1, failed: 0 });
     });
 
     it('uses the learner’s own time zone', async () => {

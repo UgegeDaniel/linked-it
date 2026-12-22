@@ -1,7 +1,8 @@
-import { ageBand, localDateKey, needsParentApproval } from '@linkedit/core';
+import { ageBand, localDateKey, needsParentApproval, type EmailSchedule } from '@linkedit/core';
 import type { Store, User } from '@linkedit/store';
 import { deleteAccount } from './accounts.js';
 import { progress } from './quiz-service.js';
+import { chooseTestDays, emailSchedule, minTestDays, setEmailSchedule, withoutSetBy } from './schedule-service.js';
 import { studentHistory } from './student-test-service.js';
 import { examsOf, tutorName, tutorOf, tutorRow } from './tutor-service.js';
 
@@ -102,6 +103,9 @@ export function userDetail(store: Store, admin: User, user: User, now: Date) {
         }
       : null,
     settings: settings ? { questionsPerDay: settings.questionsPerDay, subjectIds: settings.subjectIds } : null,
+    testDays: settings?.testDays ?? null,
+    emails: settings ? withoutSetBy(emailSchedule(store, user.id)) : null,
+    minTestDays: minTestDays(store),
     progress:
       user.onboardedAt && settings && (type === 'adult' || (type === 'admin' && user.ageBand === 'adult'))
         ? progress(store, user.id, now)
@@ -122,10 +126,12 @@ export interface AdminEdit {
   parentEmail?: string;
   questionsPerDay?: number;
   subjectIds?: string[];
+  testDays?: string;
+  emails?: EmailSchedule;
 }
 
 export type AdminEditError =
-  'cannot_change_self' | 'not_for_students' | 'unusable_account' | 'age_group_change' | 'invalid_date' | 'adults_only' | 'students_only' | 'unknown_subjects';
+  'cannot_change_self' | 'not_for_students' | 'unusable_account' | 'age_group_change' | 'invalid_date' | 'adults_only' | 'students_only' | 'unknown_subjects' | 'bad_test_days' | 'too_few_test_days' | 'no_settings';
 
 /**
  * An admin's change to an account. Every field is checked before anything is written, so a refused
@@ -167,6 +173,9 @@ export function editUser(store: Store, admin: User, user: User, body: AdminEdit,
   if ((body.questionsPerDay !== undefined || body.subjectIds !== undefined) && (!isAdult || !settings)) return 'adults_only';
   const subjectIds = body.subjectIds ? knownSubjects(body.subjectIds) : undefined;
   if (subjectIds && (subjectIds.length === 0 || subjectIds.length !== body.subjectIds!.length)) return 'unknown_subjects';
+  if ((body.testDays !== undefined || body.emails !== undefined) && !settings) return 'no_settings';
+  const days = body.testDays === undefined ? null : chooseTestDays(store, body.testDays, settings!.testDays);
+  if (days && 'error' in days) return days.error;
 
   // --- Then write, noting what changed ---
   const changes: Record<string, [unknown, unknown]> = {};
@@ -201,6 +210,15 @@ export function editUser(store: Store, admin: User, user: User, body: AdminEdit,
       student.parentEmail = email;
     }
     store.students.save(student);
+  }
+  if (settings && days) {
+    note('testDays', settings.testDays, days.days);
+    settings.testDays = days.days;
+    store.settings.save(settings);
+  }
+  if (body.emails) {
+    note('emails', withoutSetBy(emailSchedule(store, user.id)), body.emails);
+    setEmailSchedule(store, user.id, body.emails, admin.id, now);
   }
   if (settings && (body.questionsPerDay !== undefined || subjectIds)) {
     if (body.questionsPerDay !== undefined) {

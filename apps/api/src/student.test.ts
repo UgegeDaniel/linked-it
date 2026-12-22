@@ -136,6 +136,9 @@ describe('student sign-up', () => {
     expect(sent.to).toBe('ngozi@example.test');
     expect(sent.subject).toBe('Tobi wants to practise for WAEC and JAMB on linkedIt');
     expect(sent.text).toContain('Because Tobi is under 18');
+    // The report day can be changed, so the email doesn't promise Saturday.
+    expect(sent.text).toContain('A progress email to you every week');
+    expect(sent.text).not.toContain('Saturday');
     const token = linkIn(sent.text)!;
     expect(token).toBeTruthy();
 

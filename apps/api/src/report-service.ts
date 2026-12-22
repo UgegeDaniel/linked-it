@@ -1,11 +1,12 @@
-import { addDays, daysFrom, examSubject, isTestDay, localDateKey, weekdayName } from '@linkedit/core';
+import { addDays, daysFrom, examSubject, isTestDay, localDateKey, weekdayName, weekdayOf, WEEKDAYS } from '@linkedit/core';
 import type { Store, User } from '@linkedit/store';
 import { DEFAULT_TZ, isFinal, learnerSettings, percentOf } from './quiz-service.js';
+import { emailSchedule } from './schedule-service.js';
 import { overdueDays } from './student-test-service.js';
 import { describeSetup, hardTopics, tutorRow } from './tutor-service.js';
 
-// The Saturday report (P2) and the parent's full report page: the seven days before the send,
-// Saturday to Friday, against the seven days before that.
+// The weekly report (P2) and the parent's full report page: the seven days before the report day
+// (Saturday to Friday by default), against the seven days before that.
 
 export interface ReportDay {
   date: string;
@@ -95,14 +96,16 @@ function weekStats(store: Store, student: User, from: string, now: Date): WeekSt
 }
 
 /**
- * The first day of the report's week, in the student's time zone: the Saturday a week before the latest Saturday.
- * On the Saturday it is sent that is seven days back; a link opened later in the week still shows the same week.
+ * The first day of the report's week, in the student's time zone: a week before the latest report day
+ * (Saturday unless changed). On the report day that is seven days back; a link opened later in the week
+ * still shows the same week.
  */
 function reportFrom(store: Store, student: User, now: Date): string {
   const tz = learnerSettings(store, student.id).settings?.timeZone ?? DEFAULT_TZ;
   const today = localDateKey(now, tz);
-  const sinceSaturday = (new Date(`${today}T12:00:00Z`).getUTCDay() + 1) % 7;
-  return addDays(today, -sinceSaturday - 7);
+  const day = emailSchedule(store, student.id).report.day;
+  const sinceReportDay = (WEEKDAYS.indexOf(weekdayOf(today)) - WEEKDAYS.indexOf(day) + 7) % 7;
+  return addDays(today, -sinceReportDay - 7);
 }
 
 /** What changed in the student's test this week, oldest first: applied requests and the tutor's own changes. */
@@ -126,10 +129,10 @@ function tutorUpdates(store: Store, student: User, firstName: string, from: stri
   return updates.sort((a, b) => a.at.getTime() - b.at.getTime()).map((u) => u.text);
 }
 
-/** When the report for this week went out: now on the Saturday itself, else midday that Saturday (UTC; only the date matters). */
+/** When the report for this week went out: now on the report day itself, else midday that day (UTC; only the date matters). */
 function sentAt(from: string, now: Date): Date {
-  const saturday = new Date(`${addDays(from, 7)}T12:00:00Z`);
-  return now < saturday ? now : saturday;
+  const reportDay = new Date(`${addDays(from, 7)}T12:00:00Z`);
+  return now < reportDay ? now : reportDay;
 }
 
 /** The week's report, or null when the week had no test day for this student. */
