@@ -10,6 +10,7 @@ import { OAuth2Client } from 'google-auth-library';
 import { z } from 'zod';
 import type { Config } from './config.js';
 import { registerAdminRoutes } from './admin-routes.js';
+import { registerEmailRoutes } from './email-routes.js';
 import { registerLearnerRoutes } from './learner-routes.js';
 import { mailerFor, type Mailer } from './mailer.js';
 import { ProjectError } from './project-service.js';
@@ -182,7 +183,8 @@ export function buildApp(config: Config, store: Store, mailer?: Mailer | null) {
   registerLearnerRoutes(app, store, requireUser);
   registerStudentRoutes(app, store, config, sender, requireUser);
   registerTutorRoutes(app, store, config, sender, requireUser);
-  registerAdminRoutes(app, store, requireUser);
+  registerAdminRoutes(app, store, requireUser, { config, mailer: sender });
+  registerEmailRoutes(app, store, config);
 
   // --- Built web app (production image) ---
   if (config.WEB_DIST && existsSync(config.WEB_DIST)) {

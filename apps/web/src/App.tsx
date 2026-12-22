@@ -11,6 +11,7 @@ import { Settings } from './screens/Settings';
 import { About, Landing, Setup, StudentHandoff, TooYoung, Welcome } from './screens/SignUp';
 import { Consent, StudentExams, StudentParent, StudentSubjects, StudentWaiting } from './screens/Student';
 import { sendPending, setPendingUser, StudentExtra, StudentHistoryScreen, StudentResults, StudentReview, StudentTest, StudentToday } from './screens/StudentTest';
+import { ReportPage, StopEmails } from './screens/Report';
 import { AddTutor, MyTutor, ParentChange, TutorHome, TutorRequests, TutorReview, TutorSignup, TutorStudentScreen } from './screens/Tutor';
 import { Failed, Loading, setAdminTab } from './ui';
 import { atLeast } from './useLoad';
@@ -33,8 +34,8 @@ const under = (path: string, list: string[]) => list.some((p) => path === p || p
 
 /** Where a person may be, given who they are; null means the path is fine. */
 export function redirectFor(me: Me | null, path: string): string | null {
-  // A parent's approval or change link opens for anyone, signed in or not.
-  if (path.startsWith('/consent/') || path.startsWith('/parent/')) return null;
+  // A parent's approval or change link, the full report and stopping an email open for anyone, signed in or not.
+  if (['/consent/', '/parent/', '/report/', '/stop/'].some((p) => path.startsWith(p))) return null;
   if (!me) return SIGNED_OUT_PATHS.includes(path) ? null : '/';
   if (!me.onboarded) {
     if (me.student?.stage === 'waiting') return path === '/onboarding/waiting' ? null : '/onboarding/waiting';
@@ -115,6 +116,10 @@ export function App() {
     if (consent) return <Consent key={consent.token} token={consent.token!} />;
     const parent = match('/parent/:token', path);
     if (parent) return <ParentChange key={parent.token} token={parent.token!} />;
+    const report = match('/report/:token', path);
+    if (report) return <ReportPage key={report.token} token={report.token!} />;
+    const stop = match('/stop/:token', path);
+    if (stop) return <StopEmails key={stop.token} token={stop.token!} />;
 
     if (!me) {
       if (path === '/too-young') return <TooYoung />;

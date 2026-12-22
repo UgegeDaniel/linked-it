@@ -236,6 +236,13 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--r
 .week.compact .week-due { margin-top: 4px; font-size: 9px; line-height: 10px; }
 .mark { width: 9px; height: 9px; box-sizing: border-box; border-radius: 3px; }
 .week.compact .mark { width: 10px; height: 10px; }
+.report-day { display: flex; flex-direction: column; gap: 3px; }
+.report-day.done { background: var(--tint); color: var(--tint-ink); }
+.report-day.missed { background: var(--warn-bg); color: var(--warn-ink); }
+.report-score { font-size: 12px; }
+.bar-row.report-subject { grid-template-columns: minmax(0, 1fr) 52px 64px; }
+.report-day.missed .report-score { font-size: 9.5px; }
+.report-history { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 14px; font-weight: 600; }
 .mark.done { background: var(--ring-b); }
 .mark.late { border: 2px solid var(--ring-a); background: var(--warn-bg); }
 .mark.today { border: 2px solid var(--on-accent); }

@@ -147,6 +147,20 @@ describe('admin', () => {
       expect(o.active7d).toBeGreaterThanOrEqual(2);
     });
 
+    it('counts scheduled emails sent in the last 7 days', async () => {
+      const a = admin();
+      const at = (days: number) => new Date(Date.now() - days * DAY);
+      store.sends.insertMany([
+        { kind: 'report', userId: 'x', forDate: '', key: '', at: at(1) },
+        { kind: 'morning', userId: 'x', forDate: '', key: '', at: at(2) },
+        { kind: 'morning', userId: 'y', forDate: '', key: '', at: at(3) },
+        { kind: 'evening', userId: 'x', forDate: '', key: '', at: at(9) },
+        { kind: 'report-stopped', userId: 'x', forDate: '', key: 'k', at: at(1) },
+      ]);
+      const o = (await a.call('GET', '/api/admin/overview')).json();
+      expect(o.emails7d).toEqual({ report: 1, morning: 2, evening: 0 });
+    });
+
     it('shows one user with progress and their latest 20 sign-ins', async () => {
       const a = admin();
       const b = person('Bola');

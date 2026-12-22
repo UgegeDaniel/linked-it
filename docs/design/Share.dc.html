@@ -8,20 +8,22 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Edu+VIC+WA+NT+Hand:wght@400..700&display=swap" rel="stylesheet">
 <style>
 body{margin:0}
 a{color:#2E6F73}a:hover{color:#0F3D3E}
 textarea:focus{outline:none;border-color:#2E6F73;box-shadow:0 0 0 3px #E3EFEF}
+.bglayer{background-image:url(/_blob/8bbd1fc0a5b8f8ed3149b3a650c2a489);background-size:cover;background-position:60% 30%;opacity:.16}
 </style>
 </helmet>
-<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F5F1EA; color: #0A0F14; font-family: Manrope, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F5F1EA; color: #0A0F14; font-family: Manrope, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden; position: relative; isolation: isolate">
+<div class="bglayer" aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; pointer-events: none"></div>
 <div style="flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 28px 20px 12px; overflow: hidden">
 <div style="display: flex; align-items: center; gap: 12px; background: #E3EFEF; border-radius: 16px; padding: 12px 14px">
 <div style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #2E6F73; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></div>
 <div style="font-size: 14px; line-height: 1.4"><b>Project handed in.</b> Score 83, Merit. It's saved to your past weeks.</div>
 </div>
-<h1 style="margin: 6px 0 0; font-size: 26px; font-weight: 800; letter-spacing: -0.02em">Share what you built?</h1>
+<h1 style="margin: 6px 0 0; font-size: 26px; font-family: 'Edu VIC WA NT Hand', Manrope, cursive; font-weight: 700; letter-spacing: 0">Share what you built?</h1>
 <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #5C6B6E">We drafted a LinkedIn post for you. Edit it freely; nothing is posted until you press Publish.</p>
 <div style="display: flex; flex-direction: column; gap: 6px"><label for="post" style="font-size: 13.5px; font-weight: 700">Your post</label>
 <textarea id="post" rows="13" style="box-sizing: border-box; width: 100%; border: 1.5px solid #E6DED2; border-radius: 14px; padding: 14px; font: 500 14px/1.55 Manrope, sans-serif; color: #0A0F14; background: #FFFFFF; resize: none">This week I finished a SQL project on a public video game sales dataset.

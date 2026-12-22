@@ -132,6 +132,21 @@ describe('Store', () => {
     expect(again.adminLog.rows).toEqual([entry]);
   });
 
+  it('keeps scheduled email sends and tutors\' test changes in their own tabs', async () => {
+    const { sheet, store } = await openStore();
+    expect(sheet.data.get('App Sends')![0]).toEqual(['Kind', 'UserID', 'ForDate', 'Key', 'At']);
+    expect(sheet.data.get('App Test Changes')![0]).toEqual(['ID', 'StudentID', 'By', 'Summary', 'At']);
+    const send = { kind: 'report-stopped' as const, userId: 'a', forDate: '2026-12-19', key: 'k1', at: new Date('2026-12-19T08:05:00Z') };
+    const change = { id: 'c1', studentId: 'a', by: 't', summary: '40 questions on school days', at: new Date('2026-12-18T10:00:00Z') };
+    store.sends.insert(send);
+    store.testChanges.insert(change);
+    await store.flush();
+    const again = new Store(sheet, { minWriteGapMs: 0 });
+    await again.open();
+    expect(again.sends.rows).toEqual([send]);
+    expect(again.testChanges.rows).toEqual([change]);
+  });
+
   it('adds new columns to an older tab header, keeping its rows, so they read back after a restart', async () => {
     const old = ['UserID', 'QuestionsPerDay', 'SubjectIDs', 'MorningReminder', 'EveningNudge', 'TimeZone'];
     const { sheet, store } = await openStore({ 'App Settings': [old, ['a', '12', 'data-analysis', 'TRUE', 'FALSE', 'Africa/Lagos']] });

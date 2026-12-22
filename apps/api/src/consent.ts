@@ -1,5 +1,5 @@
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
-import { examName, examSubject, STUDENT_QUESTIONS_PER_DAY } from '@linkedit/core';
+import { examName, examSubject, STUDENT_QUESTIONS_PER_DAY, type Palette } from '@linkedit/core';
 import type { Student, User } from '@linkedit/store';
 import type { Email } from './mailer.js';
 
@@ -59,19 +59,27 @@ const longDate = (iso: string) =>
     timeZone: 'UTC',
   });
 
+/** The colours the approval and tutor emails have always used, whatever the learner's theme. */
+const FIXED = { bg: '#F5F1EA', surface: '#FFFFFF', border: '#E6DED2', text: '#0A0F14', primary: '#0F3D3E', onPrimary: '#FFFFFF', accent: '#C6601F', onAccent: '#fff' } as Palette;
+
 const firstWord = (s: string) => s.trim().split(/\s+/)[0] ?? s;
 
-export function button(href: string | null, label: string, primary: boolean): string {
-  const style = primary ? 'background:#0F3D3E;color:#FFFFFF;border:2px solid #0F3D3E' : 'background:#FFFFFF;color:#0F3D3E;border:2px solid #E6DED2';
+/** A button-like link. With a palette it takes the learner's theme; without one, the fixed colours the older emails use. */
+export function button(href: string | null, label: string, primary: boolean, palette?: Palette): string {
+  const p = palette ?? FIXED;
+  const style = primary
+    ? `background:${p.primary};color:${p.onPrimary};border:2px solid ${p.primary}`
+    : `background:${p.surface};color:${p.primary};border:2px solid ${p.border}`;
   const inner = `<span style="display:inline-block;padding:12px 18px;border-radius:12px;font-weight:800;text-decoration:none;${style}">${escape(label)}</span>`;
   return href ? `<a href="${escape(href)}" style="text-decoration:none">${inner}</a>` : inner;
 }
 
-export function page(body: string): string {
-  return `<!doctype html><html><body style="margin:0;background:#F5F1EA;font-family:Manrope,Segoe UI,Arial,sans-serif;color:#0A0F14">
+export function page(body: string, palette?: Palette): string {
+  const p = palette ?? FIXED;
+  return `<!doctype html><html><body style="margin:0;background:${p.bg};font-family:Manrope,Segoe UI,Arial,sans-serif;color:${p.text}">
 <div style="max-width:520px;margin:0 auto;padding:24px 20px">
-<div style="font-weight:800;font-size:18px;margin-bottom:16px"><span style="display:inline-block;width:28px;height:28px;border-radius:8px;background:#C6601F;color:#fff;text-align:center;line-height:28px;margin-right:8px">L</span>linkedIt</div>
-<div style="background:#FFFFFF;border:1px solid #E6DED2;border-radius:16px;padding:20px;font-size:15px;line-height:1.55">${body}</div>
+<div style="font-weight:800;font-size:18px;margin-bottom:16px"><span style="display:inline-block;width:28px;height:28px;border-radius:8px;background:${p.accent};color:${palette ? p.onAccent : '#fff'};text-align:center;line-height:28px;margin-right:8px">L</span>linkedIt</div>
+<div style="background:${p.surface};border:1px solid ${p.border};border-radius:16px;padding:20px;font-size:15px;line-height:1.55">${body}</div>
 </div></body></html>`;
 }
 

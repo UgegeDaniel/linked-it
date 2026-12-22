@@ -319,6 +319,45 @@ export interface AdminOverview {
   tests7d: number;
   testsAll: number;
   averageScore7d: number | null;
+  emails7d: { report: number; morning: number; evening: number };
+}
+
+export interface ReportDay {
+  date: string;
+  letter: string;
+  score: number | null;
+  state: 'done' | 'missed' | 'rest' | 'before';
+}
+
+export interface WeeklyReport {
+  firstName: string;
+  from: string;
+  to: string;
+  done: number;
+  of: number;
+  average: number | null;
+  lastWeekAverage: number | null;
+  firstScore: { day: string; score: number } | null;
+  lastScore: { day: string; score: number } | null;
+  days: ReportDay[];
+  overdue: string[];
+  subjects: { name: string; percent: number | null; change: number | null }[];
+  practise: { topic: string; subject: string } | null;
+  tutorUpdates: string[];
+}
+
+export interface ReportWeek {
+  from: string;
+  done: number;
+  of: number;
+  average: number | null;
+  subjects: { name: string; percent: number | null }[];
+}
+
+export interface StopInfo {
+  kind: 'report' | 'morning' | 'evening';
+  firstName: string;
+  stopped: boolean;
 }
 
 export interface AdminUserRow {
@@ -461,5 +500,9 @@ export const api = {
     call<{ firstName: string; tutorName: string; test: TestSetup; subjects: TestSubject[] }>('GET', `/api/parent/${encodeURIComponent(token)}`),
   parentChange: (token: string, body: { questionsPerDay: number; focusSubjectIds: string[]; note: string }) =>
     call<{ test: TestSetup; tutorName: string }>('POST', `/api/parent/${encodeURIComponent(token)}`, body),
+  report: (token: string) => call<{ report: WeeklyReport | null; history: ReportWeek[] }>('GET', `/api/report/${encodeURIComponent(token)}`),
+  stopInfo: (token: string) => call<StopInfo>('GET', `/api/stop/${encodeURIComponent(token)}`),
+  runDueEmails: () => call<{ sent: number; failed: number }>('POST', '/api/admin/emails/run', {}),
+  stop: (token: string) => call<{ ok: true }>('POST', `/api/stop/${encodeURIComponent(token)}`, {}),
   logout: () => fetch('/auth/logout', { method: 'POST', credentials: 'include' }),
 };

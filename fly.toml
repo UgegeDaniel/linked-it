@@ -6,6 +6,7 @@ primary_region = "lhr"
 [env]
   NODE_ENV = "production"
   PORT = "8080"
+  SCHEDULED_EMAILS = "on"
 
 [http_service]
   internal_port = 8080

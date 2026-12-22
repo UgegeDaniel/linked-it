@@ -1,6 +1,9 @@
 import type { Store, User } from '@linkedit/store';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import { z } from 'zod';
+import type { Config } from './config.js';
+import type { Mailer } from './mailer.js';
+import { runDueEmails } from './scheduler.js';
 import { deleteUserAsAdmin, editUser, overview, userDetail, usersList } from './admin-service.js';
 import { knownSubjects } from './learner-routes.js';
 
@@ -23,7 +26,7 @@ const editBody = z
   .refine((b) => Object.keys(b).length > 0, 'Nothing to change');
 
 /** The admin view: every account, their sign-ins and progress, and the app's totals. Admins only. */
-export function registerAdminRoutes(app: FastifyInstance, store: Store, requireUser: RequireUser) {
+export function registerAdminRoutes(app: FastifyInstance, store: Store, requireUser: RequireUser, email: { config: Config; mailer: Mailer | null }) {
   async function requireAdmin(req: FastifyRequest, reply: FastifyReply) {
     const user = await requireUser(req, reply);
     if (!user) return null;
@@ -40,6 +43,13 @@ export function registerAdminRoutes(app: FastifyInstance, store: Store, requireU
     if (!user) reply.code(404).send({ error: 'not_found' });
     return user ?? null;
   }
+
+  // Sends whatever scheduled emails are due right now, as the 5-minute timer would. Works where the timer is off (local runs).
+  app.post('/api/admin/emails/run', async (req, reply) => {
+    if (!(await requireAdmin(req, reply))) return;
+    if (!email.mailer) return reply.code(503).send({ error: 'no_mailer' });
+    return runDueEmails({ store, config: email.config, mailer: email.mailer, log: (msg) => req.log.info(msg) }, new Date());
+  });
 
   app.get('/api/admin/overview', async (req, reply) => {
     if (!(await requireAdmin(req, reply))) return;

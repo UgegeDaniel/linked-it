@@ -4,6 +4,8 @@ import { GoogleSheetClient, Store } from '@linkedit/store';
 import { buildApp } from './app.js';
 import { ZodError } from 'zod';
 import { loadConfig, type Config } from './config.js';
+import { mailerFor } from './mailer.js';
+import { startScheduler } from './scheduler.js';
 
 /** Stops with one plain line saying what is wrong, never printing a setting's value. */
 function fail(message: string): never {
@@ -43,9 +45,15 @@ await store.open().catch((err: Error) =>
   fail(`could not open the Google Sheet ${config.SHEET_ID}: ${err.message}. Check the sheet is shared with the service account as Editor.`),
 );
 const app = buildApp(config, store);
+// The Saturday report and reminders go out on their own only where SCHEDULED_EMAILS=on (the live server), and only through real Gmail.
+const stopScheduler =
+  config.SCHEDULED_EMAILS === 'on' && config.SMTP_USER && config.SMTP_PASS
+    ? startScheduler({ store, config, mailer: mailerFor(config, (msg) => app.log.info(msg))!, log: (msg) => app.log.info(msg) })
+    : () => {};
 app.log.info(`Sheet loaded: ${store.content.questions.length} active questions, ${store.users.rows.length} accounts`);
 
 const shutdown = async () => {
+  stopScheduler();
   await app.close();
   await store.close(); // waits for pending sheet writes
   process.exit(0);

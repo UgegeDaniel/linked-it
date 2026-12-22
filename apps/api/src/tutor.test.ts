@@ -292,6 +292,27 @@ describe('tutors and change requests', () => {
     expect((await app.inject({ method: 'GET', url: `/api/parent/${token}` })).statusCode).toBe(410);
   });
 
+  it('records a tutor changing a test directly, for the Saturday report', async () => {
+    const s = student();
+    const t = await tutor();
+    await s.call('POST', '/api/student/tutor', { code: t.code });
+    expect((await t.call('PUT', `/api/tutor/students/${s.id}/test`, { questionsPerDay: 40, focusSubjectIds: ['chemistry'], testDays: 'school' })).statusCode).toBe(200);
+    expect(store.testChanges.rows).toEqual([
+      { id: expect.any(String), studentId: s.id, by: t.id, summary: '40 questions on school days, more Chemistry', at: THURSDAY },
+    ]);
+  });
+
+  it('removes a deleted student’s sends and test changes', async () => {
+    const s = student();
+    const t = await tutor();
+    await s.call('POST', '/api/student/tutor', { code: t.code });
+    await t.call('PUT', `/api/tutor/students/${s.id}/test`, { questionsPerDay: 40, focusSubjectIds: [], testDays: 'every' });
+    store.sends.insert({ kind: 'morning', userId: s.id, forDate: '2026-12-17', key: '', at: THURSDAY });
+    expect((await s.call('DELETE', '/api/me')).statusCode).toBe(200);
+    expect(store.testChanges.rows).toEqual([]);
+    expect(store.sends.rows).toEqual([]);
+  });
+
   it("gives a deleted tutor's students back to the default tutor", async () => {
     const s = student();
     const t = await tutor();
