@@ -11,7 +11,7 @@ import {
 } from '@linkedit/core';
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { ratingClass, RATING_LABEL } from '../rating-text';
-import { PassMarksEditor, SubjectResults } from '../SubjectResults';
+import { ResultsAndPassMarks } from '../SubjectResults';
 import {
   api,
   ApiError,
@@ -584,10 +584,12 @@ export function TutorStudentScreen({ id }: { id: string }) {
             Not enough answers yet to tell.
           </p>
         )}
-        <h2 className="label muted">Results by subject</h2>
-        <SubjectResults load={(range) => api.tutorStudentResults(id, range)} who={firstName(s.name)} />
-        <h2 className="label muted">Pass marks</h2>
-        <PassMarksEditor load={() => api.tutorPassMarks(id)} save={(change) => api.tutorSetPassMarks(id, change)} />
+        <ResultsAndPassMarks
+          who={firstName(s.name)}
+          loadResults={(range) => api.tutorStudentResults(id, range)}
+          loadMarks={() => api.tutorPassMarks(id)}
+          saveMarks={(change) => api.tutorSetPassMarks(id, change)}
+        />
         <h2 className="label muted">Daily test</h2>
         <Now setup={test} />
         {s.parentChoiceUntil ? (

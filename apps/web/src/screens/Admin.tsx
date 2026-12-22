@@ -15,7 +15,7 @@ import {
 import { Link, navigate } from '../router';
 import { Avatar, Failed, firstName, Icon, Loading, Stepper, Switch, TabBar, useConfirm } from '../ui';
 import { ratingClass, RATING_LABEL } from '../rating-text';
-import { PassMarksEditor, SubjectResults } from '../SubjectResults';
+import { ResultsAndPassMarks } from '../SubjectResults';
 import { EmailTimesEditor, TestDaysPicker } from '../Schedule';
 import { testDaysAllowed } from '../schedule-text';
 import { useLoad } from '../useLoad';
@@ -259,12 +259,12 @@ export function AdminUserScreen({ id }: { id: string }) {
         <Details u={u} />
         <ProgressSummary progress={u.progress} />
         {u.type === 'student' && u.student && (
-          <>
-            <h2 className="label">Results by subject</h2>
-            <SubjectResults load={(range) => api.adminUserResults(u.id, range)} who={firstName(u.name)} />
-            <h2 className="label">Pass marks</h2>
-            <PassMarksEditor load={() => api.adminPassMarks(u.id)} save={(change) => api.adminSetPassMarks(u.id, change)} />
-          </>
+          <ResultsAndPassMarks
+            who={firstName(u.name)}
+            loadResults={(range) => api.adminUserResults(u.id, range)}
+            loadMarks={() => api.adminPassMarks(u.id)}
+            saveMarks={(change) => api.adminSetPassMarks(u.id, change)}
+          />
         )}
         <UserTests tests={u.tests} />
         <SignIns u={u} />

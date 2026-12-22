@@ -12,9 +12,18 @@ const RANGES: { id: ResultsRange; label: string }[] = [
   { id: 'all', label: 'All time' },
 ];
 
-export function SubjectResults({ load, who = 'You' }: { load: (range: ResultsRange) => Promise<SubjectResultsData>; who?: string }) {
+export function SubjectResults({
+  load,
+  who = 'You',
+  version = 0,
+}: {
+  load: (range: ResultsRange) => Promise<SubjectResultsData>;
+  who?: string;
+  /** Bumped when the pass marks change, so the results are read again. */
+  version?: number;
+}) {
   const [range, setRange] = useState<ResultsRange>('30d');
-  const results = useLoad(() => load(range), [range]);
+  const results = useLoad(() => load(range), [range, version]);
   return (
     <section className="results-view" aria-label="Results by subject">
       <div className="chips" role="group" aria-label="Results from">
@@ -125,14 +134,24 @@ function MarkRow({
 }
 
 /** Tutors and admins set a student's pass marks: for all subjects, and for any one subject. Saved together. */
-export function PassMarksEditor({ load, save }: { load: () => Promise<PassMarksData>; save: (change: PassMarksChange) => Promise<PassMarksData> }) {
+export function PassMarksEditor({
+  load,
+  save,
+  onSaved,
+}: {
+  load: () => Promise<PassMarksData>;
+  save: (change: PassMarksChange) => Promise<PassMarksData>;
+  onSaved?: () => void;
+}) {
   const data = useLoad(load);
+  // What the server last returned: the page's load, then each save's answer, so a save needs no second read.
+  const [last, setLast] = useState<PassMarksData | null>(null);
   const [draft, setDraft] = useState<PassMarksData | null>(null);
   const [status, setStatus] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   if (data.status === 'loading') return <Loading label="Loading pass marks" />;
   if (data.status === 'error') return <Failed onRetry={data.reload} />;
-  const saved = data.data;
+  const saved = last ?? data.data;
   const m = draft ?? saved;
   const allMark = m.all ?? m.default;
   const changed = draft !== null && JSON.stringify(draft) !== JSON.stringify(saved);
@@ -146,9 +165,15 @@ export function PassMarksEditor({ load, save }: { load: () => Promise<PassMarksD
     if (!draft) return;
     setSaving(true);
     try {
-      const result = await save({ all: draft.all, subjects: Object.fromEntries(draft.subjects.map((s) => [s.id, s.passMark])) });
-      data.reload();
-      setDraft(result);
+      // Only what changed, so marks nobody touched keep who set them and when.
+      const change: PassMarksChange = {};
+      if (draft.all !== saved.all) change.all = draft.all;
+      const subjects = draft.subjects.filter((s) => s.passMark !== saved.subjects.find((x) => x.id === s.id)?.passMark);
+      if (subjects.length) change.subjects = Object.fromEntries(subjects.map((s) => [s.id, s.passMark]));
+      const result = await save(change);
+      setLast(result);
+      setDraft(null);
+      onSaved?.();
       setStatus('Saved. Results use the new marks straight away.');
     } catch {
       setStatus('Couldn’t save the pass marks. Try again.');
@@ -179,5 +204,28 @@ export function PassMarksEditor({ load, save }: { load: () => Promise<PassMarksD
         {status && <span className="small muted">{status}</span>}
       </div>
     </section>
+  );
+}
+
+/** A student's results with the pass-mark editor below them; saving marks re-reads the results. */
+export function ResultsAndPassMarks({
+  who,
+  loadResults,
+  loadMarks,
+  saveMarks,
+}: {
+  who: string;
+  loadResults: (range: ResultsRange) => Promise<SubjectResultsData>;
+  loadMarks: () => Promise<PassMarksData>;
+  saveMarks: (change: PassMarksChange) => Promise<PassMarksData>;
+}) {
+  const [version, setVersion] = useState(0);
+  return (
+    <>
+      <h2 className="label muted">Results by subject</h2>
+      <SubjectResults load={loadResults} who={who} version={version} />
+      <h2 className="label muted">Pass marks</h2>
+      <PassMarksEditor load={loadMarks} save={saveMarks} onSaved={() => setVersion((v) => v + 1)} />
+    </>
   );
 }
