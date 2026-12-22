@@ -601,3 +601,23 @@ a.banner, a.banner:hover { text-decoration: none; color: var(--text); }
 }
 /* Form controls don't inherit word spacing; the handwriting face needs it. */
 button, input, select, textarea { word-spacing: inherit; }
+/* Results by subject and topic, and ratings against the pass mark. Colours come from the theme so each pairing keeps its contrast. */
+.pill.rating-strong { color: var(--on-primary); background: var(--primary); }
+.pill.rating-passing { color: var(--tint-ink); background: var(--tint); }
+.pill.rating-at-risk { color: var(--warn-ink); background: var(--warn-bg); }
+.pill.rating-failing { color: var(--danger); background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--danger); }
+.segmented { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--soft); }
+.segmented button { flex: 1; min-height: 40px; border: 0; border-radius: 999px; background: transparent; color: var(--text-2); font-weight: 800; font-size: 14px; cursor: pointer; }
+.segmented button[aria-selected='true'] { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
+.results-view { display: flex; flex-direction: column; gap: 12px; }
+.results-summary .stat-value { font-size: 26px; }
+.subject-result summary { list-style: none; cursor: pointer; display: flex; flex-direction: column; gap: 6px; }
+.subject-result summary::-webkit-details-marker { display: none; }
+.subject-result summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; border-radius: 8px; }
+.subject-result[open] summary { padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.topic-results { list-style: none; margin: 0; padding: 0; }
+.topic-results li { display: flex; align-items: center; gap: 10px; padding: 9px 0; font-size: 13.5px; border-bottom: 1px solid var(--border); }
+.topic-results li:last-child { border-bottom: 0; }
+.topic-mark { width: 22px; height: 22px; flex: none; display: inline-grid; place-items: center; border-radius: 50%; font-weight: 900; font-size: 12px; }
+.topic-mark.pass { color: var(--tint-ink); background: var(--tint); }
+.topic-mark.fail { color: var(--warn-ink); background: var(--warn-bg); }

@@ -13,7 +13,9 @@ import {
   type Subject,
 } from '../api';
 import { Link, navigate } from '../router';
-import { Avatar, Failed, Icon, Loading, Stepper, Switch, TabBar, useConfirm } from '../ui';
+import { Avatar, Failed, firstName, Icon, Loading, Stepper, Switch, TabBar, useConfirm } from '../ui';
+import { ratingClass, RATING_LABEL } from '../rating-text';
+import { PassMarksEditor, SubjectResults } from '../SubjectResults';
 import { EmailTimesEditor, TestDaysPicker } from '../Schedule';
 import { testDaysAllowed } from '../schedule-text';
 import { useLoad } from '../useLoad';
@@ -178,6 +180,7 @@ export function AdminOverviewScreen() {
         </div>
         <SendDueEmails />
         <MinTestDays />
+        <DefaultPassMark />
         <Link to="/admin/users" className="btn btn-primary">
           See all users
         </Link>
@@ -221,6 +224,12 @@ export function AdminUsersScreen({ filter = null }: { filter?: PeopleFilter | nu
             <span className="small muted">{u.email}</span>
             <span className="small">
               Signed up {day(u.createdAt)} · {u.testsTaken} {u.testsTaken === 1 ? 'test' : 'tests'}
+              {u.rating && (
+                <>
+                  {' '}
+                  <span className={ratingClass(u.rating)}>{RATING_LABEL[u.rating]}</span>
+                </>
+              )}
             </span>
             <span className="small">
               Last sign-in: {when(u.lastSignInAt)}. Last active: {when(u.lastSeenAt)}
@@ -249,6 +258,14 @@ export function AdminUserScreen({ id }: { id: string }) {
         <Header back="/admin/users" label="Users" title={u.name} />
         <Details u={u} />
         <ProgressSummary progress={u.progress} />
+        {u.type === 'student' && u.student && (
+          <>
+            <h2 className="label">Results by subject</h2>
+            <SubjectResults load={(range) => api.adminUserResults(u.id, range)} who={firstName(u.name)} />
+            <h2 className="label">Pass marks</h2>
+            <PassMarksEditor load={() => api.adminPassMarks(u.id)} save={(change) => api.adminSetPassMarks(u.id, change)} />
+          </>
+        )}
         <UserTests tests={u.tests} />
         <SignIns u={u} />
         {u.testDays !== null && u.emails && (
@@ -357,6 +374,43 @@ function MinTestDays() {
             <div className="small muted">At most {7 - n} rest days</div>
           </div>
           <Stepper label="Fewest test days a week" value={n} min={1} max={7} onChange={(next) => void change(next)} />
+        </div>
+      </div>
+      {status && <span className="small muted">{status}</span>}
+    </>
+  );
+}
+
+/** The pass mark for every student without one of their own. */
+function DefaultPassMark() {
+  const data = useLoad(() => api.adminConfig());
+  const [value, setValue] = useState<number | null>(null);
+  const [status, setStatus] = useState<string | null>(null);
+  if (data.status !== 'ready') return null;
+  const n = value ?? data.data.passMark;
+
+  async function change(next: number) {
+    setValue(next);
+    setStatus(null);
+    try {
+      await api.adminSetConfig({ passMark: next });
+      setStatus('Saved. Students without their own pass mark are rated against it now.');
+    } catch {
+      setValue(null);
+      setStatus('Couldn’t save that. Try again.');
+    }
+  }
+
+  return (
+    <>
+      <h2 className="label">Pass mark</h2>
+      <div className="list">
+        <div className="list-row">
+          <div style={{ flex: 1 }}>
+            <div className="title">Default pass mark</div>
+            <div className="small muted">{n}%, unless a tutor or admin sets one for the student</div>
+          </div>
+          <Stepper label="Default pass mark" value={n} min={1} max={100} step={5} onChange={(next) => void change(next)} />
         </div>
       </div>
       {status && <span className="small muted">{status}</span>}
