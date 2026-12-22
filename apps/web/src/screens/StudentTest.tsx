@@ -436,11 +436,6 @@ export function StudentTest({ quizId }: { quizId: string }) {
               </span>
             )}
             {q.topicName && <span className="pill soft">{q.topicName}</span>}
-            {!q.source && (
-              <span className="muted" style={{ fontWeight: 700 }}>
-                Original, in past-paper style
-              </span>
-            )}
           </div>
         )}
         <h1 style={{ fontSize: 21, lineHeight: 1.4, fontWeight: 800, margin: 0, whiteSpace: 'pre-line' }}>{q.prompt}</h1>

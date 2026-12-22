@@ -821,7 +821,6 @@ export function parseProjects(rows: string[][], subjects: Subject[], skipped: Co
   return out;
 }
 
-/** Reads the question bank. Only rows with Status 'Active' and a Correct Answer matching an option are used. */
 /** "WASSCE, 2009" from the Exam and Year cells, or '' unless both are there and the year is four digits. */
 function sourceOf(exam: string, year: string): string {
   const e = exam.trim();
@@ -829,6 +828,7 @@ function sourceOf(exam: string, year: string): string {
   return e && /^\d{4}$/.test(y) ? `${e}, ${y}` : '';
 }
 
+/** Reads the question bank. Only rows with Status 'Active' and a Correct Answer matching an option are used. */
 export function parseContent(repo: string[][], notes: string[][]): Content {
   const [header = [], ...body] = repo;
   const col = new Map(header.map((h, i) => [h.trim().toLowerCase(), i]));

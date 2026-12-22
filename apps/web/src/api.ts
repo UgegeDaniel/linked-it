@@ -152,7 +152,7 @@ export interface StartedQuiz {
     chosenKey: string | null;
     subjectName: string;
     topicName: string;
-    /** The past paper, as "WAEC 2019"; '' for original questions. */
+    /** Where it comes from, as "WASSCE, 2009" or "LinkedIt, 2026" for our own; '' when the sheet doesn't say. */
     source: string;
     prompt: string;
     options: { key: string; text: string }[];
