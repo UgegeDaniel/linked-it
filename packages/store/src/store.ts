@@ -260,8 +260,8 @@ export interface Question {
   /** The study note for this question, from the Study Notes tab ('' if none). */
   note: string;
   /**
-   * The past paper it comes from, as "WAEC 2019", from the Repo tab's optional Exam and Year columns;
-   * '' for original questions. Only fill these for real past questions the app may use.
+   * Where it comes from, as "WASSCE, 2009", from the Repo tab's optional Exam and Year columns: a real past
+   * paper, or "LinkedIt, 2026" for questions we wrote. '' when either is missing or the year isn't a year.
    */
   source: string;
 }
@@ -859,6 +859,13 @@ export function parseProjects(rows: string[][], subjects: Subject[], skipped: Co
   return out;
 }
 
+/** "WASSCE, 2009" from the Exam and Year cells, or '' unless both are there and the year is four digits. */
+function sourceOf(exam: string, year: string): string {
+  const e = exam.trim();
+  const y = year.trim();
+  return e && /^\d{4}$/.test(y) ? `${e}, ${y}` : '';
+}
+
 /** Reads the question bank. Only rows with Status 'Active' and a Correct Answer matching an option are used. */
 export function parseContent(repo: string[][], notes: string[][]): Content {
   const [header = [], ...body] = repo;
@@ -911,7 +918,7 @@ export function parseContent(repo: string[][], notes: string[][]): Content {
       answerKey: answer.key,
       explanation: get(r, 'Explanation'),
       note: noteByPrompt.get(prompt) ?? '',
-      source: /^\d{4}$/.test(get(r, 'Year')) && get(r, 'Exam') ? `${get(r, 'Exam')} ${get(r, 'Year')}` : '',
+      source: sourceOf(get(r, 'Exam'), get(r, 'Year')),
     });
   });
 

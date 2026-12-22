@@ -367,9 +367,11 @@ describe('parseContent: past-paper source', () => {
         ['Q1', 'a', 'b', 'a', 'Mathematics', 'q1', 'Active', 'WAEC', '2019'],
         ['Q2', 'a', 'b', 'a', 'Mathematics', 'q2', 'Active', '', ''],
         ['Q3', 'a', 'b', 'a', 'Mathematics', 'q3', 'Active', 'WAEC', 'recent'],
+        ['Q4', 'a', 'b', 'a', 'Mathematics', 'q4', 'Active', ' LinkedIt ', ' 2026 '],
       ],
       [],
     );
-    expect(questions.map((q) => q.source)).toEqual(['WAEC 2019', '', '']);
+    // Shown on the question as written: "WAEC, 2019"; our own questions read "LinkedIt, 2026".
+    expect(questions.map((q) => q.source)).toEqual(['WAEC, 2019', '', '', 'LinkedIt, 2026']);
   });
 });
