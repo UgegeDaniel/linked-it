@@ -1,7 +1,7 @@
 import { ageBand, localDateKey, needsParentApproval, type EmailSchedule } from '@linkedit/core';
-import type { Store, User } from '@linkedit/store';
+import type { Quiz, SendRecord, Store, User } from '@linkedit/store';
 import { deleteAccount } from './accounts.js';
-import { progress } from './quiz-service.js';
+import { itemsOf, percentOf, progress, quizSummary } from './quiz-service.js';
 import { chooseTestDays, emailSchedule, minTestDays, setEmailSchedule, withoutSetBy } from './schedule-service.js';
 import { studentHistory } from './student-test-service.js';
 import { examsOf, tutorName, tutorOf, tutorRow } from './tutor-service.js';
@@ -27,8 +27,23 @@ function signInsOf(store: Store, userId: string) {
   return store.signIns.rows.filter((s) => s.userId === userId).sort((a, b) => b.at.getTime() - a.at.getTime());
 }
 
+export type UserGroup = 'new' | 'active-today' | 'active-7d';
+
+/** The overview's "Signed up" and "Active" cards, per person: the card counts and the lists it opens come from here. */
+function groupsOf(user: User, now: Date): UserGroup[] {
+  const weekAgo = now.getTime() - 7 * DAY_MS;
+  const groups: UserGroup[] = [];
+  if (user.createdAt.getTime() >= weekAgo) groups.push('new');
+  if (user.lastSeenAt && localDateKey(user.lastSeenAt, ZONE) === localDateKey(now, ZONE)) groups.push('active-today');
+  if (user.lastSeenAt && user.lastSeenAt.getTime() >= weekAgo) groups.push('active-7d');
+  return groups;
+}
+
+/** A test that was submitted and marked: the only ones the admin lists, counts or opens. */
+const isFinished = (q: Quiz) => q.submittedAt !== null && q.correct !== null;
+
 /** One row of the users list. */
-export function userRow(store: Store, user: User) {
+export function userRow(store: Store, user: User, now: Date) {
   const last = signInsOf(store, user.id)[0];
   return {
     id: user.id,
@@ -40,27 +55,102 @@ export function userRow(store: Store, user: User) {
     lastSeenAt: iso(user.lastSeenAt),
     lastDevice: last?.device ?? null,
     lastPlace: last?.place ?? null,
+    groups: groupsOf(user, now),
+    testsTaken: store.quizzes.rows.filter((q) => q.userId === user.id && isFinished(q)).length,
   };
 }
 
-export function usersList(store: Store) {
-  return [...store.users.rows].sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime()).map((u) => userRow(store, u));
+export function usersList(store: Store, now: Date) {
+  return [...store.users.rows].sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime()).map((u) => userRow(store, u, now));
+}
+
+const TEST_LIST_CAP = 500;
+
+/** One finished test as the admin lists it. Reads only: nothing is graded or closed. */
+function testRow(store: Store, q: Quiz) {
+  const user = store.users.rows.find((u) => u.id === q.userId);
+  const started = q.startedAt ?? q.submittedAt!;
+  return {
+    id: q.id,
+    userId: q.userId,
+    name: user?.name ?? 'Deleted account',
+    kind: q.kind,
+    forDate: q.forDate,
+    submittedAt: q.submittedAt!.toISOString(),
+    correct: q.correct!,
+    total: q.total,
+    percent: percentOf(q),
+    minutes: Math.max(1, Math.round(Math.min(q.durationSeconds, (q.submittedAt!.getTime() - started.getTime()) / 1000) / 60)),
+    subjects: quizSummary(store, q).split.map((s) => s.shortName),
+  };
+}
+export type AdminTestRow = ReturnType<typeof testRow>;
+
+/** Finished tests, newest first: everyone's, or one person's, all time or since a moment. */
+export function finishedTests(store: Store, { userId, since }: { userId?: string; since?: number } = {}): AdminTestRow[] {
+  return store.quizzes.rows
+    .filter((q) => isFinished(q) && (!userId || q.userId === userId) && (since === undefined || q.submittedAt!.getTime() >= since))
+    .sort((a, b) => b.submittedAt!.getTime() - a.submittedAt!.getTime())
+    .slice(0, TEST_LIST_CAP)
+    .map((q) => testRow(store, q));
+}
+
+/** The last 7 days' tests, or all, with the average score the overview shows for the week. */
+export function testsList(store: Store, range: 'week' | 'all', now: Date) {
+  const since = range === 'week' ? now.getTime() - 7 * DAY_MS : undefined;
+  return { tests: finishedTests(store, { since }), average: range === 'week' ? overview(store, now).averageScore7d : null };
+}
+
+/** One finished test with every question, the answer given and the right one. Null for any other id. */
+export function adminTest(store: Store, id: string) {
+  const quiz = store.quizzes.rows.find((q) => q.id === id);
+  if (!quiz || !isFinished(quiz)) return null;
+  const review = itemsOf(store, quiz.id).map((a) => {
+    const q = store.question(a.questionId);
+    const subject = q && store.subject(q.subjectId);
+    const textOf = (key: string | null) => q?.options.find((o) => o.key === key)?.text ?? null;
+    const answerKey = a.answerKey ?? q?.answerKey ?? '';
+    return {
+      position: a.position,
+      shortName: subject?.shortName ?? 'Removed',
+      topicName: q?.topicName ?? '',
+      prompt: q?.prompt ?? 'This question has been removed from the bank.',
+      correct: a.correct === true,
+      chosenKey: a.chosenKey,
+      chosenText: textOf(a.chosenKey),
+      answerText: textOf(answerKey) ?? answerKey,
+      explanation: q?.explanation ?? '',
+    };
+  });
+  return { ...testRow(store, quiz), review };
+}
+
+export const EMAIL_KINDS = ['report', 'morning', 'evening'] as const;
+
+/** Who each kind of scheduled email went for in the last 7 days, by name: never the address. */
+export function emailsSent(store: Store, kind: SendRecord['kind'], now: Date) {
+  const weekAgo = now.getTime() - 7 * DAY_MS;
+  return store.sends.rows
+    .filter((r) => r.kind === kind && r.at.getTime() >= weekAgo)
+    .sort((a, b) => b.at.getTime() - a.at.getTime())
+    .map((r) => ({ userId: r.userId, name: store.users.rows.find((u) => u.id === r.userId)?.name ?? 'Deleted account', forDate: r.forDate, at: r.at.toISOString() }));
 }
 
 /** Totals across the app: who, how many came and stayed, and how tests went this week. */
 export function overview(store: Store, now: Date) {
   const weekAgo = now.getTime() - 7 * DAY_MS;
-  const today = localDateKey(now, ZONE);
   const users = Object.fromEntries(USER_TYPES.map((t) => [t, 0])) as Record<UserType, number>;
   for (const u of store.users.rows) users[userType(store, u)] += 1;
-  const tests = store.quizzes.rows.filter((q) => q.submittedAt && q.correct !== null);
+  const groups = store.users.rows.map((u) => groupsOf(u, now));
+  const inGroup = (g: UserGroup) => groups.filter((list) => list.includes(g)).length;
+  const tests = store.quizzes.rows.filter(isFinished);
   const week = tests.filter((q) => q.submittedAt!.getTime() >= weekAgo);
   const total = week.reduce((n, q) => n + q.total, 0);
   return {
     users,
-    signUps7d: store.users.rows.filter((u) => u.createdAt.getTime() >= weekAgo).length,
-    activeToday: store.users.rows.filter((u) => u.lastSeenAt && localDateKey(u.lastSeenAt, ZONE) === today).length,
-    active7d: store.users.rows.filter((u) => u.lastSeenAt && u.lastSeenAt.getTime() >= weekAgo).length,
+    signUps7d: inGroup('new'),
+    activeToday: inGroup('active-today'),
+    active7d: inGroup('active-7d'),
     tests7d: week.length,
     testsAll: tests.length,
     averageScore7d: total ? Math.round((100 * week.reduce((n, q) => n + q.correct!, 0)) / total) : null,
@@ -82,7 +172,7 @@ export function userDetail(store: Store, admin: User, user: User, now: Date) {
   const type = userType(store, user);
   const tutor = student ? tutorOf(store, user.id) : null;
   return {
-    ...userRow(store, user),
+    ...userRow(store, user, now),
     role: user.role,
     ageBand: user.ageBand,
     dateOfBirth: user.dateOfBirth,
@@ -112,6 +202,7 @@ export function userDetail(store: Store, admin: User, user: User, now: Date) {
         : user.onboardedAt && type === 'student'
           ? studentHistory(store, user, now)
           : null,
+    tests: finishedTests(store, { userId: user.id }),
     signIns: signInsOf(store, user.id)
       .slice(0, 20)
       .map((s) => ({ at: s.at.toISOString(), device: s.device, place: s.place })),
