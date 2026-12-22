@@ -196,6 +196,7 @@ describe('tutors and change requests', () => {
     const id = home.pending[0].id;
     const detail = (await t.call('GET', `/api/tutor/requests/${id}`)).json();
     expect(detail.now.split.map((x: { count: number }) => x.count)).toEqual([20, 20, 20]);
+    expect(detail.minTestDays).toBe(4);
 
     const decided = await t.call('POST', `/api/tutor/requests/${id}`, {
       decision: 'approve',

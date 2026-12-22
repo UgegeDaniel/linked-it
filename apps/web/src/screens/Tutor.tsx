@@ -1,4 +1,14 @@
-import { ALL_EXAMS, DAILY_SIZES, EXAM_SUBJECTS, MAX_FOCUS, normaliseTutorCode, splitWeighted, TUTOR_CODE_LENGTH } from '@linkedit/core';
+import {
+  ALL_EXAMS,
+  DAILY_SIZES,
+  describeTestDays,
+  EXAM_SUBJECTS,
+  MAX_FOCUS,
+  normaliseTutorCode,
+  splitWeighted,
+  TUTOR_CODE_LENGTH,
+  type EmailSchedule,
+} from '@linkedit/core';
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import {
   api,
@@ -16,6 +26,8 @@ import {
 import { Link, navigate } from '../router';
 import { currentAppearance } from '../theme';
 import { Avatar, Brand, Failed, Icon, Loading, TabBar } from '../ui';
+import { countTestDays } from '../schedule-text';
+import { EmailTimesEditor, TestDaysPicker } from '../Schedule';
 import { useLoad } from '../useLoad';
 
 // Tutors (T1 to T3), the student's tutor and change requests (S9, S10), and the parent's change (P3).
@@ -34,7 +46,7 @@ export function describeSetup(setup: Pick<TestSetup, 'questionsPerDay' | 'split'
     counts.size === 1 && setup.split.length > 0
       ? `${setup.split[0]!.count} each from ${and(setup.split.map((s) => s.shortName))}`
       : and(setup.split.map((s) => `${s.count} ${s.shortName}`));
-  return `${setup.questionsPerDay} questions in ${setup.questionsPerDay} minutes${parts ? `, ${parts}` : ''}${setup.testDays === 'school' ? ', on school days' : ''}`;
+  return `${setup.questionsPerDay} questions in ${setup.questionsPerDay} minutes${parts ? `, ${parts}` : ''}${setup.testDays === 'every' ? '' : `, on ${describeTestDays(setup.testDays)}`}`;
 }
 
 /** The set-up a change would make, worked out here as the server does, to show before it is sent. */
@@ -55,6 +67,8 @@ const ERRORS: Record<string, string> = {
   bad_change: 'That change isn’t one of the choices. Check the number of questions and subjects.',
   too_many_requests: 'That’s enough changes for today. Try again tomorrow.',
   already_decided: 'Someone already answered this request.',
+  too_few_test_days: 'Choose more test days: there’s a minimum each week.',
+  student_sets_own: 'Students of 18 or over set their own email times.',
   no_tutor: 'No tutor has that code. Check it with your tutor.',
   too_young_to_tutor: 'Tutors must be 18 or over.',
   awaiting_approval: 'A parent was already asked to approve this account as a student’s, so it can’t become a tutor account.',
@@ -84,18 +98,8 @@ function Now({ setup, label = 'Now:' }: { setup: TestSetup; label?: string }) {
   );
 }
 
-/** Questions a day, subjects for more practice and (for tutors) the days with a test. */
-function TestPicker({
-  subjects,
-  value,
-  onChange,
-  days = false,
-}: {
-  subjects: TestSubject[];
-  value: TestChange;
-  onChange: (c: TestChange) => void;
-  days?: boolean;
-}) {
+/** Questions a day, subjects for more practice and (for tutors and parents) the days with a test, `days` being the fewest allowed. */
+function TestPicker({ subjects, value, onChange, days }: { subjects: TestSubject[]; value: TestChange; onChange: (c: TestChange) => void; days?: number }) {
   const toggle = (id: string) => {
     const on = value.focusSubjectIds.includes(id);
     if (!on && value.focusSubjectIds.length >= MAX_FOCUS) return;
@@ -146,30 +150,12 @@ function TestPicker({
           );
         })}
       </div>
-      {days && (
+      {days !== undefined && (
         <>
-          <h2 className="label" id="days-label">
-            Applies on
+          <h2 className="label" id="test-days-label">
+            Test days
           </h2>
-          <div className="size-grid two" role="radiogroup" aria-labelledby="days-label">
-            {(
-              [
-                ['school', 'School days only'],
-                ['every', 'Every day'],
-              ] as [TestDays, string][]
-            ).map(([k, label]) => (
-              <button
-                key={k}
-                type="button"
-                role="radio"
-                aria-checked={value.testDays === k}
-                className="size-btn small-text"
-                onClick={() => onChange({ ...value, testDays: k })}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
+          <TestDaysPicker value={value.testDays} min={days} onChange={(testDays) => onChange({ ...value, testDays })} />
         </>
       )}
     </>
@@ -180,7 +166,8 @@ function SplitCard({ setup }: { setup: TestSetup }) {
   return (
     <div className="card tight" style={{ gap: 0 }}>
       <div style={{ fontSize: 13, fontWeight: 800, marginBottom: 6 }}>
-        Resulting test: {setup.questionsPerDay} questions in {setup.questionsPerDay} minutes{setup.testDays === 'school' ? ', school days' : ''}
+        Resulting test: {setup.questionsPerDay} questions in {setup.questionsPerDay} minutes
+        {setup.testDays === 'every' ? '' : `, ${describeTestDays(setup.testDays)}`}
       </div>
       {setup.split.map((p) => (
         <div key={p.subjectId} className="row" style={{ justifyContent: 'space-between', padding: '4px 0', fontSize: 13.5 }}>
@@ -436,7 +423,7 @@ export function TutorReview({ id }: { id: string }) {
   const [busy, setBusy] = useState(false);
   if (data.status === 'loading') return <Loading />;
   if (data.status === 'error') return <Failed onRetry={data.reload} />;
-  const { request: r, now, subjects, parentChoiceUntil } = data.data;
+  const { request: r, now, subjects, parentChoiceUntil, minTestDays } = data.data;
   const value = change ?? { questionsPerDay: r.questionsPerDay, focusSubjectIds: r.focus.map((f) => f.id), testDays: now.testDays };
 
   async function decide(decision: 'approve' | 'decline') {
@@ -476,7 +463,7 @@ export function TutorReview({ id }: { id: string }) {
         </div>
         {open && (
           <>
-            <TestPicker subjects={subjects} value={value} onChange={setChange} days />
+            <TestPicker subjects={subjects} value={value} onChange={setChange} days={minTestDays} />
             <SplitCard setup={preview(subjects, value)} />
           </>
         )}
@@ -492,7 +479,13 @@ export function TutorReview({ id }: { id: string }) {
           <button type="button" className="btn btn-secondary danger-text" disabled={busy} onClick={() => void decide('decline')}>
             Decline
           </button>
-          <button type="button" className="btn btn-primary" style={{ flex: 1 }} disabled={busy || !!parentChoiceUntil} onClick={() => void decide('approve')}>
+          <button
+            type="button"
+            className="btn btn-primary"
+            style={{ flex: 1 }}
+            disabled={busy || !!parentChoiceUntil || countTestDays(value.testDays) < minTestDays}
+            onClick={() => void decide('approve')}
+          >
             Approve
           </button>
         </div>
@@ -594,18 +587,59 @@ export function TutorStudentScreen({ id }: { id: string }) {
           <Status tone="error">A parent changed this test. Their choice stands until {dayMonth(s.parentChoiceUntil)}.</Status>
         ) : (
           <>
-            <TestPicker subjects={s.subjects} value={value} onChange={setChange} days />
+            <TestPicker subjects={s.subjects} value={value} onChange={setChange} days={s.minTestDays} />
             {changed && <SplitCard setup={preview(s.subjects, value)} />}
             {saved && !changed && <Status>Saved. Their next test uses it.</Status>}
             {error && <Status tone="error">{error}</Status>}
-            <button type="button" className="btn btn-primary" disabled={busy || !changed} onClick={() => void save()}>
+            <button
+              type="button"
+              className="btn btn-primary"
+              disabled={busy || !changed || countTestDays(value.testDays) < s.minTestDays}
+              onClick={() => void save()}
+            >
               Save the change
             </button>
           </>
         )}
+        {s.emailsEditable && <StudentEmails id={id} initial={s.emails} showReport={s.hasParent} />}
       </div>
       <TabBar current="/students" tutor />
     </div>
+  );
+}
+
+/** The email times of a student under 18, which their tutor sets. */
+function StudentEmails({ id, initial, showReport }: { id: string; initial: EmailSchedule; showReport: boolean }) {
+  const [value, setValue] = useState(initial);
+  const [saved, setSaved] = useState(initial);
+  const [status, setStatus] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const changed = JSON.stringify(value) !== JSON.stringify(saved);
+
+  async function save() {
+    setBusy(true);
+    setStatus(null);
+    try {
+      const { emails } = await api.tutorSetEmails(id, value);
+      setSaved(emails);
+      setValue(emails);
+      setStatus('Saved.');
+    } catch (err) {
+      setStatus(errorText(err));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <>
+      <h2 className="label muted">Email times</h2>
+      <EmailTimesEditor value={value} onChange={setValue} showReport={showReport} />
+      {status && <Status tone={status === 'Saved.' ? 'ok' : 'error'}>{status}</Status>}
+      <button type="button" className="btn btn-primary" disabled={busy || !changed} onClick={() => void save()}>
+        Save email times
+      </button>
+    </>
   );
 }
 
@@ -863,7 +897,16 @@ export function ParentChange({ token }: { token: string }) {
     setBusy(true);
     setError(null);
     try {
-      setDone((await api.parentChange(token, { questionsPerDay: value.questionsPerDay, focusSubjectIds: value.focusSubjectIds, note: note.trim() })).test);
+      setDone(
+        (
+          await api.parentChange(token, {
+            questionsPerDay: value.questionsPerDay,
+            focusSubjectIds: value.focusSubjectIds,
+            testDays: value.testDays,
+            note: note.trim(),
+          })
+        ).test,
+      );
     } catch (err) {
       setError(errorText(err));
     } finally {
@@ -884,7 +927,7 @@ export function ParentChange({ token }: { token: string }) {
   return (
     <ParentFrame title={`Change ${p.firstName}’s daily test`}>
       <Now setup={p.test} />
-      <TestPicker subjects={p.subjects} value={value} onChange={setChange} />
+      <TestPicker subjects={p.subjects} value={value} onChange={setChange} days={p.minTestDays} />
       <div className="field">
         <label htmlFor="note">
           Note for the tutor <span style={{ fontWeight: 500 }}>(optional)</span>
@@ -896,7 +939,7 @@ export function ParentChange({ token }: { token: string }) {
         choice stands.
       </div>
       {error && <Status tone="error">{error}</Status>}
-      <button type="button" className="btn btn-accent push" disabled={busy} onClick={() => void apply()}>
+      <button type="button" className="btn btn-accent push" disabled={busy || countTestDays(value.testDays) < p.minTestDays} onClick={() => void apply()}>
         Apply the change
       </button>
     </ParentFrame>

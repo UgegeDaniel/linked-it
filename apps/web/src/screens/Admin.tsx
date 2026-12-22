@@ -2,6 +2,8 @@ import { useState, type FormEvent } from 'react';
 import { api, ApiError, type AdminEdit, type AdminUser, type AdminUserType, type Progress, type StudentHistory, type Subject } from '../api';
 import { Link, navigate } from '../router';
 import { Avatar, Failed, Icon, Loading, Stepper, Switch, TabBar, useConfirm } from '../ui';
+import { EmailTimesEditor, TestDaysPicker } from '../Schedule';
+import { countTestDays } from '../schedule-text';
 import { useLoad } from '../useLoad';
 
 const when = (iso: string | null) => (iso ? new Date(iso).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }) : 'Not yet');
@@ -27,6 +29,9 @@ const ERRORS: Record<string, string> = {
   adults_only: 'A student’s daily test is changed from their tutor screen.',
   students_only: 'Only students have a first name and parent’s email here.',
   unknown_subjects: 'One of those subjects no longer exists.',
+  too_few_test_days: 'That’s fewer test days than the minimum. Lower the minimum on the Admin page first.',
+  bad_test_days: 'Those aren’t days of the week.',
+  no_settings: 'This account hasn’t finished sign-up, so it has no test or email times yet.',
   not_found: 'This account no longer exists.',
   not_an_admin: 'Only admins can see this.',
 };
@@ -84,7 +89,7 @@ function SendDueEmails() {
         {busy ? 'Sending…' : 'Send due emails now'}
       </button>
       <span className="small muted">
-        {result ?? 'Morning reminders go out 7:00–10:00, evening ones 19:00–21:00 and reports on Saturday 9:00–21:00, in each person’s time.'}
+        {result ?? 'Each email goes out at the time set for that person, in their time zone. Sends anything due now.'}
       </span>
     </div>
   );
@@ -117,11 +122,12 @@ export function AdminOverviewScreen() {
         </div>
         <h2 className="label">Emails, last 7 days</h2>
         <div className="stats three">
-          <Stat value={o.emails7d.report} label="Saturday reports" />
+          <Stat value={o.emails7d.report} label="Weekly reports" />
           <Stat value={o.emails7d.morning} label="Morning reminders" />
           <Stat value={o.emails7d.evening} label="Evening nudges" />
         </div>
         <SendDueEmails />
+        <MinTestDays />
         <Link to="/admin/users" className="btn btn-primary">
           See all users
         </Link>
@@ -186,6 +192,16 @@ export function AdminUserScreen({ id }: { id: string }) {
         <Details u={u} />
         <ProgressSummary progress={u.progress} />
         <SignIns u={u} />
+        {u.testDays !== null && u.emails && (
+          <ScheduleForm
+            key={`schedule-${JSON.stringify([u.testDays, u.emails])}`}
+            u={u}
+            onSaved={(next) => {
+              setSaved(next);
+              setJustSaved(false);
+            }}
+          />
+        )}
         <EditForm
           key={JSON.stringify(u)}
           u={u}
@@ -200,6 +216,87 @@ export function AdminUserScreen({ id }: { id: string }) {
       </div>
       <TabBar current="/admin" tutor />
     </div>
+  );
+}
+
+/** Someone's test days and email times. Anyone's can be set here, children's included. */
+function ScheduleForm({ u, onSaved }: { u: AdminUser; onSaved: (u: AdminUser) => void }) {
+  const [testDays, setTestDays] = useState(u.testDays!);
+  const [emails, setEmails] = useState(u.emails!);
+  const [busy, setBusy] = useState(false);
+  const [status, setStatus] = useState<string | null>(null);
+  const changed = testDays !== u.testDays || JSON.stringify(emails) !== JSON.stringify(u.emails);
+  const showReport = Boolean(u.student?.parentEmail && u.student.approved);
+
+  async function save() {
+    setBusy(true);
+    setStatus(null);
+    try {
+      const body: AdminEdit = {};
+      if (testDays !== u.testDays) body.testDays = testDays;
+      if (JSON.stringify(emails) !== JSON.stringify(u.emails)) body.emails = emails;
+      onSaved(await api.adminEditUser(u.id, body));
+    } catch (err) {
+      setStatus(errorText(err));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <>
+      <h2 className="label" id="test-days-label">
+        Test days
+      </h2>
+      <TestDaysPicker value={testDays} min={u.minTestDays} onChange={setTestDays} />
+      <h2 className="label">Email times</h2>
+      <EmailTimesEditor value={emails} onChange={setEmails} showReport={showReport} />
+      {status && (
+        <p className="small" role="alert" style={{ margin: 0, color: 'var(--warn-ink)' }}>
+          {status}
+        </p>
+      )}
+      <button type="button" className="btn btn-outline" disabled={busy || !changed || countTestDays(testDays) < u.minTestDays} onClick={() => void save()}>
+        {busy ? 'Saving…' : 'Save test days and email times'}
+      </button>
+    </>
+  );
+}
+
+/** The fewest test days a week anyone may choose. */
+function MinTestDays() {
+  const data = useLoad(() => api.adminConfig());
+  const [value, setValue] = useState<number | null>(null);
+  const [status, setStatus] = useState<string | null>(null);
+  if (data.status !== 'ready') return null;
+  const n = value ?? data.data.minTestDays;
+
+  async function change(next: number) {
+    setValue(next);
+    setStatus(null);
+    try {
+      await api.adminSetConfig({ minTestDays: next });
+      setStatus('Saved. Applies the next time anyone changes their test days.');
+    } catch {
+      setValue(null);
+      setStatus('Couldn’t save that. Try again.');
+    }
+  }
+
+  return (
+    <>
+      <h2 className="label">Test days</h2>
+      <div className="list">
+        <div className="list-row">
+          <div style={{ flex: 1 }}>
+            <div className="title">Fewest test days a week</div>
+            <div className="small muted">At most {7 - n} rest days</div>
+          </div>
+          <Stepper label="Fewest test days a week" value={n} min={1} max={7} onChange={(next) => void change(next)} />
+        </div>
+      </div>
+      {status && <span className="small muted">{status}</span>}
+    </>
   );
 }
 

@@ -237,6 +237,7 @@ export function registerTutorRoutes(app: FastifyInstance, store: Store, config: 
       now: currentSetup(store, r.studentId),
       subjects: testSubjects(store, r.studentId),
       parentChoiceUntil: parentChoiceUntil(store, r.studentId, new Date())?.toISOString() ?? null,
+      minTestDays: minTestDays(store),
     };
   });
 
