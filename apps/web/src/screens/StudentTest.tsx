@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { SubjectResults } from '../SubjectResults';
 import { api, ApiError, type ExtraSource, type Me, type Results, type SentAnswer, type StartedQuiz, type StudentHistory } from '../api';
 import { promptText } from '../profile-text';
 import { Link, navigate } from '../router';
@@ -649,6 +650,7 @@ const TYPE_LABEL = { daily: 'Daily', extra: 'Extra', overdue: 'Overdue' } as con
 export function StudentHistoryScreen() {
   const history = useLoad(() => sendPending().then(() => api.studentHistory()));
   const [filter, setFilter] = useState<(typeof FILTERS)[number]['id']>('all');
+  const [view, setView] = useState<'tests' | 'subjects'>('tests');
   if (history.status === 'loading') return <Loading />;
   if (history.status === 'error') return <Failed onRetry={history.reload} />;
   const h = history.data;
@@ -664,54 +666,67 @@ export function StudentHistoryScreen() {
         <h1 className="h1" style={{ fontSize: 26 }}>
           Test history
         </h1>
-        <div className="stats three">
-          {stats.map((s) => (
-            <div key={s.label} className="card tight">
-              <div className="stat-value" style={{ fontSize: 19 }}>
-                {s.value}
-              </div>
-              <div className="small muted" style={{ fontWeight: 600, fontSize: 11.5 }}>
-                {s.label}
-              </div>
-            </div>
-          ))}
-        </div>
-        <div className="chips" role="group" aria-label="Show tests">
-          {FILTERS.map((f) => (
-            <button key={f.id} type="button" className="chip" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>
-              {f.label}
+        <div className="segmented" role="tablist" aria-label="History view">
+          {(['tests', 'subjects'] as const).map((v) => (
+            <button key={v} type="button" role="tab" aria-selected={view === v} onClick={() => setView(v)}>
+              {v === 'tests' ? 'Tests' : 'By subject'}
             </button>
           ))}
         </div>
-        {rows.length === 0 ? (
-          <p className="muted" style={{ fontSize: 14 }}>
-            {h.rows.length === 0 ? 'Your finished tests show here.' : 'No tests of this kind yet.'}
-          </p>
+        {view === 'subjects' ? (
+          <SubjectResults load={(range) => api.studentResults(range)} />
         ) : (
-          <div className="card history-list">
-            {rows.map((r) => {
-              const d = new Date(`${r.date}T00:00:00Z`);
-              return (
-                <Link key={r.id} to={`/test/${r.id}/results`} className="history-row">
-                  <div className="history-date">
-                    <b>{d.getUTCDate()}</b>
-                    {d.toLocaleDateString('en-GB', { month: 'short', timeZone: 'UTC' })}
+          <>
+            <div className="stats three">
+              {stats.map((s) => (
+                <div key={s.label} className="card tight">
+                  <div className="stat-value" style={{ fontSize: 19 }}>
+                    {s.value}
                   </div>
-                  <div style={{ flex: 1, minWidth: 0, fontSize: 13, lineHeight: 1.4 }}>
-                    <span className={`pill ${r.type === 'extra' ? 'warn' : r.type === 'overdue' ? 'soft' : ''}`} style={{ fontSize: 11 }}>
-                      {TYPE_LABEL[r.type]}
-                    </span>
-                    <br />
-                    <span style={{ fontWeight: 600, color: 'var(--text-2)' }}>{r.what}</span>
+                  <div className="small muted" style={{ fontWeight: 600, fontSize: 11.5 }}>
+                    {s.label}
                   </div>
-                  <div className="small muted" style={{ textAlign: 'right', lineHeight: 1.3 }}>
-                    <b style={{ display: 'block', fontSize: 16, color: 'var(--text)' }}>{r.percent === null ? '–' : `${r.percent}%`}</b>
-                    {r.minutes} min
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
+                </div>
+              ))}
+            </div>
+            <div className="chips" role="group" aria-label="Show tests">
+              {FILTERS.map((f) => (
+                <button key={f.id} type="button" className="chip" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>
+                  {f.label}
+                </button>
+              ))}
+            </div>
+            {rows.length === 0 ? (
+              <p className="muted" style={{ fontSize: 14 }}>
+                {h.rows.length === 0 ? 'Your finished tests show here.' : 'No tests of this kind yet.'}
+              </p>
+            ) : (
+              <div className="card history-list">
+                {rows.map((r) => {
+                  const d = new Date(`${r.date}T00:00:00Z`);
+                  return (
+                    <Link key={r.id} to={`/test/${r.id}/results`} className="history-row">
+                      <div className="history-date">
+                        <b>{d.getUTCDate()}</b>
+                        {d.toLocaleDateString('en-GB', { month: 'short', timeZone: 'UTC' })}
+                      </div>
+                      <div style={{ flex: 1, minWidth: 0, fontSize: 13, lineHeight: 1.4 }}>
+                        <span className={`pill ${r.type === 'extra' ? 'warn' : r.type === 'overdue' ? 'soft' : ''}`} style={{ fontSize: 11 }}>
+                          {TYPE_LABEL[r.type]}
+                        </span>
+                        <br />
+                        <span style={{ fontWeight: 600, color: 'var(--text-2)' }}>{r.what}</span>
+                      </div>
+                      <div className="small muted" style={{ textAlign: 'right', lineHeight: 1.3 }}>
+                        <b style={{ display: 'block', fontSize: 16, color: 'var(--text)' }}>{r.percent === null ? '–' : `${r.percent}%`}</b>
+                        {r.minutes} min
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
+            )}
+          </>
         )}
       </div>
       <div style={{ padding: '0 20px 12px' }}>

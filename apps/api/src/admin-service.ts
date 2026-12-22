@@ -2,6 +2,7 @@ import { ageBand, localDateKey, needsParentApproval, type EmailSchedule } from '
 import type { Answer, Quiz, SendRecord, Store, User } from '@linkedit/store';
 import { deleteAccount } from './accounts.js';
 import { itemsOf, percentOf, progress } from './quiz-service.js';
+import { ratingsOf } from './results-service.js';
 import { chooseTestDays, emailSchedule, minTestDays, setEmailSchedule, withoutSetBy } from './schedule-service.js';
 import { studentHistory } from './student-test-service.js';
 import { examsOf, tutorName, tutorOf, tutorRow } from './tutor-service.js';
@@ -43,16 +44,26 @@ function groupsOf(user: User, now: Date): UserGroup[] {
 const isFinished = (q: Quiz) => q.submittedAt !== null && q.correct !== null;
 
 /** Names and finished-test counts by person, built once per list instead of once per row. */
-function peopleIndex(store: Store) {
+function peopleIndex(store: Store, now = new Date()) {
   const names = new Map(store.users.rows.map((u) => [u.id, u.name]));
   const finished = new Map<string, number>();
   for (const q of store.quizzes.rows) if (isFinished(q)) finished.set(q.userId, (finished.get(q.userId) ?? 0) + 1);
-  return { nameOf: (id: string) => names.get(id) ?? 'Deleted account', finishedBy: (id: string) => finished.get(id) ?? 0 };
+  // Ratings cost a pass over every answer, so only lists that show them work them out, once.
+  let ratings: ReturnType<typeof ratingsOf> | undefined;
+  const ratingOf = (id: string) => {
+    ratings ??= ratingsOf(store, store.users.rows.filter((u) => userType(store, u) === 'student').map((u) => u.id), now);
+    return ratings.get(id) ?? null;
+  };
+  return {
+    nameOf: (id: string) => names.get(id) ?? 'Deleted account',
+    finishedBy: (id: string) => finished.get(id) ?? 0,
+    ratingOf,
+  };
 }
 type PeopleIndex = ReturnType<typeof peopleIndex>;
 
 /** One row of the users list. */
-export function userRow(store: Store, user: User, now: Date, index: PeopleIndex = peopleIndex(store)) {
+export function userRow(store: Store, user: User, now: Date, index: PeopleIndex = peopleIndex(store, now)) {
   const last = signInsOf(store, user.id)[0];
   return {
     id: user.id,
@@ -66,11 +77,13 @@ export function userRow(store: Store, user: User, now: Date, index: PeopleIndex 
     lastPlace: last?.place ?? null,
     groups: groupsOf(user, now),
     testsTaken: index.finishedBy(user.id),
+    /** Students only: their overall rating over the last 30 days against their pass mark. */
+    rating: index.ratingOf(user.id),
   };
 }
 
 export function usersList(store: Store, now: Date) {
-  const index = peopleIndex(store);
+  const index = peopleIndex(store, now);
   return [...store.users.rows].sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime()).map((u) => userRow(store, u, now, index));
 }
 

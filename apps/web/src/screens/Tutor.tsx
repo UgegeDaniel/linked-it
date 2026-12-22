@@ -10,6 +10,8 @@ import {
   type EmailSchedule,
 } from '@linkedit/core';
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
+import { ratingClass, RATING_LABEL } from '../rating-text';
+import { ResultsAndPassMarks } from '../SubjectResults';
 import {
   api,
   ApiError,
@@ -25,7 +27,7 @@ import {
 } from '../api';
 import { Link, navigate } from '../router';
 import { currentAppearance } from '../theme';
-import { Avatar, Brand, Failed, Icon, Loading, TabBar } from '../ui';
+import { Avatar, Brand, Failed, firstName, Icon, Loading, TabBar } from '../ui';
 import { testDaysAllowed } from '../schedule-text';
 import { EmailTimesEditor, TestDaysPicker } from '../Schedule';
 import { useLoad } from '../useLoad';
@@ -340,7 +342,8 @@ export function TutorHome() {
               <Link key={s.id} to={`/students/${s.id}`} className="list-row plain-link">
                 <Avatar name={s.name} src={s.pictureUrl} size={38} />
                 <span style={{ flex: 1, fontSize: 13.5, lineHeight: 1.4 }}>
-                  <b>{s.name}</b> {s.request && <span className="pill warn">Request</span>}
+                  <b>{s.name}</b> {s.request && <span className="pill warn">Request</span>}{' '}
+                  {s.rating && <span className={ratingClass(s.rating)}>{RATING_LABEL[s.rating]}</span>}
                   <br />
                   <span className="muted">{[...s.exams, `${s.week.done} of ${s.week.of} tests this week`].join(', ')}</span>
                 </span>
@@ -590,6 +593,12 @@ export function TutorStudentScreen({ id }: { id: string }) {
             Not enough answers yet to tell.
           </p>
         )}
+        <ResultsAndPassMarks
+          who={firstName(s.name)}
+          loadResults={(range) => api.tutorStudentResults(id, range)}
+          loadMarks={() => api.tutorPassMarks(id)}
+          saveMarks={(change) => api.tutorSetPassMarks(id, change)}
+        />
         <h2 className="label muted">Daily test</h2>
         <Now setup={test} />
         {s.parentChoiceUntil ? (

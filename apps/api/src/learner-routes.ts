@@ -30,6 +30,7 @@ import {
   withoutSetBy,
 } from './schedule-service.js';
 import { createExtra, ExtraError, mayStartLate, openOverdue, studentHistory, studentToday } from './student-test-service.js';
+import { studentResults } from './results-service.js';
 import { SESSION_COOKIE } from './session.js';
 
 type RequireUser = (req: FastifyRequest, reply: FastifyReply) => Promise<User | null>;
@@ -378,6 +379,13 @@ export function registerLearnerRoutes(app: FastifyInstance, store: Store, requir
     const user = await requireStudent(req, reply);
     if (!user) return;
     return studentHistory(store, user, new Date());
+  });
+
+  app.get('/api/student/results', async (req, reply) => {
+    const user = await requireStudent(req, reply);
+    if (!user) return;
+    const { range } = z.object({ range: z.enum(['30d', 'all']).default('30d') }).parse(req.query);
+    return studentResults(store, user.id, new Date(), range);
   });
 
   // --- Progress (09) and settings (13) ---

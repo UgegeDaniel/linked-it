@@ -14,6 +14,7 @@ const row = (name: string, extra: Partial<AdminUserRow> = {}): AdminUserRow => (
   lastPlace: null,
   groups: [],
   testsTaken: 0,
+  rating: null,
   ...extra,
 });
 

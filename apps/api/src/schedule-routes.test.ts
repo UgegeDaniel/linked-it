@@ -154,10 +154,10 @@ describe('test days and email times', () => {
     it('sets the minimum number of test days, and nobody else can', async () => {
       const admin = addUser(store, 'Dan Admin', { role: 'admin' });
       const a = adult();
-      expect((await as(admin.id)('GET', '/api/admin/config')).json()).toEqual({ minTestDays: 4 });
+      expect((await as(admin.id)('GET', '/api/admin/config')).json()).toEqual({ minTestDays: 4, passMark: 50 });
       expect((await as(a.id)('PUT', '/api/admin/config', { minTestDays: 2 })).statusCode).toBe(403);
       expect((await as(admin.id)('PUT', '/api/admin/config', { minTestDays: 8 })).statusCode).toBe(400);
-      expect((await as(admin.id)('PUT', '/api/admin/config', { minTestDays: 5 })).json()).toEqual({ minTestDays: 5 });
+      expect((await as(admin.id)('PUT', '/api/admin/config', { minTestDays: 5 })).json()).toEqual({ minTestDays: 5, passMark: 50 });
       expect((await as(a.id)('PATCH', '/api/settings', { testDays: 'mon,tue,wed,thu' })).json()).toEqual({ error: 'too_few_test_days' });
       // A schedule saved before the minimum went up keeps working: saving other settings doesn't trip it.
       expect((await as(a.id)('PATCH', '/api/settings', { testDays: 'every', theme: 'ember' })).statusCode).toBe(200);

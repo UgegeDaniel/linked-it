@@ -1,4 +1,4 @@
-import type { EmailSchedule } from '@linkedit/core';
+import type { EmailSchedule, Rating } from '@linkedit/core';
 import type { Mode, ThemeId } from './theme';
 
 export interface Me {
@@ -272,7 +272,7 @@ export interface TutorHome {
   verified: boolean;
   code: string | null;
   pending: ChangeRequest[];
-  students: { id: string; name: string; pictureUrl: string | null; exams: string[]; week: TutorWeek; request: boolean }[];
+  students: { id: string; name: string; pictureUrl: string | null; exams: string[]; week: TutorWeek; request: boolean; rating: Rating | null }[];
 }
 
 export interface TutorStudent {
@@ -407,6 +407,42 @@ export interface AdminUserRow {
   lastPlace: string | null;
   groups: ('new' | 'active-today' | 'active-7d')[];
   testsTaken: number;
+  /** Students only: their overall rating over the last 30 days. */
+  rating: Rating | null;
+}
+
+export type ResultsRange = '30d' | 'all';
+
+/** A student's results overall and by subject and topic, weakest first, against their pass marks. */
+export interface SubjectResultsData {
+  passMark: number;
+  overall: { percent: number | null; answered: number; rating: Rating | null; testsPassed: number; testsTaken: number };
+  subjects: {
+    id: string;
+    name: string;
+    passMark: number;
+    percent: number | null;
+    answered: number;
+    rating: Rating | null;
+    topics: { name: string; percent: number | null; answered: number; passed: boolean }[];
+  }[];
+}
+
+/** The pass marks set for a student; null where none is set, so the next one up applies. */
+export interface PassMarksData {
+  default: number;
+  all: number | null;
+  subjects: { id: string; name: string; passMark: number | null }[];
+}
+
+export interface PassMarksChange {
+  all?: number | null;
+  subjects?: Record<string, number | null>;
+}
+
+export interface AppConfig {
+  minTestDays: number;
+  passMark: number;
 }
 
 /** A finished test as the admin lists it. */
@@ -599,8 +635,16 @@ export const api = {
   stopInfo: (token: string) => call<StopInfo>('GET', `/api/stop/${encodeURIComponent(token)}`),
   tutorSetEmails: (studentId: string, emails: EmailSchedule) =>
     call<{ emails: EmailSchedule }>('PUT', `/api/tutor/students/${encodeURIComponent(studentId)}/emails`, emails),
-  adminConfig: () => call<{ minTestDays: number }>('GET', '/api/admin/config'),
-  adminSetConfig: (body: { minTestDays: number }) => call<{ minTestDays: number }>('PUT', '/api/admin/config', body),
+  adminConfig: () => call<AppConfig>('GET', '/api/admin/config'),
+  adminSetConfig: (body: Partial<AppConfig>) => call<AppConfig>('PUT', '/api/admin/config', body),
+  studentResults: (range: ResultsRange) => call<SubjectResultsData>('GET', `/api/student/results?range=${range}`),
+  tutorStudentResults: (id: string, range: ResultsRange) =>
+    call<SubjectResultsData>('GET', `/api/tutor/students/${encodeURIComponent(id)}/results?range=${range}`),
+  tutorPassMarks: (id: string) => call<PassMarksData>('GET', `/api/tutor/students/${encodeURIComponent(id)}/pass-marks`),
+  tutorSetPassMarks: (id: string, change: PassMarksChange) => call<PassMarksData>('PUT', `/api/tutor/students/${encodeURIComponent(id)}/pass-marks`, change),
+  adminUserResults: (id: string, range: ResultsRange) => call<SubjectResultsData>('GET', `/api/admin/users/${encodeURIComponent(id)}/results?range=${range}`),
+  adminPassMarks: (id: string) => call<PassMarksData>('GET', `/api/admin/users/${encodeURIComponent(id)}/pass-marks`),
+  adminSetPassMarks: (id: string, change: PassMarksChange) => call<PassMarksData>('PUT', `/api/admin/users/${encodeURIComponent(id)}/pass-marks`, change),
   runDueEmails: () => call<{ sent: number; failed: number }>('POST', '/api/admin/emails/run', {}),
   stop: (token: string) => call<{ ok: true }>('POST', `/api/stop/${encodeURIComponent(token)}`, {}),
   logout: () => fetch('/auth/logout', { method: 'POST', credentials: 'include' }),

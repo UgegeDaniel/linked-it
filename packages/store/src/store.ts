@@ -59,6 +59,18 @@ export interface EmailTimes {
   setAt: Date;
 }
 
+/**
+ * A student's pass mark, in percent, set by their tutor or an admin: for one subject, or for all
+ * subjects when `subjectId` is ''. Without one, the admin's default applies.
+ */
+export interface PassMarkRow {
+  studentId: string;
+  subjectId: string;
+  passMark: number;
+  setBy: string;
+  setAt: Date;
+}
+
 /** An app-wide setting the admin can change, such as `MinTestDays`. */
 export interface ConfigRow {
   key: string;
@@ -633,6 +645,22 @@ export const APP_TABS = {
       setAt: parseDate(c('SetAt')) ?? new Date(0),
     }),
   } satisfies TableSpec<EmailTimes>,
+  passMarks: {
+    name: 'App Pass Marks',
+    header: ['StudentID', 'SubjectID', 'PassMark', 'SetBy', 'SetAt'],
+    toRow: (m) => [m.studentId, m.subjectId, String(m.passMark), m.setBy, date(m.setAt)],
+    fromRow: (c) => {
+      const mark = Number.parseInt(c('PassMark'), 10);
+      return {
+        studentId: c('StudentID'),
+        subjectId: c('SubjectID'),
+        // A hand edit outside 1 to 100 reads as the default.
+        passMark: mark >= 1 && mark <= 100 ? mark : 50,
+        setBy: c('SetBy'),
+        setAt: parseDate(c('SetAt')) ?? new Date(0),
+      };
+    },
+  } satisfies TableSpec<PassMarkRow>,
   config: {
     name: 'App Config',
     header: ['Key', 'Value'],
@@ -919,6 +947,7 @@ export class Store {
   readonly sends: Table<SendRecord>;
   readonly testChanges: Table<TestChange>;
   readonly emailTimes: Table<EmailTimes>;
+  readonly passMarks: Table<PassMarkRow>;
   readonly config: Table<ConfigRow>;
   content: Content = { subjects: [], questions: [], projects: [], skipped: [] };
 
@@ -950,6 +979,7 @@ export class Store {
     this.sends = new Table(APP_TABS.sends, client, schedule);
     this.testChanges = new Table(APP_TABS.testChanges, client, schedule);
     this.emailTimes = new Table(APP_TABS.emailTimes, client, schedule);
+    this.passMarks = new Table(APP_TABS.passMarks, client, schedule);
     this.config = new Table(APP_TABS.config, client, schedule);
     this.tables = [
       this.users,
@@ -967,6 +997,7 @@ export class Store {
       this.sends,
       this.testChanges,
       this.emailTimes,
+      this.passMarks,
       this.config,
     ] as Table<unknown>[];
   }
@@ -1060,11 +1091,12 @@ export class Store {
       APP_TABS.sends,
       APP_TABS.testChanges,
       APP_TABS.emailTimes,
+      APP_TABS.passMarks,
       APP_TABS.config,
     ];
     const raws = await Promise.all(specs.map((t) => this.client.read(t.name)));
     for (const [i, spec] of specs.entries()) await this.upgradeHeader(spec, raws[i]!);
-    const [u, s, q, a, p, st, tu, rq, e, w, si, al, se, tc, et, cf] = raws;
+    const [u, s, q, a, p, st, tu, rq, e, w, si, al, se, tc, et, pm, cf] = raws;
     this.users.load(u!);
     this.settings.load(s!);
     this.quizzes.load(q!);
@@ -1080,6 +1112,7 @@ export class Store {
     this.sends.load(se!);
     this.testChanges.load(tc!);
     this.emailTimes.load(et!);
+    this.passMarks.load(pm!);
     this.config.load(cf!);
   }
 
