@@ -1,4 +1,4 @@
-import { ageBand, EXTRA_SOURCES, examSubject, localDateKey } from '@linkedit/core';
+import { ageBand, EXTRA_SOURCES, examSubject, isTestDay, localDateKey } from '@linkedit/core';
 import { THEME_IDS, THEME_MODES, type Store, type User } from '@linkedit/store';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import { z } from 'zod';
@@ -8,6 +8,7 @@ import {
   getOrCreateDaily,
   getQuiz,
   learnerSettings,
+  todayKey,
   progress,
   isFinal,
   QuizError,
@@ -181,14 +182,18 @@ export function registerLearnerRoutes(app: FastifyInstance, store: Store, requir
     const user = await requireLearner(req, reply);
     if (!user) return;
     const now = new Date();
+    // On a rest day (the learner chose their test days) there is no daily quiz.
+    const restDay = !isTestDay(todayKey(store, user.id, now), learnerSettings(store, user.id).settings?.testDays ?? 'every');
     let quiz = null;
-    try {
-      quiz = getOrCreateDaily(store, user.id, now);
-    } catch (err) {
-      if (!(err instanceof QuizError && err.code === 'no_questions')) throw err;
+    if (!restDay) {
+      try {
+        quiz = getOrCreateDaily(store, user.id, now);
+      } catch (err) {
+        if (!(err instanceof QuizError && err.code === 'no_questions')) throw err;
+      }
     }
     const p = progress(store, user.id, now);
-    return { quiz, streak: p.streak, focus: p.focus, project: projectSummary(store, user.id, now) };
+    return { quiz, restDay, streak: p.streak, focus: p.focus, project: projectSummary(store, user.id, now) };
   });
 
   // --- Weekly project (10-12) ---
