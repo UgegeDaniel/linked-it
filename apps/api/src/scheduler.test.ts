@@ -144,6 +144,24 @@ describe('scheduled emails', () => {
       expect((await run(at('2026-12-16T09:05:00Z'))).sent).toBe(1); // Wednesday 10:05
     });
 
+    it('waits at least 4 days between reports when the report day moves', async () => {
+      const s = addStudent(store, 'Tobi Okafor', { settings: { morningReminder: false, eveningNudge: false } });
+      addTest(store, s.id, '2026-12-14', 7);
+      addTest(store, s.id, '2026-12-22', 6);
+      addTest(store, s.id, '2026-12-28', 8);
+      expect(await run(SATURDAY_0905)).toEqual({ sent: 1, failed: 0 });
+      const sun = { ...DEFAULT_SCHEDULE, report: { hour: 9, day: 'sun' as const } };
+      setEmailSchedule(store, s.id, sun, s.id, SATURDAY_0905);
+      expect(await run(at('2026-12-20T08:05:00Z'))).toEqual({ sent: 0, failed: 0 });
+      expect(await run(at('2026-12-27T08:05:00Z'))).toEqual({ sent: 1, failed: 0 });
+      const wed = { ...DEFAULT_SCHEDULE, report: { hour: 9, day: 'wed' as const } };
+      setEmailSchedule(store, s.id, wed, s.id, at('2026-12-27T08:05:00Z'));
+      expect(await run(at('2026-12-30T08:05:00Z'))).toEqual({ sent: 0, failed: 0 });
+      const thu = { ...DEFAULT_SCHEDULE, report: { hour: 9, day: 'thu' as const } };
+      setEmailSchedule(store, s.id, thu, s.id, at('2026-12-30T08:05:00Z'));
+      expect(await run(at('2026-12-31T08:05:00Z'))).toEqual({ sent: 1, failed: 0 });
+    });
+
     it('uses the learner’s own time zone', async () => {
       const ada = addUser(store, 'Ada Obi');
       addSettings(store, ada.id, { timeZone: 'America/New_York', eveningNudge: false });

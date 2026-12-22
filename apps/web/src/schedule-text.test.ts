@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { countTestDays, daysText, hourLabel, toggleDay } from './schedule-text';
+import { countTestDays, daysText, hourLabel, testDaysAllowed, toggleDay } from './schedule-text';
 
 describe('schedule words', () => {
   it('counts test days, empty included', () => {
@@ -19,5 +19,11 @@ describe('schedule words', () => {
   it('toggles a day, keeping week order', () => {
     expect(toggleDay(['wed', 'mon'], 'fri')).toEqual(['mon', 'wed', 'fri']);
     expect(toggleDay(['mon', 'wed'], 'mon')).toEqual(['wed']);
+  });
+
+  it('lets unchanged test days through a raised minimum, like the server', () => {
+    expect(testDaysAllowed('mon,tue,wed', 'mon,tue,wed', 4)).toBe(true);
+    expect(testDaysAllowed('mon,tue', 'mon,tue,wed', 4)).toBe(false);
+    expect(testDaysAllowed('mon,tue,wed,thu', 'mon,tue,wed', 4)).toBe(true);
   });
 });

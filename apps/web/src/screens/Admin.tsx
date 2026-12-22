@@ -3,7 +3,7 @@ import { api, ApiError, type AdminEdit, type AdminUser, type AdminUserType, type
 import { Link, navigate } from '../router';
 import { Avatar, Failed, Icon, Loading, Stepper, Switch, TabBar, useConfirm } from '../ui';
 import { EmailTimesEditor, TestDaysPicker } from '../Schedule';
-import { countTestDays } from '../schedule-text';
+import { testDaysAllowed } from '../schedule-text';
 import { useLoad } from '../useLoad';
 
 const when = (iso: string | null) => (iso ? new Date(iso).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }) : 'Not yet');
@@ -256,7 +256,7 @@ function ScheduleForm({ u, onSaved }: { u: AdminUser; onSaved: (u: AdminUser) =>
           {status}
         </p>
       )}
-      <button type="button" className="btn btn-outline" disabled={busy || !changed || countTestDays(testDays) < u.minTestDays} onClick={() => void save()}>
+      <button type="button" className="btn btn-outline" disabled={busy || !changed || !testDaysAllowed(testDays, u.testDays!, u.minTestDays)} onClick={() => void save()}>
         {busy ? 'Saving…' : 'Save test days and email times'}
       </button>
     </>

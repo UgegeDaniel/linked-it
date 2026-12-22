@@ -75,6 +75,18 @@ function findDue(deps: SchedulerDeps, now: Date): Due[] {
   return due.sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind));
 }
 
+const MIN_DAYS_BETWEEN_REPORTS = 4;
+
+/** After a report day moves, the parent doesn't get a second report a day or two after the last. */
+function reportedRecently(store: Store, userId: string, today: string): boolean {
+  const todayMs = Date.parse(`${today}T00:00:00Z`);
+  return store.sends.rows.some((r) => {
+    if (r.kind !== 'report' || r.userId !== userId) return false;
+    const gap = (todayMs - Date.parse(`${r.forDate}T00:00:00Z`)) / DAY_MS;
+    return gap > 0 && gap < MIN_DAYS_BETWEEN_REPORTS;
+  });
+}
+
 function dueFor(deps: SchedulerDeps, user: User, now: Date, sent: Set<string>): Due[] {
   const { store, config } = deps;
   const secret = config.SESSION_SECRET;
@@ -97,7 +109,7 @@ function dueFor(deps: SchedulerDeps, user: User, now: Date, sent: Set<string>): 
   const palette = emailPalette(settings.theme);
   const student = user.ageBand === 'student' ? store.students.rows.find((s) => s.userId === user.id) : undefined;
 
-  if (student?.parentEmail && student.approvedAt && open('report')) {
+  if (student?.parentEmail && student.approvedAt && open('report') && !reportedRecently(store, user.id, today)) {
     const parentEmail = student.parentEmail;
     const stopped = store.sends.rows.some((r) => r.kind === 'report-stopped' && r.userId === user.id && r.key === emailKey(secret, parentEmail));
     if (!stopped) {

@@ -40,3 +40,8 @@ export function toggleDay(days: readonly Weekday[], day: Weekday): Weekday[] {
   const next = days.includes(day) ? days.filter((d) => d !== day) : [...days, day];
   return WEEKDAYS.filter((d) => next.includes(d));
 }
+
+/** The server's rule: test days that weren't changed always pass, even below a raised minimum. */
+export function testDaysAllowed(value: string, original: string, min: number): boolean {
+  return value === original || countTestDays(value) >= min;
+}

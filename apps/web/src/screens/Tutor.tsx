@@ -26,7 +26,7 @@ import {
 import { Link, navigate } from '../router';
 import { currentAppearance } from '../theme';
 import { Avatar, Brand, Failed, Icon, Loading, TabBar } from '../ui';
-import { countTestDays } from '../schedule-text';
+import { testDaysAllowed } from '../schedule-text';
 import { EmailTimesEditor, TestDaysPicker } from '../Schedule';
 import { useLoad } from '../useLoad';
 
@@ -483,7 +483,7 @@ export function TutorReview({ id }: { id: string }) {
             type="button"
             className="btn btn-primary"
             style={{ flex: 1 }}
-            disabled={busy || !!parentChoiceUntil || countTestDays(value.testDays) < minTestDays}
+            disabled={busy || !!parentChoiceUntil || !testDaysAllowed(value.testDays, now.testDays, minTestDays)}
             onClick={() => void decide('approve')}
           >
             Approve
@@ -594,7 +594,7 @@ export function TutorStudentScreen({ id }: { id: string }) {
             <button
               type="button"
               className="btn btn-primary"
-              disabled={busy || !changed || countTestDays(value.testDays) < s.minTestDays}
+              disabled={busy || !changed || !testDaysAllowed(value.testDays, test.testDays, s.minTestDays)}
               onClick={() => void save()}
             >
               Save the change
@@ -939,7 +939,7 @@ export function ParentChange({ token }: { token: string }) {
         choice stands.
       </div>
       {error && <Status tone="error">{error}</Status>}
-      <button type="button" className="btn btn-accent push" disabled={busy || countTestDays(value.testDays) < p.minTestDays} onClick={() => void apply()}>
+      <button type="button" className="btn btn-accent push" disabled={busy || !testDaysAllowed(value.testDays, p.test.testDays, p.minTestDays)} onClick={() => void apply()}>
         Apply the change
       </button>
     </ParentFrame>
