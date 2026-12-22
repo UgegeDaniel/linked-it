@@ -12,7 +12,7 @@ import {
 } from '@linkedit/core';
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { api, ApiError, localTimeZone, type ConsentRequest, type Me, type ParentDetails, type StudentSignup } from '../api';
-import { fitProfile, ProfilePicker } from '../ProfilePicker';
+import { fitProfile, ProfilePicker, staleExams } from '../ProfilePicker';
 import { Link, navigate } from '../router';
 import { currentAppearance } from '../theme';
 import { Brand, Failed, Icon, Loading, StepHeader } from '../ui';
@@ -114,6 +114,7 @@ export function StudentExams() {
 
   function next() {
     if (draft.examIds.length === 0) return setError(draft.classId ? 'Choose at least one exam.' : 'Choose your class, then your exams.');
+    if (staleExams(draft).length > 0) return setError('Untick the exams no longer offered for your class.');
     if (checkProfile(draft)) return setError('Check your country, class and exams.');
     // Subjects an exam needs are added for the student; subjects none of the exams set are dropped.
     const offered = subjectsFor(draft.examIds).map((s) => s.id);

@@ -10,13 +10,22 @@ export interface ProfileValue {
   examIds: string[];
 }
 
-/** The value with anything that no longer fits the country, region and class dropped. */
+/**
+ * The value with a region or class that no longer fits dropped. Exams are kept: one no longer offered
+ * stays ticked under "No longer offered" until the student unticks it, so nothing vanishes unseen.
+ */
 export function fitProfile(v: ProfileValue): ProfileValue {
   const country = COUNTRIES.find((c) => c.name === v.country);
   const region = country?.regions?.includes(v.region ?? '') ? v.region : null;
-  const classId = classesFor(v.country, region).some((c) => c.id === v.classId) ? v.classId : '';
-  const offered = classId ? examsFor(v.country, region, classId).map((e) => e.id) : [];
-  return { country: v.country, region, classId, examIds: v.examIds.filter((id) => offered.includes(id)) };
+  const classes = country?.regions && !region ? [] : classesFor(v.country, region);
+  const classId = classes.some((c) => c.id === v.classId) ? v.classId : '';
+  return { country: v.country, region, classId, examIds: v.examIds };
+}
+
+/** The exams the student holds that their class doesn't offer. */
+export function staleExams(v: ProfileValue): string[] {
+  const offered = v.classId ? examsFor(v.country, v.region, v.classId).map((e) => e.id) : [];
+  return v.examIds.filter((id) => !offered.includes(id));
 }
 
 /** Exams grouped by who sets them, in catalogue order. */
@@ -32,13 +41,23 @@ export function ProfilePicker({ value, onChange }: { value: ProfileValue; onChan
   const classes = needsRegion && !value.region ? [] : classesFor(country.name, value.region);
   const exams = value.classId ? examsFor(country.name, value.region, value.classId) : [];
   // A retired or out-of-place exam a student chose earlier, shown so they know to replace it.
-  const stale = value.examIds.filter((id) => !exams.some((e) => e.id === id));
+  const stale = staleExams(value);
 
   const toggleExam = (id: string) =>
-    onChange({
-      ...value,
-      examIds: value.examIds.includes(id) ? value.examIds.filter((e) => e !== id) : [...value.examIds.filter((e) => !stale.includes(e)), id],
-    });
+    onChange({ ...value, examIds: value.examIds.includes(id) ? value.examIds.filter((e) => e !== id) : [...value.examIds, id] });
+
+  const choice = (id: string, name: string, note: string) => (
+    <button key={id} type="button" className="choice" aria-pressed={value.examIds.includes(id)} onClick={() => toggleExam(id)}>
+      <span style={{ flex: 1 }}>
+        <b style={{ fontSize: 15 }}>{name}</b>
+        <br />
+        <span className="muted" style={{ fontSize: 12.5 }}>
+          {note}
+        </span>
+      </span>
+      <span className="tick" aria-hidden="true" />
+    </button>
+  );
 
   return (
     <>
@@ -100,6 +119,12 @@ export function ProfilePicker({ value, onChange }: { value: ProfileValue; onChan
           </div>
         </>
       )}
+      {!value.classId && value.examIds.length > 0 && (
+        <p className="small muted" style={{ margin: 0 }}>
+          Currently preparing for {value.examIds.map(examName).join(', ')}. Choose your{' '}
+          {needsRegion && !value.region ? `${country.regionLabel?.toLowerCase()} and class` : 'class'} to see the exams you can sit.
+        </p>
+      )}
       {value.classId && (
         <>
           <div className="label" id="exams-label">
@@ -109,9 +134,12 @@ export function ProfilePicker({ value, onChange }: { value: ProfileValue; onChan
             </span>
           </div>
           {stale.length > 0 && (
-            <p className="small" role="status" style={{ margin: 0, color: 'var(--warn-ink)' }}>
-              No longer offered for your class: {stale.map(examName).join(', ')}. Choose your exact exam below.
-            </p>
+            <div className="stack" style={{ gap: 8 }}>
+              <p className="small" role="status" style={{ margin: 0, color: 'var(--warn-ink)' }}>
+                No longer offered for your class: {stale.map(examName).join(', ')}. Untick {stale.length > 1 ? 'them' : 'it'} and choose your exact exam below.
+              </p>
+              {stale.map((id) => choice(id, examName(id), 'No longer offered for your class'))}
+            </div>
           )}
           {exams.length === 0 ? (
             <p className="small muted" style={{ margin: 0 }}>
@@ -125,18 +153,7 @@ export function ProfilePicker({ value, onChange }: { value: ProfileValue; onChan
                   <span className="small muted" style={{ fontWeight: 700 }}>
                     {body}
                   </span>
-                  {list.map((e) => (
-                    <button key={e.id} type="button" className="choice" aria-pressed={value.examIds.includes(e.id)} onClick={() => toggleExam(e.id)}>
-                      <span style={{ flex: 1 }}>
-                        <b style={{ fontSize: 15 }}>{e.name}</b>
-                        <br />
-                        <span className="muted" style={{ fontSize: 12.5 }}>
-                          {e.sittings}
-                        </span>
-                      </span>
-                      <span className="tick" aria-hidden="true" />
-                    </button>
-                  ))}
+                  {list.map((e) => choice(e.id, e.name, e.sittings))}
                 </div>
               ))}
             </div>

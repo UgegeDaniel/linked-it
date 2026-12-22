@@ -889,8 +889,23 @@ export function examSubject(id: string): ExamSubject | undefined {
   return EXAM_SUBJECTS.find((s) => s.id === id);
 }
 
-/** The active exams a student in this country, region and class can sit, in catalogue order. */
+/** The active exams a student in this country, region and class can sit or prepare for, in catalogue order. */
 export function examsFor(country: string, region: string | null, classId: string): Exam[] {
+  const own = examsOfClass(country, region, classId);
+  if (own.length > 0) return own;
+  // A class that sits nothing yet (England Year 8, JSS1) prepares for the exams of the next class up that sits some,
+  // or, for the last class (Quebec's CEGEP), the class below.
+  const classes = classesFor(country, region).map((c) => c.id);
+  const at = classes.indexOf(classId);
+  if (at === -1) return [];
+  for (const id of [...classes.slice(at + 1), ...classes.slice(0, at).reverse()]) {
+    const exams = examsOfClass(country, region, id);
+    if (exams.length > 0) return exams;
+  }
+  return [];
+}
+
+function examsOfClass(country: string, region: string | null, classId: string): Exam[] {
   return EXAMS_LIST.filter(
     (e) => !e.retired && e.countries.includes(country) && (!e.regions || (region !== null && e.regions.includes(region))) && e.classes.includes(classId),
   );

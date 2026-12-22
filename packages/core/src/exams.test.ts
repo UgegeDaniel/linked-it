@@ -89,6 +89,21 @@ describe('the exam catalogue', () => {
   });
 });
 
+describe('classes with no exams of their own', () => {
+  it('offers every class at least one exam, in every country and region', () => {
+    const empty: string[] = [];
+    for (const c of COUNTRIES)
+      for (const region of c.regions ?? [null])
+        for (const k of classesFor(c.name, region)) if (examsFor(c.name, region, k.id).length === 0) empty.push(`${c.name} ${region ?? ''} ${k.id}`);
+    expect(empty).toEqual([]);
+  });
+
+  it('offers a younger class the exams of the next class up that has some', () => {
+    expect(examsFor('United Kingdom', 'England', 'year-8').map((e) => e.id)).toEqual(examsFor('United Kingdom', 'England', 'year-9').map((e) => e.id));
+    expect(examsFor('Liberia', null, 'grade-7').map((e) => e.id)).toContain('waec');
+  });
+});
+
 describe('a student’s profile', () => {
   const ok = { country: 'Nigeria', region: null, classId: 'ss3', examIds: ['waec', 'jamb'] };
 

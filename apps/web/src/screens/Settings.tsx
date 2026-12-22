@@ -1,7 +1,7 @@
 import { checkProfile, describeTestDays } from '@linkedit/core';
 import { useEffect, useRef, useState } from 'react';
 import { api, ApiError, type Me, type Settings as SettingsData, type StudentProfile, type Subject } from '../api';
-import { fitProfile, ProfilePicker, type ProfileValue } from '../ProfilePicker';
+import { fitProfile, ProfilePicker, staleExams, type ProfileValue } from '../ProfilePicker';
 import { missingText, promptText } from '../profile-text';
 import { InstallButton } from '../InstallButton';
 import { Link, navigate } from '../router';
@@ -397,6 +397,8 @@ function SettingsForm({
 }
 
 const PROFILE_ERRORS: Record<string, string> = {
+  unknown_country: 'Choose your country.',
+  unknown_region: 'Choose where you live.',
   unknown_class: 'Choose your class.',
   region_needed: 'Choose where you live.',
   no_exams: 'Choose at least one exam.',
@@ -418,6 +420,8 @@ function ProfileSection({ initial }: { initial: StudentProfile }) {
   const changed =
     JSON.stringify(draft) !== JSON.stringify({ country: saved.country, region: saved.region, classId: saved.classId ?? '', examIds: saved.examIds });
   const problem = checkProfile(draft);
+  // Why Save is off, once the student has changed something.
+  const blocked = !changed || !problem ? null : staleExams(draft).length > 0 && draft.classId ? 'Untick the exams no longer offered for your class.' : PROFILE_ERRORS[problem];
 
   // Today's "Update your profile" card links here.
   useEffect(() => {
@@ -454,6 +458,11 @@ function ProfileSection({ initial }: { initial: StudentProfile }) {
       {saved.missingRequired.length > 0 && !changed && (
         <p className="small" style={{ margin: 0, color: 'var(--warn-ink)' }}>
           {missingText(saved.examIds, saved.missingRequired)}
+        </p>
+      )}
+      {blocked && (
+        <p className="small" style={{ margin: 0, color: 'var(--warn-ink)' }}>
+          {blocked}
         </p>
       )}
       {status && (
