@@ -430,7 +430,11 @@ export function StudentTest({ quizId }: { quizId: string }) {
         </div>
         {(q.topicName || q.source) && (
           <div className="row small" style={{ gap: 6, flexWrap: 'wrap', marginBottom: -4 }}>
-            {q.source && <span className="pill">{q.source} past question</span>}
+            {q.source && (
+              <span className="pill" aria-label={`From ${q.source}`}>
+                {q.source}
+              </span>
+            )}
             {q.topicName && <span className="pill soft">{q.topicName}</span>}
             {!q.source && (
               <span className="muted" style={{ fontWeight: 700 }}>
