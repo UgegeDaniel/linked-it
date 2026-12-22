@@ -161,6 +161,20 @@ describe('Store', () => {
     expect(again.config.rows).toEqual([{ key: 'MinTestDays', value: '5' }]);
   });
 
+  it('keeps pass marks in their own tab, and forgets one that is removed', async () => {
+    const { sheet, store } = await openStore();
+    expect(sheet.data.get('App Pass Marks')![0]).toEqual(['StudentID', 'SubjectID', 'PassMark', 'SetBy', 'SetAt']);
+    const all = { studentId: 'a', subjectId: '', passMark: 60, setBy: 't', setAt: new Date('2026-12-22T10:00:00Z') };
+    const maths = { studentId: 'a', subjectId: 'mathematics', passMark: 70, setBy: 't', setAt: new Date('2026-12-22T10:00:00Z') };
+    store.passMarks.insertMany([all, maths]);
+    await store.flush();
+    store.passMarks.remove((m) => m.subjectId === 'mathematics');
+    await store.flush();
+    const again = new Store(sheet, { minWriteGapMs: 0 });
+    await again.open();
+    expect(again.passMarks.rows).toEqual([all]);
+  });
+
   it('reads chosen test days, and anything it does not understand as every day', async () => {
     const { sheet, store } = await openStore();
     store.settings.insertMany([
