@@ -1,6 +1,8 @@
-import { describeTestDays, examShortName } from '@linkedit/core';
-import { useRef, useState } from 'react';
-import { api, type Me, type Settings as SettingsData, type StudentSignup, type Subject } from '../api';
+import { checkProfile, describeTestDays } from '@linkedit/core';
+import { useEffect, useRef, useState } from 'react';
+import { api, ApiError, type Me, type Settings as SettingsData, type StudentProfile, type Subject } from '../api';
+import { fitProfile, ProfilePicker, type ProfileValue } from '../ProfilePicker';
+import { missingText, promptText } from '../profile-text';
 import { InstallButton } from '../InstallButton';
 import { Link, navigate } from '../router';
 import { appearanceSummary } from './Appearance';
@@ -46,36 +48,27 @@ function StudentTest({ subjects, questionsPerDay, testDays }: { subjects: Settin
 
 /** 13 Settings */
 export function Settings({ me, onSignedOut }: { me: Me; onSignedOut: () => void }) {
-  // Only extra facts for the account card: if they can't load, show Settings without them.
+  // A student's profile; if it can't load, Settings shows without it.
   const data = useLoad(() =>
-    Promise.all([
-      api.settings(),
-      api.subjects(),
-      me.student
-        ? api
-            .student()
-            .then((r) => r.student)
-            .catch(() => null)
-        : Promise.resolve(null),
-    ]),
+    Promise.all([api.settings(), api.subjects(), me.student?.stage === 'open' ? api.studentProfile().catch(() => null) : Promise.resolve(null)]),
   );
   if (data.status === 'loading') return <Loading />;
   if (data.status === 'error') return <Failed onRetry={data.reload} />;
-  return <SettingsForm me={me} initial={data.data[0]} allSubjects={data.data[1]} student={data.data[2]} onSignedOut={onSignedOut} />;
+  return <SettingsForm me={me} initial={data.data[0]} allSubjects={data.data[1]} profile={data.data[2]} onSignedOut={onSignedOut} />;
 }
 
 function SettingsForm({
   me,
   initial,
   allSubjects,
-  student,
+  profile,
   onSignedOut,
 }: {
   me: Me;
   initial: SettingsData;
   allSubjects: Subject[];
-  /** A student's country and exams, shown on the account card; null for adults. */
-  student: StudentSignup | null;
+  /** A student's country, region, class and exams; null for everyone else. */
+  profile: StudentProfile | null;
   onSignedOut: () => void;
 }) {
   const [s, setS] = useState(initial);
@@ -176,20 +169,10 @@ function SettingsForm({
                 })}
               </dd>
             </div>
-            {student && (
-              <>
-                <div>
-                  <dt>Country</dt>
-                  <dd>{student.country}</dd>
-                </div>
-                <div className="wide">
-                  <dt>Preparing for</dt>
-                  <dd>{student.examIds.map(examShortName).join(', ')}</dd>
-                </div>
-              </>
-            )}
           </dl>
         </div>
+
+        {profile && <ProfileSection initial={profile} />}
 
         {(me.role === 'tutor' || me.role === 'admin') && (
           <>
@@ -410,5 +393,77 @@ function SettingsForm({
       </div>
       <TabBar current="/settings" student={!!me.student} tutor={me.role === 'tutor'} />
     </div>
+  );
+}
+
+const PROFILE_ERRORS: Record<string, string> = {
+  unknown_class: 'Choose your class.',
+  region_needed: 'Choose where you live.',
+  no_exams: 'Choose at least one exam.',
+  retired_exam: 'Choose your exact exam.',
+  unknown_exam: 'Choose exams offered for your class.',
+};
+
+/** A student's country, region, class and exams. Saving changes these only, never their subjects. */
+function ProfileSection({ initial }: { initial: StudentProfile }) {
+  const [saved, setSaved] = useState(initial);
+  const [draft, setDraft] = useState<ProfileValue>({
+    country: initial.country,
+    region: initial.region,
+    classId: initial.classId ?? '',
+    examIds: initial.examIds,
+  });
+  const [busy, setBusy] = useState(false);
+  const [status, setStatus] = useState<string | null>(null);
+  const changed =
+    JSON.stringify(draft) !== JSON.stringify({ country: saved.country, region: saved.region, classId: saved.classId ?? '', examIds: saved.examIds });
+  const problem = checkProfile(draft);
+
+  // Today's "Update your profile" card links here.
+  useEffect(() => {
+    if (window.location.hash === '#profile') document.getElementById('profile')?.scrollIntoView({ block: 'start' });
+  }, []);
+
+  async function save() {
+    setBusy(true);
+    setStatus(null);
+    try {
+      const next = await api.setStudentProfile(draft);
+      setSaved(next);
+      setStatus('Saved.');
+    } catch (err) {
+      setStatus((err instanceof ApiError && PROFILE_ERRORS[err.code]) || 'Couldn’t save your profile. Try again.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <section id="profile" aria-labelledby="profile-label" className="stack" style={{ gap: 10 }}>
+      <h2 className="label muted" id="profile-label">
+        Profile
+      </h2>
+      {saved.profileUpdate && <p className="banner static">{promptText(saved.profileUpdate)}</p>}
+      <ProfilePicker
+        value={draft}
+        onChange={(v) => {
+          setStatus(null);
+          setDraft(fitProfile(v));
+        }}
+      />
+      {saved.missingRequired.length > 0 && !changed && (
+        <p className="small" style={{ margin: 0, color: 'var(--warn-ink)' }}>
+          {missingText(saved.examIds, saved.missingRequired)}
+        </p>
+      )}
+      {status && (
+        <p className="small muted" role="status" style={{ margin: 0 }}>
+          {status}
+        </p>
+      )}
+      <button type="button" className="btn btn-primary" disabled={busy || !changed || problem !== null} onClick={() => void save()}>
+        {busy ? 'Saving…' : 'Save profile'}
+      </button>
+    </section>
   );
 }

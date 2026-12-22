@@ -32,6 +32,8 @@ export interface ParentDetails {
 export interface StudentSignup {
   firstName: string;
   country: string;
+  region: string | null;
+  classId: string | null;
   examIds: string[];
   subjectIds: string[];
   parent: { name: string; email: string; phone: string | null } | null;
@@ -188,9 +190,24 @@ export interface Results {
   }[];
 }
 
+export type ProfileUpdate = 'class' | 'region' | 'exam';
+
+/** A student's country, region, class and exams, as Settings › Profile edits them. */
+export interface StudentProfile {
+  country: string;
+  region: string | null;
+  classId: string | null;
+  examIds: string[];
+  /** What they must still add, or null. */
+  profileUpdate: ProfileUpdate | null;
+  /** Required subjects of their exams that they don't take. */
+  missingRequired: string[];
+}
+
 export interface StudentToday {
   firstName: string;
   exams: string[];
+  profileUpdate: ProfileUpdate | null;
   streak: number;
   test: QuizSummary | null;
   /** No test today: a weekend, when the test is on school days only. */
@@ -502,7 +519,7 @@ export const api = {
   checkAge: (dateOfBirth: string) =>
     call<{ route: 'adult' | 'student' }>('POST', '/api/onboarding/age', { dateOfBirth, timeZone: localTimeZone() }),
   student: () => call<{ student: StudentSignup | null }>('GET', '/api/student'),
-  studentDetails: (body: { country: string; examIds: string[]; subjectIds: string[]; firstName: string; parent: ParentDetails | null; timeZone: string; theme?: ThemeId; mode?: Mode }) =>
+  studentDetails: (body: { country: string; region: string | null; classId: string; examIds: string[]; subjectIds: string[]; firstName: string; parent: ParentDetails | null; timeZone: string; theme?: ThemeId; mode?: Mode }) =>
     call<{ status: 'open' | 'waiting'; student?: StudentSignup }>('POST', '/api/student/details', body),
   resendConsent: (parent?: ParentDetails) => call<{ student: StudentSignup }>('POST', '/api/student/resend', parent ? { parent } : {}),
   restartStudent: () => call<{ ok: true }>('POST', '/api/student/restart', {}),
@@ -521,6 +538,8 @@ export const api = {
   practice: (id: string) => call<QuizSummary>('POST', `/api/quizzes/${id}/practice`, {}),
   progress: () => call<Progress>('GET', '/api/progress'),
   studentToday: () => call<StudentToday>('GET', '/api/student/today'),
+  studentProfile: () => call<StudentProfile>('GET', '/api/student/profile'),
+  setStudentProfile: (body: { country: string; region: string | null; classId: string; examIds: string[] }) => call<StudentProfile>('PUT', '/api/student/profile', body),
   openOverdue: (date: string) => call<QuizSummary>('POST', `/api/student/overdue/${date}`, {}),
   extraTest: (counts: Record<string, number>, from: ExtraSource) => call<QuizSummary>('POST', '/api/student/extra', { counts, from }),
   studentHistory: () => call<StudentHistory>('GET', '/api/student/history'),

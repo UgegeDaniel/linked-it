@@ -1,5 +1,5 @@
 import {
-  ALL_EXAMS,
+  ACTIVE_EXAMS_BY_COUNTRY,
   DAILY_SIZES,
   describeTestDays,
   EXAM_SUBJECTS,
@@ -266,11 +266,20 @@ export function TutorSignup({ me, onDone }: { me: Me; onDone: () => Promise<void
         <h2 className="label" id="exam-label">
           Exams you prepare students for
         </h2>
-        <div className="chips" role="group" aria-labelledby="exam-label">
-          {ALL_EXAMS.map((x) => (
-            <button key={x.id} type="button" className="chip" aria-pressed={examIds.includes(x.id)} onClick={() => setExamIds(flip(examIds, x.id))}>
-              {x.shortName}
-            </button>
+        <div className="stack" role="group" aria-labelledby="exam-label" style={{ gap: 12 }}>
+          {ACTIVE_EXAMS_BY_COUNTRY.map((c) => (
+            <div key={c.country} className="stack" style={{ gap: 6 }}>
+              <span className="small muted" style={{ fontWeight: 700 }}>
+                {c.country}
+              </span>
+              <div className="chips">
+                {c.exams.map((x) => (
+                  <button key={x.id} type="button" className="chip" aria-pressed={examIds.includes(x.id)} onClick={() => setExamIds(flip(examIds, x.id))}>
+                    {x.shortName}
+                  </button>
+                ))}
+              </div>
+            </div>
           ))}
         </div>
         <p className="small muted" style={{ margin: 0, lineHeight: 1.5 }}>
