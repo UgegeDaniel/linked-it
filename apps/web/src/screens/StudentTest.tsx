@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { api, ApiError, type ExtraSource, type Me, type Results, type SentAnswer, type StartedQuiz, type StudentHistory } from '../api';
+import { promptText } from '../profile-text';
 import { Link, navigate } from '../router';
 import { BarRow, Failed, Icon, Loading, ScoreRing, subjectColour, TabBar, useConfirm } from '../ui';
 import { SubjectBackdrop, SubjectPicture } from '../art';
@@ -128,6 +129,17 @@ export function StudentToday() {
             </span>
           )}
         </div>
+
+        {t.profileUpdate && (
+          <Link to="/settings#profile" className="banner plain-link">
+            <span style={{ flex: 1 }}>
+              <b>Update your profile</b>
+              <br />
+              <span className="banner-note">{promptText(t.profileUpdate)}</span>
+            </span>
+            <span className="banner-action">Update</span>
+          </Link>
+        )}
 
         {overdue && (
           <button type="button" className="banner" onClick={startOverdue} disabled={busy}>

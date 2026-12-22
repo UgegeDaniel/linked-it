@@ -214,6 +214,8 @@ describe('admin', () => {
         approvedAt: over.approved === false ? null : consentNeeded ? new Date() : null,
         createdAt: new Date(),
         tutorId: null,
+        region: null,
+        classId: null,
       });
       return p;
     }

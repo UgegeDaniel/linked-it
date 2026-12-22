@@ -96,6 +96,8 @@ describe('tutors and change requests', () => {
       approvedAt: new Date('2026-12-14T08:00:00Z'),
       createdAt: new Date('2026-12-14T08:00:00Z'),
       tutorId: null,
+      region: null,
+      classId: null,
     });
     return s;
   }

@@ -170,6 +170,10 @@ export interface Student {
   consentSends: number;
   approvedAt: Date | null;
   createdAt: Date;
+  /** UK nation, US state or Canadian province; null where the country has none, or not yet given. */
+  region: string | null;
+  /** Their class, as a catalogue class ID ("ss2", "year-11"); null until they give it. */
+  classId: string | null;
   /** The tutor they added with a code; null means the default tutor (an admin). */
   tutorId: string | null;
 }
@@ -479,6 +483,8 @@ export const APP_TABS = {
       'ApprovedAt',
       'CreatedAt',
       'TutorID',
+      'Region',
+      'Class',
     ],
     toRow: (s) => [
       s.userId,
@@ -495,6 +501,8 @@ export const APP_TABS = {
       date(s.approvedAt),
       date(s.createdAt),
       str(s.tutorId),
+      str(s.region),
+      str(s.classId),
     ],
     fromRow: (c) => ({
       userId: c('UserID'),
@@ -511,6 +519,8 @@ export const APP_TABS = {
       approvedAt: parseDate(c('ApprovedAt')),
       createdAt: parseDate(c('CreatedAt')) ?? new Date(0),
       tutorId: c('TutorID') || null,
+      region: c('Region') || null,
+      classId: c('Class') || null,
     }),
   } satisfies TableSpec<Student>,
   tutors: {

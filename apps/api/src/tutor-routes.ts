@@ -2,6 +2,7 @@ import {
   DAILY_SIZES,
   describeTestDays,
   EXAM_IDS,
+  EXAMS_LIST,
   examShortName,
   examSubject,
   isTutorCode,
@@ -139,7 +140,9 @@ export function registerTutorRoutes(app: FastifyInstance, store: Store, config: 
       .parse(req.body);
     const subjectIds = [...new Set(body.subjectIds)];
     const examIds = [...new Set(body.examIds)];
-    if (subjectIds.some((id) => !examSubject(id)) || examIds.some((id) => !EXAM_IDS.includes(id))) return reply.code(400).send({ error: 'unknown_subject' });
+    // New choices come from the active exams; retired ones stay readable on older tutors' rows.
+    const active = (id: string) => EXAMS_LIST.some((e) => e.id === id && !e.retired);
+    if (subjectIds.some((id) => !examSubject(id)) || examIds.some((id) => !active(id))) return reply.code(400).send({ error: 'unknown_subject' });
     const dob = new Date(`${body.dateOfBirth}T00:00:00Z`);
     const today = new Date(`${localDateKey(new Date(), body.timeZone)}T00:00:00Z`);
     if (Number.isNaN(dob.getTime()) || dob > today) return reply.code(400).send({ error: 'invalid_date' });

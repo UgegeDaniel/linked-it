@@ -1,16 +1,18 @@
 import {
+  checkProfile,
   checkStudentChoice,
-  COUNTRIES,
-  countrySubjects,
   describeSplit,
   examShortName,
   examsRequiring,
+  examSubject,
   MAX_STUDENT_SUBJECTS,
   requiredSubjects,
   STUDENT_QUESTIONS_PER_DAY,
+  subjectsFor,
 } from '@linkedit/core';
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { api, ApiError, localTimeZone, type ConsentRequest, type Me, type ParentDetails, type StudentSignup } from '../api';
+import { fitProfile, ProfilePicker, staleExams } from '../ProfilePicker';
 import { Link, navigate } from '../router';
 import { currentAppearance } from '../theme';
 import { Brand, Failed, Icon, Loading, StepHeader } from '../ui';
@@ -20,6 +22,9 @@ import { useLoad } from '../useLoad';
 
 interface Draft {
   country: string;
+  region: string | null;
+  /** '' until chosen. */
+  classId: string;
   examIds: string[];
   subjectIds: string[];
   firstName: string;
@@ -29,6 +34,8 @@ interface Draft {
 const DRAFT_KEY = 'linkedit-student-draft';
 const NEW_DRAFT: Draft = {
   country: 'Nigeria',
+  region: null,
+  classId: 'ss3',
   examIds: ['waec', 'jamb'],
   subjectIds: ['english-language', 'mathematics', 'physics', 'chemistry', 'biology'],
   firstName: '',
@@ -38,7 +45,9 @@ const NEW_DRAFT: Draft = {
 /** The answers so far, kept in this tab so Back and a reload don't lose them. */
 function readDraft(): Draft | null {
   try {
-    return JSON.parse(sessionStorage.getItem(DRAFT_KEY) ?? 'null');
+    const d = JSON.parse(sessionStorage.getItem(DRAFT_KEY) ?? 'null') as Partial<Draft> | null;
+    // A draft from before regions and classes has neither: S2 asks for them again.
+    return d ? ({ ...d, region: d.region ?? null, classId: d.classId ?? '' } as Draft) : null;
   } catch {
     return null;
   }
@@ -64,6 +73,8 @@ function useDraft(): [Draft, (d: Draft) => void] {
         if (!live || !s) return;
         setDraft({
           country: s.country,
+          region: s.region,
+          classId: s.classId ?? '',
           examIds: s.examIds,
           subjectIds: s.subjectIds,
           firstName: s.firstName,
@@ -91,42 +102,25 @@ function useDraft(): [Draft, (d: Draft) => void] {
  * a country changed on S2 followed by the browser's Forward button, which skips S2's Continue.
  */
 function stepToFix(d: Draft): '/onboarding/exams' | '/onboarding/subjects' | null {
-  const err = checkStudentChoice(d.country, d.examIds, d.subjectIds);
+  const err = checkStudentChoice({ country: d.country, region: d.region, classId: d.classId, examIds: d.examIds, subjectIds: d.subjectIds });
   if (!err) return null;
   return err === 'no_subjects' || err === 'unknown_subject' || err === 'too_many_subjects' ? '/onboarding/subjects' : '/onboarding/exams';
 }
 
-/** S2: country and exams. */
+/** S2: country, region, class and exams. */
 export function StudentExams() {
   const [draft, setDraft] = useDraft();
   const [error, setError] = useState<string | null>(null);
-  const country = COUNTRIES.find((c) => c.name === draft.country) ?? COUNTRIES[0]!;
-
-  function pickCountry(name: string) {
-    const next = COUNTRIES.find((c) => c.name === name)!;
-    setDraft({
-      ...draft,
-      country: name,
-      examIds: draft.examIds.filter((e) => next.exams.some((x) => x.id === e)),
-      // Subjects differ by country: keep only those offered in the new one.
-      subjectIds: draft.subjectIds.filter((s) => next.subjects.includes(s)),
-    });
-  }
-
-  function toggleExam(id: string) {
-    setError(null);
-    setDraft({
-      ...draft,
-      examIds: draft.examIds.includes(id) ? draft.examIds.filter((e) => e !== id) : [...draft.examIds, id],
-    });
-  }
 
   function next() {
-    if (draft.examIds.length === 0) return setError('Choose at least one exam.');
-    // Subjects an exam needs are added for the student.
+    if (draft.examIds.length === 0) return setError(draft.classId ? 'Choose at least one exam.' : 'Choose your class, then your exams.');
+    if (staleExams(draft).length > 0) return setError('Untick the exams no longer offered for your class.');
+    if (checkProfile(draft)) return setError('Check your country, class and exams.');
+    // Subjects an exam needs are added for the student; subjects none of the exams set are dropped.
+    const offered = subjectsFor(draft.examIds).map((s) => s.id);
     setDraft({
       ...draft,
-      subjectIds: [...new Set([...requiredSubjects(draft.examIds), ...draft.subjectIds])],
+      subjectIds: [...new Set([...requiredSubjects(draft.examIds), ...draft.subjectIds.filter((s) => offered.includes(s))])],
     });
     navigate('/onboarding/subjects');
   }
@@ -138,36 +132,13 @@ export function StudentExams() {
         <h1 className="h1" style={{ marginTop: 10 }}>
           Where are you, and what exams are you preparing for?
         </h1>
-        <div className="label" id="country-label">
-          Country
-        </div>
-        <div role="radiogroup" aria-labelledby="country-label" className="chips">
-          {COUNTRIES.map((c) => (
-            <button key={c.name} type="button" role="radio" aria-checked={c.name === country.name} className="chip" onClick={() => pickCountry(c.name)}>
-              {c.name}
-            </button>
-          ))}
-        </div>
-        <div className="label" id="exams-label">
-          Exams{' '}
-          <span className="muted" style={{ fontWeight: 600, textTransform: 'none', letterSpacing: 0 }}>
-            (choose all that apply)
-          </span>
-        </div>
-        <div className="stack" role="group" aria-labelledby="exams-label" style={{ gap: 8 }}>
-          {country.exams.map((e) => (
-            <button key={e.id} type="button" className="choice" aria-pressed={draft.examIds.includes(e.id)} onClick={() => toggleExam(e.id)}>
-              <span style={{ flex: 1 }}>
-                <b style={{ fontSize: 15 }}>{e.name}</b>
-                <br />
-                <span className="muted" style={{ fontSize: 12.5 }}>
-                  {e.desc}
-                </span>
-              </span>
-              <span className="tick" aria-hidden="true" />
-            </button>
-          ))}
-        </div>
+        <ProfilePicker
+          value={draft}
+          onChange={(v) => {
+            setError(null);
+            setDraft({ ...draft, ...fitProfile(v) });
+          }}
+        />
         {error && (
           <p className="error" role="alert">
             {error}
@@ -187,10 +158,11 @@ export function StudentSubjects() {
   const [note, setNote] = useState<string | null>(null);
   const required = requiredSubjects(draft.examIds);
   const count = draft.subjectIds.length;
-  const subjects = countrySubjects(draft.country);
+  const subjects = subjectsFor(draft.examIds);
   // "English Language and Mathematics are required for WAEC and SAT."
+  const requiredNames = required.map((id) => examSubject(id)?.name ?? id);
   const requiredNote = required.length
-    ? `English Language and Mathematics are required for ${examsRequiring(draft.examIds).map(examShortName).join(' and ')}.`
+    ? `${requiredNames.join(' and ')} ${required.length > 1 ? 'are' : 'is'} required for ${examsRequiring(draft.examIds).map(examShortName).join(' and ')}.`
     : '';
 
   function toggle(id: string) {
@@ -266,6 +238,10 @@ const ERRORS: Record<string, string> = {
   parent_declined: 'That email’s owner said this request wasn’t for them, so we can’t email them again. Use another parent or guardian.',
   letters: 'Use letters only in names (spaces, apostrophes and hyphens are fine).',
   no_exams: 'Go back and choose your exams.',
+  unknown_class: 'Go back and choose your class.',
+  region_needed: 'Go back and choose where you live.',
+  unknown_region: 'Go back and choose where you live.',
+  retired_exam: 'Go back and choose your exact exam.',
   unknown_exam: 'Go back and choose your exams again.',
   missing_required: 'Go back and check your subjects: some are required for your exams.',
   unknown_subject: 'Go back and choose your subjects again.',
@@ -314,6 +290,8 @@ export function StudentParent({ me, onDone }: { me: Me; onDone: () => Promise<vo
           : null;
       const res = await api.studentDetails({
         country: draft.country,
+        region: draft.region,
+        classId: draft.classId,
         examIds: draft.examIds,
         subjectIds: draft.subjectIds,
         firstName: firstName.trim(),
