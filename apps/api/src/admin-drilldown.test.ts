@@ -139,10 +139,41 @@ describe('admin drill-down', () => {
     expect((await get('/api/admin/emails/report-stopped')).statusCode).toBe(400);
   });
 
+  it('says how many tests there are when the list stops at the newest 500', async () => {
+    const get = admin();
+    const bola = adult('Bola Ade');
+    for (let i = 0; i < 501; i++) addTest(store, bola.id, '2026-12-01', 5);
+    const all = (await get('/api/admin/tests?range=all')).json();
+    expect([all.tests.length, all.total]).toEqual([500, 501]);
+    expect(all.total).toBe((await get('/api/admin/overview')).json().testsAll);
+    // One person's page lists all their tests.
+    expect((await get(`/api/admin/users/${bola.id}`)).json().tests).toHaveLength(501);
+  });
+
+  it('counts a person’s tests the same way at the top of their page and in their list', async () => {
+    const get = admin();
+    const bola = adult('Bola Ade', { onboardedAt: new Date('2026-12-01T08:00:00Z') });
+    addTest(store, bola.id, '2026-12-01', 5);
+    // Started long ago and left: closing it on sight makes it a finished test.
+    store.quizzes.insert({
+      ...store.quizzes.rows[0]!,
+      id: 'left',
+      forDate: '2026-12-02',
+      startedAt: new Date('2026-12-02T08:00:00Z'),
+      submittedAt: null,
+      correct: null,
+      finalAt: null,
+    });
+    const page = (await get(`/api/admin/users/${bola.id}`)).json();
+    expect(page.testsTaken).toBe(page.tests.length);
+  });
+
   it('is for admins only', async () => {
     const learner = as(adult('Bola Ade').id);
+    const tutor = as(addUser(store, 'Tunde Tutor', { role: 'tutor' }).id);
     for (const url of ['/api/admin/tests?range=all', '/api/admin/tests/x', '/api/admin/emails/morning']) {
       expect((await learner(url)).statusCode).toBe(403);
+      expect((await tutor(url)).statusCode).toBe(403);
     }
   });
 });

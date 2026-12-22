@@ -546,7 +546,7 @@ export const api = {
   adminOverview: () => call<AdminOverview>('GET', '/api/admin/overview'),
   adminUsers: () => call<{ users: AdminUserRow[] }>('GET', '/api/admin/users'),
   adminUser: (id: string) => call<AdminUser>('GET', `/api/admin/users/${encodeURIComponent(id)}`),
-  adminTests: (range: 'week' | 'all') => call<{ tests: AdminTestRow[]; average: number | null }>('GET', `/api/admin/tests?range=${range}`),
+  adminTests: (range: 'week' | 'all') => call<{ tests: AdminTestRow[]; total: number; average: number | null }>('GET', `/api/admin/tests?range=${range}`),
   adminTest: (id: string) => call<AdminTest>('GET', `/api/admin/tests/${encodeURIComponent(id)}`),
   adminEmails: (kind: AdminEmailKind) =>
     call<{ sends: { userId: string; name: string; forDate: string; at: string }[] }>('GET', `/api/admin/emails/${kind}`),

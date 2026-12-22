@@ -1,6 +1,17 @@
 import { useState, type FormEvent } from 'react';
 import { filterUsers, PEOPLE_FILTERS, type PeopleFilter } from '../admin-filters';
-import { api, ApiError, type AdminEdit, type AdminEmailKind, type AdminTestRow, type AdminUser, type AdminUserType, type Progress, type StudentHistory, type Subject } from '../api';
+import {
+  api,
+  ApiError,
+  type AdminEdit,
+  type AdminEmailKind,
+  type AdminTestRow,
+  type AdminUser,
+  type AdminUserType,
+  type Progress,
+  type StudentHistory,
+  type Subject,
+} from '../api';
 import { Link, navigate } from '../router';
 import { Avatar, Failed, Icon, Loading, Stepper, Switch, TabBar, useConfirm } from '../ui';
 import { EmailTimesEditor, TestDaysPicker } from '../Schedule';
@@ -114,7 +125,9 @@ function SendDueEmails() {
     setResult(null);
     try {
       const { sent, failed } = await api.runDueEmails();
-      setResult(sent || failed ? `Sent ${sent}${failed ? `, ${failed} failed` : ''}. The counts above update when you reopen this page.` : 'Nothing is due right now.');
+      setResult(
+        sent || failed ? `Sent ${sent}${failed ? `, ${failed} failed` : ''}. The counts above update when you reopen this page.` : 'Nothing is due right now.',
+      );
     } catch (err) {
       setResult(err instanceof ApiError && err.status === 503 ? 'Email isn’t set up on this server.' : 'That didn’t work. Try again.');
     } finally {
@@ -127,9 +140,7 @@ function SendDueEmails() {
       <button type="button" className="btn btn-outline" disabled={busy} onClick={() => void send()}>
         {busy ? 'Sending…' : 'Send due emails now'}
       </button>
-      <span className="small muted">
-        {result ?? 'Each email goes out at the time set for that person, in their time zone. Sends anything due now.'}
-      </span>
+      <span className="small muted">{result ?? 'Each email goes out at the time set for that person, in their time zone. Sends anything due now.'}</span>
     </div>
   );
 }
@@ -304,7 +315,12 @@ function ScheduleForm({ u, onSaved }: { u: AdminUser; onSaved: (u: AdminUser) =>
           {status}
         </p>
       )}
-      <button type="button" className="btn btn-outline" disabled={busy || !changed || !testDaysAllowed(testDays, u.testDays!, u.minTestDays)} onClick={() => void save()}>
+      <button
+        type="button"
+        className="btn btn-outline"
+        disabled={busy || !changed || !testDaysAllowed(testDays, u.testDays!, u.minTestDays)}
+        onClick={() => void save()}
+      >
         {busy ? 'Saving…' : 'Save test days and email times'}
       </button>
     </>
@@ -611,7 +627,7 @@ export function AdminTestsScreen({ range }: { range: 'week' | 'all' }) {
   const [query, setQuery] = useState('');
   if (data.status === 'loading') return <Loading />;
   if (data.status === 'error') return <Failed onRetry={data.reload} />;
-  const { tests, average } = data.data;
+  const { tests, total, average } = data.data;
   const q = query.trim().toLowerCase();
   const shown = tests.filter((t) => !q || t.name.toLowerCase().includes(q));
   return (
@@ -632,7 +648,8 @@ export function AdminTestsScreen({ range }: { range: 'week' | 'all' }) {
           <input id="test-search" className="input" type="search" value={query} onChange={(e) => setQuery(e.target.value)} autoComplete="off" />
         </div>
         <p className="small muted" role="status">
-          {shown.length} {shown.length === 1 ? 'test' : 'tests'}
+          {q ? `${shown.length} of ` : ''}
+          {tests.length < total ? `the newest ${tests.length} of ${total} tests` : `${tests.length} ${tests.length === 1 ? 'test' : 'tests'}`}
         </p>
         {shown.map((t) => (
           <TestRow key={t.id} t={t} withName />
