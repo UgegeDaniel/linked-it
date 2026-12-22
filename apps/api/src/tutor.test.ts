@@ -196,6 +196,7 @@ describe('tutors and change requests', () => {
     const id = home.pending[0].id;
     const detail = (await t.call('GET', `/api/tutor/requests/${id}`)).json();
     expect(detail.now.split.map((x: { count: number }) => x.count)).toEqual([20, 20, 20]);
+    expect(detail.minTestDays).toBe(4);
 
     const decided = await t.call('POST', `/api/tutor/requests/${id}`, {
       decision: 'approve',
@@ -302,15 +303,17 @@ describe('tutors and change requests', () => {
     ]);
   });
 
-  it('removes a deleted student’s sends and test changes', async () => {
+  it('removes a deleted student’s sends, test changes and email times', async () => {
     const s = student();
     const t = await tutor();
     await s.call('POST', '/api/student/tutor', { code: t.code });
     await t.call('PUT', `/api/tutor/students/${s.id}/test`, { questionsPerDay: 40, focusSubjectIds: [], testDays: 'every' });
     store.sends.insert({ kind: 'morning', userId: s.id, forDate: '2026-12-17', key: '', at: THURSDAY });
+    store.emailTimes.insert({ userId: s.id, morningHour: 6, morningDays: 'every', eveningHour: 19, eveningDays: 'every', reportDay: 'sat', reportHour: 9, setBy: t.id, setAt: THURSDAY });
     expect((await s.call('DELETE', '/api/me')).statusCode).toBe(200);
     expect(store.testChanges.rows).toEqual([]);
     expect(store.sends.rows).toEqual([]);
+    expect(store.emailTimes.rows).toEqual([]);
   });
 
   it("gives a deleted tutor's students back to the default tutor", async () => {

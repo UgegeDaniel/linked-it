@@ -237,6 +237,12 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--r
 .mark { width: 9px; height: 9px; box-sizing: border-box; border-radius: 3px; }
 .week.compact .mark { width: 10px; height: 10px; }
 .report-day { display: flex; flex-direction: column; gap: 3px; }
+.col-gap { display: flex; flex-direction: column; gap: 8px; }
+.day-chips { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+.chip.day-chip { min-height: 36px; padding: 4px 0; justify-content: center; }
+.chip[aria-disabled='true'] { opacity: 0.45; }
+.schedule-row { flex-direction: column; align-items: stretch; gap: 10px; }
+.input.hour-select { width: auto; height: 42px; font-size: 15px; padding: 0 10px; }
 .report-day.done { background: var(--tint); color: var(--tint-ink); }
 .report-day.missed { background: var(--warn-bg); color: var(--warn-ink); }
 .report-score { font-size: 12px; }
@@ -458,6 +464,15 @@ span.chip { cursor: default; }
 .history-date b { display: block; font-size: 17px; font-weight: 800; color: var(--text); }
 .admin-user { gap: 4px; color: var(--text); text-decoration: none; }
 .admin-user:hover { color: var(--text); border-color: var(--control); }
+a.stat-link { color: var(--text); text-decoration: none; transition: border-color .15s, transform .15s; }
+a.stat-link:hover { border-color: var(--control); }
+a.stat-link:active { transform: scale(.98); }
+a.stat-link:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.stat-link .stat-more { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+a.chip { text-decoration: none; }
+.filter-chip { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; }
+.card.admin-test { flex-direction: row; justify-content: space-between; align-items: center; gap: 12px; text-align: left; }
+.admin-test .score { font-weight: 700; font-size: 18px; white-space: nowrap; }
 .admin-signins { list-style: none; margin: 0; gap: 10px; }
 .admin-signins li { display: flex; flex-direction: column; gap: 1px; }
 .admin-subjects { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }

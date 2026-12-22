@@ -147,6 +147,32 @@ describe('Store', () => {
     expect(again.testChanges.rows).toEqual([change]);
   });
 
+  it('keeps email times and app settings in their own tabs', async () => {
+    const { sheet, store } = await openStore();
+    expect(sheet.data.get('App Email Times')![0]).toEqual(['UserID', 'MorningTime', 'MorningDays', 'EveningTime', 'EveningDays', 'ReportDay', 'ReportTime', 'SetBy', 'SetAt']);
+    expect(sheet.data.get('App Config')![0]).toEqual(['Key', 'Value']);
+    const times = { userId: 'a', morningHour: 6, morningDays: 'mon,tue', eveningHour: 20, eveningDays: 'every', reportDay: 'wed', reportHour: 10, setBy: 't', setAt: new Date('2026-12-21T10:00:00Z') };
+    store.emailTimes.insert(times);
+    store.config.insert({ key: 'MinTestDays', value: '5' });
+    await store.flush();
+    const again = new Store(sheet, { minWriteGapMs: 0 });
+    await again.open();
+    expect(again.emailTimes.rows).toEqual([times]);
+    expect(again.config.rows).toEqual([{ key: 'MinTestDays', value: '5' }]);
+  });
+
+  it('reads chosen test days, and anything it does not understand as every day', async () => {
+    const { sheet, store } = await openStore();
+    store.settings.insertMany([
+      { userId: 'a', questionsPerDay: 10, subjectIds: [], morningReminder: true, eveningNudge: true, timeZone: 'Africa/Lagos', theme: 'ember', mode: 'light', focusSubjectIds: [], testDays: 'mon,wed,fri,sat' },
+      { userId: 'b', questionsPerDay: 10, subjectIds: [], morningReminder: true, eveningNudge: true, timeZone: 'Africa/Lagos', theme: 'ember', mode: 'light', focusSubjectIds: [], testDays: 'funday' },
+    ]);
+    await store.flush();
+    const again = new Store(sheet, { minWriteGapMs: 0 });
+    await again.open();
+    expect(again.settings.rows.map((s) => s.testDays)).toEqual(['mon,wed,fri,sat', 'every']);
+  });
+
   it('adds new columns to an older tab header, keeping its rows, so they read back after a restart', async () => {
     const old = ['UserID', 'QuestionsPerDay', 'SubjectIDs', 'MorningReminder', 'EveningNudge', 'TimeZone'];
     const { sheet, store } = await openStore({ 'App Settings': [old, ['a', '12', 'data-analysis', 'TRUE', 'FALSE', 'Africa/Lagos']] });

@@ -25,7 +25,7 @@ export function Landing() {
     {
       colour: 'var(--subject-3)',
       title: 'Parents and tutors',
-      text: 'Parents get a progress email every Saturday. Tutors set and adjust their students’ practice.',
+      text: 'Parents get a progress email every week. Tutors set and adjust their students’ practice.',
     },
   ];
   return (

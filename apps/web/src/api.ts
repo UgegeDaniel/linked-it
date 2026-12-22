@@ -1,3 +1,4 @@
+import type { EmailSchedule } from '@linkedit/core';
 import type { Mode, ThemeId } from './theme';
 
 export interface Me {
@@ -137,6 +138,8 @@ export interface Today {
   streak: number;
   focus: TopicScore[];
   project: ProjectSummary | null;
+  /** Not a test day: the learner chose their test days. */
+  restDay: boolean;
 }
 
 export interface StartedQuiz {
@@ -201,7 +204,8 @@ export type ExtraSource = 'weak' | 'new' | 'missed' | 'mixed';
 
 // --- Tutors and changes to the daily test (S9, S10, T1 to T3, P3) ---
 
-export type TestDays = 'every' | 'school';
+/** 'every', 'school' (Monday to Friday), or chosen weekdays such as 'mon,wed,fri,sat'. */
+export type TestDays = string;
 
 export interface TestSetup {
   questionsPerDay: number;
@@ -265,6 +269,11 @@ export interface TutorStudent {
   hardTopics: { name: string; subject: string; percent: number; answered: number }[];
   request: ChangeRequest | null;
   parentChoiceUntil: string | null;
+  minTestDays: number;
+  emails: EmailSchedule;
+  /** Under 18: the tutor sets their email times. */
+  emailsEditable: boolean;
+  hasParent: boolean;
 }
 
 export interface TestChange {
@@ -307,6 +316,15 @@ export interface Settings {
   theme: ThemeId;
   mode: Mode;
   subjects: { id: string; name: string; shortName: string }[];
+  testDays: TestDays;
+  minTestDays: number;
+  emails: EmailSchedule;
+  /** Who last set the email times: null while they're the defaults. */
+  emailsSetBy: 'you' | 'tutor' | 'admin' | null;
+  canEditTestDays: boolean;
+  canEditEmails: boolean;
+  /** A parent gets the weekly report. */
+  parentReport: boolean;
 }
 
 export type AdminUserType = 'adult' | 'student' | 'tutor' | 'admin' | 'not set up';
@@ -370,7 +388,40 @@ export interface AdminUserRow {
   lastSeenAt: string | null;
   lastDevice: string | null;
   lastPlace: string | null;
+  groups: ('new' | 'active-today' | 'active-7d')[];
+  testsTaken: number;
 }
+
+/** A finished test as the admin lists it. */
+export interface AdminTestRow {
+  id: string;
+  userId: string;
+  name: string;
+  kind: 'daily' | 'practice' | 'extra';
+  forDate: string;
+  submittedAt: string;
+  correct: number;
+  total: number;
+  percent: number;
+  minutes: number;
+  subjects: string[];
+}
+
+export interface AdminTest extends AdminTestRow {
+  review: {
+    position: number;
+    shortName: string;
+    topicName: string;
+    prompt: string;
+    correct: boolean;
+    chosenKey: string | null;
+    chosenText: string | null;
+    answerText: string;
+    explanation: string;
+  }[];
+}
+
+export type AdminEmailKind = 'report' | 'morning' | 'evening';
 
 export interface AdminUser extends AdminUserRow {
   role: 'learner' | 'admin' | 'tutor';
@@ -390,9 +441,14 @@ export interface AdminUser extends AdminUserRow {
     tutorIsDefault: boolean;
   } | null;
   settings: { questionsPerDay: number; subjectIds: string[] } | null;
+  testDays: TestDays | null;
+  emails: EmailSchedule | null;
+  minTestDays: number;
   /** Adults: their progress. Students: their test history. */
   progress: Progress | StudentHistory | null;
   signIns: { at: string; device: string; place: string }[];
+  /** Their finished tests, newest first. */
+  tests: AdminTestRow[];
 }
 
 export type AdminEdit = Partial<{
@@ -403,6 +459,8 @@ export type AdminEdit = Partial<{
   parentEmail: string;
   questionsPerDay: number;
   subjectIds: string[];
+  testDays: TestDays;
+  emails: EmailSchedule;
 }>;
 
 export function localTimeZone(): string {
@@ -471,12 +529,27 @@ export const api = {
   handIn: (id: string, link: string, ticked: string[]) => call<{ project: Project; post: string }>('POST', `/api/project/${id}/hand-in`, { link, ticked }),
   projectPost: (id: string) => call<{ project: Project; post: string }>('GET', `/api/project/${id}/post`),
   settings: () => call<Settings>('GET', '/api/settings'),
-  updateSettings: (body: Partial<{ subjectIds: string[]; questionsPerDay: number; morningReminder: boolean; eveningNudge: boolean; theme: ThemeId; mode: Mode }>) =>
+  updateSettings: (
+    body: Partial<{
+      subjectIds: string[];
+      questionsPerDay: number;
+      morningReminder: boolean;
+      eveningNudge: boolean;
+      theme: ThemeId;
+      mode: Mode;
+      testDays: TestDays;
+      emails: EmailSchedule;
+    }>,
+  ) =>
     call<{ ok: true }>('PATCH', '/api/settings', body),
   deleteAccount: () => call<{ ok: true }>('DELETE', '/api/me'),
   adminOverview: () => call<AdminOverview>('GET', '/api/admin/overview'),
   adminUsers: () => call<{ users: AdminUserRow[] }>('GET', '/api/admin/users'),
   adminUser: (id: string) => call<AdminUser>('GET', `/api/admin/users/${encodeURIComponent(id)}`),
+  adminTests: (range: 'week' | 'all') => call<{ tests: AdminTestRow[]; total: number; average: number | null }>('GET', `/api/admin/tests?range=${range}`),
+  adminTest: (id: string) => call<AdminTest>('GET', `/api/admin/tests/${encodeURIComponent(id)}`),
+  adminEmails: (kind: AdminEmailKind) =>
+    call<{ sends: { userId: string; name: string; forDate: string; at: string }[] }>('GET', `/api/admin/emails/${kind}`),
   adminEditUser: (id: string, body: AdminEdit) => call<AdminUser>('PATCH', `/api/admin/users/${encodeURIComponent(id)}`, body),
   adminDeleteUser: (id: string) => call<{ ok: true }>('DELETE', `/api/admin/users/${encodeURIComponent(id)}`),
   tutorSignup: (body: { dateOfBirth: string; timeZone: string; fullName: string; phone: string; subjectIds: string[]; examIds: string[]; theme?: ThemeId; mode?: Mode }) =>
@@ -484,7 +557,10 @@ export const api = {
   tutorHome: () => call<TutorHome>('GET', '/api/tutor/home'),
   tutorRequests: () => call<{ pending: ChangeRequest[]; recent: ChangeRequest[] }>('GET', '/api/tutor/requests'),
   tutorRequest: (id: string) =>
-    call<{ request: ChangeRequest; now: TestSetup; subjects: TestSubject[]; parentChoiceUntil: string | null }>('GET', `/api/tutor/requests/${encodeURIComponent(id)}`),
+    call<{ request: ChangeRequest; now: TestSetup; subjects: TestSubject[]; parentChoiceUntil: string | null; minTestDays: number }>(
+      'GET',
+      `/api/tutor/requests/${encodeURIComponent(id)}`,
+    ),
   decideRequest: (id: string, body: ({ decision: 'approve' } & TestChange) | { decision: 'decline' }) =>
     call<{ request: ChangeRequest }>('POST', `/api/tutor/requests/${encodeURIComponent(id)}`, body),
   tutorStudent: (id: string) => call<TutorStudent>('GET', `/api/tutor/students/${encodeURIComponent(id)}`),
@@ -497,11 +573,15 @@ export const api = {
   askForChange: (body: { questionsPerDay: number; focusSubjectIds: string[]; reason: string }) => call<StudentTutor>('POST', '/api/student/requests', body),
   cancelRequest: (id: string) => call<StudentTutor>('DELETE', `/api/student/requests/${encodeURIComponent(id)}`),
   parentPage: (token: string) =>
-    call<{ firstName: string; tutorName: string; test: TestSetup; subjects: TestSubject[] }>('GET', `/api/parent/${encodeURIComponent(token)}`),
-  parentChange: (token: string, body: { questionsPerDay: number; focusSubjectIds: string[]; note: string }) =>
+    call<{ firstName: string; tutorName: string; test: TestSetup; subjects: TestSubject[]; minTestDays: number }>('GET', `/api/parent/${encodeURIComponent(token)}`),
+  parentChange: (token: string, body: { questionsPerDay: number; focusSubjectIds: string[]; note: string; testDays: TestDays }) =>
     call<{ test: TestSetup; tutorName: string }>('POST', `/api/parent/${encodeURIComponent(token)}`, body),
   report: (token: string) => call<{ report: WeeklyReport | null; history: ReportWeek[] }>('GET', `/api/report/${encodeURIComponent(token)}`),
   stopInfo: (token: string) => call<StopInfo>('GET', `/api/stop/${encodeURIComponent(token)}`),
+  tutorSetEmails: (studentId: string, emails: EmailSchedule) =>
+    call<{ emails: EmailSchedule }>('PUT', `/api/tutor/students/${encodeURIComponent(studentId)}/emails`, emails),
+  adminConfig: () => call<{ minTestDays: number }>('GET', '/api/admin/config'),
+  adminSetConfig: (body: { minTestDays: number }) => call<{ minTestDays: number }>('PUT', '/api/admin/config', body),
   runDueEmails: () => call<{ sent: number; failed: number }>('POST', '/api/admin/emails/run', {}),
   stop: (token: string) => call<{ ok: true }>('POST', `/api/stop/${encodeURIComponent(token)}`, {}),
   logout: () => fetch('/auth/logout', { method: 'POST', credentials: 'include' }),

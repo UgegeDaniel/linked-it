@@ -1,10 +1,12 @@
-import { examShortName } from '@linkedit/core';
+import { describeTestDays, examShortName } from '@linkedit/core';
 import { useRef, useState } from 'react';
 import { api, type Me, type Settings as SettingsData, type StudentSignup, type Subject } from '../api';
 import { InstallButton } from '../InstallButton';
 import { Link, navigate } from '../router';
 import { appearanceSummary } from './Appearance';
 import { Avatar, Failed, Icon, Loading, Stepper, Switch, TabBar, useConfirm } from '../ui';
+import { EmailTimesEditor, EmailTimesSummary, TestDaysPicker } from '../Schedule';
+import { countTestDays, daysText, hourLabel } from '../schedule-text';
 import { useLoad } from '../useLoad';
 
 // Shown when no date of birth was saved (accounts made before it was kept).
@@ -15,7 +17,7 @@ const AGE_LABELS: Record<NonNullable<Me['ageBand']>, string> = {
 };
 
 /** A student's daily test, set with their tutor and parent rather than here. */
-function StudentTest({ subjects, questionsPerDay }: { subjects: SettingsData['subjects']; questionsPerDay: number }) {
+function StudentTest({ subjects, questionsPerDay, testDays }: { subjects: SettingsData['subjects']; questionsPerDay: number; testDays: string }) {
   return (
     <>
       <h2 className="label muted">Your daily test</h2>
@@ -27,6 +29,12 @@ function StudentTest({ subjects, questionsPerDay }: { subjects: SettingsData['su
             </div>
             <div className="small muted">{subjects.map((x) => x.name).join(', ')}</div>
           </div>
+        </div>
+        <div className="list-row">
+          <span className="title" style={{ flex: 1 }}>
+            Test days
+          </span>
+          <span className="small muted">{describeTestDays(testDays).replace(/^./, (c) => c.toUpperCase())}</span>
         </div>
       </div>
       <p className="small muted" style={{ margin: 0 }}>
@@ -73,6 +81,7 @@ function SettingsForm({
   const [s, setS] = useState(initial);
   const [dialog, confirm] = useConfirm();
   const [subjectIds, setSubjectIds] = useState(initial.subjects.map((x) => x.id));
+  const [testDays, setTestDays] = useState(initial.testDays);
   const [status, setStatus] = useState<string | null>(null);
   const queue = useRef<Promise<unknown>>(Promise.resolve());
 
@@ -89,6 +98,7 @@ function SettingsForm({
         if (fresh) {
           setS(fresh);
           setSubjectIds(fresh.subjects.map((x) => x.id));
+          setTestDays(fresh.testDays);
         }
       }
     });
@@ -198,7 +208,7 @@ function SettingsForm({
         )}
 
         {me.role === 'tutor' ? null : me.student ? (
-          <StudentTest subjects={s.subjects} questionsPerDay={s.questionsPerDay} />
+          <StudentTest subjects={s.subjects} questionsPerDay={s.questionsPerDay} testDays={s.testDays} />
         ) : (
           <>
             <h2 className="label muted">Quiz</h2>
@@ -248,21 +258,64 @@ function SettingsForm({
                   ))}
                 </div>
               </div>
+              <div className="list-row" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 8 }}>
+                <div className="title" id="test-days-label">
+                  Test days
+                </div>
+                <TestDaysPicker
+                  value={testDays}
+                  min={s.minTestDays}
+                  onChange={(v) => {
+                    setTestDays(v);
+                    if (countTestDays(v) >= s.minTestDays) save({ testDays: v });
+                  }}
+                />
+              </div>
               <div className="list-row">
                 <div style={{ flex: 1 }}>
                   <div className="title">Morning reminder</div>
-                  <div className="small muted">7:00 am, by email</div>
+                  <div className="small muted">
+                    {hourLabel(s.emails.morning.hour)}, {daysText(s.emails.morning.days)}, by email
+                  </div>
                 </div>
                 <Switch label="Morning reminder" checked={s.morningReminder} onChange={(v) => set('morningReminder', v)} />
               </div>
               <div className="list-row">
                 <div style={{ flex: 1 }}>
                   <div className="title">Evening nudge</div>
-                  <div className="small muted">7:00 pm, only if you haven’t done the quiz</div>
+                  <div className="small muted">
+                    {hourLabel(s.emails.evening.hour)}, {daysText(s.emails.evening.days)}, only if you haven’t done the quiz
+                  </div>
                 </div>
                 <Switch label="Evening nudge" checked={s.eveningNudge} onChange={(v) => set('eveningNudge', v)} />
               </div>
             </div>
+          </>
+        )}
+        {me.role !== 'tutor' && (
+          <>
+            <h2 className="label muted">Email times</h2>
+            {s.canEditEmails ? (
+              <EmailTimesEditor
+                value={s.emails}
+                showReport={s.parentReport}
+                onChange={(emails) => {
+                  setS((x) => ({ ...x, emails }));
+                  save({ emails });
+                }}
+              />
+            ) : (
+              <EmailTimesSummary value={s.emails} showReport={s.parentReport} />
+            )}
+            <p className="small muted" style={{ margin: 0 }}>
+              {s.canEditEmails
+                ? 'In your time zone. The reminders only come on test days.'
+                : s.emailsSetBy === 'admin'
+                  ? 'Set by linkedIt. Your tutor can change them.'
+                  : s.emailsSetBy === 'tutor'
+                    ? 'Set by your tutor, who can change them.'
+                    : 'Your tutor can change these.'}
+            </p>
           </>
         )}
         <p className="small muted" role="status" aria-live="polite" style={{ minHeight: 18 }}>

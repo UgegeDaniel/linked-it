@@ -69,7 +69,7 @@ export function ReportPage({ token }: { token: string }) {
   const data = useLoad(() => api.report(token), [token]);
   if (data.status === 'loading') return <Loading />;
   if (data.status === 'error')
-    return <BrokenLink error={data.error} retry={data.reload} expiredText="Report links last 8 days. Use the link in your latest Saturday email." />;
+    return <BrokenLink error={data.error} retry={data.reload} expiredText="Report links last 8 days. Use the link in your latest weekly report email." />;
   const { report: r, history } = data.data;
   if (!r)
     return (
@@ -140,7 +140,7 @@ function History({ weeks }: { weeks: ReportWeek[] }) {
 }
 
 const STOP_TEXT = {
-  report: (name: string) => `You’ll stop getting ${name}’s Saturday report by email.`,
+  report: (name: string) => `You’ll stop getting ${name}’s weekly report by email.`,
   morning: () => 'You’ll stop getting the morning email when your daily test is ready.',
   evening: () => 'You’ll stop getting the evening email when your daily test is still waiting.',
 };

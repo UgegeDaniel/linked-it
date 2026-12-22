@@ -6,3 +6,4 @@ export * from './project.js';
 export * from './exams.js';
 export * from './tutor.js';
 export * from './themes.js';
+export * from './schedule.js';

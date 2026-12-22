@@ -1,6 +1,8 @@
 import { MemorySheetClient, Store } from '@linkedit/store';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { DEFAULT_SCHEDULE } from '@linkedit/core';
 import { reportHistory, weeklyReport } from './report-service.js';
+import { setEmailSchedule } from './schedule-service.js';
 import { addStudent, addTest, addUser, REPO } from './test-fixtures.js';
 
 // The Saturday report (P2): the week is Saturday 12 to Friday 18 December 2026, sent Saturday 19th.
@@ -39,6 +41,17 @@ describe('weekly report', () => {
     expect(r.firstScore).toEqual({ day: 'Monday', score: 62 });
     expect(r.lastScore).toEqual({ day: 'Friday', score: 70 });
     expect(r.overdue).toEqual(['Wednesday']);
+  });
+
+  it('covers the 7 days before the chosen report day, even when opened later', () => {
+    const s = addStudent(store);
+    addTest(store, s.id, '2026-12-10', 62, 100);
+    setEmailSchedule(store, s.id, { ...DEFAULT_SCHEDULE, report: { hour: 10, day: 'wed' } }, s.id, SATURDAY);
+    const wednesday = new Date('2026-12-16T09:05:00Z');
+    const r = weeklyReport(store, s, wednesday)!;
+    expect(r).toMatchObject({ from: '2026-12-09', to: '2026-12-15', done: 1 });
+    expect(r.days.map((d) => d.letter).join('')).toBe('WTFSSMT');
+    expect(weeklyReport(store, s, new Date('2026-12-18T09:00:00Z'))).toMatchObject({ from: '2026-12-09', to: '2026-12-15' });
   });
 
   it('shows the same Saturday-to-Friday week when the link is opened days later', () => {

@@ -92,8 +92,8 @@ export function consentEmail(user: User, student: Student, subjectIds: string[],
   const parent = firstWord(student.parentName ?? '');
   const subjects = subjectIds.map((id) => examSubject(id)?.shortName ?? id).join(', ');
   const born = user.dateOfBirth ? ` (born ${longDate(user.dateOfBirth)})` : '';
-  const gets = [`A daily practice test: ${STUDENT_QUESTIONS_PER_DAY} questions in 1 hour`, `Subjects: ${subjects}`, 'A progress email to you every Saturday'];
-  const keep = `We keep ${first}’s name, email, date of birth, exams, subjects and test answers, and your name, email and phone for the Saturday report. No adverts, no public profile, no posting to social media. To close ${first}’s account at any time, reply to this email.`;
+  const gets = [`A daily practice test: ${STUDENT_QUESTIONS_PER_DAY} questions in 1 hour`, `Subjects: ${subjects}`, 'A progress email to you every week'];
+  const keep = `We keep ${first}’s name, email, date of birth, exams, subjects and test answers, and your name, email and phone for the weekly report. No adverts, no public profile, no posting to social media. To close ${first}’s account at any time, reply to this email.`;
   const intro = `${first}${born} has asked to join linkedIt and named you as parent or guardian. Because ${first} is under 18, we need your approval first.`;
   const subject = `${first} wants to practise for ${examList(student.examIds)} on linkedIt`;
   const linkLine = link ?? '[the approval link, sent only to your parent]';
