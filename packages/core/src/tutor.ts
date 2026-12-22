@@ -1,4 +1,5 @@
 import { ageOn } from './age.js';
+import { testWeekdays, weekdayOf } from './schedule.js';
 
 // Tutors and changes to a student's daily test (S9, S10, T1 to T3, P3).
 
@@ -21,15 +22,13 @@ export const AUTO_APPLY_HOURS = 48;
 /** For this many days after a parent's change, the tutor can't change the test: the parent's choice stands. */
 export const PARENT_CHOICE_DAYS = 7;
 
-/** Every day, or Monday to Friday only. */
+/** The preset test days: every day, or Monday to Friday only. Chosen weekdays are stored as a list, such as 'mon,wed,fri,sat'. */
 export const TEST_DAYS = ['every', 'school'] as const;
-export type TestDays = (typeof TEST_DAYS)[number];
+export type TestDays = (typeof TEST_DAYS)[number] | (string & {});
 
 /** Whether a day ('YYYY-MM-DD') has a daily test. */
 export function isTestDay(key: string, days: TestDays): boolean {
-  if (days === 'every') return true;
-  const weekday = new Date(`${key}T00:00:00Z`).getUTCDay();
-  return weekday !== 0 && weekday !== 6;
+  return days === 'every' || testWeekdays(days).includes(weekdayOf(key));
 }
 
 /** Tutor codes: six letters and digits, leaving out ones easily mixed up (0 and O, 1 and I). */
