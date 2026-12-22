@@ -1,5 +1,6 @@
-import { ageOn, DEFAULT_MIN_TEST_DAYS, DEFAULT_SCHEDULE, testWeekdays, WEEKDAYS, type EmailSchedule, type Weekday } from '@linkedit/core';
+import { ageOn, checkTestDays, DEFAULT_MIN_TEST_DAYS, DEFAULT_SCHEDULE, testWeekdays, WEEKDAYS, type EmailSchedule, type Weekday } from '@linkedit/core';
 import type { Store, User } from '@linkedit/store';
+import { z } from 'zod';
 
 // Each person's email days and times, and the app-wide minimum of test days.
 
@@ -63,3 +64,33 @@ export function isUnder18(user: User, now: Date): boolean {
 
 /** Adults and students of 18 or more set their own email days and times; younger students' are set by their tutor or the admin. */
 export const canEditOwnEmails = (user: User, now: Date) => !isUnder18(user, now);
+
+/** A schedule as a page shows it, without who set it. */
+export function withoutSetBy({ setBy: _, ...schedule }: EmailSchedule & { setBy: string | null }): EmailSchedule {
+  return schedule;
+}
+
+/** Who last set someone's email times, as they see it: themselves, their tutor, the admin, or nobody (the defaults). */
+export function emailsSetBy(store: Store, user: User, setBy: string | null): 'you' | 'tutor' | 'admin' | null {
+  if (!setBy) return null;
+  if (setBy === user.id) return 'you';
+  return store.users.rows.find((u) => u.id === setBy)?.role === 'admin' ? 'admin' : 'tutor';
+}
+
+/**
+ * Checks chosen test days. Unchanged days always pass, so a schedule from before the admin raised the
+ * minimum keeps working until someone changes it.
+ */
+export function chooseTestDays(store: Store, value: string, current?: string): { days: string } | { error: 'bad_test_days' | 'too_few_test_days' } {
+  const days = checkTestDays(value, 1);
+  if (!days) return { error: 'bad_test_days' };
+  if (days === current || checkTestDays(value, minTestDays(store))) return { days };
+  return { error: 'too_few_test_days' };
+}
+
+const weekday = z.enum(WEEKDAYS);
+const hour = z.number().int().min(0).max(23);
+const reminder = z.object({ hour, days: z.array(weekday).min(1).max(7) });
+/** An email schedule as the settings, tutor and admin pages send it. */
+export const scheduleBody = z.object({ morning: reminder, evening: reminder, report: z.object({ hour, day: weekday }) }).strict();
+export const testDaysBody = z.string().trim().min(1).max(40);

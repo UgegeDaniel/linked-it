@@ -17,6 +17,17 @@ import {
   submitQuiz,
 } from './quiz-service.js';
 import { getProject, handIn, projectPost, projectSummary, setMilestone } from './project-service.js';
+import {
+  canEditOwnEmails,
+  chooseTestDays,
+  emailSchedule,
+  emailsSetBy,
+  minTestDays,
+  scheduleBody,
+  setEmailSchedule,
+  testDaysBody,
+  withoutSetBy,
+} from './schedule-service.js';
 import { createExtra, ExtraError, mayStartLate, openOverdue, studentHistory, studentToday } from './student-test-service.js';
 import { SESSION_COOKIE } from './session.js';
 
@@ -52,7 +63,7 @@ const setupBody = z.object({
 // The time zone is set once at sign-up; changing it could move quizzes onto other days.
 const settingsPatch = setupBody
   .omit({ timeZone: true })
-  .extend({ theme: z.enum(THEME_IDS), mode: z.enum(THEME_MODES) })
+  .extend({ theme: z.enum(THEME_IDS), mode: z.enum(THEME_MODES), testDays: testDaysBody, emails: scheduleBody })
   .partial()
   .refine((b) => Object.keys(b).length > 0, 'Nothing to change');
 
@@ -326,6 +337,8 @@ export function registerLearnerRoutes(app: FastifyInstance, store: Store, requir
     const { settings, subjects: adultSubjects } = learnerSettings(store, user.id);
     // Students' subjects are exam subjects, which aren't in the adult question bank.
     const subjects = user.ageBand === 'adult' ? adultSubjects : (settings?.subjectIds ?? []).flatMap((id) => examSubject(id) ?? []);
+    const schedule = emailSchedule(store, user.id);
+    const student = store.students.rows.find((s) => s.userId === user.id);
     return {
       questionsPerDay: settings?.questionsPerDay ?? 10,
       morningReminder: settings?.morningReminder ?? true,
@@ -334,6 +347,15 @@ export function registerLearnerRoutes(app: FastifyInstance, store: Store, requir
       theme: settings?.theme ?? 'ember',
       mode: settings?.mode ?? 'light',
       subjects: subjects.map(({ id, name, shortName }) => ({ id, name, shortName })),
+      testDays: settings?.testDays ?? 'every',
+      minTestDays: minTestDays(store),
+      emails: withoutSetBy(schedule),
+      emailsSetBy: emailsSetBy(store, user, schedule.setBy),
+      // Adults choose their own test days; students' are set by their tutor, parent or the admin.
+      canEditTestDays: user.ageBand === 'adult',
+      canEditEmails: canEditOwnEmails(user, new Date()),
+      // Whether a parent gets the weekly report, so the page shows when it goes.
+      parentReport: Boolean(student?.parentEmail && student.approvedAt),
     };
   });
 
@@ -341,15 +363,20 @@ export function registerLearnerRoutes(app: FastifyInstance, store: Store, requir
     const user = await requireOnboarded(req, reply);
     if (!user) return;
     const patch = settingsPatch.parse(req.body);
-    // A student's test is set with their tutor and parent (phase 5); they choose only the look.
-    if (user.ageBand !== 'adult' && Object.keys(patch).some((k) => k !== 'theme' && k !== 'mode')) return reply.code(403).send({ error: 'ask_your_tutor' });
-    const { subjectIds, ...rest } = patch;
+    const now = new Date();
+    // A student's test is set with their tutor and parent (phase 5): they choose the look, and from 18 their email times.
+    const studentMay = (k: string) => k === 'theme' || k === 'mode' || (k === 'emails' && canEditOwnEmails(user, now));
+    if (user.ageBand !== 'adult' && Object.keys(patch).some((k) => !studentMay(k))) return reply.code(403).send({ error: 'ask_your_tutor' });
+    const { subjectIds, testDays, emails, ...rest } = patch;
     const ids = subjectIds ? knownSubjects(store, subjectIds) : null;
     if (ids && ids.length === 0) return reply.code(400).send({ error: 'unknown_subjects' });
     const settings = store.settings.rows.find((s) => s.userId === user.id);
     if (!settings) return reply.code(409).send({ error: 'not_onboarded' });
-    Object.assign(settings, rest, ids ? { subjectIds: ids } : {});
+    const days = testDays === undefined ? null : chooseTestDays(store, testDays, settings.testDays);
+    if (days && 'error' in days) return reply.code(400).send({ error: days.error });
+    Object.assign(settings, rest, ids ? { subjectIds: ids } : {}, days ? { testDays: days.days } : {});
     store.settings.save(settings);
+    if (emails) setEmailSchedule(store, user.id, emails, user.id, now);
     return { ok: true };
   });
 

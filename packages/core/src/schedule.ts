@@ -63,3 +63,13 @@ export const DEFAULT_SCHEDULE: EmailSchedule = {
   evening: { hour: 19, days: [...WEEKDAYS] },
   report: { hour: 9, day: 'sat' },
 };
+
+const SHORT: Record<Weekday, string> = { mon: 'Mon', tue: 'Tue', wed: 'Wed', thu: 'Thu', fri: 'Fri', sat: 'Sat', sun: 'Sun' };
+
+/** Test days in words: "every day", "school days", or "Mon, Wed, Fri and Sat". */
+export function describeTestDays(days: string): string {
+  if (days === 'every') return 'every day';
+  if (days === 'school') return 'school days';
+  const names = testWeekdays(days).map((d) => SHORT[d]);
+  return names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : (names[0] ?? '');
+}

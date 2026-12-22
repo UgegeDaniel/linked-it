@@ -1,5 +1,6 @@
 import {
   DAILY_SIZES,
+  describeTestDays,
   EXAM_IDS,
   examShortName,
   examSubject,
@@ -8,7 +9,6 @@ import {
   MAX_FOCUS,
   normaliseTutorCode,
   oldEnoughToTutor,
-  TEST_DAYS,
 } from '@linkedit/core';
 import { THEME_IDS, THEME_MODES, type Store, type User } from '@linkedit/store';
 import { createHmac } from 'node:crypto';
@@ -17,6 +17,7 @@ import { z } from 'zod';
 import type { Config } from './config.js';
 import type { Mailer } from './mailer.js';
 import { parentChangedEmail, parentLinkToken, readParentLink, tutorAddedEmail } from './parent-link.js';
+import { emailSchedule, isUnder18, minTestDays, scheduleBody, setEmailSchedule, testDaysBody, withoutSetBy } from './schedule-service.js';
 import {
   askForChange,
   cancelRequest,
@@ -69,7 +70,7 @@ const size = z
   .int()
   .refine((n) => (DAILY_SIZES as readonly number[]).includes(n));
 const focus = z.array(z.string().max(60)).max(MAX_FOCUS);
-const change = z.object({ questionsPerDay: size, focusSubjectIds: focus, testDays: z.enum(TEST_DAYS) });
+const change = z.object({ questionsPerDay: size, focusSubjectIds: focus, testDays: testDaysBody });
 const idParams = z.object({ id: z.string().min(1).max(80) });
 const tokenParams = z.object({ token: z.string().min(10).max(400) });
 
@@ -110,7 +111,7 @@ export function registerTutorRoutes(app: FastifyInstance, store: Store, config: 
   /** "40 questions, 11 each from Maths and Chemistry, 6 from English…" for emails. */
   function describe(setup: TestSetup) {
     const parts = setup.split.map((s) => `${s.count} ${s.shortName}`).join(', ');
-    return `${setup.questionsPerDay} questions a day (${parts})${setup.testDays === 'school' ? ', on school days only' : ''}`;
+    return `${setup.questionsPerDay} questions a day (${parts})${setup.testDays === 'every' ? '' : `, on ${describeTestDays(setup.testDays)} only`}`;
   }
 
   /** Best effort: the change stands whether or not the email arrives. */
@@ -268,7 +269,23 @@ export function registerTutorRoutes(app: FastifyInstance, store: Store, config: 
       hardTopics: hardTopics(store, id),
       request: pending ? requestView(store, pending) : null,
       parentChoiceUntil: parentChoiceUntil(store, id, now)?.toISOString() ?? null,
+      minTestDays: minTestDays(store),
+      emails: withoutSetBy(emailSchedule(store, id)),
+      // Students of 18 or more set their own email times.
+      emailsEditable: isUnder18(student, now),
+      hasParent: Boolean(studentRow(id)?.parentEmail),
     };
+  });
+
+  app.put('/api/tutor/students/:id/emails', { config: { rateLimit: { max: 30, timeWindow: '1 minute' } } }, async (req, reply) => {
+    const user = await requireTutor(req, reply);
+    if (!user) return;
+    const { id } = idParams.parse(req.params);
+    const now = new Date();
+    const student = ownStudent(store, user, id);
+    if (!isUnder18(student, now)) return reply.code(403).send({ error: 'student_sets_own' });
+    setEmailSchedule(store, id, scheduleBody.parse(req.body), user.id, now);
+    return { emails: withoutSetBy(emailSchedule(store, id)) };
   });
 
   app.put('/api/tutor/students/:id/test', { config: { rateLimit: { max: 30, timeWindow: '1 minute' } } }, async (req, reply) => {
@@ -401,13 +418,14 @@ export function registerTutorRoutes(app: FastifyInstance, store: Store, config: 
       tutorName: tutorName(tutorOf(store, found.user.id)),
       test: currentSetup(store, found.user.id),
       subjects: testSubjects(store, found.user.id),
+      minTestDays: minTestDays(store),
     };
   });
 
   app.post('/api/parent/:token', parentLimit, async (req, reply) => {
     const found = fromLink(tokenParams.parse(req.params).token);
     if (found === 'expired') return reply.code(410).send({ error: 'expired' });
-    const body = z.object({ questionsPerDay: size, focusSubjectIds: focus, note }).parse(req.body);
+    const body = z.object({ questionsPerDay: size, focusSubjectIds: focus, note, testDays: testDaysBody.optional() }).parse(req.body);
     parentChange(store, found.user.id, body, new Date());
     const t = tutorOf(store, found.user.id);
     const setup = currentSetup(store, found.user.id);

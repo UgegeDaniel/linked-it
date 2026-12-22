@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { checkTestDays, DEFAULT_MIN_TEST_DAYS, DEFAULT_SCHEDULE, parseTestDays, testWeekdays, weekdayOf } from './schedule.js';
+import { checkTestDays, describeTestDays, DEFAULT_MIN_TEST_DAYS, DEFAULT_SCHEDULE, parseTestDays, testWeekdays, weekdayOf } from './schedule.js';
 import { isTestDay } from './tutor.js';
 
 describe('test days', () => {
@@ -35,6 +35,14 @@ describe('test days', () => {
     expect(checkTestDays('every', 7)).toBe('every');
     expect(checkTestDays('bogus', 1)).toBeNull();
     expect(DEFAULT_MIN_TEST_DAYS).toBe(4);
+  });
+});
+
+describe('test days in words', () => {
+  it('names presets and lists', () => {
+    expect(describeTestDays('every')).toBe('every day');
+    expect(describeTestDays('school')).toBe('school days');
+    expect(describeTestDays('mon,wed,fri,sat')).toBe('Mon, Wed, Fri and Sat');
   });
 });
 
