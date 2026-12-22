@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
-import { api, ApiError, type AdminEdit, type AdminUser, type AdminUserType, type Progress, type StudentHistory, type Subject } from '../api';
+import { filterUsers, PEOPLE_FILTERS, type PeopleFilter } from '../admin-filters';
+import { api, ApiError, type AdminEdit, type AdminEmailKind, type AdminTestRow, type AdminUser, type AdminUserType, type Progress, type StudentHistory, type Subject } from '../api';
 import { Link, navigate } from '../router';
 import { Avatar, Failed, Icon, Loading, Stepper, Switch, TabBar, useConfirm } from '../ui';
 import { EmailTimesEditor, TestDaysPicker } from '../Schedule';
@@ -56,12 +57,50 @@ function Header({ back, label, title }: { back?: string; label?: string; title: 
   );
 }
 
-function Stat({ value, label }: { value: string | number; label: string }) {
+/** A number on a card. Given `to`, the card opens the list behind the number. */
+function Stat({ value, label, to }: { value: string | number; label: string; to?: string }) {
+  if (!to) {
+    return (
+      <div className="card tight">
+        <b style={{ fontSize: 20 }}>{value}</b>
+        <span className="small muted">{label}</span>
+      </div>
+    );
+  }
   return (
-    <div className="card tight">
+    <Link to={to} className="card tight stat-link" aria-label={`${label}: ${value}. Show them`}>
       <b style={{ fontSize: 20 }}>{value}</b>
-      <span className="small muted">{label}</span>
-    </div>
+      <span className="small muted stat-more">
+        {label}
+        <span aria-hidden="true">›</span>
+      </span>
+    </Link>
+  );
+}
+
+const FILTER_OF_TYPE: Record<AdminUserType, PeopleFilter> = { adult: 'adult', student: 'student', tutor: 'tutor', admin: 'admin', 'not set up': 'not-set-up' };
+const KIND_LABEL: Record<AdminTestRow['kind'], string> = { daily: 'Daily', extra: 'Extra', practice: 'Practice' };
+const EMAIL_LABEL: Record<AdminEmailKind, string> = { report: 'Weekly reports', morning: 'Morning reminders', evening: 'Evening nudges' };
+/** A learner's calendar day, 'YYYY-MM-DD', as "Wed 16 Dec 2026". */
+const calendarDay = (d: string) =>
+  new Date(`${d}T12:00:00Z`).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+
+/** One finished test in a list; it opens the test. `withName` shows whose it is. */
+function TestRow({ t, withName }: { t: AdminTestRow; withName: boolean }) {
+  const subjects = t.subjects.length <= 3 ? t.subjects.join(', ') : `${t.subjects.length} subjects`;
+  return (
+    <Link to={`/admin/test/${t.id}`} className="card admin-user admin-test">
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0 }}>
+        {withName && <b>{t.name}</b>}
+        <span className={withName ? 'small' : ''} style={withName ? undefined : { fontWeight: 700 }}>
+          {calendarDay(t.forDate)} · {KIND_LABEL[t.kind]}
+        </span>
+        <span className="small muted">
+          {t.total} questions{subjects ? `, ${subjects}` : ''} · {t.minutes} min
+        </span>
+      </div>
+      <span className="score">{t.percent}%</span>
+    </Link>
   );
 }
 
@@ -108,23 +147,23 @@ export function AdminOverviewScreen() {
         <h2 className="label">People</h2>
         <div className="stats">
           {(Object.keys(TYPE_LABEL) as AdminUserType[]).map((t) => (
-            <Stat key={t} value={o.users[t]} label={`${TYPE_LABEL[t]}${t === 'not set up' ? '' : 's'}`} />
+            <Stat key={t} value={o.users[t]} label={`${TYPE_LABEL[t]}${t === 'not set up' ? '' : 's'}`} to={`/admin/people/${FILTER_OF_TYPE[t]}`} />
           ))}
-          <Stat value={o.signUps7d} label="Signed up, last 7 days" />
+          <Stat value={o.signUps7d} label="Signed up, last 7 days" to="/admin/people/new" />
         </div>
         <h2 className="label">Use</h2>
         <div className="stats">
-          <Stat value={o.activeToday} label="Active today" />
-          <Stat value={o.active7d} label="Active, last 7 days" />
-          <Stat value={o.tests7d} label="Tests, last 7 days" />
-          <Stat value={o.testsAll} label="Tests, all time" />
-          <Stat value={o.averageScore7d === null ? '–' : `${o.averageScore7d}%`} label="Average score, last 7 days" />
+          <Stat value={o.activeToday} label="Active today" to="/admin/people/active-today" />
+          <Stat value={o.active7d} label="Active, last 7 days" to="/admin/people/active-7d" />
+          <Stat value={o.tests7d} label="Tests, last 7 days" to="/admin/tests/week" />
+          <Stat value={o.testsAll} label="Tests, all time" to="/admin/tests/all" />
+          <Stat value={o.averageScore7d === null ? '–' : `${o.averageScore7d}%`} label="Average score, last 7 days" to="/admin/tests/week" />
         </div>
         <h2 className="label">Emails, last 7 days</h2>
         <div className="stats three">
-          <Stat value={o.emails7d.report} label="Weekly reports" />
-          <Stat value={o.emails7d.morning} label="Morning reminders" />
-          <Stat value={o.emails7d.evening} label="Evening nudges" />
+          {(['report', 'morning', 'evening'] as const).map((k) => (
+            <Stat key={k} value={o.emails7d[k]} label={EMAIL_LABEL[k]} to={`/admin/emails/${k}`} />
+          ))}
         </div>
         <SendDueEmails />
         <MinTestDays />
@@ -137,24 +176,30 @@ export function AdminOverviewScreen() {
   );
 }
 
-/** Every account, newest first, with when and where they last signed in. */
-export function AdminUsersScreen() {
+/** Every account, newest first, with when and where they last signed in; or the ones an overview card counted. */
+export function AdminUsersScreen({ filter = null }: { filter?: PeopleFilter | null }) {
   const data = useLoad(() => api.adminUsers());
   const [query, setQuery] = useState('');
   if (data.status === 'loading') return <Loading />;
   if (data.status === 'error') return <Failed onRetry={data.reload} />;
-  const q = query.trim().toLowerCase();
-  const users = data.data.users.filter((u) => !q || u.name.toLowerCase().includes(q) || u.email.toLowerCase().includes(q));
+  const inFilter = filterUsers(data.data.users, filter, '');
+  const users = filterUsers(data.data.users, filter, query);
   return (
     <div className="screen">
       <div className="body">
-        <Header back="/admin" label="Admin" title="Users" />
+        <Header back="/admin" label="Admin" title={filter ? PEOPLE_FILTERS[filter].label : 'Users'} />
+        {filter && (
+          <Link to="/admin/users" className="chip filter-chip" aria-pressed="true" aria-label={`Showing ${PEOPLE_FILTERS[filter].label}. Show everyone`}>
+            {PEOPLE_FILTERS[filter].label}
+            <span aria-hidden="true">×</span>
+          </Link>
+        )}
         <div className="field">
           <label htmlFor="user-search">Search by name or email</label>
           <input id="user-search" className="input" type="search" value={query} onChange={(e) => setQuery(e.target.value)} autoComplete="off" />
         </div>
         <p className="small muted" role="status">
-          {users.length} of {data.data.users.length}
+          {users.length} of {inFilter.length}
         </p>
         {users.map((u) => (
           <Link key={u.id} to={`/admin/users/${u.id}`} className="card admin-user">
@@ -163,7 +208,9 @@ export function AdminUsersScreen() {
               <span className="pill">{TYPE_LABEL[u.type]}</span>
             </div>
             <span className="small muted">{u.email}</span>
-            <span className="small">Signed up {day(u.createdAt)}</span>
+            <span className="small">
+              Signed up {day(u.createdAt)} · {u.testsTaken} {u.testsTaken === 1 ? 'test' : 'tests'}
+            </span>
             <span className="small">
               Last sign-in: {when(u.lastSignInAt)}. Last active: {when(u.lastSeenAt)}
             </span>
@@ -191,6 +238,7 @@ export function AdminUserScreen({ id }: { id: string }) {
         <Header back="/admin/users" label="Users" title={u.name} />
         <Details u={u} />
         <ProgressSummary progress={u.progress} />
+        <UserTests tests={u.tests} />
         <SignIns u={u} />
         {u.testDays !== null && u.emails && (
           <ScheduleForm
@@ -534,5 +582,145 @@ function DeleteAccount({ u }: { u: AdminUser }) {
       )}
       {dialog}
     </>
+  );
+}
+
+/** Someone's finished tests, newest first; each opens with its answers. */
+function UserTests({ tests }: { tests: AdminTestRow[] }) {
+  const [all, setAll] = useState(false);
+  const shown = all ? tests : tests.slice(0, 10);
+  return (
+    <section aria-label="Tests" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+      <h2 className="label">Tests ({tests.length})</h2>
+      {tests.length === 0 && <p className="small muted">No finished tests yet.</p>}
+      {shown.map((t) => (
+        <TestRow key={t.id} t={t} withName={false} />
+      ))}
+      {!all && tests.length > shown.length && (
+        <button type="button" className="btn btn-outline" onClick={() => setAll(true)}>
+          Show all {tests.length}
+        </button>
+      )}
+    </section>
+  );
+}
+
+/** Everyone's finished tests, the last 7 days or all time, newest first. */
+export function AdminTestsScreen({ range }: { range: 'week' | 'all' }) {
+  const data = useLoad(() => api.adminTests(range), [range]);
+  const [query, setQuery] = useState('');
+  if (data.status === 'loading') return <Loading />;
+  if (data.status === 'error') return <Failed onRetry={data.reload} />;
+  const { tests, average } = data.data;
+  const q = query.trim().toLowerCase();
+  const shown = tests.filter((t) => !q || t.name.toLowerCase().includes(q));
+  return (
+    <div className="screen">
+      <div className="body">
+        <Header back="/admin" label="Admin" title={range === 'week' ? 'Tests, last 7 days' : 'Tests, all time'} />
+        <div className="chips" role="group" aria-label="When">
+          <Link to="/admin/tests/week" className="chip" aria-pressed={range === 'week'}>
+            Last 7 days
+          </Link>
+          <Link to="/admin/tests/all" className="chip" aria-pressed={range === 'all'}>
+            All time
+          </Link>
+        </div>
+        {range === 'week' && average !== null && <p className="small">Average score: {average}%</p>}
+        <div className="field">
+          <label htmlFor="test-search">Search by name</label>
+          <input id="test-search" className="input" type="search" value={query} onChange={(e) => setQuery(e.target.value)} autoComplete="off" />
+        </div>
+        <p className="small muted" role="status">
+          {shown.length} {shown.length === 1 ? 'test' : 'tests'}
+        </p>
+        {shown.map((t) => (
+          <TestRow key={t.id} t={t} withName />
+        ))}
+      </div>
+      <TabBar current="/admin" tutor />
+    </div>
+  );
+}
+
+/** One finished test: every question, the answer given and the right one. Only reads. */
+export function AdminTestScreen({ id }: { id: string }) {
+  const data = useLoad(() => api.adminTest(id), [id]);
+  const [onlyMissed, setOnlyMissed] = useState(false);
+  if (data.status === 'loading') return <Loading />;
+  if (data.status === 'error') return <Failed onRetry={data.reload} />;
+  const t = data.data;
+  const shown = onlyMissed ? t.review.filter((x) => !x.correct) : t.review;
+  return (
+    <div className="screen">
+      <div className="body">
+        <Header back={`/admin/users/${t.userId}`} label={t.name} title={`${KIND_LABEL[t.kind]} test, ${calendarDay(t.forDate)}`} />
+        <div className="stats three">
+          <Stat value={`${t.percent}%`} label={`${t.correct} of ${t.total} right`} />
+          <Stat value={`${t.minutes} min`} label="Time taken" />
+          <Stat value={t.subjects.length} label={t.subjects.join(', ') || 'Subjects'} />
+        </div>
+        <div className="chips" role="group" aria-label="Show">
+          <button type="button" className="chip" aria-pressed={!onlyMissed} onClick={() => setOnlyMissed(false)}>
+            All {t.total}
+          </button>
+          <button type="button" className="chip" aria-pressed={onlyMissed} onClick={() => setOnlyMissed(true)}>
+            Missed {t.total - t.correct}
+          </button>
+        </div>
+        {shown.length === 0 && <p className="muted">Every answer right.</p>}
+        {shown.map((m) => (
+          <article key={m.position} className="card" style={{ borderRadius: 16, padding: '14px 16px', gap: 8 }}>
+            <div className="row small muted" style={{ gap: 8, fontWeight: 700, flexWrap: 'wrap' }}>
+              <span className={`pill${m.correct ? '' : ' warn'}`}>{m.correct ? 'Right' : m.chosenKey ? 'Missed' : 'Not answered'}</span>
+              Question {m.position}, {m.shortName}
+              {m.topicName ? `: ${m.topicName}` : ''}
+            </div>
+            <div style={{ fontSize: 14.5, fontWeight: 700, lineHeight: 1.4, whiteSpace: 'pre-line' }}>{m.prompt}</div>
+            <div style={{ fontSize: 13, lineHeight: 1.5, color: 'var(--text-2)' }}>
+              {!m.correct && (
+                <>
+                  <b>Their answer:</b> {m.chosenText ?? 'Not answered'}
+                  <br />
+                </>
+              )}
+              <b style={{ color: 'var(--primary)' }}>Right answer:</b> {m.answerText}
+            </div>
+            {m.explanation && (
+              <p className="muted" style={{ fontSize: 13, lineHeight: 1.5, margin: 0 }}>
+                {m.explanation}
+              </p>
+            )}
+          </article>
+        ))}
+      </div>
+      <TabBar current="/admin" tutor />
+    </div>
+  );
+}
+
+/** Who one kind of scheduled email went for in the last 7 days, newest first. */
+export function AdminEmailsScreen({ kind }: { kind: AdminEmailKind }) {
+  const data = useLoad(() => api.adminEmails(kind), [kind]);
+  if (data.status === 'loading') return <Loading />;
+  if (data.status === 'error') return <Failed onRetry={data.reload} />;
+  const { sends } = data.data;
+  return (
+    <div className="screen">
+      <div className="body">
+        <Header back="/admin" label="Admin" title={`${EMAIL_LABEL[kind]}, last 7 days`} />
+        <p className="small muted" role="status">
+          {sends.length} sent{kind === 'report' ? ', each to the student’s parent' : ''}
+        </p>
+        {sends.length === 0 && <p className="muted">None in the last 7 days.</p>}
+        {sends.map((r) => (
+          <Link key={`${r.userId}-${r.forDate}`} to={`/admin/users/${r.userId}`} className="card admin-user">
+            <b>{r.name}</b>
+            <span className="small muted">Sent {when(r.at)}</span>
+          </Link>
+        ))}
+      </div>
+      <TabBar current="/admin" tutor />
+    </div>
   );
 }

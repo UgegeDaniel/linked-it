@@ -388,7 +388,40 @@ export interface AdminUserRow {
   lastSeenAt: string | null;
   lastDevice: string | null;
   lastPlace: string | null;
+  groups: ('new' | 'active-today' | 'active-7d')[];
+  testsTaken: number;
 }
+
+/** A finished test as the admin lists it. */
+export interface AdminTestRow {
+  id: string;
+  userId: string;
+  name: string;
+  kind: 'daily' | 'practice' | 'extra';
+  forDate: string;
+  submittedAt: string;
+  correct: number;
+  total: number;
+  percent: number;
+  minutes: number;
+  subjects: string[];
+}
+
+export interface AdminTest extends AdminTestRow {
+  review: {
+    position: number;
+    shortName: string;
+    topicName: string;
+    prompt: string;
+    correct: boolean;
+    chosenKey: string | null;
+    chosenText: string | null;
+    answerText: string;
+    explanation: string;
+  }[];
+}
+
+export type AdminEmailKind = 'report' | 'morning' | 'evening';
 
 export interface AdminUser extends AdminUserRow {
   role: 'learner' | 'admin' | 'tutor';
@@ -414,6 +447,8 @@ export interface AdminUser extends AdminUserRow {
   /** Adults: their progress. Students: their test history. */
   progress: Progress | StudentHistory | null;
   signIns: { at: string; device: string; place: string }[];
+  /** Their finished tests, newest first. */
+  tests: AdminTestRow[];
 }
 
 export type AdminEdit = Partial<{
@@ -511,6 +546,10 @@ export const api = {
   adminOverview: () => call<AdminOverview>('GET', '/api/admin/overview'),
   adminUsers: () => call<{ users: AdminUserRow[] }>('GET', '/api/admin/users'),
   adminUser: (id: string) => call<AdminUser>('GET', `/api/admin/users/${encodeURIComponent(id)}`),
+  adminTests: (range: 'week' | 'all') => call<{ tests: AdminTestRow[]; average: number | null }>('GET', `/api/admin/tests?range=${range}`),
+  adminTest: (id: string) => call<AdminTest>('GET', `/api/admin/tests/${encodeURIComponent(id)}`),
+  adminEmails: (kind: AdminEmailKind) =>
+    call<{ sends: { userId: string; name: string; forDate: string; at: string }[] }>('GET', `/api/admin/emails/${kind}`),
   adminEditUser: (id: string, body: AdminEdit) => call<AdminUser>('PATCH', `/api/admin/users/${encodeURIComponent(id)}`, body),
   adminDeleteUser: (id: string) => call<{ ok: true }>('DELETE', `/api/admin/users/${encodeURIComponent(id)}`),
   tutorSignup: (body: { dateOfBirth: string; timeZone: string; fullName: string; phone: string; subjectIds: string[]; examIds: string[]; theme?: ThemeId; mode?: Mode }) =>
