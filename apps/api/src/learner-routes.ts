@@ -1,5 +1,5 @@
-import { ageBand, EXTRA_SOURCES, examSubject, isTestDay, localDateKey } from '@linkedit/core';
-import { THEME_IDS, THEME_MODES, type Store, type User } from '@linkedit/store';
+import { ageBand, checkProfile, EXTRA_SOURCES, examSubject, isTestDay, localDateKey, MAX_STUDENT_EXAMS, missingRequired, needsProfileUpdate } from '@linkedit/core';
+import { THEME_IDS, THEME_MODES, type Store, type Student, type User } from '@linkedit/store';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import { z } from 'zod';
 import { deleteAccount as removeAccount } from './accounts.js';
@@ -299,6 +299,58 @@ export function registerLearnerRoutes(app: FastifyInstance, store: Store, requir
     const user = await requireStudent(req, reply);
     if (!user) return;
     return studentToday(store, user, new Date());
+  });
+
+  // --- Students: their country, region, class and exams (Settings › Profile). Saving never changes subjects. ---
+
+  /** A student whose account is open, and their sign-up row; anyone else gets 404. */
+  async function requireOpenStudent(req: FastifyRequest, reply: FastifyReply) {
+    const user = await requireUser(req, reply);
+    if (!user) return null;
+    const student = user.ageBand === 'student' && user.onboardedAt ? store.students.rows.find((s) => s.userId === user.id && s.approvedAt) : undefined;
+    if (!student) {
+      reply.code(404).send({ error: 'not_found' });
+      return null;
+    }
+    return { user, student };
+  }
+
+  function profileOf(student: Student) {
+    const subjectIds = store.settings.rows.find((s) => s.userId === student.userId)?.subjectIds ?? [];
+    return {
+      country: student.country,
+      region: student.region,
+      classId: student.classId,
+      examIds: student.examIds,
+      profileUpdate: needsProfileUpdate(student),
+      missingRequired: missingRequired(student.examIds, subjectIds),
+    };
+  }
+
+  app.get('/api/student/profile', async (req, reply) => {
+    const who = await requireOpenStudent(req, reply);
+    if (!who) return;
+    return profileOf(who.student);
+  });
+
+  app.put('/api/student/profile', { config: { rateLimit: { max: 20, timeWindow: '1 minute' } } }, async (req, reply) => {
+    const who = await requireOpenStudent(req, reply);
+    if (!who) return;
+    const body = z
+      .object({
+        country: z.string().max(60),
+        region: z.string().max(60).nullable(),
+        classId: z.string().max(40),
+        examIds: z.array(z.string().max(40)).min(1).max(MAX_STUDENT_EXAMS),
+      })
+      .strict()
+      .parse(req.body);
+    const examIds = [...new Set(body.examIds)];
+    const problem = checkProfile({ ...body, examIds });
+    if (problem) return reply.code(400).send({ error: problem });
+    Object.assign(who.student, { country: body.country, region: body.region, classId: body.classId, examIds });
+    store.students.save(who.student);
+    return profileOf(who.student);
   });
 
   app.post('/api/student/overdue/:date', async (req, reply) => {

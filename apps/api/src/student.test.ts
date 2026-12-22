@@ -26,6 +26,8 @@ function bornYearsAgo(years: number) {
 
 const details = (over: object = {}) => ({
   country: 'Nigeria',
+  region: null,
+  classId: 'ss3',
   examIds: ['waec', 'jamb'],
   subjectIds: ['english-language', 'mathematics', 'physics'],
   firstName: 'Tobi',
@@ -116,6 +118,11 @@ describe('student sign-up', () => {
       'parent_email_is_yours',
     );
     expect((await u.call('POST', '/api/student/details', details({ subjectIds: ['physics'] }))).json().error).toBe('missing_required');
+    expect((await u.call('POST', '/api/student/details', details({ region: 'Alberta' }))).json().error).toBe('unknown_region');
+    expect((await u.call('POST', '/api/student/details', details({ classId: 'jss1' }))).json().error).toBe('unknown_exam');
+    expect((await u.call('POST', '/api/student/details', details({ country: 'United Kingdom', region: null, examIds: ['gcse-aqa'] }))).json().error).toBe(
+      'region_needed',
+    );
     expect(
       (
         await u.call(
@@ -241,6 +248,15 @@ describe('student sign-up', () => {
       student: { stage: 'open' },
     });
     expect((await u.call('POST', '/api/student/details', details())).statusCode).toBe(409);
+  });
+
+  it('keeps the region and class a student gives at sign-up', async () => {
+    const u = newUser('amy@example.test');
+    await u.call('POST', '/api/onboarding/age', { dateOfBirth: bornYearsAgo(19) });
+    const uk = { country: 'United Kingdom', region: 'England', classId: 'left-school', examIds: ['gcse-aqa'], parent: null };
+    expect((await u.call('POST', '/api/student/details', details(uk))).json()).toEqual({ status: 'open' });
+    expect(store.students.rows[0]).toMatchObject({ region: 'England', classId: 'left-school', examIds: ['gcse-aqa'] });
+    expect((await u.call('GET', '/api/student')).json().student).toMatchObject({ region: 'England', classId: 'left-school' });
   });
 
   it('keeps the details and says so when email isn’t set up', async () => {

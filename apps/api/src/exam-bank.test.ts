@@ -10,8 +10,11 @@ const HEADER = ['Question', 'Option A', 'Option B', 'Option C', 'Option D', 'Cor
 describe('exam question bank', () => {
   const bank = loadExamBank();
 
-  it('has at least 50 questions for every subject a student can choose', () => {
-    expect(bank.map((s) => s.subjectId).sort()).toEqual(EXAM_SUBJECTS.map((s) => s.id).sort());
+  // The starter bank covers the first 18 app subjects; subjects added with the exam catalogue start empty.
+  const STARTER = EXAM_SUBJECTS.slice(0, 18).map((s) => s.id).sort();
+
+  it('has at least 50 questions for each of the starter subjects', () => {
+    expect(bank.map((s) => s.subjectId).sort()).toEqual(STARTER);
     for (const s of bank) expect(s.questions.length, s.subjectId).toBeGreaterThanOrEqual(50);
   });
 
@@ -20,7 +23,7 @@ describe('exam question bank', () => {
     const content = parseContent([HEADER, ...rows], []);
     expect(content.skipped).toEqual([]);
     expect(content.questions).toHaveLength(rows.length);
-    expect(content.subjects.map((s) => s.id).sort()).toEqual(EXAM_SUBJECTS.map((s) => s.id).sort());
+    expect(content.subjects.map((s) => s.id).sort()).toEqual(STARTER);
     expect(content.subjects.find((s) => s.id === 'mathematics')?.shortName).toBe('Maths');
     for (const q of content.questions) expect(q.explanation, q.id).not.toBe('');
   });

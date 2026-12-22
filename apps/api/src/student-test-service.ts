@@ -2,6 +2,7 @@ import {
   addDays,
   daysFrom,
   examShortName,
+  needsProfileUpdate,
   isTestDay,
   localDateKey,
   MAX_STUDENT_SUBJECTS,
@@ -106,6 +107,8 @@ export function studentToday(store: Store, user: User, now: Date) {
   return {
     firstName: student?.firstName || user.name.split(' ')[0] || '',
     exams: (student?.examIds ?? []).map(examShortName),
+    /** What the student still has to add to their profile (region, class, or an exact exam), or null. */
+    profileUpdate: student ? needsProfileUpdate(student) : null,
     streak: streakDays(
       daily.map((q) => q.forDate),
       today,

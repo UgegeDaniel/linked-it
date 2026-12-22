@@ -43,8 +43,10 @@ const parentBody = z.object({
 });
 
 const detailsBody = z.object({
-  country: z.string(),
-  examIds: z.array(z.string()).min(1).max(5),
+  country: z.string().max(60),
+  region: z.string().max(60).nullable(),
+  classId: z.string().max(40),
+  examIds: z.array(z.string().max(40)).min(1).max(5),
   subjectIds: z.array(z.string()).min(1).max(20),
   firstName: name(40),
   parent: parentBody.nullable(),
@@ -156,6 +158,8 @@ export function registerStudentRoutes(app: FastifyInstance, store: Store, config
     return {
       firstName: student.firstName,
       country: student.country,
+      region: student.region,
+      classId: student.classId,
       examIds: student.examIds,
       subjectIds: subjectsOf(user.id),
       parent: student.parentName
@@ -187,7 +191,7 @@ export function registerStudentRoutes(app: FastifyInstance, store: Store, config
     if (!user) return;
     const body = detailsBody.parse(req.body);
     const subjectIds = [...new Set(body.subjectIds)];
-    const problem = checkStudentChoice(body.country, body.examIds, subjectIds);
+    const problem = checkStudentChoice({ country: body.country, region: body.region, classId: body.classId, examIds: body.examIds, subjectIds });
     if (problem) return reply.code(400).send({ error: problem });
     // Under 18 on the student's own calendar day; without a date of birth, ask the parent to be safe.
     const today = new Date(`${localDateKey(new Date(), body.timeZone)}T00:00:00Z`);
@@ -225,6 +229,8 @@ export function registerStudentRoutes(app: FastifyInstance, store: Store, config
     const fields = {
       firstName: body.firstName,
       country: body.country,
+      region: body.region,
+      classId: body.classId,
       examIds: body.examIds,
       parentName: body.parent?.name ?? null,
       parentEmail: body.parent?.email ?? null,
