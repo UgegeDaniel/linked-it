@@ -5,7 +5,7 @@ import type { Config } from './config.js';
 import type { Mailer } from './mailer.js';
 import { minTestDays, scheduleBody, setMinTestDays, testDaysBody } from './schedule-service.js';
 import { runDueEmails } from './scheduler.js';
-import { deleteUserAsAdmin, editUser, overview, userDetail, usersList } from './admin-service.js';
+import { adminTest, deleteUserAsAdmin, editUser, EMAIL_KINDS, emailsSent, overview, testsList, userDetail, usersList } from './admin-service.js';
 import { knownSubjects } from './learner-routes.js';
 
 type RequireUser = (req: FastifyRequest, reply: FastifyReply) => Promise<User | null>;
@@ -74,7 +74,27 @@ export function registerAdminRoutes(app: FastifyInstance, store: Store, requireU
 
   app.get('/api/admin/users', async (req, reply) => {
     if (!(await requireAdmin(req, reply))) return;
-    return { users: usersList(store) };
+    return { users: usersList(store, new Date()) };
+  });
+
+  app.get('/api/admin/tests', async (req, reply) => {
+    if (!(await requireAdmin(req, reply))) return;
+    const { range } = z.object({ range: z.enum(['week', 'all']).default('week') }).parse(req.query);
+    return testsList(store, range, new Date());
+  });
+
+  app.get('/api/admin/tests/:id', async (req, reply) => {
+    if (!(await requireAdmin(req, reply))) return;
+    const test = adminTest(store, (req.params as { id: string }).id);
+    if (!test) return reply.code(404).send({ error: 'not_found' });
+    return test;
+  });
+
+  app.get('/api/admin/emails/:kind', async (req, reply) => {
+    if (!(await requireAdmin(req, reply))) return;
+    const parsed = z.enum(EMAIL_KINDS).safeParse((req.params as { kind: string }).kind);
+    if (!parsed.success) return reply.code(400).send({ error: 'bad_kind' });
+    return { sends: emailsSent(store, parsed.data, new Date()) };
   });
 
   app.get('/api/admin/users/:id', async (req, reply) => {

@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { api, getMe, type Me } from './api';
 import { artFor, Backdrop } from './art';
-import { AdminOverviewScreen, AdminUserScreen, AdminUsersScreen } from './screens/Admin';
+import { AdminEmailsScreen, AdminOverviewScreen, AdminTestScreen, AdminTestsScreen, AdminUserScreen, AdminUsersScreen } from './screens/Admin';
+import { isPeopleFilter } from './admin-filters';
 import { AppearanceScreen } from './screens/Appearance';
 import { adoptAppearance } from './theme';
 import { match, navigate, usePath } from './router';
@@ -143,6 +144,12 @@ export function App() {
       if (path === '/admin') return <AdminOverviewScreen />;
       if (path === '/admin/users') return <AdminUsersScreen />;
       if ((params = match('/admin/users/:id', path))) return <AdminUserScreen key={params.id} id={params.id!} />;
+      if ((params = match('/admin/people/:filter', path)) && isPeopleFilter(params.filter!)) return <AdminUsersScreen key={params.filter} filter={params.filter} />;
+      if ((params = match('/admin/tests/:range', path)) && (params.range === 'week' || params.range === 'all'))
+        return <AdminTestsScreen key={params.range} range={params.range} />;
+      if ((params = match('/admin/test/:id', path))) return <AdminTestScreen key={params.id} id={params.id!} />;
+      if ((params = match('/admin/emails/:kind', path)) && (params.kind === 'report' || params.kind === 'morning' || params.kind === 'evening'))
+        return <AdminEmailsScreen key={params.kind} kind={params.kind} />;
     }
     if (me.role === 'tutor' || me.role === 'admin') {
       if ((params = match('/requests/:id', path))) return <TutorReview key={params.id} id={params.id!} />;
