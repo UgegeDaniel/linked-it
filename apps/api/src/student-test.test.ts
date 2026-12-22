@@ -86,6 +86,8 @@ describe('student daily test', () => {
         consentSentAt: null,
         consentSends: 0,
         tutorId: null,
+        region: null,
+        classId: null,
         approvedAt: new Date(openedOn),
         createdAt: new Date(openedOn),
       });

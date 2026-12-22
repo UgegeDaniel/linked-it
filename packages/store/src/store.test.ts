@@ -188,6 +188,22 @@ describe('Store', () => {
     expect(again.settings.rows[0]).toMatchObject({ userId: 'a', questionsPerDay: 12, theme: 'forest', mode: 'system' });
   });
 
+  it('keeps a student’s region and class, and reads them as unset in older rows', async () => {
+    const old = APP_TABS.students.header.slice(0, -2);
+    expect(old.at(-1)).toBe('TutorID');
+    const row = ['s1', 'Tobi', 'United Kingdom', 'gcse', '', '', '', 'FALSE', '', '', '0', '', '2026-12-01T00:00:00.000Z', ''];
+    const { sheet, store } = await openStore({ 'App Students': [old, row] });
+    expect(sheet.data.get('App Students')![0]!.slice(-2)).toEqual(['Region', 'Class']);
+    const s = store.students.rows[0]!;
+    expect([s.region, s.classId]).toEqual([null, null]);
+    Object.assign(s, { region: 'England', classId: 'year-11' });
+    store.students.save(s);
+    await store.flush();
+    const again = new Store(sheet, { minWriteGapMs: 0 });
+    await again.open();
+    expect(again.students.rows[0]).toMatchObject({ userId: 's1', examIds: ['gcse'], region: 'England', classId: 'year-11' });
+  });
+
   it('refuses to start on a tab whose columns are in a different order', async () => {
     const sheet = new MemorySheetClient({ Repo: [REPO_HEADER, repoRow()], 'App Settings': [['QuestionsPerDay', 'UserID']] });
     await expect(new Store(sheet, { minWriteGapMs: 0 }).open()).rejects.toThrow(/App Settings/);

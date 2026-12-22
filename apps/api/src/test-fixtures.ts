@@ -93,6 +93,8 @@ export function addStudent(
     approvedAt: approved ? (u.onboardedAt ?? new Date('2026-12-01T08:00:00Z')) : null,
     createdAt: u.createdAt,
     tutorId: null,
+    region: null,
+    classId: null,
   });
   return u;
 }
