@@ -5,6 +5,7 @@ import type { Config } from './config.js';
 import type { Mailer } from './mailer.js';
 import { minTestDays, scheduleBody, setMinTestDays, testDaysBody } from './schedule-service.js';
 import { runDueEmails } from './scheduler.js';
+import { defaultPassMark, passMarks, passMarksBody, setDefaultPassMark, setPassMarks, studentResults, unknownSubjects } from './results-service.js';
 import { adminTest, deleteUserAsAdmin, editUser, EMAIL_KINDS, emailsSent, overview, testsList, userDetail, usersList } from './admin-service.js';
 import { knownSubjects } from './learner-routes.js';
 
@@ -54,17 +55,60 @@ export function registerAdminRoutes(app: FastifyInstance, store: Store, requireU
     return runDueEmails({ store, config: email.config, mailer: email.mailer, log: (msg) => req.log.info(msg) }, new Date());
   });
 
-  // The fewest test days a week anyone may choose (the default is 4).
+  // The fewest test days a week anyone may choose (the default is 4), and the default pass mark (50).
+  const appConfig = () => ({ minTestDays: minTestDays(store), passMark: defaultPassMark(store) });
+
   app.get('/api/admin/config', async (req, reply) => {
     if (!(await requireAdmin(req, reply))) return;
-    return { minTestDays: minTestDays(store) };
+    return appConfig();
   });
 
   app.put('/api/admin/config', async (req, reply) => {
     if (!(await requireAdmin(req, reply))) return;
-    const body = z.object({ minTestDays: z.number().int().min(1).max(7) }).strict().parse(req.body);
-    setMinTestDays(store, body.minTestDays);
-    return { minTestDays: minTestDays(store) };
+    const body = z
+      .object({ minTestDays: z.number().int().min(1).max(7).optional(), passMark: z.number().int().min(1).max(100).optional() })
+      .strict()
+      .parse(req.body);
+    if (body.minTestDays !== undefined) setMinTestDays(store, body.minTestDays);
+    if (body.passMark !== undefined) setDefaultPassMark(store, body.passMark);
+    return appConfig();
+  });
+
+  /** The target of a results or pass-marks route: a student, or 404. */
+  function targetStudent(req: FastifyRequest, reply: FastifyReply): User | null {
+    const user = target(req, reply);
+    if (!user) return null;
+    if (user.ageBand !== 'student' || !store.students.rows.some((s) => s.userId === user.id)) {
+      reply.code(404).send({ error: 'not_found' });
+      return null;
+    }
+    return user;
+  }
+
+  app.get('/api/admin/users/:id/results', async (req, reply) => {
+    if (!(await requireAdmin(req, reply))) return;
+    const user = targetStudent(req, reply);
+    if (!user) return;
+    const { range } = z.object({ range: z.enum(['30d', 'all']).default('30d') }).parse(req.query);
+    return studentResults(store, user.id, new Date(), range);
+  });
+
+  app.get('/api/admin/users/:id/pass-marks', async (req, reply) => {
+    if (!(await requireAdmin(req, reply))) return;
+    const user = targetStudent(req, reply);
+    if (!user) return;
+    return passMarks(store, user.id);
+  });
+
+  app.put('/api/admin/users/:id/pass-marks', { config: { rateLimit: { max: 60, timeWindow: '1 minute' } } }, async (req, reply) => {
+    const admin = await requireAdmin(req, reply);
+    if (!admin) return;
+    const user = targetStudent(req, reply);
+    if (!user) return;
+    const body = passMarksBody.parse(req.body);
+    if (unknownSubjects(store, body).length) return reply.code(400).send({ error: 'unknown_subjects' });
+    setPassMarks(store, user.id, body, admin.id, new Date());
+    return passMarks(store, user.id);
   });
 
   app.get('/api/admin/overview', async (req, reply) => {

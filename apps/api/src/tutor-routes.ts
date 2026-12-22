@@ -17,6 +17,7 @@ import { z } from 'zod';
 import type { Config } from './config.js';
 import type { Mailer } from './mailer.js';
 import { parentChangedEmail, parentLinkToken, readParentLink, tutorAddedEmail } from './parent-link.js';
+import { passMarks, passMarksBody, ratingsOf, setPassMarks, studentResults, unknownSubjects } from './results-service.js';
 import { emailSchedule, isUnder18, minTestDays, scheduleBody, setEmailSchedule, testDaysBody, withoutSetBy } from './schedule-service.js';
 import {
   askForChange,
@@ -192,6 +193,7 @@ export function registerTutorRoutes(app: FastifyInstance, store: Store, config: 
     const tutor = tutorRow(store, user.id);
     const students = studentsOf(store, user);
     const pending = students.flatMap((s) => requestsOf(store, s.id).filter((r) => r.status === 'pending'));
+    const ratings = ratingsOf(store, students.map((s) => s.id), now);
     return {
       name: tutor?.fullName ?? user.name,
       isDefault: user.role === 'admin',
@@ -206,6 +208,7 @@ export function registerTutorRoutes(app: FastifyInstance, store: Store, config: 
           exams: examsOf(store, s.id),
           week: weekOf(store, s, now),
           request: pending.some((r) => r.studentId === s.id),
+          rating: ratings.get(s.id) ?? null,
         }))
         .sort((a, b) => Number(b.request) - Number(a.request) || a.name.localeCompare(b.name)),
     };
@@ -276,6 +279,34 @@ export function registerTutorRoutes(app: FastifyInstance, store: Store, config: 
       emailsEditable: isUnder18(student, now),
       hasParent: Boolean(studentRow(id)?.parentEmail),
     };
+  });
+
+  app.get('/api/tutor/students/:id/results', async (req, reply) => {
+    const user = await requireTutor(req, reply);
+    if (!user) return;
+    const { id } = idParams.parse(req.params);
+    ownStudent(store, user, id);
+    const { range } = z.object({ range: z.enum(['30d', 'all']).default('30d') }).parse(req.query);
+    return studentResults(store, id, new Date(), range);
+  });
+
+  app.get('/api/tutor/students/:id/pass-marks', async (req, reply) => {
+    const user = await requireTutor(req, reply);
+    if (!user) return;
+    const { id } = idParams.parse(req.params);
+    ownStudent(store, user, id);
+    return passMarks(store, id);
+  });
+
+  app.put('/api/tutor/students/:id/pass-marks', { config: { rateLimit: { max: 30, timeWindow: '1 minute' } } }, async (req, reply) => {
+    const user = await requireTutor(req, reply);
+    if (!user) return;
+    const { id } = idParams.parse(req.params);
+    ownStudent(store, user, id);
+    const body = passMarksBody.parse(req.body);
+    if (unknownSubjects(store, body).length) return reply.code(400).send({ error: 'unknown_subjects' });
+    setPassMarks(store, id, body, user.id, new Date());
+    return passMarks(store, id);
   });
 
   app.put('/api/tutor/students/:id/emails', { config: { rateLimit: { max: 30, timeWindow: '1 minute' } } }, async (req, reply) => {
