@@ -1,6 +1,6 @@
 import { MemorySheetClient, Store } from '@linkedit/store';
 import { describe, expect, it } from 'vitest';
-import { buildApp } from './app.js';
+import { buildApp, rateLimitKey } from './app.js';
 import { loadConfig } from './config.js';
 
 const config = loadConfig({
@@ -70,5 +70,19 @@ describe('api', () => {
   it('refuses /api/me without a session', async () => {
     const res = await app.inject('/api/me');
     expect(res.statusCode).toBe(401);
+  });
+});
+
+describe('the rate limit key', () => {
+  // The host's proxy (Render) adds the address that connected to it as the last X-Forwarded-For entry. A caller can
+  // put anything before it, but not change it, so that last entry is the one to count by.
+  it('is the last X-Forwarded-For entry, whatever a caller puts before it', () => {
+    expect(rateLimitKey({ 'x-forwarded-for': '203.0.113.7' }, '10.0.0.1')).toBe('203.0.113.7');
+    expect(rateLimitKey({ 'x-forwarded-for': '1.2.3.4, 5.6.7.8,  203.0.113.7 ' }, '10.0.0.1')).toBe('203.0.113.7');
+  });
+
+  it('falls back to the connecting address without the header', () => {
+    expect(rateLimitKey({}, '10.0.0.1')).toBe('10.0.0.1');
+    expect(rateLimitKey({ 'x-forwarded-for': ' ' }, '10.0.0.1')).toBe('10.0.0.1');
   });
 });
