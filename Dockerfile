@@ -1,4 +1,4 @@
-# Used only by Fly.io to build the app on its servers; you don't need Docker locally.
+# Not used by the live site (Render builds from render.yaml). Kept for any container host; you don't need Docker locally.
 # One image holds the API and the built web app; the API serves both.
 FROM node:22-slim
 ENV CI=true
