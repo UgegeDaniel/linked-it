@@ -28,6 +28,17 @@ const SESSION_MAX_AGE = 60 * 60 * 24 * 30; // 30 days, in seconds
 export const hideConsentLink = (url: string) => url.replace(/\/(consent|parent)\/[^/?#]+/, '/$1/[hidden]');
 
 /** `mailer` defaults to Gmail when configured (see mailer.ts); tests pass their own. */
+/**
+ * Who a request counts against for rate limits. Behind the host's proxy (Render) every request comes from the proxy, which adds
+ * the address that connected to it as the last X-Forwarded-For entry. Earlier entries are whatever the caller sent, so only the
+ * last one is trusted.
+ */
+export function rateLimitKey(headers: Record<string, string | string[] | undefined>, ip: string): string {
+  const xff = headers['x-forwarded-for'];
+  const last = (Array.isArray(xff) ? xff.join(',') : (xff ?? '')).split(',').at(-1)?.trim();
+  return last || ip;
+}
+
 export function buildApp(config: Config, store: Store, mailer?: Mailer | null) {
   // Parent approval links (/api/consent/:token) are longer than Fastify's default 100-character limit.
   const app = Fastify({
@@ -48,8 +59,7 @@ export function buildApp(config: Config, store: Store, mailer?: Mailer | null) {
   app.register(rateLimit, {
     max: 100,
     timeWindow: '1 minute',
-    // Behind Fly's proxy every request comes from the proxy; Fly passes the visitor's address in this header.
-    keyGenerator: (req) => (typeof req.headers['fly-client-ip'] === 'string' ? req.headers['fly-client-ip'] : req.ip),
+    keyGenerator: (req) => rateLimitKey(req.headers, req.ip),
   });
 
   const cookieOpts = { path: '/', httpOnly: true, sameSite: 'lax' as const, secure, signed: true };

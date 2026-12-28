@@ -43,16 +43,21 @@ pnpm test
 pnpm build && pnpm start      # production: the API on PORT also serves the built web app (set WEB_DIST in .env)
 ```
 
-## Deploying to Fly.io
+## Deploying to Render
 
-`fly.toml` and `Dockerfile` are for Fly only: Fly builds the image on its own servers, so you don't need Docker locally. `.dockerignore` keeps `.env`, `service-account.json` and the OAuth client file out of the image.
+The live site has two parts. Vercel serves the web app at https://linked-it-xvzy.vercel.app and passes `/api` and `/auth` to the API on Render (`apps/web/vercel.json`). Render runs the API on its free plan from `render.yaml`, and deploys `main` whenever CI passes.
 
-1. Run **one** machine (the sheet store keeps data in memory): `fly scale count 1 -a linked-it`.
-2. Set the secrets once (each is the same value as in your `.env`, except the URLs):
-   ```
-   fly secrets set -a linked-it SHEET_ID=... SESSION_SECRET=... GOOGLE_CLIENT_ID=... GOOGLE_CLIENT_SECRET=... \
-     APP_URL=https://linked-it.fly.dev GOOGLE_REDIRECT_URI=https://linked-it.fly.dev/auth/google/callback
-   fly secrets set -a linked-it GOOGLE_SERVICE_ACCOUNT_JSON="$(cat service-account.json)"
-   ```
-3. In Google Cloud Console, add `https://linked-it.fly.dev/auth/google/callback` to the OAuth client's authorised redirect URIs.
-4. `fly deploy`.
+Setting it up once:
+
+1. In Render, sign in with GitHub, choose **New › Blueprint**, pick this repository, and confirm the `linked-it` service. If Render gives it a different address than `https://linked-it.onrender.com`, put that address in `apps/web/vercel.json`.
+2. Render asks for the secrets. Each is the same value as in your `.env`, except:
+   - `APP_URL`: `https://linked-it-xvzy.vercel.app`
+   - `GOOGLE_REDIRECT_URI`: `https://linked-it-xvzy.vercel.app/auth/google/callback`
+   - `GOOGLE_SERVICE_ACCOUNT_JSON`: the whole of `service-account.json`, from `{` to `}`
+   - `CRON_SECRET`: a new random value of 32 characters or more, for example from `openssl rand -hex 32`
+3. Check `https://linked-it.onrender.com/health` answers `{"ok":true,...}`.
+4. Keep it awake. The free plan sleeps after 15 quiet minutes, which would stop the emails. At [cron-job.org](https://cron-job.org), create a job that runs every 10 minutes:
+   - URL: `https://linked-it.onrender.com/api/cron/emails`, method POST
+   - Header: `Authorization: Bearer <your CRON_SECRET>`
+
+   Each call also starts sending any emails that are due, so emails catch up within 10 minutes of a restart. The call answers at once (202) and the sending carries on afterwards, because cron-job.org gives up after 30 seconds. If cron-job.org reports failures, it's usually the server waking from sleep, which takes up to a minute.

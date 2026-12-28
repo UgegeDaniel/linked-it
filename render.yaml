@@ -1,0 +1,48 @@
+# Render settings, on the free plan. Render reads this when you create the service as a Blueprint.
+#
+# Exactly ONE instance: the sheet store keeps data in memory and writes it through to the sheet, so two
+# instances would overwrite each other's rows. The free plan never runs more than one.
+#
+# The free plan sleeps after 15 quiet minutes. cron-job.org calls POST /api/cron/emails every 10 minutes
+# with CRON_SECRET, which keeps it awake and sends any emails that are due (see the README). On shutdown
+# the server finishes its pending sheet writes first.
+services:
+  - type: web
+    name: linked-it
+    runtime: node
+    plan: free
+    region: frankfurt
+    # NODE_ENV=production below applies to the build too, and would make pnpm skip the build tools: --prod=false keeps them.
+    buildCommand: corepack enable && pnpm install --frozen-lockfile --prod=false && pnpm build
+    startCommand: node apps/api/dist/server.js
+    healthCheckPath: /health
+    # Deploys main only once GitHub's CI checks pass, as the Fly workflow did.
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: SCHEDULED_EMAILS
+        value: "on"
+      # Secrets: Render asks for these when the Blueprint is created. Never commit their values.
+      - key: APP_URL
+        sync: false
+      - key: SHEET_ID
+        sync: false
+      - key: GOOGLE_SERVICE_ACCOUNT_JSON
+        sync: false
+      - key: SESSION_SECRET
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: GOOGLE_REDIRECT_URI
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: CRON_SECRET
+        sync: false

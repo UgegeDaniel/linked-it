@@ -20,6 +20,11 @@ const schema = z.object({
   SMTP_PASS: z.string().min(1).optional(),
   /** 'on' sends the Saturday report and reminders every 5 minutes (the live server only). Off, an admin can still send what's due from the admin page. */
   SCHEDULED_EMAILS: z.enum(['on', 'off']).default('off'),
+  /**
+   * Lets an outside scheduler (cron-job.org) call POST /api/cron/emails with 'Authorization: Bearer <secret>'. That keeps a
+   * free host awake and sends what's due after a restart. Unset, the route doesn't exist.
+   */
+  CRON_SECRET: z.string().min(32, 'CRON_SECRET must be at least 32 characters').optional(),
 });
 
 export type Config = z.infer<typeof schema>;
