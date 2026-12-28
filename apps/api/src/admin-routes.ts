@@ -66,7 +66,13 @@ export function registerAdminRoutes(app: FastifyInstance, store: Store, requireU
       const given = req.headers.authorization;
       if (typeof given !== 'string' || !timingSafeEqual(digest(given), expected)) return reply.code(401).send({ error: 'unauthorized' });
       if (!email.mailer) return reply.code(503).send({ error: 'no_mailer' });
-      return runDueEmails({ store, config: email.config, mailer: email.mailer, log: (msg) => req.log.info(msg) }, new Date());
+      // Answer at once: cron-job.org gives up after 30 seconds, and a big batch can take longer.
+      const log = req.log;
+      runDueEmails({ store, config: email.config, mailer: email.mailer, log: (msg) => log.info(msg) }, new Date()).then(
+        ({ sent, failed }) => (sent || failed) && log.info(`Scheduled emails (cron): ${sent} sent, ${failed} failed`),
+        (err: Error) => log.error(`Scheduled emails (cron) stopped with an error: ${err.message}`),
+      );
+      return reply.code(202).send({ started: true });
     });
   }
 

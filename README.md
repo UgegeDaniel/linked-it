@@ -60,4 +60,4 @@ Setting it up once:
    - URL: `https://linked-it.onrender.com/api/cron/emails`, method POST
    - Header: `Authorization: Bearer <your CRON_SECRET>`
 
-   Each call also sends any emails that are due, so emails catch up within 10 minutes of a restart.
+   Each call also starts sending any emails that are due, so emails catch up within 10 minutes of a restart. The call answers at once (202) and the sending carries on afterwards, because cron-job.org gives up after 30 seconds. If cron-job.org reports failures, it's usually the server waking from sleep, which takes up to a minute.

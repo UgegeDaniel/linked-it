@@ -12,7 +12,8 @@ services:
     runtime: node
     plan: free
     region: frankfurt
-    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm build
+    # NODE_ENV=production below applies to the build too, and would make pnpm skip the build tools: --prod=false keeps them.
+    buildCommand: corepack enable && pnpm install --frozen-lockfile --prod=false && pnpm build
     startCommand: node apps/api/dist/server.js
     healthCheckPath: /health
     # Deploys main only once GitHub's CI checks pass, as the Fly workflow did.

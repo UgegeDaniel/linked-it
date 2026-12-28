@@ -41,12 +41,15 @@ describe('POST /api/cron/emails', () => {
   const run = (app: Awaited<ReturnType<typeof appWith>>, auth?: string) =>
     app.inject({ method: 'POST', url: '/api/cron/emails', headers: auth ? { authorization: auth } : {} });
 
-  it('sends the emails that are due, once, with the right secret', async () => {
+  it('answers at once, then sends the emails that are due, once, with the right secret', async () => {
+    // cron-job.org gives up after 30 seconds, and a big batch can take longer, so the call doesn't wait for the sending.
     const app = await appWith({ CRON_SECRET });
     const res = await run(app, `Bearer ${CRON_SECRET}`);
-    expect(res.statusCode).toBe(200);
-    expect(res.json()).toEqual({ sent: 1, failed: 0 });
-    expect((await run(app, `Bearer ${CRON_SECRET}`)).json()).toEqual({ sent: 0, failed: 0 });
+    expect(res.statusCode).toBe(202);
+    expect(res.json()).toEqual({ started: true });
+    await vi.waitFor(() => expect(mailer.sent).toHaveLength(1));
+    await run(app, `Bearer ${CRON_SECRET}`);
+    await new Promise((r) => setTimeout(r, 50));
     expect(mailer.sent.map((e) => e.to)).toEqual(['bola@example.test']);
   });
 
