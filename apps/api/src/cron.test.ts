@@ -53,6 +53,21 @@ describe('POST /api/cron/emails', () => {
     expect(mailer.sent.map((e) => e.to)).toEqual(['bola@example.test']);
   });
 
+  it('ignores whatever body the scheduler sends, of any type', async () => {
+    // cron-job.org's POST arrives with a form content type, which the server can't parse and used to refuse (415).
+    const app = await appWith({ CRON_SECRET });
+    for (const [type, payload] of [
+      ['application/x-www-form-urlencoded', 'a=1'],
+      ['application/x-www-form-urlencoded', ''],
+      ['text/html', '<p>hi</p>'],
+    ]) {
+      const res = await app.inject({ method: 'POST', url: '/api/cron/emails', headers: { authorization: `Bearer ${CRON_SECRET}`, 'content-type': type! }, payload });
+      expect(res.statusCode).toBe(202);
+    }
+    const wrong = await app.inject({ method: 'POST', url: '/api/cron/emails', headers: { 'content-type': 'application/x-www-form-urlencoded' }, payload: 'a=1' });
+    expect(wrong.statusCode).toBe(401);
+  });
+
   it('refuses a missing or wrong secret, and sends nothing', async () => {
     const app = await appWith({ CRON_SECRET });
     expect((await run(app)).statusCode).toBe(401);

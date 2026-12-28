@@ -62,17 +62,23 @@ export function registerAdminRoutes(app: FastifyInstance, store: Store, requireU
   if (cronSecret) {
     const digest = (s: string) => createHash('sha256').update(s).digest();
     const expected = digest(`Bearer ${cronSecret}`);
-    app.post('/api/cron/emails', async (req, reply) => {
-      const given = req.headers.authorization;
-      if (typeof given !== 'string' || !timingSafeEqual(digest(given), expected)) return reply.code(401).send({ error: 'unauthorized' });
-      if (!email.mailer) return reply.code(503).send({ error: 'no_mailer' });
-      // Answer at once: cron-job.org gives up after 30 seconds, and a big batch can take longer.
-      const log = req.log;
-      runDueEmails({ store, config: email.config, mailer: email.mailer, log: (msg) => log.info(msg) }, new Date()).then(
-        ({ sent, failed }) => (sent || failed) && log.info(`Scheduled emails (cron): ${sent} sent, ${failed} failed`),
-        (err: Error) => log.error(`Scheduled emails (cron) stopped with an error: ${err.message}`),
-      );
-      return reply.code(202).send({ started: true });
+    // Its own scope, so it takes a POST with any content type (cron-job.org sends a form type) and ignores the body,
+    // which it caps at 1 KB: nothing is read before the secret is checked.
+    app.register(async (scope) => {
+      scope.removeAllContentTypeParsers();
+      scope.addContentTypeParser('*', { parseAs: 'buffer', bodyLimit: 1024 }, (_req, _body, done) => done(null, undefined));
+      scope.post('/api/cron/emails', async (req, reply) => {
+        const given = req.headers.authorization;
+        if (typeof given !== 'string' || !timingSafeEqual(digest(given), expected)) return reply.code(401).send({ error: 'unauthorized' });
+        if (!email.mailer) return reply.code(503).send({ error: 'no_mailer' });
+        // Answer at once: cron-job.org gives up after 30 seconds, and a big batch can take longer.
+        const log = req.log;
+        runDueEmails({ store, config: email.config, mailer: email.mailer, log: (msg) => log.info(msg) }, new Date()).then(
+          ({ sent, failed }) => (sent || failed) && log.info(`Scheduled emails (cron): ${sent} sent, ${failed} failed`),
+          (err: Error) => log.error(`Scheduled emails (cron) stopped with an error: ${err.message}`),
+        );
+        return reply.code(202).send({ started: true });
+      });
     });
   }
 
